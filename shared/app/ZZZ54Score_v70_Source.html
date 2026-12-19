@@ -8697,13 +8697,18 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
           isBootstrapping = false;
-          if (!boxStorageReadBlocked) {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+          // A failed/invalid native read must not rewrite browser recovery data from
+          // partially hydrated in-memory state. Only a validated read (or an
+          // explicitly absent save, represented by null) may refresh localStorage.
+          if (nativeSaveReadOk) {
+            if (!boxStorageReadBlocked) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+            }
+            if (!prefsStorageReadBlocked) {
+              try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
+            }
+            syncDesktopDiskSave();
           }
-          if (!prefsStorageReadBlocked) {
-            try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
-          }
-          if (nativeSaveReadOk) syncDesktopDiskSave();
           try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_DONE', 'ok=' + String(nativeSaveReadOk)); } catch (e) {}
           if (window.__ZZZ_MARK_NATIVE_HYDRATED) window.__ZZZ_MARK_NATIVE_HYDRATED();
         }
