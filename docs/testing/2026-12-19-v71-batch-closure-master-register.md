@@ -186,7 +186,7 @@
 - 鋒御挽晝／克拉蕾200%二次銳暴門檻由198%容忍判定改為精確200%，並明示差距／超額；超出／超額提示會觸發警告樣式。
 - 修正葉瞬光與奧菲絲靜態描述：進戰100.6%／100.4%是溢出，不再稱「不溢出」；星見雅與儀玄描述亦改為符合加成後的實際數值。
 - Regression harness 加入W0隔離、W0 schema、CRIT低於／剛好／超過100%、200%二次銳暴邊界、超額警告與靜態描述檢查；在V8 mock host執行通過，inline scripts compile 2/2。
-- 本輪產品 HTML Blob SHA：`bdd68c504458e0b314320c9d77e0943708a9bd92`；Node regression test Blob SHA：`1da6ad66769f975771fc6c3f681bd5a8964d8cb5`。
+- 本輪產品 HTML Blob SHA：`bdd68c504458e0b314320c9d77e0943708a9bd92`；Node regression test Blob SHA：`c3072c70906c153c996de09ef711d81b688fc6e4`。
 - 本輪尚未完成：真實瀏覽器互動、玩家資料往返、Windows／pywebview實機；W0 delta依據、各角色公式外部依據及其他複合提示仍需整批核對。
 
 - 追加發現並修正：W0 role presets 可能包含當前 agent/variant 不具備的欄位（例如防護 preset 的 imp、支援 preset 的 pen_p、強攻 preset 的 er）。原先全域欄位 allowlist 會把這些 key 寫入 prefs，與精確 variant validator 衝突。現改為保存前只保留 active variant.fields 的 delta keys，並新增「角色 preset 含不支援欄位」回歸案例。
@@ -200,3 +200,7 @@
 - 嚴格 JSON 仍拒絕 NaN／Infinity；`load_save()` 的 missing 與 read error 保持不同結果；atomic replace 流程未改。
 - 本輪 Builder Blob SHA：`6a7bffbd7e2ecb4630e253112a3dbd23766fd0d1`；Python regression test Blob SHA：`b2f1155c02e5821cb5b897c29bd9dce2c09bad6d`。
 - Node V8 regression harness（對最新 HTML）通過；Python AST production-method test 已擴充但尚未在實際 Python／Windows Builder 環境執行；不可把鏡像邏輯檢查當成正式測試通過。
+
+- 追加 WP-07 修正（2026-12-19）：native hydrate 讀取失敗／JSON無效時，finally 區塊先前仍會將記憶體中的 Box/prefs 回寫 browser localStorage，可能破壞瀏覽器端原有復原副本。現已將 localStorage 回寫與 native sync 全部置於 `nativeSaveReadOk` 成功閘門內；native read error、timeout、parse/schema fail 不會回寫 browser recovery data。測試新增4項守門斷言，V8隔離回歸腳本通過。
+- 最新 HTML Blob SHA：`401e354f30bbeafe6fdc943f8714c2515ef09ea8`；最新 regression script Blob SHA：`c3072c70906c153c996de09ef711d81b688fc6e4`。
+- 此測試仍屬 V8 隔離／靜態 harness，不等同真實 Chromium、pywebview 或 Windows 檔案系統故障注入。
