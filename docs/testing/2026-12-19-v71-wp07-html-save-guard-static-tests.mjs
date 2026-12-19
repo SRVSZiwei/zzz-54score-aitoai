@@ -461,6 +461,24 @@ for (const saveFunction of ['savePrefs', 'saveStorage', 'savePortraits', 'saveNo
   saveFunction + ' must reset the browser storage warning after a successful write');
 }
 const storageWarningRecoveryCases = 4;
+const hydrateStart = html.indexOf('const hydrateFromPywebview = async () => {');
+const hydrateEnd = html.indexOf('let pywebviewBootStarted = false;', hydrateStart);
+assert.ok(hydrateStart >= 0 && hydrateEnd > hydrateStart,
+  'Native hydrate function must remain discoverable');
+const hydrateSource = html.slice(hydrateStart, hydrateEnd);
+const hydrateFinallyStart = hydrateSource.lastIndexOf('} finally {');
+assert.ok(hydrateFinallyStart >= 0, 'Native hydrate must have a cleanup/finally block');
+const hydrateFinally = hydrateSource.slice(hydrateFinallyStart);
+assert.ok(hydrateFinally.includes('if (nativeSaveReadOk) {'),
+  'Only a validated native read or explicit absent-save result may refresh browser recovery storage');
+assert.ok(hydrateFinally.indexOf('localStorage.setItem(STORAGE_KEY') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
+  'Box recovery storage write must be inside the successful-read guard');
+assert.ok(hydrateFinally.indexOf('localStorage.setItem(PREFS_KEY') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
+  'Prefs recovery storage write must be inside the successful-read guard');
+assert.ok(hydrateFinally.indexOf('syncDesktopDiskSave();') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
+  'Native disk write must remain behind the validated-read guard');
+const nativeHydrateFailurePreservationCases = 4;
+
 
 const prefsWrites = [...html.matchAll(/localStorage\.setItem\(PREFS_KEY/g)];
 assert.equal(prefsWrites.length, 2, 'Expected only savePrefs and native-hydrate prefs writes');
