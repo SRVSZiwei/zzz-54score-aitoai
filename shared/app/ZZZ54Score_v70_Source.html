@@ -8660,6 +8660,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
         await refreshRuntimeModeBanner();
         let nativeSaveReadOk = false;
         let nativeSaveAbsent = false;
+        let hydrateRollback = null;
         try {
           const raw = await Promise.race([
             Promise.resolve(window.pywebview.api.load_save()),
@@ -8693,6 +8694,15 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
               throw new Error('Native save contains no valid Box records.');
             }
 
+            // Snapshot the live state so even an unexpected apply/render
+            // exception can restore the browser recovery state atomically.
+            hydrateRollback = {
+              userBox, userNotes, userPortraits, currentLang,
+              boxStorageReadBlocked, notesStorageReadBlocked,
+              portraitsStorageReadBlocked, prefsStorageReadBlocked,
+              boxStorageRecoveryWarned, uiFontScale, miniFontScale,
+              state: JSON.parse(JSON.stringify(state))
+            };
             // Commit in-memory data only after the complete staging pass.
             isBootstrapping = true;
             userBox = stagedBox;
@@ -8733,6 +8743,26 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           }
         } catch(e) {
           nativeSaveReadOk = false;
+          if (hydrateRollback) {
+            userBox = hydrateRollback.userBox;
+            userNotes = hydrateRollback.userNotes;
+            userPortraits = hydrateRollback.userPortraits;
+            currentLang = hydrateRollback.currentLang;
+            boxStorageReadBlocked = hydrateRollback.boxStorageReadBlocked;
+            notesStorageReadBlocked = hydrateRollback.notesStorageReadBlocked;
+            portraitsStorageReadBlocked = hydrateRollback.portraitsStorageReadBlocked;
+            prefsStorageReadBlocked = hydrateRollback.prefsStorageReadBlocked;
+            boxStorageRecoveryWarned = hydrateRollback.boxStorageRecoveryWarned;
+            uiFontScale = hydrateRollback.uiFontScale;
+            miniFontScale = hydrateRollback.miniFontScale;
+            Object.assign(state, hydrateRollback.state);
+            try {
+              applyLanguage();
+              applyUiFontScale();
+              selectAgent(state.agent, state.variantIdx, 'keep');
+              switchView(state.view);
+            } catch(rollbackError) {}
+          }
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
           isBootstrapping = false;
