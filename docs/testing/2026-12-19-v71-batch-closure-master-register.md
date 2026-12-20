@@ -300,3 +300,9 @@
 - WP07 regression Blob SHA：19f6981b0653140859542c2bdc4219132bcad923；v71 HTML Blob SHA：ade36b6251eb25b0f438afcbcda356925e8a3052。
 - 此結果只代表 V8 mock-host 中的 JavaScript parse 與靜態／合成斷言通過，不代表 Chromium、File System Access API、Windows pywebview 或遊戲內驗收。
 - 相關 commits：be381fc3503904b1b30128523c06d07368e070f7（HTML 三變體提示修正）、440b6c27d8d0dbe3d4822067e53e9f2cdc854e59（WP07 regression 新增斷言）。
+
+### 支援角色多門檻提示再修正（2026-12-20）
+- 妮可計分／benchmark 回能目標為 2.88，舊提示卻以 2.50 判定達標；已統一為 2.88，並避免僅依面板回能就宣稱實戰減防／聚怪覆蓋率完整。
+- 蒼角提示原本只檢查 2,500 攻擊，未提示 2.16 回能與 220 異常精通；現拆成攻擊、回能、精通三項獨立狀態。
+- 潘引壺提示原本只檢查 3,000 攻擊，未提示 2.16 回能與 13,500 生命；現拆成攻擊、回能、生命三項獨立狀態。
+- WP07 regression 新增三個支援角色的門檻一致性斷言；尚待本輪重新執行。
