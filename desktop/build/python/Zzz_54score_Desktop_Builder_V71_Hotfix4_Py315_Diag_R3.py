@@ -368,7 +368,7 @@ def flush_window_saves_before_close(window, timeout=12.0):
 
     try:
         window.evaluate_js(
-            "window.__ZZZ54_FLUSH_SAVES ? window.__ZZZ54_FLUSH_SAVES() : true",
+            "window.__ZZZ54_FLUSH_SAVES ? window.__ZZZ54_FLUSH_SAVES() : false",
             on_flush_complete,
         )
     except Exception as exc:
