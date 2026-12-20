@@ -728,23 +728,37 @@ assert.ok(sethSource.includes('(v.atk || 0) < 2850') &&
 
 
 
-const attackErCapFixtures = ['orphie', 'cissia'];
-for (const agentId of attackErCapFixtures) {
-  const variant = AGENTS[agentId].variants[0];
-  const erField = variant.fields.find(field => field.key === 'er');
-  assert.equal(erField.maxVal, 3.74, agentId + ' must retain the 54-substat configuration reference');
-  const baseValues = { atk: 0, cr: 0, cd: 0, pen: 0 };
-  const atCap = variant.score({ ...baseValues, er: 3.68 });
-  const aboveCap = variant.score({ ...baseValues, er: 3.74 });
-  const erBar = atCap.bars.find(bar => bar.name.includes('能量自動回復'));
-  assert.ok(erBar, agentId + ' must expose the ER bar');
-  assert.equal(erBar.max, 3.68, agentId + ' ER bar maximum must match the score conversion cap');
-  assert.ok(erBar.name.includes('計分轉化上限 3.68') && erBar.name.includes('配置參考 3.74'),
-    agentId + ' ER bar must distinguish score cap from the 54-substat reference');
-  assert.equal(atCap.pct, aboveCap.pct, agentId + ' ER above 3.68 must not add score');
-  assert.ok(atCap.notes.some(note => note.includes('已吃滿 3.68 功能閾值')),
-    agentId + ' must state that the ER score conversion is capped at 3.68');
-}
+const orphieErVariant = AGENTS.orphie.variants[0];
+const cissiaErVariant = AGENTS.cissia.variants[0];
+assert.equal(orphieErVariant.fields.find(field => field.key === 'er').maxVal, 3.74,
+  'Orphie must retain the 54-substat configuration reference');
+assert.equal(cissiaErVariant.fields.find(field => field.key === 'er').maxVal, 3.74,
+  'Cissia must retain the 54-substat configuration reference');
+const erBaseValues = { atk: 0, cr: 0, cd: 0, pen: 0 };
+const orphie156 = orphieErVariant.score({ ...erBaseValues, er: 1.56 });
+const orphie160 = orphieErVariant.score({ ...erBaseValues, er: 1.6 });
+const orphie170 = orphieErVariant.score({ ...erBaseValues, er: 1.7 });
+const orphieCap = orphieErVariant.score({ ...erBaseValues, er: 3.7 });
+const orphieOver = orphieErVariant.score({ ...erBaseValues, er: 3.74 });
+const orphieErBar = orphieCap.bars.find(bar => bar.name.includes('能量自動回復'));
+assert.equal(orphieErBar.max, 3.7, 'Orphie ER bar must use the +700 ATK cap');
+assert.ok(orphieErBar.name.includes('全隊攻擊增益上限 3.70') && orphieErBar.name.includes('配置參考 3.74'));
+assert.equal(orphie156.pct, orphie160.pct, 'Orphie base +280 ATK applies below the 1.6 extra-scaling threshold');
+assert.ok(orphie170.pct > orphie160.pct, 'Orphie gains +20 ATK per 0.1 ER above 1.6');
+assert.equal(orphieCap.pct, orphieOver.pct, 'Orphie ER above 3.70 must not add score');
+assert.ok(orphieOver.notes.some(note => note.includes('+700 攻擊增益上限')));
+
+const cissia140 = cissiaErVariant.score({ ...erBaseValues, er: 1.4 });
+const cissia156 = cissiaErVariant.score({ ...erBaseValues, er: 1.56 });
+const cissiaCap = cissiaErVariant.score({ ...erBaseValues, er: 3.68 });
+const cissiaOver = cissiaErVariant.score({ ...erBaseValues, er: 3.74 });
+const cissiaErBar = cissiaCap.bars.find(bar => bar.name.includes('能量自動回復'));
+assert.equal(cissiaErBar.max, 3.68, 'Cissia ER bar must use the 25% Electric DEF-ignore cap');
+assert.ok(cissiaErBar.name.includes('電屬性 DEF 無視上限 3.68') && cissiaErBar.name.includes('配置參考 3.74'));
+assert.ok(cissia156.pct > cissia140.pct, 'Cissia ER above 1.4 must increase Electric DEF ignore');
+assert.equal(cissiaCap.pct, cissiaOver.pct, 'Cissia ER above 3.68 must not add score');
+assert.ok(cissiaOver.notes.some(note => note.includes('無視防禦 25% 上限')));
+assert.ok(!cissiaOver.notes.some(note => note.includes('+700 攻擊轉化')));
 
 
 
