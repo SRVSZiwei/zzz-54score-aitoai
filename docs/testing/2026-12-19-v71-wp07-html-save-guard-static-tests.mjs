@@ -541,6 +541,14 @@ assert.ok(nonEmptyRestoreStart >= 0 &&
   linkedBindSource.indexOf('linkedFileHandle = handle;', nonEmptyRestoreStart) >
     linkedBindSource.indexOf('isBootstrapping = false;', nonEmptyRestoreStart),
   'A non-empty linked file must not become a write target until restoration completes');
+assert.ok(linkedBindSource.includes('const stagedNotes =') &&
+  linkedBindSource.includes('const stagedPortraits =') &&
+  linkedBindSource.includes('const rollback = {') &&
+  linkedBindSource.includes('Object.assign(state, rollback.state);'),
+  'Linked JSON restore must stage all sections and rollback failed application');
+assert.ok(linkedBindSource.indexOf('localStorage.setItem(NOTES_KEY') >
+  linkedBindSource.indexOf('applyLanguage();', nonEmptyRestoreStart),
+  'Linked JSON recovery-cache writes must happen after successful in-memory restore');
 assert.ok(html.includes('let linkedFileSaveChain = Promise.resolve();') &&
   html.includes('linkedFileSaveChain = linkedFileSaveChain.then(async () => {'),
   'Linked JSON writes must remain serialized through a shared promise chain');
