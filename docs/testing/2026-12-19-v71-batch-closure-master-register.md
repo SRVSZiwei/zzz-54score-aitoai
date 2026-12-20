@@ -312,3 +312,9 @@
 - WP07 regression Blob SHA：4465c7982966e2e8a1ed9e7b2c23d358711c16d7；v71 HTML Blob SHA：4bedd3446245601124a463b27c1a891b5f1d8cef。
 - 此為 V8 mock-host JavaScript parse 與靜態斷言結果，不代表瀏覽器或遊戲實機驗收。
 - WP15 環境盤點：目前可用本機 Python 為 3.13.5，非專案要求的 Python 3.15；Container 對 raw.githubusercontent.com DNS 解析失敗，無法將 GitHub 上的完整 Builder／WP15 檔案拉入本機執行。Repo 分支未設 `.github/workflows` 目錄，沒有可用的專案 CI workflow 代跑。故 WP15 24 個案例仍未執行，不能標示 PASS；Windows／pywebview 與 Chromium／File System Access API 仍待實機驗收。
+
+### 異常／擊破／防護提示門檻再校正（2026-12-20）
+- 維琳娜計分公式的回能轉化上限為 2.88，舊 notes 卻在 2.85 就顯示吃滿；已改為 2.88，與 score、field、benchmark 對齊。
+- 波可娜 notes 區分山大王 4 件套 50% 全隊暴傷觸發門檻與 55% 個人暴率參考上限，避免把觸發門檻誤當個人滿配。
+- 賽斯 notes 拆分 2,850 攻擊護盾參考、2.04 回能與 240 個人異常精通；另明示核心技 +100 異常精通屬技能效果，不以面板精通欄位判定。
+- WP07 regression 新增三項守門，待本輪執行。
