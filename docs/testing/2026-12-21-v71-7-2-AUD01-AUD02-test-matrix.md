@@ -3,7 +3,7 @@
 > **GPT 對話編號：7-2**
 > **日期：2026-12-21（台灣時間 UTC+8）**
 > **性質：可執行測試規格；尚未在本工作環境執行**
-> **Repository 基線：工作分支 HEAD = `3da9d6a5e6453cf89a6cac4243c55d71e29a5d81`（由 branch commits API 取得）**
+> **開工時工作分支 HEAD：`3da9d6a5e6453cf89a6cac4243c55d71e29a5d81`（由 branch commits API 取得；後續已新增本次測試文件 commits，非目前 HEAD）**
 
 ## 1. 測試檔案與執行方式
 新增獨立測試腳本：
