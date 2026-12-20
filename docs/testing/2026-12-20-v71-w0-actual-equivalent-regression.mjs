@@ -247,7 +247,7 @@ assert.equal(orphieW0Result.w0Audit.actualErDerived.value, 520,
 assert.equal(orphieW0Result.w0Audit.combatChanges.defIgnore, -0.30);
 assert.equal(orphieW0Result.w0Audit.deltaSource, 'rank-specific');
 assert.equal(orphieW0Actual.er, 2.8);
-assert.equal(orphieW0Actual.cr, 63.4);
+assert.equal(orphieW0Actual.cr, 39.4);
 assert.equal(orphieW0Actual.cd, 163.2);
 assert.equal(orphieW0Result.w0Audit.equivalentValues.cr, 43.4);
 assert.equal(orphieW0Result.w0Audit.equivalentValues.cd, 213.2);
@@ -296,8 +296,8 @@ const rankSection = html.slice(rankSectionStart, rankSectionEnd);
 const rankAgents = [...rankSection.matchAll(/^\s{6}([a-z0-9_]+): \{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
 const alternatives = extractObject('const W0_ALTERNATIVES =', 'function getW0F2PDefault(');
-assert.ok(alternatives.orphie.sRank.why.includes('+50% 暴傷') && !alternatives.orphie.sRank.why.includes('+24% 暴擊率'),
-  'Heartstring Nocturne must be described as CRIT DMG, not CRIT Rate');
+assert.ok(alternatives.orphie.sRank.why.includes('+24% 暴率') && alternatives.orphie.sRank.why.includes('+50% 暴傷'),
+  'Heartstring Nocturne must disclose both 24% CRIT Rate and 50% CRIT DMG');
 const rankShiftStart = html.indexOf('const W0_RANK_SHIFTS =');
 const rankShiftEnd = html.indexOf('const W0_ALTERNATIVES =', rankShiftStart);
 const rankShifts = new Function(html.slice(rankShiftStart, rankShiftEnd) + '\nreturn W0_RANK_SHIFTS;')();
