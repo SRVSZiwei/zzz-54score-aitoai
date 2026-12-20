@@ -90,11 +90,11 @@ function extractObject(declaration, nextDeclaration) {
 const rankSectionStart = html.indexOf('const W0_RANK_SHIFTS =');
 const rankSectionEnd = html.indexOf('function getW0F2PDefault(', rankSectionStart);
 const rankSection = html.slice(rankSectionStart, rankSectionEnd);
-const rankAgents = [...rankSection.matchAll(/^\\s{6}([a-z0-9_]+): \\{/gm)];
+const rankAgents = [...rankSection.matchAll(/^\s{6}([a-z0-9_]+): \{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
-const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\\nreturn AGENTS;')('zh-TW');
+const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\nreturn AGENTS;')('zh-TW');
 let checkedRankDeltaKeys = 0;
 let checkedWeaponDeltaKeys = 0;
 const invalidDeltaKeys = [];
@@ -106,7 +106,7 @@ for (const [agentId, agent] of Object.entries(AGENTS)) {
       const blockStart = rankAgents[rankIndex].index;
       const blockEnd = rankAgents[rankIndex + 1]?.index ?? rankSection.length;
       const agentBlock = rankSection.slice(blockStart, blockEnd);
-      const changeBlocks = [...agentBlock.matchAll(/(sRank|aRank|f2pRank): \\{ changes: \\{([^}]*)\\}/g)];
+      const changeBlocks = [...agentBlock.matchAll(/(sRank|aRank|f2pRank): \{ changes: \{([^}]*)\}/g)];
       for (const [, tier, changes] of changeBlocks) {
         const keys = [...changes.matchAll(/([a-z_]+):/g)].map(match => match[1]);
         for (const key of keys) {
