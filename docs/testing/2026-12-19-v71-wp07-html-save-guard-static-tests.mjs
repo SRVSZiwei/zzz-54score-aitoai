@@ -759,6 +759,9 @@ assert.ok(cissia156.pct > cissia140.pct, 'Cissia ER above 1.4 must increase Elec
 assert.equal(cissiaCap.pct, cissiaOver.pct, 'Cissia ER above 3.68 must not add score');
 assert.ok(cissiaOver.notes.some(note => note.includes('無視防禦 25% 上限')));
 assert.ok(!cissiaOver.notes.some(note => note.includes('+700 攻擊轉化')));
+const cissiaCombatAudit = cissiaErVariant.score({ ...erBaseValues, er: 3.74 }).combatAudit;
+assert.equal(cissiaCombatAudit.crIn, 43, 'Cissia 0+1 combat CR must include 18% passive + 25% signature');
+assert.equal(cissiaCombatAudit.cdIn, 50, 'Cissia must include 40% team + 10% personal CRIT DMG');
 
 
 
