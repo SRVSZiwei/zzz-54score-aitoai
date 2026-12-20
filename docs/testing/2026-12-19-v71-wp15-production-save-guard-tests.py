@@ -67,7 +67,8 @@ def load_production_methods():
     )
     module = ast.fix_missing_locations(ast.Module(body=helper_nodes + [harness], type_ignores=[]))
     namespace = {
-        "json": json, "os": os, "tempfile": tempfile, "threading": threading,\n        "datetime": datetime, "hashlib": hashlib,
+        "json": json, "os": os, "tempfile": tempfile, "threading": threading,
+        "datetime": datetime, "hashlib": hashlib,
         "Path": Path, "math": __import__("math"), "log_stage": log_stage,
     }
     exec(compile(module, str(BUILDER), "exec"), namespace)
@@ -103,7 +104,9 @@ class ProductionSaveGuardTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.save_path = self.root / "save.json"\n        self.source_path = self.root / "legacy-save.json"\n        self.state_path = self.root / "migration-state.json"
+        self.save_path = self.root / "save.json"
+        self.source_path = self.root / "legacy-save.json"
+        self.state_path = self.root / "migration-state.json"
         self.api = Harness()
         self.api._save_path = self.save_path
         self.api._save_lock = threading.RLock()
