@@ -457,3 +457,11 @@
 - Orphie S/A W0 替代武器的 CR、ATK、RES 被動差異尚未全量重算，仍保留 fallback 警示；本次只核定並修正可證實的 DEF Ignore 差異。
 - 最新 HTML Blob SHA：`09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`；W0 regression Blob SHA：`1c9f521a8c86f4ca68311694635d70c9e7509781`；WP07 Blob SHA：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；機制稽核文件 Blob SHA：`653ab9083a18dfaa5ec3e202eee7c2aac2a464ad`。
 - 相關 commits：`73ec5b16ef86705b8d4a24ad708c13e3b764eac6`（Orphie core／weapon DEF Ignore）、`30da249d5290e5fef5256d5613c209012b42994e`（Orphie W0 regression）、`64658078458d8f1084afe5f1ef9a0e8d4fd23954`（浮點容差）、`e9fc79d4bd01329bcef97e204a98cccbce269aed`（WP07 fixtures）、`8d3bc30604e00ee311f924cc5f6465ed86fedc7d`（稽核文件）。
+
+
+### Cissia 專武 DEF Ignore 與 W0 移除（2026-12-20）
+- 追加核對 Serpentine Seeker：專武被動在消耗能量後提供最多 28% 電屬性 DEF 無視，屬條件式 buff。0+1 模型新增 `defIgnoreIn=0.28)，notes 明示需消耗至少20能量並觸發；與 ER 核心被動最高25%相加，基準最高53% DEF Reduction。
+- Cissia W0 S／A／F2P 替代音擎與自訂 W0 均移除專武28%，保留 ER 核心最高25%；S／A／F2P 的 `combatChanges.defIgnore=-0.28`，自訂採相同 fail-safe。
+- 防禦模型把 DEF Ignore／DEF Reduction 放同一加總區，PEN Ratio 另乘、flat PEN 最後扣除；依第三方玩家驗證公式，非官方文件。
+- W0 regression **105 assertions PASS**（含 248 次正式 W0 tier/variant smoke）；WP07 Orphie／Cissia 局部 fixture **20 assertions PASS**。
+- 最新稽核文件 Blob SHA：`6b412d539c9645894b737fb96eb11d5e32b056f2`；HTML Blob SHA仍為 `09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`；W0 regression Blob SHA仍為 `1c9f521a8c86f4ca68311694635d70c9e7509781`。
