@@ -702,6 +702,31 @@ for (const agentId of attackErCapFixtures) {
 }
 
 
+
+const agentVariantCoverage = [];
+for (const [agentId, agent] of Object.entries(AGENTS)) {
+  for (const [variantIndex, variant] of agent.variants.entries()) {
+    const values = Object.fromEntries((variant.fields || []).map(field => [field.key, 0]));
+    const result = variant.score(values);
+    assert.ok(Number.isFinite(result.pct), agentId + ' variant ' + variantIndex + ' must return a finite score');
+    assert.equal(result.bars.length, variant.fields.length,
+      agentId + ' variant ' + variantIndex + ' must expose one score bar per input field');
+    agentVariantCoverage.push(agentId + ':' + variant.id);
+  }
+}
+assert.equal(agentVariantCoverage.length, 62, 'Expected full production coverage of 60 agents / 62 variants');
+
+const attackConfigMatch = html.match(/const ATTACK_CONFIGS = (\\[[\\s\\S]*?\\]);\\n    ATTACK_CONFIGS\\.forEach/);
+assert.ok(attackConfigMatch, 'Production ATTACK_CONFIGS inventory must remain extractable');
+const attackConfigs = JSON.parse(attackConfigMatch[1]);
+assert.equal(attackConfigs.length, 14, 'Expected 14 production attack configurations');
+for (const config of attackConfigs) {
+  const rollCounts = [...config.sub.matchAll(/(\\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)].map(match => Number(match[1]));
+  assert.equal(rollCounts.reduce((sum, value) => sum + value, 0), 54,
+    config.name + ' substat allocation description must total 54 rolls');
+}
+
+
 const stunThresholdFixtures = [
   ['lycaon', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['衝擊力未滿 194','尚未達 2,420','尚未達 65%','尚未達 130%','尚未達 27']],
   ['koleda', {imp:0,atk:0,cr:0,cd:0}, ['上限 194','尚未達 2,350','尚未達 60%','尚未達 120%']],
