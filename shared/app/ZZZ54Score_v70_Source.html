@@ -3078,6 +3078,12 @@
       const baseV = AGENTS[agentId].variants[variantIdx] || AGENTS[agentId].variants[0];
       const mShift = MINDSCAPE_STAT_SHIFTS[agentId];
       const w0Tier = state.raterW0Tier || 'f2pRank';
+      const w0RankTable = W0_RANK_SHIFTS[agentId] || null;
+      const configuredRankShift = wVal === 0 && w0Tier !== 'custom'
+        ? (w0RankTable?.[w0Tier] || null) : null;
+      const fallbackRankShift = wVal === 0 && w0Tier === 'f2pRank' && !configuredRankShift
+        ? (w0RankTable?.aRank || null) : null;
+      const rankShiftFallbackUsed = !!fallbackRankShift;
       let w0TierShift = null;
       if (wVal === 0) {
         if (w0Tier === 'custom') {
@@ -3085,12 +3091,17 @@
           const ch = cObj.deltas || {};
           const pName = cObj.presetName ? `「${cObj.presetName}」` : '自訂數值';
           w0TierShift = { changes: ch, msg: `W0 自訂下位（${pName}）：僅換算有對應評分欄位的手動差值；未填或不支援的屬性不會自動換算` };
-        } else if (W0_RANK_SHIFTS[agentId]) {
-          w0TierShift = W0_RANK_SHIFTS[agentId][w0Tier] || (w0Tier === 'f2pRank' ? W0_RANK_SHIFTS[agentId].aRank : null);
+        } else {
+          w0TierShift = configuredRankShift || fallbackRankShift;
         }
       }
       const wFn = WENGINE_STAT_SHIFTS[agentId];
       const wShift = w0TierShift || (wFn ? wFn(wVal) : (wVal === 0 ? { changes: {}, msg: 'W0 無專武：改用下位替代音擎，總輸出期望約為 0+1 的 86%–90%' } : (wVal > 1 ? { changes: {}, msg: `W${wVal} 專武精煉：武器被動數值提升（局內增益為主，不改動局外詞條上限）` } : null)));
+      const w0DeltaSource = wVal !== 0 ? 'not-w0'
+        : w0Tier === 'custom' ? 'manual-custom'
+          : configuredRankShift ? 'rank-specific'
+            : fallbackRankShift ? 'aRank-fallback'
+              : wFn ? 'agent-weapon-fallback' : 'unadjusted-reference';
 
       const totalCh = {};
       const msgs = [];
@@ -3153,6 +3164,16 @@
                   : 'W0 注意：目前沒有套用可對應評分欄位的數值差值；分數仍是未調整的 0+1 參考值，並非精確的 W0 等效分數。請核對或手動填入可支援的屬性差值。'));
             res.notes = Array.isArray(res.notes) ? res.notes : [];
             res.notes.unshift(note);
+            if (w0Tier !== 'custom' && w0DeltaSource !== 'rank-specific') {
+              const tierWarning = currentLang === 'en'
+                ? (w0DeltaSource === 'aRank-fallback'
+                  ? 'W0 tier warning: no exact F2P delta exists for this Agent; the A-rank delta is being reused as an estimate.'
+                  : 'W0 tier warning: no validated Agent × selected weapon delta exists for this tier. A generic Agent-level fallback is being used; this is an estimate, not an exact weapon-specific benchmark.')
+                : (w0DeltaSource === 'aRank-fallback'
+                  ? 'W0 音擎警示：此角色沒有獨立的零課差值，目前沿用 A 級差值估算；不代表零課音擎的精確面板。'
+                  : 'W0 音擎警示：此角色尚無「角色 × 所選音擎」的已核定差值，目前使用角色通用下位估算；不可視為該音擎的精確基準。');
+              res.notes.unshift(tierWarning);
+            }
             const selectedPreset = state.raterW0Custom?.preset || '';
             const isGenericPreset = w0Tier === 'custom' && !!selectedPreset && !!W0_CUSTOM_PRESETS[selectedPreset];
             if (isGenericPreset) {
@@ -3168,7 +3189,9 @@
               equivalentValues: { ...mappedVals },
               adjustedKeys,
               mappingApplied,
-              genericPreset: isGenericPreset
+              genericPreset: isGenericPreset,
+              deltaSource: w0DeltaSource,
+              rankShiftFallbackUsed
             };
           }
           return res;
