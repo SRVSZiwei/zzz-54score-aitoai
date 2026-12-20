@@ -87,7 +87,10 @@ function extractObject(declaration, nextDeclaration) {
   const close = html.lastIndexOf('}', objectEnd);
   return new Function('return (' + html.slice(objectStart, close + 1) + ');')();
 }
-const w0RankShifts = extractObject('const W0_RANK_SHIFTS =', 'function getW0F2PDefault(');
+const rankSectionStart = html.indexOf('const W0_RANK_SHIFTS =');
+const rankSectionEnd = html.indexOf('function getW0F2PDefault(', rankSectionStart);
+const rankSection = html.slice(rankSectionStart, rankSectionEnd);
+const rankAgents = [...rankSection.matchAll(/^\\s{6}([a-z0-9_]+): \\{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
@@ -98,10 +101,18 @@ const invalidDeltaKeys = [];
 for (const [agentId, agent] of Object.entries(AGENTS)) {
   for (const variant of agent.variants) {
     const fieldKeys = new Set(variant.fields.map(field => field.key));
-    for (const [tier, shift] of Object.entries(w0RankShifts[agentId] || {})) {
-      for (const key of Object.keys(shift.changes || {})) {
-        checkedRankDeltaKeys++;
-        if (!fieldKeys.has(key)) invalidDeltaKeys.push(agentId + ':' + variant.id + ':' + tier + ':' + key);
+    const rankIndex = rankAgents.findIndex(match => match[1] === agentId);
+    if (rankIndex >= 0) {
+      const blockStart = rankAgents[rankIndex].index;
+      const blockEnd = rankAgents[rankIndex + 1]?.index ?? rankSection.length;
+      const agentBlock = rankSection.slice(blockStart, blockEnd);
+      const changeBlocks = [...agentBlock.matchAll(/(sRank|aRank|f2pRank): \\{ changes: \\{([^}]*)\\}/g)];
+      for (const [, tier, changes] of changeBlocks) {
+        const keys = [...changes.matchAll(/([a-z_]+):/g)].map(match => match[1]);
+        for (const key of keys) {
+          checkedRankDeltaKeys++;
+          if (!fieldKeys.has(key)) invalidDeltaKeys.push(agentId + ':' + variant.id + ':' + tier + ':' + key);
+        }
       }
     }
     if (weaponShifts[agentId]) {
@@ -116,8 +127,8 @@ assert.deepEqual(invalidDeltaKeys, [],
   'Every production W0 rank / weapon delta must map to a real field in every agent variant');
 assert.ok(checkedRankDeltaKeys > 0 && checkedWeaponDeltaKeys > 0,
   'W0 delta inventory checks must cover rank presets and weapon-specific shifts');
-const caesarF2pDelta = w0RankShifts.caesar.f2pRank.changes;
-assert.deepEqual(caesarF2pDelta, { imp: -18 },
+const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSection.indexOf('roxy: {', rankSection.indexOf('caesar: {')));
+assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
 console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 24 assertions.');
