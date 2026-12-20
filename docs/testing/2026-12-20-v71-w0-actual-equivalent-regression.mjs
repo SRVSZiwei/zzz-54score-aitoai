@@ -245,6 +245,12 @@ assert.equal(orphieW0Result.w0Audit.actualErDerived.kind, 'attack-buff');
 assert.equal(orphieW0Result.w0Audit.actualErDerived.value, 520,
   'Orphie W0 actual ER 2.80 must show the actual +520 Zeroed In attack buff');
 assert.equal(orphieW0Result.w0Audit.combatChanges.defIgnore, -0.30);
+assert.equal(orphieW0Result.w0Audit.deltaSource, 'rank-specific');
+assert.equal(orphieW0Actual.er, 2.8);
+assert.equal(orphieW0Actual.cr, 63.4);
+assert.equal(orphieW0Actual.cd, 163.2);
+assert.equal(orphieW0Result.w0Audit.equivalentValues.cr, 43.4);
+assert.equal(orphieW0Result.w0Audit.equivalentValues.cd, 213.2);
 assert.ok(Math.abs(orphieW0Result.w0Audit.combatBonuses.defIgnore - 0.25) < 1e-9,
   'Orphie W0 must retain Zeroed In 25% Aftershock DEF ignore but remove Bellicose Blaze 30%');
 assert.ok(orphieW0Result.notes.some(note => note.includes('不含專武額外 30% DEF 無視')));
@@ -254,6 +260,8 @@ const orphieBaseCombat = productionAgents.orphie.variants[0].score(
 assert.equal(orphieBaseCombat.defIgnore, 0.55,
   'Orphie 0+1 baseline assumes 25% Zeroed In + 30% Bellicose Blaze DEF ignore');
 
+assert.ok(alternatives.orphie.sRank.why.includes('+50% 暴傷') && !alternatives.orphie.sRank.why.includes('+24% 暴擊率'),
+  'Heartstring Nocturne must be described as CRIT DMG, not CRIT Rate');
 const fixedAtkLabel = '模型固定額外 +1000 ATK（隊伍條件未核定）';
 for (const agentId of ['orphie', 'cissia', 'jane', 'shunguang', 'remiel', 'kafka', 'velina']) {
   assert.ok(productionAgents[agentId].variants[0].benchmarkText.includes(fixedAtkLabel),
@@ -307,18 +315,18 @@ const noDeltaPairs = tierPairs.filter(({ agentId, tier }) =>
   !rankShifts[agentId]?.[tier] && !weaponShifts[agentId]
 );
 assert.equal(Object.keys(alternatives).length, 60, 'Every production Agent must expose a W0 weapon alternative');
-assert.equal(rankAgents.length, 25, 'Exact character × weapon tier deltas must be counted explicitly');
-assert.equal(missingRankSpecificAgents.length, 35, 'Unverified tier fallbacks must not be silently treated as exact');
-assert.equal(missingRankWithAgentFallback.length, 27, 'Agent-level weapon fallback coverage must remain explicit');
+assert.equal(rankAgents.length, 26, 'Exact character × weapon tier deltas must be counted explicitly');
+assert.equal(missingRankSpecificAgents.length, 34, 'Unverified tier fallbacks must not be silently treated as exact');
+assert.equal(missingRankWithAgentFallback.length, 26, 'Agent-level weapon fallback coverage must remain explicit');
 assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
 assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three selectable weapon tiers');
-assert.equal(exactTierPairs.length, 55, 'Only explicitly configured Agent × weapon tiers count as exact');
-assert.equal(agentFallbackPairs.length, 101, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
+assert.equal(exactTierPairs.length, 56, 'Only explicitly configured Agent × weapon tiers count as exact');
+assert.equal(agentFallbackPairs.length, 100, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
 assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
 const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers]) =>
   Object.entries(tiers).filter(([, entry]) => !!entry.combatChanges).map(([tier, entry]) => ({ agentId, tier, changes: entry.combatChanges }))
 );
-assert.equal(combatDeltaEntries.length, 3, 'All Cissia weapon tiers must declare their combat-stat delta');
+assert.equal(combatDeltaEntries.length, 4, 'All Cissia weapon tiers must declare their combat-stat delta');
 assert.ok(combatDeltaEntries.every(({ changes }) =>
   Object.keys(changes).every(key => ['crIn', 'cdIn', 'defIgnore'].includes(key) && Number.isFinite(changes[key]))
 ), 'Combat deltas must use supported finite combat-bonus keys');
@@ -361,4 +369,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 108 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 56 exact tiers / 124 fallback tiers (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 108 assertions.');
