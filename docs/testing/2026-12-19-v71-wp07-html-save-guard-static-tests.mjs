@@ -114,6 +114,51 @@ assert.equal(critOver.pct, critAtCap.pct,
   'CRIT above 100% must not score above the capped 100% rate');
 const critTruthCases = 4;
 
+const effectiveVariantStart = html.indexOf('function getEffectiveVariant(');
+const effectiveVariantEnd = html.indexOf('\\n    }', effectiveVariantStart) + 6;
+assert.ok(effectiveVariantStart >= 0 && effectiveVariantEnd > effectiveVariantStart,
+  'Production getEffectiveVariant mapper must exist');
+const fixtureBaseVariant = {
+  id: 'base',
+  fields: [{ key: 'atk', maxVal: 100, step: 1, placeholder: '100' }],
+  score: values => ({
+    pct: values.atk,
+    notes: ['threshold evaluated at ' + values.atk],
+    bars: [{ name: 'Attack', cur: values.atk, max: 100 }]
+  })
+};
+const fixtureState = {
+  raterW0Tier: 'custom',
+  raterW0Custom: { presetName: 'fixture weapon', deltas: { atk: -10 } }
+};
+const fixtureGetEffectiveVariant = new Function(
+  'AGENTS', 'state', 'W0_RANK_SHIFTS', 'MINDSCAPE_STAT_SHIFTS',
+  'WENGINE_STAT_SHIFTS', 'currentLang', 'localizeText',
+  html.slice(effectiveVariantStart, effectiveVariantEnd) + '\\nreturn getEffectiveVariant;'
+)(
+  { fixture: { variants: [fixtureBaseVariant] } },
+  fixtureState,
+  {},
+  {},
+  {},
+  'zh-TW',
+  value => value
+);
+const fixtureW0Variant = fixtureGetEffectiveVariant('fixture', 0, 0, 0);
+const fixtureW0Result = fixtureW0Variant.score({ atk: 90 });
+assert.equal(fixtureW0Variant.fields[0].maxVal, 90, 'W0 field cap must reflect the selected weapon delta');
+assert.equal(fixtureW0Result.w0Audit.actualValues.atk, 90, 'W0 audit must preserve the actual entered stat');
+assert.equal(fixtureW0Result.w0Audit.equivalentValues.atk, 100, 'W0 score mapping must retain the 0+1-equivalent value');
+assert.equal(fixtureW0Result.bars[0].cur, 90, 'W0 progress bars must show the actual entered stat');
+assert.equal(fixtureW0Result.bars[0].max, 90, 'W0 progress bars must use the adjusted W0 target');
+assert.ok(fixtureW0Result.notes[0].includes('實際的局外面板') &&
+  fixtureW0Result.notes[0].includes('0+1 等效基準值'),
+  'W0 notes must explicitly distinguish actual stats from score-equivalent thresholds');
+assert.deepEqual(fixtureW0Result.w0Audit.adjustedKeys, ['atk'],
+  'W0 audit metadata must identify the fields transformed by the selected weapon');
+const w0MappingCases = 6;
+
+
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
 const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
 assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
