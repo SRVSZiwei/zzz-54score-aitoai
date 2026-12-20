@@ -273,3 +273,9 @@
 - 新增 5 個合成暫存檔測試：目的檔存在時拒絕覆蓋、首次搬遷並核對 migration state/hash、覆蓋前備份內容與 SHA、搬遷後目的檔遭修改可偵測 hash mismatch、migration-state 寫入失敗時明確回報 copy 已完成且保留來源。
 - 測試檔 Blob SHA：`f30f9c3dc0bbec45ca94c85ab0088facd651deee`。此為測試程式碼新增，尚未在 Python 3.15／Windows 實機執行；未標示 PASS。
 - 最新 Builder Blob SHA：`d60179ab9b2b5407ac003dc6bffc70e686f6c755`；關閉 flush fail-closed 的 WP15 斷言已納入同一測試檔。
+
+### 搬遷目的檔讀取／備份失敗 fail-closed 補強（2026-12-20）
+- 新檢查發現 copy_and_verify_legacy_save() 在目的檔讀取或覆蓋前備份建立失敗時，例外會直接逸出，沒有明確可辨識的結果狀態。
+- 已補上 destination_read_failed 與 destination_backup_failed；兩種情況均在目的檔寫入前返回，保留來源，不會進入覆蓋流程。備份失敗時一併回報目的檔 SHA 與保留狀態。
+- WP15 新增兩個合成故障注入案例：目的路徑不可讀（以目錄代替檔案）及備份 writer 拋錯；測試檔另修正 3 處誤寫的字面 \\n，恢復為真正換行，避免 Python 語法解析失敗。
+- 本次程式與測試檔尚未在 Python 3.15／Windows pywebview 實際執行；只完成來源修改，不能標示 PASS。
