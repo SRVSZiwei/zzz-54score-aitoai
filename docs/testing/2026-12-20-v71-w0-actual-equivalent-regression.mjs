@@ -287,6 +287,21 @@ assert.equal(cissiaCustomResult.w0Audit.combatBonuses.crIn, 18);
 assert.equal(cissiaCustomResult.w0Audit.combatBonuses.defIgnore, 0.25);
 
 productionState.raterW0Tier = 'sRank';
+const yixuanSW0Variant = productionGetEffectiveVariant('yixuan', 0, 0, 0);
+const yixuanSW0Values = Object.fromEntries(yixuanSW0Variant.fields.map(field => [field.key, field.maxVal]));
+const yixuanSW0Result = yixuanSW0Variant.score(yixuanSW0Values);
+assert.equal(yixuanSW0Result.w0Audit.deltaSource, 'rank-specific');
+assert.ok(yixuanSW0Result.notes.some(note => note.includes('並非精確的 W0 等效分數')),
+  'Yixuan S-rank with empty weapon-specific deltas must visibly warn that its score is an unadjusted 0+1 reference');
+productionState.raterW0Tier = 'aRank';
+const yixuanAW0Variant = productionGetEffectiveVariant('yixuan', 0, 0, 0);
+const yixuanAW0Values = Object.fromEntries(yixuanAW0Variant.fields.map(field => [field.key, field.maxVal]));
+const yixuanAW0Result = yixuanAW0Variant.score(yixuanAW0Values);
+assert.equal(yixuanAW0Result.w0Audit.deltaSource, 'rank-specific');
+assert.ok(yixuanAW0Result.notes.some(note => note.includes('並非精確的 W0 等效分數')),
+  'Yixuan A-rank with empty weapon-specific deltas must visibly warn that its score is an unadjusted 0+1 reference');
+
+productionState.raterW0Tier = 'sRank';
 const orphieW0Variant = productionGetEffectiveVariant('orphie', 0, 0, 0);
 const orphieW0Actual = Object.fromEntries(orphieW0Variant.fields.map(field => [field.key, field.maxVal]));
 const orphieW0Result = orphieW0Variant.score(orphieW0Actual);
@@ -456,4 +471,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 60 explicit rank-specific tier entries / 120 fallback tiers; all 60 delta sets are field-compatible across every variant; 8 empty-delta entries remain explicitly disclosed (96 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 147 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 60 explicit rank-specific tier entries / 120 fallback tiers; all 60 delta sets are field-compatible across every variant; 8 empty-delta entries remain explicitly disclosed (96 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 150 assertions.');
