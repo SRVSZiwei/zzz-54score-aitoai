@@ -115,7 +115,7 @@ assert.equal(critOver.pct, critAtCap.pct,
 const critTruthCases = 4;
 
 const effectiveVariantStart = html.indexOf('function getEffectiveVariant(');
-const effectiveVariantEnd = html.indexOf('\\n    }', effectiveVariantStart) + 6;
+const effectiveVariantEnd = html.indexOf('\n    }', effectiveVariantStart) + 6;
 assert.ok(effectiveVariantStart >= 0 && effectiveVariantEnd > effectiveVariantStart,
   'Production getEffectiveVariant mapper must exist');
 const fixtureBaseVariant = {
@@ -134,7 +134,7 @@ const fixtureState = {
 const fixtureGetEffectiveVariant = new Function(
   'AGENTS', 'state', 'W0_RANK_SHIFTS', 'MINDSCAPE_STAT_SHIFTS',
   'WENGINE_STAT_SHIFTS', 'currentLang', 'localizeText',
-  html.slice(effectiveVariantStart, effectiveVariantEnd) + '\\nreturn getEffectiveVariant;'
+  html.slice(effectiveVariantStart, effectiveVariantEnd) + '\nreturn getEffectiveVariant;'
 )(
   { fixture: { variants: [fixtureBaseVariant] } },
   fixtureState,
