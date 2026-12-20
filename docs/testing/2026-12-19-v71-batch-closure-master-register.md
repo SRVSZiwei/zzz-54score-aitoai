@@ -345,5 +345,5 @@
 - WP07 新增奧菲絲、希希芙兩組動態 fixture：確認欄位仍保留 3.74、bar 上限為 3.68、bar 標籤區分兩種用途、3.68 與 3.74 的 score 相同、3.68 notes 正確顯示轉化已吃滿。
 - 本輪 V8 執行環境直接抽取正式 HTML 的 agent factory 與兩組 production configs，2 個 inline scripts 均成功 parse；兩角色共 10 項針對性動態檢查通過。這是針對性 V8 fixture 執行，不等同整份 WP07 1,232+ regression 全量重跑，也不是瀏覽器／遊戲實機驗收。
 - HTML Blob SHA：`fa0397c1faf1764331c4fe2a3f2dbea8fe1a48c5`；WP07 Blob SHA：`41a0a2a74ab76c187c6ace20b9de632cbdfbb87a`。
-- Commits：`59eeab2e932dd33e4b7c0e2abab38e76a32e1b94`（HTML bar 修正）、`<WP07_COMMIT>`（回歸測試）。
+- Commits：`59eeab2e932dd33e4b7c0e2abab38e76a32e1b94`（HTML bar 修正）、`4127e15825269ab5aef9c58ee201588f3732040e`（回歸測試）。
 - 狀態界線：此修正已提交分支並完成針對性 V8 fixture；Chromium／File System Access API、Windows／pywebview、遊戲內實際詞條與外部機制資料仍未驗證。
