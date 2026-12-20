@@ -537,3 +537,14 @@
 - HTML Blob：`431de2af7e2b31a2f753ca86a874fc39a6521d41`；W0 regression Blob：`ec82c598c7e10dc232b85753cd8a2cb52aa3fb39`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`。
 - Compare 無 FIX8 檔案變更；未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
 - 完整 WP07 Node、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收。
+
+### W0 麗娜 S 級替代音擎矛盾修正與空差值優先序驗收（2026-12-21）
+
+- 核對唯一產品主程式時發現 `W0_ALTERNATIVES.rina.sRank` 將「啜泣搖籃（本命常駐）」列為 W0 S 級替代，理由還寫「若尚未持有專武則以商店／常駐兌換啜泣搖籃」。但同一程式的 W0 定義與其他角色訊息明確以「W0 無專武」表示未裝備本命專武；此選項會讓麗娜在 W0 狀態下又裝回自己的本命專武，定義衝突。
+- 外部核對：Prydwen 麗娜頁面明確稱 Weeping Cradle 為 Rina's own Signature，並列出 S1／S5；其非簽名推薦另列 Kaboom the Cannon。頁面同時指出麗娜的 PEN Ratio 影響全隊核心被動，72% 為該 buff 上限。參考：<https://www.prydwen.gg/zenless/characters/rina>（頁面更新 2026-12-02，Build／Best W-Engines）；HoYoWiki W-Engine 資料：<https://wiki.hoyolab.com/pc/zzz/entry/60?lang=en-us>、<https://wiki.hoyolab.com/pc/zzz/entry/1015?lang=en-us>。
+- 已修正 `shared/app/ZZZ54Score_v70_Source.html`：麗娜 S Rank 顯示「未核定（無已驗證的非專武 S 級替代）」，明確禁止把啜泣搖籃當作 W0 替代；S Rank 保持空數值差值，不冒填未知武器；notes 明確提示此分數僅供 0+1 參考。A Rank「時光切片」維持為已列替代，並將副屬性更正為 20% 穿透率（不是 24%）；其與啜泣搖籃的差值 `pen_p: -4` 維持不變。
+- 六組空差值（Caesar／Dialyn／Lucia／Rina／Robin／Zhao 的 S Rank）仍不可視為整體戰力零差異；本輪只對麗娜完成外部簽名身分核對。其他五組的武器被動、隊伍效果與白值差異仍須獨立核驗。
+- Regression 新增兩類守門：明確 rank-specific 空差值必須壓過不相容的角色層級 fallback；麗娜不得再把本命啜泣搖籃列為 W0 S Rank，且未核定訊息／空 mapping 必須保持明確。
+- 以隔離 V8 執行完整 W0 regression 內容（注入已取得的 HTML 作為唯讀檔案來源及 assert shim）：**131 assertions PASS**；248 次正式角色 × variant × tier score smoke、56 組 rank delta 欄位相容性、六組空差值盤點及 14 組強攻 54 詞算術檢查均通過。這不是原生 Node filesystem、Chromium、Windows／pywebview 或遊戲內實機驗收。
+- 本輪已修改唯一產品 HTML、W0 regression 與本 Master Register；未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
+
