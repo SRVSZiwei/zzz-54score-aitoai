@@ -7759,39 +7759,76 @@
           if (!txt && !confirm(localizeText('選取的 JSON 檔案目前是空白。若繼續，系統會以目前畫面中的玩家資料初始化並寫入此檔案。是否繼續？'))) {
             return;
           }
-          // Do not activate the write target until validation and all applicable
-          // in-memory restoration steps have completed successfully.
+          // Stage all applicable sections first. A linked source becomes the
+          // write target only after the full restore/apply phase succeeds.
           if (txt) {
-              userBox = cleanedBox;
+              const hasNotes = Object.prototype.hasOwnProperty.call(parsed, 'notes');
+              const hasPortraits = Object.prototype.hasOwnProperty.call(parsed, 'portraits');
+              const hasPrefs = Object.prototype.hasOwnProperty.call(parsed, 'prefs');
+              const stagedNotes = hasNotes ? sanitizeNotesData(parsed.notes) : userNotes;
+              const stagedPortraits = hasPortraits ? sanitizePortraitsData(parsed.portraits) : userPortraits;
+              const stagedLang = parsed.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(parsed.lang)
+                ? parsed.lang : currentLang;
+              const rollback = {
+                userBox, userNotes, userPortraits, currentLang,
+                boxStorageReadBlocked, notesStorageReadBlocked,
+                portraitsStorageReadBlocked, prefsStorageReadBlocked,
+                boxStorageRecoveryWarned, uiFontScale, miniFontScale,
+                state: JSON.parse(JSON.stringify(state))
+              };
               isBootstrapping = true;
               try {
-                if (parsed.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(parsed.lang)) {
-                  currentLang = parsed.lang;
-                  try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
-                }
-                if (isValidNotesData(parsed.notes)) {
-                  notesStorageReadBlocked = false;
-                  userNotes = sanitizeNotesData(parsed.notes);
-                  try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
-                }
-                if (isValidPortraitsData(parsed.portraits)) {
-                  portraitsStorageReadBlocked = false;
-                  userPortraits = sanitizePortraitsData(parsed.portraits);
-                  try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
-                }
-                if (Object.prototype.hasOwnProperty.call(parsed, 'prefs') && !applyPrefsSnapshot(parsed.prefs)) {
+                userBox = cleanedBox;
+                userNotes = stagedNotes;
+                userPortraits = stagedPortraits;
+                currentLang = stagedLang;
+                boxStorageReadBlocked = false;
+                boxStorageRecoveryWarned = false;
+                if (hasNotes) notesStorageReadBlocked = false;
+                if (hasPortraits) portraitsStorageReadBlocked = false;
+                if (hasPrefs && !applyPrefsSnapshot(parsed.prefs)) {
                   throw new Error('Linked JSON preferences schema is invalid.');
                 }
+                applyLanguage();
+                if (typeof renderBoxView === 'function') renderBoxView();
+                if (state.view === 'team') renderTeamView();
+              } catch(restoreError) {
+                userBox = rollback.userBox;
+                userNotes = rollback.userNotes;
+                userPortraits = rollback.userPortraits;
+                currentLang = rollback.currentLang;
+                boxStorageReadBlocked = rollback.boxStorageReadBlocked;
+                notesStorageReadBlocked = rollback.notesStorageReadBlocked;
+                portraitsStorageReadBlocked = rollback.portraitsStorageReadBlocked;
+                prefsStorageReadBlocked = rollback.prefsStorageReadBlocked;
+                boxStorageRecoveryWarned = rollback.boxStorageRecoveryWarned;
+                uiFontScale = rollback.uiFontScale;
+                miniFontScale = rollback.miniFontScale;
+                Object.assign(state, rollback.state);
+                try {
+                  applyLanguage();
+                  applyUiFontScale();
+                  selectAgent(state.agent, state.variantIdx, 'keep');
+                  switchView(state.view);
+                } catch(rollbackError) {}
+                throw restoreError;
               } finally {
                 isBootstrapping = false;
               }
+              // Commit browser recovery copies only after the full restore.
+              if (parsed.lang) {
+                try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
+              }
+              if (hasNotes) {
+                try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
+                catch(e) { warnStorageWriteFailure(); }
+              }
+              if (hasPortraits) {
+                try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
+                catch(e) { warnStorageWriteFailure(); }
+              }
               linkedFileHandle = handle;
-              boxStorageReadBlocked = false;
-              boxStorageRecoveryWarned = false;
               saveStorage();
-              applyLanguage();
-              if (typeof renderBoxView === 'function') renderBoxView();
-              if (state.view === 'team') renderTeamView();
               showShareToast(currentLang === 'en' ? 'Loaded & bound local save!' : (currentLang === 'ja' ? 'ローカルセーブを読み込み・連携しました！' : localizeText('已讀取並綁定本機自動存檔！')));
               openDesktopModal();
               return;
