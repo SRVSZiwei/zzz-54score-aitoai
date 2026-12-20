@@ -108,6 +108,8 @@ class ProductionSaveGuardTests(unittest.TestCase):
         window = FakeWindow(value=True)
         self.assertTrue(flush_window_saves_before_close(window, timeout=0.2))
         self.assertIn("__ZZZ54_FLUSH_SAVES", window.script)
+        self.assertIn(": false", window.script)
+        self.assertNotIn(": true", window.script)
 
     def test_close_flush_rejects_failed_save(self):
         self.assertFalse(flush_window_saves_before_close(FakeWindow(value=False), timeout=0.2))
