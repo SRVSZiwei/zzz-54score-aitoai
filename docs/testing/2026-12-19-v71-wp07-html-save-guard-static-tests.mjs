@@ -682,6 +682,26 @@ assert.ok(sethSource.includes('(v.atk || 0) < 2850') &&
   'Seth notes must independently evaluate shield, ER and personal AP without conflating the skill buff');
 
 
+
+const attackErCapFixtures = ['orphie', 'cissia'];
+for (const agentId of attackErCapFixtures) {
+  const variant = AGENTS[agentId].variants[0];
+  const erField = variant.fields.find(field => field.key === 'er');
+  assert.equal(erField.maxVal, 3.74, agentId + ' must retain the 54-substat configuration reference');
+  const baseValues = { atk: 0, cr: 0, cd: 0, pen: 0 };
+  const atCap = variant.score({ ...baseValues, er: 3.68 });
+  const aboveCap = variant.score({ ...baseValues, er: 3.74 });
+  const erBar = atCap.bars.find(bar => bar.name.includes('能量自動回復'));
+  assert.ok(erBar, agentId + ' must expose the ER bar');
+  assert.equal(erBar.max, 3.68, agentId + ' ER bar maximum must match the score conversion cap');
+  assert.ok(erBar.name.includes('計分轉化上限 3.68') && erBar.name.includes('配置參考 3.74'),
+    agentId + ' ER bar must distinguish score cap from the 54-substat reference');
+  assert.equal(atCap.pct, aboveCap.pct, agentId + ' ER above 3.68 must not add score');
+  assert.ok(atCap.notes.some(note => note.includes('已吃滿 3.68 功能閾值')),
+    agentId + ' must state that the ER score conversion is capped at 3.68');
+}
+
+
 const stunThresholdFixtures = [
   ['lycaon', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['衝擊力未滿 194','尚未達 2,420','尚未達 65%','尚未達 130%','尚未達 27']],
   ['koleda', {imp:0,atk:0,cr:0,cd:0}, ['上限 194','尚未達 2,350','尚未達 60%','尚未達 120%']],
