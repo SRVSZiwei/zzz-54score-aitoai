@@ -378,3 +378,14 @@
 - 60/60 個正式 AGENTS 均有至少一條 W0 專屬資料路徑：`W0_RANK_SHIFTS` 或 `WENGINE_STAT_SHIFTS`；其中 8 個 A 級／支援角色由 rank shift 表提供，沒有遺漏成完全無資料的角色。
 - 重新對 60 名角色、62 個 variants 各跑一次全零與各欄位 maxVal 合成輸入：124/124 score 呼叫均回傳有限分數，bars 數量等於 fields 數量，無例外。
 - 此 smoke 僅確認執行穩定與欄位結構，不代表每個 score 的遊戲公式、係數或門檻都已經外部驗證。
+
+
+### W0 音擎 tier fallback 防誤判與覆蓋盤點（2026-12-20）
+- 重新對照 `W0_ALTERNATIVES`、`W0_RANK_SHIFTS`、`WENGINE_STAT_SHIFTS`，確認目前 60 名角色都有替代音擎選項，但只有 25 名角色具備至少一組角色 × tier 的專屬差值；另有 35 名角色選擇 S／A／零課 tier 時，程式原先可能靜默沿用角色層級的通用 W0 差值，或沿用未調整的 0+1 參考分數。
+- 已修正唯一 v71 主程式：明確記錄 `w0Audit.deltaSource` 與 `rankShiftFallbackUsed`。若選取 tier 沒有已核定的角色 × 音擎差值，不再讓使用者誤以為是該音擎的精確基準；notes 會顯示警示。零課 tier 沿用 A 級差值時也會明示是估算。
+- 覆蓋盤點：60 個替代音擎角色；25 個角色至少有一筆 tier 專屬差值；35 個角色缺少 tier 專屬差值，其中 27 個目前只有角色層級 W-Engine fallback、8 個沒有可用數值差值。這 35 個 fallback 均加上可見警示；沒有虛構缺失的武器數值。
+- 同時修正 W0 regression 的盤點範圍：原測試的 rank table 結束位置跨進 `W0_ALTERNATIVES`，會把替代音擎資料誤當成 rank shift entries；現在以 `const W0_ALTERNATIVES` 作為 rank table 的正確結束邊界，避免錯算角色覆蓋率。
+- W0 regression 以 V8 mock `require`／檔案讀取環境執行完整測試內容：4 個 W0 映射情境、1 個非 W0 對照、60 個替代音擎、25／35 tier 專屬覆蓋盤點、27 個角色層級 fallback、8 個無數值差值 fallback、101 個 rank delta keys、80 個 weapon delta keys；**44 assertions PASS**。這不是實際 Node filesystem、Chromium 或 Windows 實機測試。
+- 最新 HTML Blob SHA：`8cdb933dc4cc449a1ec55ab4e7467cc05c7906bf`；W0 regression Blob SHA：`3ac2ebe1374f091e8d13cf7d06e3622f79e8ddbd`。
+- 相關 commits：`82f1d52fe46a66f03a5dd8a66747a3206d33c402`（W0 fallback guard）、`d78fd7c5441b3508078afb0fb1142eefeb2b9268`（fallback fixtures）、`2fa803686e6dde2e2e692d0f2fffb12b93defd46`（情境／assert 計數）、`01e07a2cff9aa8dbfdc83da16277e5ea3661ace2`（tier coverage）、`7995bf14e3fddbfb8aba731e1132dc9f141dcc54`（修正 rank table 測試邊界）。
+- 尚未完成：35 個缺少 tier 專屬差值的角色 × S／A／零課實際音擎，仍須按角色基礎白值、音擎 Lv.60 白值、副屬性、被動觸發條件與精煉逐項重算；目前採 fail-visible 警示，不宣稱精確。遊戲內 buff、套裝觸發及官方數值來源仍需逐項覆核。
