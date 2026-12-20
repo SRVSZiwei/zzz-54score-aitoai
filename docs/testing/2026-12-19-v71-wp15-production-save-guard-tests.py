@@ -264,6 +264,36 @@ class ProductionSaveGuardTests(unittest.TestCase):
         self.assertEqual(backup.read_text(encoding="utf-8"), original)
         self.assertEqual(result["backup_sha256"], hashlib.sha256(original.encode("utf-8")).hexdigest())
 
+    def test_migration_destination_read_failure_is_reported_without_overwrite(self):
+        source = self._write_valid_migration_source()
+        self.save_path.mkdir()
+        result = copy_and_verify_legacy_save(self.source_path, self.save_path, overwrite=True)
+        self.assertEqual(result["status"], "destination_read_failed")
+        self.assertTrue(self.source_path.exists())
+        self.assertTrue(self.save_path.is_dir())
+
+    def test_migration_backup_failure_is_reported_without_overwrite(self):
+        source = self._write_valid_migration_source()
+        original = '{"version":"v70","box":{"keep":{"owned":true,"pct":25}}}'
+        self.save_path.write_text(original, encoding="utf-8")
+        production_globals = copy_and_verify_legacy_save.__globals__
+        original_writer = production_globals["_atomic_write_verified_bytes"]
+
+        def fail_backup(target_path, raw_bytes, expected_sha256):
+            if ".backup." in Path(target_path).name:
+                raise OSError("synthetic backup write failure")
+            return original_writer(target_path, raw_bytes, expected_sha256)
+
+        production_globals["_atomic_write_verified_bytes"] = fail_backup
+        try:
+            result = copy_and_verify_legacy_save(self.source_path, self.save_path, overwrite=True)
+        finally:
+            production_globals["_atomic_write_verified_bytes"] = original_writer
+        self.assertEqual(result["status"], "destination_backup_failed")
+        self.assertEqual(self.save_path.read_text(encoding="utf-8"), original)
+        self.assertEqual(self.source_path.read_text(encoding="utf-8"), source)
+        self.assertTrue(result["destination_preserved"])
+
     def test_migration_detects_destination_changed_after_recording(self):
         self._write_valid_migration_source()
         self.assertTrue(copy_and_verify_legacy_save(
