@@ -593,6 +593,38 @@ assert.ok(importSource.includes('if (!boxStorageReadBlocked && !notesStorageRead
   importSource.includes('syncDesktopDiskSave();'),
   'Manual import must resume full native synchronization only after every corruption block is repaired');
 
+
+const robinHp6Start = html.indexOf("id: 'hp6'");
+const robinHp6End = html.indexOf("AGENTS.roxy.variants.push", robinHp6Start);
+assert.ok(robinHp6Start >= 0 && robinHp6End > robinHp6Start, 'Robin hp6 variant must remain discoverable');
+const robinHp6Source = html.slice(robinHp6Start, robinHp6End);
+assert.ok(robinHp6Source.includes('v.hp < 26000') &&
+  robinHp6Source.includes('v.hp < 32500') &&
+  robinHp6Source.includes('32,500 的 140% 追擊極限') &&
+  robinHp6Source.includes('140% 追擊生命加成皆達上限'),
+  'Robin hp6 must distinguish the 26,000 base buff from the 32,500 over-cap pursuit maximum');
+
+const roxyKing4Start = html.indexOf("id: 'king4'");
+const roxyKing4End = html.indexOf("AGENTS.chinatsu.variants.push", roxyKing4Start);
+assert.ok(roxyKing4Start >= 0 && roxyKing4End > roxyKing4Start, 'Roxy king4 variant must remain discoverable');
+const roxyKing4Source = html.slice(roxyKing4Start, roxyKing4End);
+assert.ok(roxyKing4Source.includes('v.cr < 76') &&
+  roxyKing4Source.includes('(v.er || 0) < 2.88') &&
+  roxyKing4Source.includes('尚未達 76.0% 進戰滿百暴門檻') &&
+  roxyKing4Source.includes('尚未達 2.88 回能參考門檻'),
+  'Roxy king4 notes must evaluate CRIT and ER independently');
+
+const chinatsuAtk6Start = html.indexOf("id: 'atk6'");
+const chinatsuAtk6End = html.indexOf('const W0_CUSTOM_PRESETS', chinatsuAtk6Start);
+assert.ok(chinatsuAtk6Start >= 0 && chinatsuAtk6End > chinatsuAtk6Start, 'Chinatsu atk6 variant must remain discoverable');
+const chinatsuAtk6Source = html.slice(chinatsuAtk6Start, chinatsuAtk6End);
+assert.ok(chinatsuAtk6Source.includes('v.atk < 3500') &&
+  chinatsuAtk6Source.includes('(v.er || 0) < 2.00') &&
+  chinatsuAtk6Source.includes('尚未達 2.00 循環參考門檻'),
+  'Chinatsu atk6 notes must evaluate attack and ER independently');
+assert.ok(!chinatsuAtk6Source.includes('並維持 2.00 局外回能！'),
+  'Chinatsu atk6 must not claim ER is met from attack alone');
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
