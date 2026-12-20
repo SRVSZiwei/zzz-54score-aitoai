@@ -204,3 +204,14 @@
 - 追加 WP-07 修正（2026-12-19）：native hydrate 讀取失敗／JSON無效時，finally 區塊先前仍會將記憶體中的 Box/prefs 回寫 browser localStorage，可能破壞瀏覽器端原有復原副本。現已將 localStorage 回寫與 native sync 全部置於 `nativeSaveReadOk` 成功閘門內；native read error、timeout、parse/schema fail 不會回寫 browser recovery data。測試新增4項守門斷言，V8隔離回歸腳本通過。
 - 最新 HTML Blob SHA：`401e354f30bbeafe6fdc943f8714c2515ef09ea8`；最新 regression script Blob SHA：`c3072c70906c153c996de09ef711d81b688fc6e4`。
 - 此測試仍屬 V8 隔離／靜態 harness，不等同真實 Chromium、pywebview 或 Windows 檔案系統故障注入。
+
+## 2026-12-20｜WP-20 Linked JSON 空白目的地初始化防護追加
+
+- 重新核對最新 audit branch 與 main：audit 相對 main ahead 287、behind 2；merge base `cbe7fb3cc7103749773ecb3d8c2656efff41a042`。不合併、不 rebase、不 force push。
+- 最新主程式先前 Blob SHA：`401e354f30bbeafe6fdc943f8714c2515ef09ea8`；本次修改後 Blob SHA：`57400893fbea75c615c0396bd3c8e4c6f0767160`。
+- 發現目前 linked JSON 寫入已具備 `linkedFileSaveChain` 序列化佇列，舊稽核文件「完全沒有 chain」的敘述已過時；但選取空白檔案仍會直接把 handle 綁成寫入目標，隨後將目前資料寫入，缺少明確初始化確認。
+- 修正：空白 JSON 檔在綁定前顯示確認，明確告知會以目前畫面玩家資料初始化；取消即不設定 `linkedFileHandle`、不排程寫入。非空 JSON 仍須通過原有 JSON／Box／完整 payload schema 驗證。
+- Regression harness 新增空白檔確認必須早於 handle 綁定的斷言，以及 linked write chain 存在的斷言。V8 隔離執行：2 個 inline scripts parse、9 個 teamSlots fixtures、4 個 C1 pairs、5 個 same-variant keep callsites 均通過；新增 linked JSON 靜態守門亦通過。
+- Regression test Blob SHA：`60667ab076c8bbbc0b64f2c92b23716ace97f008`；HTML Blob SHA：`57400893fbea75c615c0396bd3c8e4c6f0767160`。
+- 本次 commits：`dd9b8747b1decbd2a4d8158929b2de9dd69f9cfa`（HTML）、`67cd0163fa3c335b65c2a0bc59f620345d6a91ef`（regression）。
+- 驗證界線：以上是 GitHub 實際檔案的 V8 mock-host／靜態回歸執行，不是 Chromium File System Access API 或 Windows pywebview 實機；未驗證真實檔案 SHA 往返、延遲寫入競態、關閉時 flush。Native hydrate 的全欄 staging／rollback 與 localStorage corrupt 原始值保留仍未結案。
