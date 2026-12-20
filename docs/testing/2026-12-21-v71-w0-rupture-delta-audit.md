@@ -136,3 +136,8 @@ Master Register 目前記錄：180 個角色 × tier 組合中，66 組有 rank-
 - 以隔離 JavaScript runtime 對正式 HTML 原始碼切出 W0／命破區段，執行 **17 assertions PASS**。
 - 通過項目：四名已有命破角色的 S/A/F2P 空差值存在；真斗不存在 `W0_RANK_SHIFTS` 數值項與 `WENGINE_STAT_SHIFTS` fallback；真斗替代音擎目前只列 A Rank；命破工廠預設 +32 與真斗個別 +42 均確認；no-delta 路徑為 `unadjusted-reference`；六項 ATK／HP 初估算術重算一致。
 - 這 17 項是本輪針對原始碼與算術的隔離靜態斷言，不是既有 182 assertions W0 regression 的重跑，也不是原生 Node、Chromium 或遊戲內測試。
+
+
+### 追加來源一致性警示：真斗基礎生命
+
+Yuanaruru 同一頁同時列出 Lv.60 最終 Base HP 7,724（包含六項 Core Skill Enhancement），以及 promotion 表中 Lv.60／5 promotions 的 HP 6,881；其 Core Skill Enhancement 表另列 HP +18%。但 6,881 × 1.18 = 8,119.58，與 7,724 不一致。故本文件真斗的 +386／-1,931 HP 差值只能視為以 7,724 直接套算的暫估，不能當成已核定面板差。後續須以遊戲內面板或另一份可追溯的底層成長資料確認「百分比主屬性實際乘算基數」，再更新真斗 HP 差值。
