@@ -114,3 +114,12 @@
 - W0 實際值提示明示替代音擎不含專武 28%；0+1 則明示需觸發專武效果。避免把條件式 buff 當作常駐面板值。
 - 來源：Prydwen Cissia 角色頁的 Serpentine Seeker 武器段落（28% 電屬性 DEF 無視、消耗能量觸發）：https://www.prydwen.gg/zenless/characters/cissia
 - DEF Ignore／DEF Reduction 加總、PEN Ratio 另乘：第三方機制整理 https://141store.com/blogs/articles/zzz-defense-and-pen 。不是 HoYoverse 官方公式文件。
+
+
+## 奧菲絲 S 級 W0「心弦夜響」差值修正（追加，2026-12-20）
+
+- 重新核對發現舊版把 Heartstring Nocturne 誤寫成「+24% 暴率」。該音擎實際提供 +50% 暴傷，並對連攜／終結技提供火屬性抗性無視；它不提供 +24% 暴率。已修正 W0 選擇理由。
+- 已新增 Orphie × S 級 Heartstring Nocturne 專屬 W0 shift：`ER -0.94`、`CR +20`（移除 Bellicose Blaze 的20%暴率後，玩家需由面板補回）、`CD -50`（移除替代音擎的50%暴傷以映射回0+1基準），並移除專武30% DEF Ignore；保留 Zeroed In 25% Aftershock DEF Ignore。
+- Orphie × A 級「強音熱望」仍使用角色層級 fallback；其武器基礎攻擊與條件式攻擊被動尚未完成精確重算，不將它標成精確差值。
+- W0 rank table 現有 26 名角色、56/180 tier 組合有角色×音擎明確差值；其餘124組仍是估算或無差值 fallback（100組角色層級估算、24組無數值）。W0 regression **115 assertions PASS**，248 次正式 W0 score smoke。
+- 來源：Prydwen Orphie 的 Heartstring Nocturne 音擎說明（50% CD、連攜／終結技火抗無視）：https://www.prydwen.gg/zenless/characters/orphie-and-magus
