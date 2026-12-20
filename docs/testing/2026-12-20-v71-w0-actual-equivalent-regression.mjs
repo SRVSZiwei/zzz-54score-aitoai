@@ -107,12 +107,12 @@ function extractDeclaration(declaration, nextDeclaration, name) {
   const start = html.indexOf(declaration);
   const end = html.indexOf(nextDeclaration, start);
   assert.ok(start >= 0 && end > start, 'Could not locate ' + declaration);
-  return new Function(html.slice(start, end) + '\\nreturn ' + name + ';')();
+  return new Function(html.slice(start, end) + '\nreturn ' + name + ';')();
 }
 const productionAgentStart = html.indexOf('function getCritRateStatusNote(');
 const productionAgentEnd = html.indexOf('const ROLES =', productionAgentStart);
 const productionAgents = new Function(
-  'currentLang', html.slice(productionAgentStart, productionAgentEnd) + '\\nreturn AGENTS;'
+  'currentLang', html.slice(productionAgentStart, productionAgentEnd) + '\nreturn AGENTS;'
 )('zh-TW');
 const productionMindscape = extractDeclaration(
   'const MINDSCAPE_STAT_SHIFTS =', 'const WENGINE_STAT_SHIFTS =', 'MINDSCAPE_STAT_SHIFTS'
@@ -127,12 +127,12 @@ const productionCustomPresets = extractDeclaration(
   'const W0_CUSTOM_PRESETS =', 'let state =', 'W0_CUSTOM_PRESETS'
 );
 const effectiveStart = html.indexOf('function getEffectiveVariant(');
-const effectiveEnd = html.indexOf('\\n    function ', effectiveStart + 20);
+const effectiveEnd = html.indexOf('\n    function ', effectiveStart + 20);
 const productionState = { raterW0Tier: 'f2pRank', raterW0Custom: { preset: '', presetName: '', deltas: {} } };
 const productionGetEffectiveVariant = new Function(
   'AGENTS', 'state', 'MINDSCAPE_STAT_SHIFTS', 'WENGINE_STAT_SHIFTS',
   'W0_RANK_SHIFTS', 'W0_CUSTOM_PRESETS', 'currentLang', 'localizeText',
-  html.slice(effectiveStart, effectiveEnd) + '\\nreturn getEffectiveVariant;'
+  html.slice(effectiveStart, effectiveEnd) + '\nreturn getEffectiveVariant;'
 )(
   productionAgents, productionState, productionMindscape, productionWeaponShifts,
   productionRankShifts, productionCustomPresets, 'zh-TW', value => value
