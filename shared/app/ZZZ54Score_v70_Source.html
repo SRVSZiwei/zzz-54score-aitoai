@@ -3153,11 +3153,22 @@
                   : 'W0 注意：目前沒有套用可對應評分欄位的數值差值；分數仍是未調整的 0+1 參考值，並非精確的 W0 等效分數。請核對或手動填入可支援的屬性差值。'));
             res.notes = Array.isArray(res.notes) ? res.notes : [];
             res.notes.unshift(note);
+            const selectedPreset = state.raterW0Custom?.preset || '';
+            const isGenericPreset = w0Tier === 'custom' && !!selectedPreset && !!W0_CUSTOM_PRESETS[selectedPreset];
+            if (isGenericPreset) {
+              const genericWarning = currentLang === 'en'
+                ? 'W0 preset caution: this is a shared template; fixed deltas have not been recalculated for this Agent\'s base stats. Treat the resulting score as an estimate, not an exact W0 benchmark.'
+                : (currentLang === 'ja'
+                  ? 'W0 プリセット注意：これは共通テンプレートです。固定差分はエージェントごとの基礎ステータスで再計算されていません。結果は推定値であり、正確な W0 基準ではありません。'
+                  : 'W0 預設注意：這是跨角色共用模板，固定差值尚未依目前角色的基礎白值逐一重算；結果只能視為估算，不是精確的角色專屬 W0 基準。');
+              res.notes.unshift(genericWarning);
+            }
             res.w0Audit = {
               actualValues: { ...vals },
               equivalentValues: { ...mappedVals },
               adjustedKeys,
-              mappingApplied
+              mappingApplied,
+              genericPreset: isGenericPreset
             };
           }
           return res;
@@ -5489,7 +5500,7 @@
               + `</label>`;
           }).join('');
           const customHdr = currentLang === 'en' ? '✎ Custom W-Engine Stat Delta (vs. 0+1 Signature)' : (currentLang === 'ja' ? '✎ カスタム音動機ステータス差分（0+1モチーフ比）' : localizeText('✎ 自訂下位音擎面板調整（相對 0+1 專武的局外增減）'));
-          const customHint = currentLang === 'en' ? 'e.g., if your W-Engine has 24% less CR than signature, enter -12 and click Apply.' : (currentLang === 'ja' ? '例：モチーフより会心率24%少ない場合は -12 を入力して「適用」をクリック。' : localizeText('例：若自備音擎比專武少 24% 暴率可填 -12（面板補），或直接點「套用並重算」'));
+          const customHint = currentLang === 'en' ? 'Enter stat deltas vs. signature and click Apply. Shared presets are estimates until recalculated for this Agent\'s base stats.' : (currentLang === 'ja' ? 'モチーフとの差分を入力して適用してください。共通プリセットはキャラ基礎ステータス別の再計算前は推定値です。' : localizeText('輸入相對專武的局外數值差再套用。共用預設尚未按各角色基礎白值重算，僅供估算。'));
           const customApplyTxt = currentLang === 'en' ? 'Apply & Recalc' : (currentLang === 'ja' ? '適用して再計算' : localizeText('套用並重算'));
           customPanelHtml = `<div class="mt-2 p-2.5 rounded-lg bg-[#0d0f14]/90 border border-cyan-500/40 space-y-2 min-w-0">`
             + `<div class="flex flex-wrap items-center justify-between gap-2 min-w-0">`
