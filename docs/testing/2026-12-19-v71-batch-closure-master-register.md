@@ -482,3 +482,12 @@
 - W0 regression 現為 **108 次實際 assertion calls PASS**，並保留 248 次正式 W0 tier/variant score smoke；這是 V8 mock harness 執行，不是 Node filesystem／Chromium／遊戲內驗收。
 - 最新 W0 regression Blob SHA：`acd05875c7fec34445209e80ca7132f8f738df57`；機制稽核文件 Blob SHA：`f3d0b814d7ee2b61bffbbc16338a37d395678696`。
 - 54 詞檢查只證明目前 14 組 `sub` 字串的算術總和為54；不等於角色基礎白值、武器副屬性、主詞條限制、每件驅動盤可行分配與遊戲內最終面板已完整推導。
+
+
+### Final audit snapshot before this register update（2026-12-20）
+- Branch HEAD：`64e50df66969f9102f73e200c6993edcc57dd6a4`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 418、behind 2、diverged。
+- v71 唯一主程式 Blob：`09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；W0 regression Blob：`acd05875c7fec34445209e80ca7132f8f738df57`。
+- Compare 清單沒有任何檔名含 FIX8 的變更；唯一產品主程式仍是 `shared/app/ZZZ54Score_v70_Source.html`。
+- W0 regression：**108 實際 assertion calls PASS**；248 次正式 W0 tier/variant score smoke；14/14 強攻設定的54詞算術總和 PASS。WP07 ER／combat 針對性 fixture：**20 assertions PASS**。HTML inline scripts：2/2 parse。
+- 最新 commit 沒有對應 GitHub Actions push workflow run。完整 WP07 Node 全量腳本、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機均未驗收。
+- 未 merge、rebase、force push、部署 Google Sites；未修改 v70 FIX8。
