@@ -350,6 +350,14 @@ assert.ok(alternatives.orphie.sRank.why.includes('+24% 暴率') && alternatives.
 const rankShiftStart = html.indexOf('const W0_RANK_SHIFTS =');
 const rankShiftEnd = html.indexOf('const W0_ALTERNATIVES =', rankShiftStart);
 const rankShifts = new Function(html.slice(rankShiftStart, rankShiftEnd) + '\nreturn W0_RANK_SHIFTS;')();
+assert.ok(alternatives.rina.sRank.name.includes('未核定'),
+  'Rina W0 must not present her own signature W-Engine as an S-rank substitute');
+assert.ok(alternatives.rina.sRank.why.includes('不可同時列為 W0 替代'),
+  'Rina W0 S-rank alternative must explicitly disclose the signature conflict');
+assert.deepEqual(rankShifts.rina.sRank.changes, {},
+  'Rina W0 S-rank remains unscored until a genuine non-signature S-rank weapon is validated');
+assert.ok(rankShifts.rina.sRank.msg.includes('未核定'),
+  'Rina W0 S-rank score note must disclose that the mapping is not verified');
 const missingRankSpecificAgents = Object.keys(alternatives).filter(agentId => !rankAgents.some(match => match[1] === agentId));
 const missingRankWithAgentFallback = missingRankSpecificAgents.filter(agentId => !!weaponShifts[agentId]);
 const missingRankWithoutAgentFallback = missingRankSpecificAgents.filter(agentId => !weaponShifts[agentId]);
@@ -418,4 +426,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 127 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 131 assertions.');
