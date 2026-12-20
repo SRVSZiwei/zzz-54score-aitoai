@@ -9,6 +9,8 @@ its actual helper / ApiController methods are executed in a minimal test harness
 """
 import ast
 import copy
+import datetime
+import hashlib
 import json
 import os
 import tempfile
@@ -30,6 +32,15 @@ def load_production_methods():
         "_reject_nonstandard_json_constant",
         "_strict_json_loads",
         "_is_valid_player_save_dict",
+        "_normalize_path_str",
+        "_now_iso",
+        "_is_valid_sha256_hex",
+        "_inspect_player_save_file",
+        "_atomic_write_verified_bytes",
+        "read_migration_state",
+        "write_migration_state",
+        "evaluate_legacy_migration_status",
+        "copy_and_verify_legacy_save",
         "flush_window_saves_before_close",
     }
     helper_nodes = [
@@ -56,7 +67,7 @@ def load_production_methods():
     )
     module = ast.fix_missing_locations(ast.Module(body=helper_nodes + [harness], type_ignores=[]))
     namespace = {
-        "json": json, "os": os, "tempfile": tempfile, "threading": threading,
+        "json": json, "os": os, "tempfile": tempfile, "threading": threading,\n        "datetime": datetime, "hashlib": hashlib,
         "Path": Path, "math": __import__("math"), "log_stage": log_stage,
     }
     exec(compile(module, str(BUILDER), "exec"), namespace)
@@ -65,10 +76,12 @@ def load_production_methods():
         namespace["_strict_json_loads"],
         namespace["flush_window_saves_before_close"],
         namespace["_is_valid_player_save_dict"],
+        namespace["copy_and_verify_legacy_save"],
+        namespace["evaluate_legacy_migration_status"],
     )
 
 
-Harness, strict_json_loads, flush_window_saves_before_close, is_valid_player_save_dict = load_production_methods()
+Harness, strict_json_loads, flush_window_saves_before_close, is_valid_player_save_dict, copy_and_verify_legacy_save, evaluate_legacy_migration_status = load_production_methods()
 
 
 class FakeWindow:
@@ -90,7 +103,7 @@ class ProductionSaveGuardTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.save_path = self.root / "save.json"
+        self.save_path = self.root / "save.json"\n        self.source_path = self.root / "legacy-save.json"\n        self.state_path = self.root / "migration-state.json"
         self.api = Harness()
         self.api._save_path = self.save_path
         self.api._save_lock = threading.RLock()
@@ -212,6 +225,67 @@ class ProductionSaveGuardTests(unittest.TestCase):
     def test_write_save_rejects_missing_box(self):
         self.assertFalse(self.api.write_save('{"version":"v70"}'))
         self.assertFalse(self.save_path.exists())
+
+    def _write_valid_migration_source(self):
+        payload = '{"version":"v70","box":{"synthetic":{"owned":true,"pct":50,"m":0,"w":1}}}'
+        self.source_path.write_text(payload, encoding="utf-8")
+        return payload
+
+    def test_migration_refuses_existing_destination_without_overwrite(self):
+        source = self._write_valid_migration_source()
+        original = '{"version":"v70","box":{"keep":{"owned":true,"pct":25}}}'
+        self.save_path.write_text(original, encoding="utf-8")
+        result = copy_and_verify_legacy_save(self.source_path, self.save_path, overwrite=False)
+        self.assertEqual(result["status"], "destination_exists")
+        self.assertEqual(self.save_path.read_text(encoding="utf-8"), original)
+        self.assertEqual(self.source_path.read_text(encoding="utf-8"), source)
+
+    def test_migration_copies_and_records_verified_hashes(self):
+        source = self._write_valid_migration_source()
+        result = copy_and_verify_legacy_save(
+            self.source_path, self.save_path, overwrite=False, state_path=self.state_path
+        )
+        self.assertTrue(result["ok"])
+        self.assertEqual(self.save_path.read_text(encoding="utf-8"), source)
+        status = evaluate_legacy_migration_status(self.source_path, self.save_path, self.state_path)
+        self.assertTrue(status["already_migrated_same_source"])
+        self.assertFalse(status["destination_hash_mismatch"])
+
+    def test_migration_overwrite_keeps_verified_backup(self):
+        self._write_valid_migration_source()
+        original = '{"version":"v70","box":{"keep":{"owned":true,"pct":25}}}'
+        self.save_path.write_text(original, encoding="utf-8")
+        result = copy_and_verify_legacy_save(
+            self.source_path, self.save_path, overwrite=True, state_path=self.state_path
+        )
+        self.assertTrue(result["ok"])
+        backup = Path(result["backup_path"])
+        self.assertTrue(backup.is_file())
+        self.assertEqual(backup.read_text(encoding="utf-8"), original)
+        self.assertEqual(result["backup_sha256"], hashlib.sha256(original.encode("utf-8")).hexdigest())
+
+    def test_migration_detects_destination_changed_after_recording(self):
+        self._write_valid_migration_source()
+        self.assertTrue(copy_and_verify_legacy_save(
+            self.source_path, self.save_path, overwrite=False, state_path=self.state_path
+        )["ok"])
+        self.save_path.write_text('{"version":"v70","box":{"changed":{}}}', encoding="utf-8")
+        status = evaluate_legacy_migration_status(self.source_path, self.save_path, self.state_path)
+        self.assertFalse(status["already_migrated_same_source"])
+        self.assertTrue(status["destination_hash_mismatch"])
+
+    def test_migration_state_failure_reports_copy_without_deleting_source(self):
+        source = self._write_valid_migration_source()
+        blocker = self.root / "not-a-directory"
+        blocker.write_text("block", encoding="utf-8")
+        result = copy_and_verify_legacy_save(
+            self.source_path, self.save_path, overwrite=False,
+            state_path=blocker / "migration-state.json"
+        )
+        self.assertEqual(result["status"], "copied_but_state_write_failed")
+        self.assertTrue(result["copy_ok"])
+        self.assertEqual(self.save_path.read_text(encoding="utf-8"), source)
+        self.assertTrue(self.source_path.exists())
 
 
 if __name__ == "__main__":
