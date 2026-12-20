@@ -77,4 +77,47 @@ const normalVariant = fallbackMapper('fixture', 0, 0, 1);
 assert.equal(normalVariant.shiftMsg, '');
 assert.equal(normalVariant.score({ atk: 87 }).w0Audit, undefined);
 
-console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 21 assertions.');
+
+function extractObject(declaration, nextDeclaration) {
+  const declarationStart = html.indexOf(declaration);
+  const objectStart = html.indexOf('{', declarationStart);
+  const objectEnd = html.indexOf(nextDeclaration, objectStart);
+  assert.ok(declarationStart >= 0 && objectStart > declarationStart && objectEnd > objectStart,
+    'Could not locate ' + declaration);
+  const close = html.lastIndexOf('}', objectEnd);
+  return new Function('return (' + html.slice(objectStart, close + 1) + ');')();
+}
+const w0RankShifts = extractObject('const W0_RANK_SHIFTS =', 'const AGENT_FIELD_REASONS =');
+const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
+const agentStart = html.indexOf('function getCritRateStatusNote(');
+const agentEnd = html.indexOf('const ROLES =', agentStart);
+const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\\nreturn AGENTS;')('zh-TW');
+let checkedRankDeltaKeys = 0;
+let checkedWeaponDeltaKeys = 0;
+const invalidDeltaKeys = [];
+for (const [agentId, agent] of Object.entries(AGENTS)) {
+  for (const variant of agent.variants) {
+    const fieldKeys = new Set(variant.fields.map(field => field.key));
+    for (const [tier, shift] of Object.entries(w0RankShifts[agentId] || {})) {
+      for (const key of Object.keys(shift.changes || {})) {
+        checkedRankDeltaKeys++;
+        if (!fieldKeys.has(key)) invalidDeltaKeys.push(agentId + ':' + variant.id + ':' + tier + ':' + key);
+      }
+    }
+    if (weaponShifts[agentId]) {
+      for (const key of Object.keys(weaponShifts[agentId](0)?.changes || {})) {
+        checkedWeaponDeltaKeys++;
+        if (!fieldKeys.has(key)) invalidDeltaKeys.push(agentId + ':' + variant.id + ':weapon:' + key);
+      }
+    }
+  }
+}
+assert.deepEqual(invalidDeltaKeys, [],
+  'Every production W0 rank / weapon delta must map to a real field in every agent variant');
+assert.ok(checkedRankDeltaKeys > 0 && checkedWeaponDeltaKeys > 0,
+  'W0 delta inventory checks must cover rank presets and weapon-specific shifts');
+const caesarF2pDelta = w0RankShifts.caesar.f2pRank.changes;
+assert.deepEqual(caesarF2pDelta, { imp: -18 },
+  'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
+
+console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 24 assertions.');
