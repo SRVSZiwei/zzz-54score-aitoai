@@ -7577,20 +7577,84 @@
         if (Object.keys(boxSource).length > 0 && Object.keys(cleaned).length === 0) {
           throw new Error(currentLang === 'en' ? 'No recognized Box records were found' : (currentLang === 'ja' ? '認識可能なBoxデータがありません' : localizeText('找不到可辨識的 Box 角色資料')));
         }
-        userBox = cleaned;
-        boxStorageReadBlocked = false;
-        boxStorageRecoveryWarned = false;
-        if (isValidNotesData(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
-        if (isValidPortraitsData(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
-        if (Object.prototype.hasOwnProperty.call(parsed, 'prefs')) {
-          const wasBootstrapping = isBootstrapping;
-          isBootstrapping = true;
-          try { applyPrefsSnapshot(parsed.prefs); }
-          finally { isBootstrapping = wasBootstrapping; }
+        // Stage every supplied section, then apply as one transaction. A Box-only
+        // export repairs Box without silently clearing unrelated damaged sections.
+        const hasNotes = Object.prototype.hasOwnProperty.call(parsed, 'notes');
+        const hasPortraits = Object.prototype.hasOwnProperty.call(parsed, 'portraits');
+        const hasPrefs = Object.prototype.hasOwnProperty.call(parsed, 'prefs');
+        const stagedNotes = hasNotes ? sanitizeNotesData(parsed.notes) : userNotes;
+        const stagedPortraits = hasPortraits ? sanitizePortraitsData(parsed.portraits) : userPortraits;
+        const stagedLang = hasFullBox && parsed.lang ? parsed.lang : currentLang;
+        const rollback = {
+          userBox, userNotes, userPortraits, currentLang,
+          boxStorageReadBlocked, notesStorageReadBlocked,
+          portraitsStorageReadBlocked, prefsStorageReadBlocked,
+          boxStorageRecoveryWarned, uiFontScale, miniFontScale,
+          state: JSON.parse(JSON.stringify(state))
+        };
+        isBootstrapping = true;
+        try {
+          userBox = cleaned;
+          userNotes = stagedNotes;
+          userPortraits = stagedPortraits;
+          currentLang = stagedLang;
+          boxStorageReadBlocked = false;
+          boxStorageRecoveryWarned = false;
+          if (hasNotes) notesStorageReadBlocked = false;
+          if (hasPortraits) portraitsStorageReadBlocked = false;
+          if (hasPrefs && !applyPrefsSnapshot(parsed.prefs)) {
+            throw new Error('Imported preferences failed the apply phase.');
+          }
+          if (hasPrefs) prefsStorageReadBlocked = false;
+          applyLanguage();
+          renderBoxView();
+          if (state.view === 'team') renderTeamView();
+        } catch(importError) {
+          userBox = rollback.userBox;
+          userNotes = rollback.userNotes;
+          userPortraits = rollback.userPortraits;
+          currentLang = rollback.currentLang;
+          boxStorageReadBlocked = rollback.boxStorageReadBlocked;
+          notesStorageReadBlocked = rollback.notesStorageReadBlocked;
+          portraitsStorageReadBlocked = rollback.portraitsStorageReadBlocked;
+          prefsStorageReadBlocked = rollback.prefsStorageReadBlocked;
+          boxStorageRecoveryWarned = rollback.boxStorageRecoveryWarned;
+          uiFontScale = rollback.uiFontScale;
+          miniFontScale = rollback.miniFontScale;
+          Object.assign(state, rollback.state);
+          try {
+            applyLanguage();
+            applyUiFontScale();
+            selectAgent(state.agent, state.variantIdx, 'keep');
+            switchView(state.view);
+          } catch(rollbackError) {}
+          throw importError;
+        } finally {
+          isBootstrapping = false;
         }
-        saveStorage();
-        renderBoxView();
-        if (state.view === 'team') renderTeamView();
+        // Repair only sections actually supplied and validated by this import.
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
+        catch(e) { warnStorageWriteFailure(); }
+        if (hasNotes) {
+          try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
+          catch(e) { warnStorageWriteFailure(); }
+        }
+        if (hasPortraits) {
+          try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
+          catch(e) { warnStorageWriteFailure(); }
+        }
+        if (hasPrefs) {
+          try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); }
+          catch(e) { warnStorageWriteFailure(); }
+        }
+        if (hasFullBox && parsed.lang) {
+          try { localStorage.setItem(LANG_KEY, currentLang); }
+          catch(e) { warnStorageWriteFailure(); }
+        }
+        if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
+            !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
+          syncDesktopDiskSave();
+        }
         document.getElementById('io-modal')?.classList.add('hidden');
         const _cnt = Object.values(cleaned).filter(x => x.owned).length; showShareToast(currentLang === 'en' ? `Imported ${_cnt} owned agents!` : (currentLang === 'ja' ? `${_cnt}名の所持キャラを取り込みました！` : localizeText(`匯入成功（共載入 ${_cnt} 位已擁有角色）`)));
       } catch (err) {
