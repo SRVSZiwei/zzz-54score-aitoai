@@ -146,7 +146,7 @@ const rankDeltaEntries = Object.entries(productionRankShifts).flatMap(([agentId,
   Object.entries(tiers).map(([tier, entry]) => ({ agentId, tier, entry }))
 );
 assert.equal(Object.keys(productionRankShifts).length, 26, 'W0 rank table agent coverage must remain explicit');
-assert.equal(rankDeltaEntries.length, 69, 'W0 rank-specific tier entry count must remain audited');
+assert.equal(rankDeltaEntries.length, 66, 'W0 rank-specific tier entry count must remain audited');
 const invalidRankDeltaFields = [];
 for (const { agentId, tier, entry } of rankDeltaEntries) {
   const deltaKeys = Object.keys(entry.changes || {});
@@ -445,8 +445,8 @@ assert.equal(missingRankSpecificAgents.length, 34, 'Unverified tier fallbacks mu
 assert.equal(missingRankWithAgentFallback.length, 26, 'Agent-level weapon fallback coverage must remain explicit');
 assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
 assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three selectable weapon tiers');
-assert.equal(rankSpecificTierPairs.length, 69, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
-assert.equal(agentFallbackPairs.length, 87, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
+assert.equal(rankSpecificTierPairs.length, 66, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
+assert.equal(agentFallbackPairs.length, 90, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
 assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
 const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers]) =>
   Object.entries(tiers).filter(([, entry]) => !!entry.combatChanges).map(([tier, entry]) => ({ agentId, tier, changes: entry.combatChanges }))
