@@ -493,11 +493,15 @@ const nativeHydrateFailurePreservationCases = 4;
 
 const prefsWrites = [...html.matchAll(/localStorage\.setItem\(PREFS_KEY/g)];
 assert.equal(prefsWrites.length, 2, 'Expected only savePrefs and native-hydrate prefs writes');
-for (const match of prefsWrites) {
-  const prefix = html.slice(Math.max(0, match.index - 260), match.index);
-  assert.ok(prefix.includes('prefsStorageReadBlocked'),
-    'Every direct prefs write must be protected by the corruption guard');
-}
+const savePrefsWrite = prefsWrites[0];
+const hydratePrefsWrite = prefsWrites[1];
+assert.ok(html.slice(savePrefsWrite.index - 500, savePrefsWrite.index).includes('if (prefsStorageReadBlocked)'),
+  'User-triggered prefs writes must be blocked when the browser prefs source is corrupt');
+const hydratePrefsContext = html.slice(hydratePrefsWrite.index - 1800, hydratePrefsWrite.index);
+assert.ok(hydratePrefsContext.includes('if (hasPrefs)') &&
+  hydratePrefsContext.includes('applyPrefsSnapshot(stagedPrefs)') &&
+  hydratePrefsContext.includes('nativeSaveReadOk = true;'),
+  'Native prefs recovery write must follow complete payload validation and successful apply');
 
 for (const token of [
   'isValidBoxData',
