@@ -683,10 +683,10 @@ assert.ok(sethSource.includes('(v.atk || 0) < 2850') &&
 
 
 const stunThresholdFixtures = [
-  ['lycaon', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,420','尚未達 65%','尚未達 130%','尚未達 27']],
-  ['koleda', {imp:0,atk:0,cr:0,cd:0}, ['尚未達 194','尚未達 2,350','尚未達 60%','尚未達 120%']],
-  ['qingyi', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,480','尚未達 70%','尚未達 140%','尚未達 27']],
-  ['lighter', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,450','尚未達 70%','尚未達 140%','尚未達 27']],
+  ['lycaon', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['衝擊力未滿 194','尚未達 2,420','尚未達 65%','尚未達 130%','尚未達 27']],
+  ['koleda', {imp:0,atk:0,cr:0,cd:0}, ['上限 194','尚未達 2,350','尚未達 60%','尚未達 120%']],
+  ['qingyi', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['衝擊力未滿 194','尚未達 2,480','尚未達 70%','尚未達 140%','尚未達 27']],
+  ['lighter', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['衝擊力未滿 194','尚未達 2,450','尚未達 70%','尚未達 140%','尚未達 27']],
 ];
 for (const [agent, values, tokens] of stunThresholdFixtures) {
   const notes = AGENTS[agent].variants[0].score(values).notes;
