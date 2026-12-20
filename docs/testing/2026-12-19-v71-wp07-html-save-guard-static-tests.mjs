@@ -450,8 +450,8 @@ for (const [name, input, expected] of cases) {
 }
 
 const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.variantIdx, 'keep')").length - 1;
-assert.equal(preservedSameVariantCalls, 7,
-  'W selection, W0 actions, language refresh, and native/linked restore rollback preserve panel values');
+assert.equal(preservedSameVariantCalls, 8,
+  'W selection, W0 actions, language refresh, and native/linked/import rollback preserve panel values');
 
 for (const saveFunction of ['savePrefs', 'saveStorage', 'savePortraits', 'saveNotes']) {
   const start = html.indexOf('function ' + saveFunction + '(');
