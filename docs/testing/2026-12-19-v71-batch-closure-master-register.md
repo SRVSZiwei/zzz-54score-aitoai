@@ -260,3 +260,10 @@
 - Commits：`48d122f205f74ccc65c0f6162f389b9dba33d39d`（Linked prefs repair）、`53cdbe3b7bfc293253bc7c5664063de205ccdfcb`（Linked prefs regression）、`bc0ddd1ddd8ba8a6988aacad93b875d34c1e7339`（manual import atomic staging/rollback）、`7ac2fb9ade143046496b0312693143d8a2a8b37a`（import regression）、`08823185d8bf2e543f799d72e37578d4a88b48ad`（keep-callsite regression）、`6b50062967e1bebf8b23b752e0d193f2bea1f83d`（prefs write regression）。
 - V8 mock-host regression PASS：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、8 same-variant keep callsites；新增 manual import staging／rollback、逐區塊修復與 prefs write 順序守門。
 - 尚未進行 Chromium 實機 localStorage 損壞重載及 Windows pywebview 真實檔案流程驗收。
+
+### 關閉排空 fail-closed 補強（2026-12-20）
+- 檢查 Builder 關閉流程時發現：Python `flush_window_saves_before_close()` 在 HTML 未成功註冊 `window.__ZZZ54_FLUSH_SAVES` 時，舊 JavaScript fallback 回傳 `true`，可能把「flush hook 不存在」誤當成「已成功排空」。
+- 已改為 hook 不存在就回傳 `false`；Builder `window.events.closing` 因而取消關閉並記錄 `EVENT_CLOSE_FLUSH_BLOCKED`，不會把未確認狀態當成成功。
+- WP15 正式 Python 測試腳本新增對 JS fallback 必須為 `: false`、不得含 `: true` 的來源斷言。測試腳本已更新，但本輪未能在真實 Python 3.15／Windows pywebview 環境執行，不能標示該測試 PASS。
+- Builder Blob SHA：`d60179ab9b2b5407ac003dc6bffc70e686f6c755`；WP15 test Blob SHA：`0446d30d06636327f8e0adf9a632541a23306a6a`。
+- Commits：`2c15fedb29b0f326e7af921569649ccd1fcca201`（fail-closed）、`c2a727e1c2e1705e2a2df8238b0c59c58781f53d`（WP15 regression）。
