@@ -567,3 +567,14 @@
 - Regression 加入暴率 +4、暴傷 +50、回能 -0.94 與 DEF 無視 -30% 的明確斷言；完整隔離 V8 W0 regression **141 assertions PASS**。tier coverage 維持 58 rank-specific entries、122 fallback tiers、116 rank delta keys、80 weapon delta keys；248 次正式角色×variant×tier score smoke。
 - 尚未完成原生 Node filesystem、Chromium、Windows／pywebview、遊戲內面板與實戰驗收；其餘 122 組 fallback 與其他空差值仍須繼續核對。本輪未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
 
+### W0 儀玄 S／A 級替代音擎差值隔離（2026-12-21）
+
+- 檢查角色層級 WENGINE_STAT_SHIFTS.yixuan(0) 後確認它會對儀玄所有未配置 rank-specific 的 tier 套用同一組 cr:+16、cd:-30。但 W0 S／A 級替代音擎不同，不能共用同一組未經證實的雙暴差值。
+- S 級替代 Kraken's Cradle（伊德海莉專武）：Lv.60 白值攻擊 713、生命 30%；本命 Qingming Birdcage 為白值攻擊 743、生命 30%，故可確認白值攻擊少 30、生命副屬性相同。Kraken's Cradle 的 R1 暴率 +20% 需裝備者生命降至 50% 以下才觸發，不可當成常駐面板加成。資料：https://senseos.gg/wiki/zenless-zone-zero/w-engines/kraken-s-cradle/、https://www.icy-veins.com/zenless-zone-zero/w-engines/14137。
+- A 級替代 Radiowave Journey（大月卡）：Lv.60 白值攻擊 594、生命 25%；相對本命白值攻擊少 149、生命副屬性少 5%。S5 每層提供 +128 貫穿力，連攜／終結技可疊 3 層、最多 +384，持續 12 秒；這是限時戰鬥效果，不能直接當成局外面板欄位。資料：https://zzz.gachabase.net/w-engines/13014/radiowave-journey/beta、https://senseos.gg/wiki/zenless-zone-zero/w-engines/radiowave-journey/。
+- 儀玄本命 Qingming Birdcage Lv.60 為白值攻擊 743、生命 30%，R1 常駐暴率 +20%；參考：https://www.icy-veins.com/zenless-zone-zero/w-engines/14137、https://zzz.gachabase.net/w-engines/14137/qingming-birdcage/beta/3.3.4/19304006?lang=en。
+- 已在唯一產品 HTML 為儀玄 S／A 級建立明確 rank-specific 空差值與未核定訊息，避免套用角色通用 cr:+16、cd:-30。保留既有 F2P「幻變魔方」mapping，未宣稱該 F2P mapping 已完成外部核驗。S／A 的完整分數換算仍未核定，介面會明確提示分數僅供 0+1 參考。
+- 同步更新 W0_ALTERNATIVES.yixuan：列出兩把替代音擎 Lv.60 白值、生命副屬性與條件／限時被動，不再把 S／A 級描述成相同屬性。
+- Regression 增加儀玄 S／A mapping 空值、武器屬性揭露與執行期「並非精確的 W0 等效分數」警告斷言。修正後隔離 V8 regression 150 assertions PASS；60 組 rank-specific tier entries、120 組 fallback tiers、116 rank delta keys、80 weapon delta keys、248 次正式 W0 tier／variant score smoke。測試輸出顯示 150 assertions，測試腳本的 summary 字串亦已同步。
+- 注意：產品 JS 物件曾有重複 yixuan key，後者僅含 F2P tier，會覆蓋前面新加的 S／A mapping；已合併為單一 yixuan entry，並由 regression 驗證 S／A／F2P 都保留。這項重複 key 問題是本輪修正過程中發現並已排除。
+- 尚未完成原生 Node filesystem、Chromium、Windows／pywebview、遊戲內面板與實戰驗收；儀玄 F2P mapping 及其餘 120 組 fallback 仍待逐一核驗。本輪未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
