@@ -141,3 +141,6 @@ Master Register 目前記錄：180 個角色 × tier 組合中，66 組有 rank-
 ### 追加來源一致性警示：真斗基礎生命
 
 Yuanaruru 同一頁同時列出 Lv.60 最終 Base HP 7,724（包含六項 Core Skill Enhancement），以及 promotion 表中 Lv.60／5 promotions 的 HP 6,881；其 Core Skill Enhancement 表另列 HP +18%。但 6,881 × 1.18 = 8,119.58，與 7,724 不一致。故本文件真斗的 +386／-1,931 HP 差值只能視為以 7,724 直接套算的暫估，不能當成已核定面板差。後續須以遊戲內面板或另一份可追溯的底層成長資料確認「百分比主屬性實際乘算基數」，再更新真斗 HP 差值。
+
+- 真斗 Grill O'Wisp 暴率被動精煉數值（S1 +15%／S5 +24%）：https://www.icy-veins.com/zenless-zone-zero/komano-manato-guide-best-builds
+- 真斗 Molten Edge +10% 暴率、雲巋如我 4 件套最高 +12% 暴率（3 層、15 秒）：https://www.prydwen.gg/zenless/characters/manato
