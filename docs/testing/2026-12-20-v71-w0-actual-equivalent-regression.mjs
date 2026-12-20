@@ -260,8 +260,6 @@ const orphieBaseCombat = productionAgents.orphie.variants[0].score(
 assert.equal(orphieBaseCombat.defIgnore, 0.55,
   'Orphie 0+1 baseline assumes 25% Zeroed In + 30% Bellicose Blaze DEF ignore');
 
-assert.ok(alternatives.orphie.sRank.why.includes('+50% 暴傷') && !alternatives.orphie.sRank.why.includes('+24% 暴擊率'),
-  'Heartstring Nocturne must be described as CRIT DMG, not CRIT Rate');
 const fixedAtkLabel = '模型固定額外 +1000 ATK（隊伍條件未核定）';
 for (const agentId of ['orphie', 'cissia', 'jane', 'shunguang', 'remiel', 'kafka', 'velina']) {
   assert.ok(productionAgents[agentId].variants[0].benchmarkText.includes(fixedAtkLabel),
@@ -298,6 +296,8 @@ const rankSection = html.slice(rankSectionStart, rankSectionEnd);
 const rankAgents = [...rankSection.matchAll(/^\s{6}([a-z0-9_]+): \{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
 const alternatives = extractObject('const W0_ALTERNATIVES =', 'function getW0F2PDefault(');
+assert.ok(alternatives.orphie.sRank.why.includes('+50% 暴傷') && !alternatives.orphie.sRank.why.includes('+24% 暴擊率'),
+  'Heartstring Nocturne must be described as CRIT DMG, not CRIT Rate');
 const rankShiftStart = html.indexOf('const W0_RANK_SHIFTS =');
 const rankShiftEnd = html.indexOf('const W0_ALTERNATIVES =', rankShiftStart);
 const rankShifts = new Function(html.slice(rankShiftStart, rankShiftEnd) + '\nreturn W0_RANK_SHIFTS;')();
