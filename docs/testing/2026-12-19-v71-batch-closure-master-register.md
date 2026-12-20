@@ -357,3 +357,18 @@
 - WP07 新增回歸 commits：`453709570c5ba23e729327699c626687fdf9255b`（全量 fixture）、`03ef4990f09c187fc54851893433ba0c81137567`（修正測試 regex escaping）。
 - 本輪已在 V8 直接抽取正式 factory 執行 60/62 variants、14/14 詞條算術及奧菲絲／希希芙 3.68／3.74 差異測試；未宣稱整份 Node WP07 測試腳本全量 PASS。
 - W0 仍有獨立未結案：`getEffectiveVariant()` 將玩家實際輸入映射為 0+1 基準值後呼叫 base score，現有 notes／固定武器描述可能把映射值誤呈為 W0 實際面板；角色 × 音擎的通用 preset delta 亦未完成全量差值重算。此類需重建實際輸入與計分映射雙資料流，不能只改文案或套一組全職業 delta。
+
+
+### W0 實際面板／等效評分分離、差值欄位守門（2026-12-20）
+- `getEffectiveVariant()` 原本將玩家輸入值按 `ratioMap` 轉成 0+1 等效值後交給 base score 產生 notes；畫面輸入與 bars 則顯示 W0 實際面板。已在 notes 明確區分兩者，並附 `w0Audit.actualValues`、`equivalentValues`、`adjustedKeys`、`mappingApplied` 供測試與診斷。
+- 若沒有任何可對應的數值差值，現在明確警告分數仍是未調整的 0+1 參考值，不會冒稱精確 W0 等效分數。
+- 跨角色共用的 W0_CUSTOM_PRESETS 會顯示「尚未按角色基礎白值逐一重算」估算警告。UI 同步提示共用預設不是角色專屬精確值；手動輸入差值仍可使用。
+- Fusion Compiler 的 +24% PEN Ratio 原本被錯誤映射成 `pen:120`（角色 score 的 `pen` 是平面穿透值，不是穿透率）。已取消這個假換算，改為無數值差值並在預設名稱明示「不折算為穿透值」。未建立獨立 PEN Ratio 計分欄位前不得把兩者混算。
+- 全量 W0 rank / weapon 差值欄位檢查發現凱撒 F2P preset 有 `hp:+1200`，但凱撒 score fields 無 HP 欄位，該差值完全不會生效。已移除無效 HP 差值，保留 `imp:-18`。
+- W0 regression：3 種映射情境、1 個非 W0 對照、101 個 rank delta keys、80 個 weapon delta keys、30 assertions PASS。涵蓋負差值、正差值、無映射、共享預設估算提示、Compiler PEN Ratio fail-closed、所有 W0 rank/weapon 差值鍵都必須存在於角色 variants fields。
+- WP07 regression 以 V8 async mock-host 執行：1,393 assert calls PASS；2 inline scripts parse；既有存檔／W0／C1／角色 notes 等 fixture 通過。此為 V8 mock-host，不是實際 Node filesystem、Chromium、File System Access API 或 Windows pywebview。
+- 最新 HTML Blob SHA：`b44f772e4a574de568a7ddcfd26d26a5b43ae8bb`；W0 regression Blob SHA：`f7202d6a6ed4cf454050338e76af2ce0a180b8e2`；WP07 Blob SHA：`071c86e00b53007b005df002a9cc21fc96887fb3`。
+- 外部基準核對：Prydwen W-Engine 清單標示 2026-12-02 更新、106 款音擎；Agent Lv.60 stats 標示 2026-12-06 更新。不同角色基礎攻擊差異明顯（例如 Lv.60 凱撒 711、朱鳶 919、希希芙 938），因此固定 `atk:+160/+180/+240` 等跨角色共用差值不能當作精確角色換算。後續需以角色基礎白值＋音擎 Lv.60 白值／副屬性建立角色 × 音擎差值表，再逐一取代通用估算。
+- Drive Disc 外部資料：每盤最多 4 副詞條，主詞條與同名副詞條不能同盤共存；S 級單次強化數值包括 ATK% 3%、暴率 2.4%、暴傷 4.8%、穿透值 9、異常精通 9。這支持詞條槽位互斥與每次 roll 算術，但來源頁面最後更新 2024-07-04，需搭配現行遊戲版本資料再次確認後才可作正式封版基準。
+- 來源：Prydwen W-Engines（更新 2026-12-02）`https://www.prydwen.gg/zenless/w-engines`；Prydwen Agent Stats（更新 2026-12-06）`https://www.prydwen.gg/zenless/stats`；Prydwen Drive Disks Stats（更新 2024-07-04）`https://www.prydwen.gg/zenless/guides/disk-drives-stats`。
+- 尚未完成：43 個通用預設中的固定百分比轉點數值仍有角色依賴性，現階段已明示估算，不得宣稱精確；需要角色基礎白值與每把音擎數值資料逐項重算。公式中的 PEN Ratio、固定攻擊加成、角色被動與套裝觸發條件仍需獨立納入正確計算模型，不能以扁平欄位代替。
