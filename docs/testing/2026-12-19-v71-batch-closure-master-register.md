@@ -416,3 +416,12 @@
 - 相關 commits：`13862e937735432010165a2219ef4f69cd29bda8`（主程式機制分流）、`a4fbc335885cc9ee41bb24c08db87f877f9e15ce`（65項 W0 regression）、`8090eec9183d9b04bfefea7aa6bb04e71852f81b`（WP07 ER fixtures）、`621f49fe0e461298a051af3dc3c0c622cb82a764`（稽核文件）。
 - 外部交叉來源：Prydwen Orphie（https://www.prydwen.gg/zenless/characters/orphie-and-magus，2026-12-02 更新）；Prydwen Cissia（https://www.prydwen.gg/zenless/characters/cissia，2026-12-02 更新）；防禦／穿透公式整理（https://141store.com/blogs/articles/zzz-defense-and-pen）。均為第三方機制交叉參考，不是 HoYoverse 官方公式文件。
 - 尚未核定：強攻／異常／命破共用固定 `+1000 ATK` 仍未證實適用所有角色與隊伍。Astra Yao 的全隊 ATK buff 是自身初始 ATK 的 35%、上限 1200，且需觸發與維持；不能直接當作所有隊伍固定 +1000。各角色 `crIn`／`cdIn`／固定 ATK／穿透與隊友 buff 仍須逐角色拆分驗證。
+
+
+### W0 實際回能效果與 0+1 等效提示並列（2026-12-20）
+- 為避免 W0 角色看到的門檻提示仍是 0+1 等效值，卻誤認為實際替代音擎的遊戲效果，已在 W0 notes 額外列出實際輸入回能推算的機制效果；原本等效評分提示仍保留並明確標示。
+- 希希芙 W0 S 級「心弦夜響」fixture：實際 ER 2.80 → 持有 Venom 時電屬性 DEF 無視約 17.7%；0+1 等效 ER 3.74 → score/等效提示仍顯示 25% 上限。兩個值並列，不互相覆蓋。
+- 奧菲絲 W0 ER 2.80 fixture：Zeroed In 已觸發前提下，實際全隊 ATK 增益約 +520；等效評分仍按 0+1 基準計算。
+- `w0Audit.actualErDerived` 現記錄實際 ER 導出的效果種類與數值；W0 regression **72 assertions PASS**，包含 248 次正式角色 × variant × tier smoke。
+- 最新 HTML Blob SHA：`5c9366239a2a244b20046643bf6549fcfbd5134f`；W0 regression Blob SHA：`7c0a2b9b02d473beab8eec434b5dd7f4b8557578`。
+- 這只補上兩名有回能機制角色的實際效果顯示；其他角色的 W0 實際面板、被動與替代音擎差值仍須逐項核定。
