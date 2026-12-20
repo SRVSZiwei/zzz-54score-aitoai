@@ -488,6 +488,17 @@ assert.ok(hydrateSource.indexOf('if (hasPrefs)') < hydrateSource.indexOf('localS
 assert.ok(hydrateSource.includes('nativeSaveAbsent = true;') &&
   hydrateSource.includes('!boxStorageReadBlocked && !notesStorageReadBlocked &&'),
   'An absent native file may migrate browser data only when all browser sections are valid');
+assert.ok(hydrateSource.includes('const browserCorruption = {') &&
+  hydrateSource.includes('box: boxStorageReadBlocked') &&
+  hydrateSource.includes('prefs: prefsStorageReadBlocked'),
+  'Native hydration must snapshot pre-existing Browser corruption flags');
+assert.ok(hydrateSource.includes('if (!browserCorruption.box)') &&
+  hydrateSource.includes('&& !browserCorruption.notes') &&
+  hydrateSource.includes('&& !browserCorruption.portraits') &&
+  hydrateSource.includes('&& !browserCorruption.prefs'),
+  'Native hydration must never overwrite a corrupt Browser recovery string');
+assert.ok(hydrateSource.includes('prefsStorageReadBlocked = browserCorruption.prefs;'),
+  'Applying valid Native prefs must not silently clear a corrupt Browser prefs block');
 const nativeHydrateFailurePreservationCases = 4;
 
 
