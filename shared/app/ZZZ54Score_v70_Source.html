@@ -1995,9 +1995,11 @@
           const hpBase = Math.min(1.0, v.hp / 24000);
           const hpOver = v.hp > 24000 ? Math.min(0.04, ((v.hp - 24000) / 4500) * 0.04) : 0;
           const pct = Math.min(105, ((0.68 * hpBase + hpOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.16) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100);
-          const notes = v.hp < 24000
-            ? [`生命值 ${Math.round(v.hp).toLocaleString()} 尚未達 24,000 滿拐門檻，優先補生命%。`]
-            : ['已達 24,000 生命吃滿 +900 貫穿拐！'];
+          const notes = [];
+          if (v.hp < 24000) notes.push(`生命值 ${Math.round(v.hp).toLocaleString()} 尚未達 24,000 滿拐門檻，優先補生命%。`); else notes.push('生命值已達 24,000，符合 +900 貫穿拐門檻。');
+          if ((v.er || 0) < 2.16) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)}，尚未達 2.16 循環參考門檻。`); else notes.push('能量自動回復已達 2.16 循環參考門檻。');
+          if ((v.cr || 0) < 50) notes.push(`暴率 ${(v.cr || 0).toFixed(1)}%，尚未達 50% 個人補傷參考基準。`); else notes.push('暴率已達 50% 個人補傷參考基準。');
+          if ((v.cd || 0) < 100) notes.push(`暴傷 ${(v.cd || 0).toFixed(1)}%，尚未達 100% 個人補傷參考基準。`); else notes.push('暴傷已達 100% 個人補傷參考基準。');
           return { pct, notes, bars: [
             { name: '最大生命值（24,000 滿拐）', cur: v.hp, max: 28500, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '能量自動回復（2.16）', cur: v.er || 0, max: 2.16, fmt: (x) => x.toFixed(2) },
@@ -2021,9 +2023,11 @@
           const atkBase = Math.min(1.0, v.atk / 3500);
           const atkOver = v.atk > 3500 ? Math.min(0.04, ((v.atk - 3500) / 220) * 0.04) : 0;
           const pct = Math.min(105, ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.60) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100);
-          const notes = v.atk < 3500
-            ? [`攻擊力 ${Math.round(v.atk)} 尚未達 3,500 滿拐門檻，優先補大攻%與小攻。`]
-            : ['已達 3,500 攻吃滿 +1,100 攻拐！'];
+          const notes = [];
+          if (v.atk < 3500) notes.push(`攻擊力 ${Math.round(v.atk)} 尚未達 3,500 滿拐門檻，優先補大攻%與小攻。`); else notes.push('攻擊力已達 3,500，符合 +1,100 攻擊拐門檻。');
+          if ((v.er || 0) < 2.60) notes.push(`局外回能 ${(v.er || 0).toFixed(2)}，尚未達 2.60 專武配置循環參考門檻；0+0 阿炮配置的 2.50 需另行確認。`); else notes.push('局外回能已達 2.60 專武配置循環參考門檻。');
+          if ((v.cr || 0) < 50) notes.push(`暴率 ${(v.cr || 0).toFixed(1)}%，尚未達 50% 個人補傷參考基準。`); else notes.push('暴率已達 50% 個人補傷參考基準。');
+          if ((v.cd || 0) < 100) notes.push(`暴傷 ${(v.cd || 0).toFixed(1)}%，尚未達 100% 個人補傷參考基準。`); else notes.push('暴傷已達 100% 個人補傷參考基準。');
           return { pct, notes, bars: [
             { name: '局外攻擊力（3,500 滿拐）', cur: v.atk, max: 3720, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '能量自動回復（局外 2.60）', cur: v.er || 0, max: 2.60, fmt: (x) => x.toFixed(2) },
