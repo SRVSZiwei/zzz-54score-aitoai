@@ -181,11 +181,25 @@ const alternatives = extractObject('const W0_ALTERNATIVES =', 'function getW0F2P
 const missingRankSpecificAgents = Object.keys(alternatives).filter(agentId => !rankAgents.some(match => match[1] === agentId));
 const missingRankWithAgentFallback = missingRankSpecificAgents.filter(agentId => !!weaponShifts[agentId]);
 const missingRankWithoutAgentFallback = missingRankSpecificAgents.filter(agentId => !weaponShifts[agentId]);
+const tierPairs = Object.keys(alternatives).flatMap(agentId =>
+  ['sRank', 'aRank', 'f2pRank'].map(tier => ({ agentId, tier }))
+);
+const exactTierPairs = tierPairs.filter(({ agentId, tier }) => !!rankShifts[agentId]?.[tier]);
+const agentFallbackPairs = tierPairs.filter(({ agentId, tier }) =>
+  !rankShifts[agentId]?.[tier] && !!weaponShifts[agentId]
+);
+const noDeltaPairs = tierPairs.filter(({ agentId, tier }) =>
+  !rankShifts[agentId]?.[tier] && !weaponShifts[agentId]
+);
 assert.equal(Object.keys(alternatives).length, 60, 'Every production Agent must expose a W0 weapon alternative');
 assert.equal(rankAgents.length, 25, 'Exact character × weapon tier deltas must be counted explicitly');
 assert.equal(missingRankSpecificAgents.length, 35, 'Unverified tier fallbacks must not be silently treated as exact');
 assert.equal(missingRankWithAgentFallback.length, 27, 'Agent-level weapon fallback coverage must remain explicit');
 assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
+assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three selectable weapon tiers');
+assert.equal(exactTierPairs.length, 55, 'Only explicitly configured Agent × weapon tiers count as exact');
+assert.equal(agentFallbackPairs.length, 101, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
+assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
 const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\nreturn AGENTS;')('zh-TW');
@@ -225,4 +239,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 tier-specific / 35 warned fallbacks, 27 Agent-level fallbacks / 8 no-delta fallbacks, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, 49 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, 49 assertions.');
