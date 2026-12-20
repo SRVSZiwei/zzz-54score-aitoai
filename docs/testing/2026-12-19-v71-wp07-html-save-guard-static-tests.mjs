@@ -512,6 +512,21 @@ for (const token of [
   assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
 
+const linkedBindStart = html.indexOf("document.getElementById('btn-bind-local-save')?.addEventListener('click'");
+const linkedBindEnd = html.indexOf('function buildCleanOfflineHtmlString()', linkedBindStart);
+assert.ok(linkedBindStart >= 0 && linkedBindEnd > linkedBindStart,
+  'Linked JSON bind flow must remain discoverable');
+const linkedBindSource = html.slice(linkedBindStart, linkedBindEnd);
+assert.ok(linkedBindSource.includes("if (!txt && !confirm(localizeText('選取的 JSON 檔案目前是空白。"),
+  'Blank linked JSON must require explicit initialization confirmation before becoming a write target');
+assert.ok(linkedBindSource.indexOf('if (!txt && !confirm(') < linkedBindSource.indexOf('linkedFileHandle = handle;'),
+  'Blank linked JSON confirmation must occur before binding its write handle');
+assert.ok(html.includes('let linkedFileSaveChain = Promise.resolve();') &&
+  html.includes('linkedFileSaveChain = linkedFileSaveChain.then(async () => {'),
+  'Linked JSON writes must remain serialized through a shared promise chain');
+const linkedJsonBlankInitializationCases = 2;
+const linkedJsonWriteSerializationCases = 1;
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
