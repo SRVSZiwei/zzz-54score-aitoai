@@ -681,6 +681,26 @@ assert.ok(sethSource.includes('(v.atk || 0) < 2850') &&
   sethSource.includes('技能效果，不以此面板精通欄位判定'),
   'Seth notes must independently evaluate shield, ER and personal AP without conflating the skill buff');
 
+
+const stunThresholdFixtures = [
+  ['lycaon', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,420','尚未達 65%','尚未達 130%','尚未達 27']],
+  ['koleda', {imp:0,atk:0,cr:0,cd:0}, ['尚未達 194','尚未達 2,350','尚未達 60%','尚未達 120%']],
+  ['qingyi', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,480','尚未達 70%','尚未達 140%','尚未達 27']],
+  ['lighter', {imp:0,atk:0,cr:0,cd:0,pen:0}, ['尚未達 194','尚未達 2,450','尚未達 70%','尚未達 140%','尚未達 27']],
+];
+for (const [agent, values, tokens] of stunThresholdFixtures) {
+  const notes = AGENTS[agent].variants[0].score(values).notes;
+  for (const token of tokens) assert.ok(notes.some(note => note.includes(token)), agent + ' missing note ' + token);
+}
+const jufufuThresholdNotes = AGENTS.jufufu.variants[0].score({atk:0,cr:0,cd:0,imp:0,pen:0}).notes;
+for (const token of ['未達 3,400','未達 50%','尚未達 145%','尚未達 165','尚未達 27']) assert.ok(jufufuThresholdNotes.some(note => note.includes(token)), 'Jufufu missing ' + token);
+const nangongyuThresholdNotes = AGENTS.nangongyu.variants[0].score({am:0,ap:0,atk:0,pen:0}).notes;
+for (const token of ['尚未達專武配置 211','尚未達 410','尚未達 2,259','尚未達 54','需依實際裝備確認']) assert.ok(nangongyuThresholdNotes.some(note => note.includes(token)), 'Nangong Yu missing ' + token);
+const luciaThresholdNotes = AGENTS.lucia.variants[0].score({hp:0,er:0,cr:0,cd:0}).notes;
+for (const token of ['尚未達 24,000','尚未達 2.16','尚未達 50%','尚未達 100%']) assert.ok(luciaThresholdNotes.some(note => note.includes(token)), 'Lucia missing ' + token);
+const chinatsuThresholdNotes = AGENTS.chinatsu.variants[0].score({atk:0,er:0,cr:0,cd:0}).notes;
+for (const token of ['尚未達 3,500','尚未達 2.60','尚未達 50%','尚未達 100%']) assert.ok(chinatsuThresholdNotes.some(note => note.includes(token)), 'Chinatsu missing ' + token);
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
