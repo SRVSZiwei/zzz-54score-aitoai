@@ -1145,13 +1145,15 @@
       return `${thresholdLabel}正好達到 ${threshold}% 轉化上限。`;
     }
 
+    const MODEL_FIXED_ATK_ASSUMPTION_LABEL = '｜模型固定額外 +1000 ATK（隊伍條件未核定）';
+
     function makeAttackAgent(cfg) {
       return {
         name: cfg.name, tag: cfg.tag, role: cfg.role, accent: cfg.accent, isVH: false, crIn: cfg.crIn,
         discs: cfg.discs, tier: cfg.tier,
         variants: [{
           id: 'm0', label: cfg.label, subtitle: cfg.sub, reason: cfg.reason,
-          benchmarkText: `100% 極限：攻 ${cfg.atk.toLocaleString()}｜暴率 ${cfg.cr}%（進戰 ${(cfg.cr + cfg.crIn).toFixed(1)}%）｜暴傷 ${cfg.cd}%` + (cfg.erReq ? `｜回能 ${cfg.erReq}` : '') + `｜穿透值 ${cfg.pen}`,
+          benchmarkText: `100% 極限：攻 ${cfg.atk.toLocaleString()}｜暴率 ${cfg.cr}%（進戰 ${(cfg.cr + cfg.crIn).toFixed(1)}%）｜暴傷 ${cfg.cd}%` + (cfg.erReq ? `｜回能 ${cfg.erReq}` : '') + `｜穿透值 ${cfg.pen}` + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields: [
             { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: cfg.atk, placeholder: String(cfg.atk) },
             { key: 'cr', label: '暴擊率', unit: '%', step: 0.1, maxVal: cfg.cr, placeholder: String(cfg.cr) },
@@ -1224,7 +1226,7 @@
         discs: cfg.discs, tier: cfg.tier,
         variants: [{
           id: 'm0', label: cfg.label, subtitle: cfg.sub, reason: cfg.reason,
-          benchmarkText: `100% 極限：攻 ${cfg.atk.toLocaleString()}｜異常精通 ${cfg.ap}` + (hasAm ? `｜掌控 ${amTarget}` : '') + `｜穿透值 ${cfg.pen}`,
+          benchmarkText: `100% 極限：攻 ${cfg.atk.toLocaleString()}｜異常精通 ${cfg.ap}` + (hasAm ? `｜掌控 ${amTarget}` : '') + `｜穿透值 ${cfg.pen}` + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields,
           score(v) {
             const calcP = (s) => {
@@ -1334,7 +1336,7 @@
             id: 'm0', label: '折枝4+啄木鳥2（M0-M1 推薦）',
             subtitle: '54 詞極限：16暴率 20暴傷 10大攻 6精通 2小攻',
             reason: '【非官方推薦｜滿 54 詞】4號採暴傷（非暴率）壓線進戰101.8%百暴；為湊滿6盤4條有效孔位，副詞條補入6詞精通與2詞小攻，使54詞零浪費。',
-            benchmarkText: '100% 極限：攻 2,951｜暴率 89.8%（進戰 101.8%）｜暴傷 210.0%｜精通 292',
+            benchmarkText: '100% 極限：攻 2,951｜暴率 89.8%（進戰 101.8%）｜暴傷 210.0%｜精通 292' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
             fields: [
               { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 2951, placeholder: '2951' },
               { key: 'cr', label: '暴擊率', unit: '%', step: 0.1, maxVal: 89.8, placeholder: '89.8' },
@@ -1370,7 +1372,7 @@
             id: 'm2', label: '折枝4+河豚2（M2+ 推薦）',
             subtitle: '54 詞極限：13暴率 21暴傷 12大攻 6精通 2小攻',
             reason: '【非官方推薦｜滿 54 詞】2畫額外+15%進戰暴率，若繼續穿啄木鳥2會暴率溢出；改穿河豚2(+8%穿透)並把省下的詞條全轉給暴傷與大攻擊%。',
-            benchmarkText: '100% 極限（2畫+8%穿透）：攻 3,048｜暴率 74.6%（進戰 101.6%）｜暴傷 214.8%｜精通 292',
+            benchmarkText: '100% 極限（2畫+8%穿透）：攻 3,048｜暴率 74.6%（進戰 101.6%）｜暴傷 214.8%｜精通 292' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
             fields: [
               { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 3048, placeholder: '3048' },
               { key: 'cr', label: '暴擊率', unit: '%', step: 0.1, maxVal: 74.6, placeholder: '74.6' },
@@ -1471,7 +1473,7 @@
           id: 'm0', label: '0+1（滄浪4+折枝2｜5號穿透）',
           subtitle: '54 詞極限：13暴率 23暴傷 10大攻 5小攻 3穿透值',
           reason: '【非官方推薦｜滿 54 詞】系統常推4暴率+5物傷，但0+1核心與滄浪4進戰已給+50%暴率，4號必改暴傷防溢出；且0+1缺減防乘區、增傷稀釋嚴重，5號帶「穿透率」期望高於物傷（2+1有減防才換回物傷）。',
-          benchmarkText: '100% 極限（5號穿透）：攻 3,053｜暴率 50.6%（進戰 100.6%）｜暴傷 272.4%｜穿透值 27',
+          benchmarkText: '100% 極限（5號穿透）：攻 3,053｜暴率 50.6%（進戰 100.6%）｜暴傷 272.4%｜穿透值 27' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields: [
             { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 3053, placeholder: '3053' },
             { key: 'cr', label: '暴擊率', unit: '%', step: 0.1, maxVal: 50.6, placeholder: '50.6' },
@@ -1505,7 +1507,7 @@
           id: 'm0', label: '0+1（讖羽4+自由2）',
           subtitle: '50 詞理論極限（精攻攻）：28精通 11大攻 5小攻 6穿透值（壓線 3,997 攻不破 4,000 上限）',
           reason: '【50 詞真實上限（4精 5攻 6攻）／無異常積蓄條】採 4 號精通＋5/6 號大攻%（精攻攻），因 2 號小攻、4 號精通、5/6 號大攻% 互斥各少 1 孔，6 盤真實上限為 50 詞：5 小攻＋6 穿透值打底，4 號吃滿 +5 大攻% 並於 1/2/3 號補 +2（共 11 大攻% 精準壓線 3,997 攻），剩餘 23 次升級全給 1/2/3/5/6 號精通（共 28 精通＝574）。',
-          benchmarkText: '100% 極限：攻 3,997（≤4,000）｜異常精通 574｜穿透值 54（6 詞）',
+          benchmarkText: '100% 極限：攻 3,997（≤4,000）｜異常精通 574｜穿透值 54（6 詞）' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields: [
             { key: 'atk', label: '攻擊力（上限 4,000）', unit: '', step: 1, maxVal: 3997, placeholder: '3997' },
             { key: 'ap', label: '異常精通', unit: '', step: 1, maxVal: 574, placeholder: '574' },
@@ -1544,7 +1546,7 @@
           id: 'm0', label: '0+1（自由4+月光2）',
           subtitle: '3.4 下半前瞻預估（52 詞真實上限）：6號回能+月光2（2.16 回能）＋ 30精通 11大攻 5小攻 6穿透值',
           reason: '【3.4 下半前瞻預估｜52 詞真實上限】資料依據 3.4 官方公告與測試服公開機制；6 號採能量自動回復 + 月光 2 達 2.16 回能，因 2 號小攻與 4 號精通互斥且 30 精通佔滿 5 盤升級，副詞條真實極限為 52 詞：30 精通 + 11 大攻% + 5 小攻 + 6 穿透值。',
-          benchmarkText: '100% 極限：攻 2,999｜異常精通 518｜能量自動回復 2.16｜穿透值 54',
+          benchmarkText: '100% 極限：攻 2,999｜異常精通 518｜能量自動回復 2.16｜穿透值 54' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields: [
             { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 2999, placeholder: '2999' },
             { key: 'ap', label: '異常精通', unit: '', step: 1, maxVal: 518, placeholder: '518' },
@@ -1582,7 +1584,7 @@
           id: 'm0', label: '0+1（沙龍4+月光2）',
           subtitle: '52 詞理論極限：專武60%+6號60%+月光20% 湊 2.88 回能 ＋ 30精通 11大攻 5小攻 6穿透值',
           reason: '【專武 60% 回能吃滿 2.88 核心閾值｜52 詞真實上限】維琳娜專武「琳琅鎏心」主屬性提供 +60% 能量自動回復，需達 2.88（專武60%+6號回能60%+月光20%）吃滿 +35% 增傷與 +84 掌控；因 2 號小攻與 4 號精通互斥且 30 精通佔滿 5 盤升級，副詞條真實極限為 52 詞：30 精通 + 11 大攻% + 5 小攻 + 6 穿透值。',
-          benchmarkText: '100% 極限：攻 2,523｜異常精通 578｜能量自動回復 2.88（吃滿核心）｜穿透值 54',
+          benchmarkText: '100% 極限：攻 2,523｜異常精通 578｜能量自動回復 2.88（吃滿核心）｜穿透值 54' + MODEL_FIXED_ATK_ASSUMPTION_LABEL,
           fields: [
             { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 2523, placeholder: '2523' },
             { key: 'ap', label: '異常精通', unit: '', step: 1, maxVal: 578, placeholder: '578' },
