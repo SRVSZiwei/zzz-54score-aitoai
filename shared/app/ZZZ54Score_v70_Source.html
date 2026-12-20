@@ -1182,7 +1182,7 @@
               { name: '攻擊力', cur: v.atk, max: cfg.atk, fmt: (x) => Math.round(x).toLocaleString() },
               { name: `局外暴擊率（目標 ${targetCr}%）`, cur: v.cr, max: cfg.cr, fmt: (x) => x.toFixed(1) + '%', warnOver: targetCr + 2.5 },
               { name: '局外暴擊傷害', cur: v.cd, max: cfg.cd, fmt: (x) => x.toFixed(1) + '%' },
-              ...(cfg.erReq ? [{ name: '能量自動回復（門檻 3.68 / 極限 3.74）', cur: v.er || 0, max: cfg.erReq, fmt: (x) => x.toFixed(2) }] : []),
+              ...(cfg.erReq ? [{ name: '能量自動回復（計分轉化上限 3.68；54 詞配置參考 3.74）', cur: v.er || 0, max: 3.68, fmt: (x) => x.toFixed(2), warnOver: 3.68 }] : []),
               { name: '穿透值（打底補位）', cur: v.pen, max: cfg.pen, fmt: (x) => Math.round(x) }
             ];
             return { pct, notes, bars };
