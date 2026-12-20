@@ -165,7 +165,7 @@ const emptyRankDeltaEntries = rankDeltaEntries.filter(({ entry }) =>
   Object.keys(entry.changes || {}).length === 0
 ).map(({ agentId, tier }) => agentId + ':' + tier).sort();
 assert.deepEqual(emptyRankDeltaEntries,
-  ['caesar:sRank', 'dialyn:sRank', 'lucia:sRank', 'rina:sRank', 'robin:sRank', 'yixuan:aRank', 'yixuan:f2pRank', 'yixuan:sRank', 'zhao:sRank'],
+  ['banyue:aRank', 'banyue:f2pRank', 'banyue:sRank', 'caesar:sRank', 'dialyn:sRank', 'lucia:sRank', 'rina:sRank', 'robin:sRank', 's_billy:aRank', 's_billy:f2pRank', 's_billy:sRank', 'yidhari:aRank', 'yidhari:f2pRank', 'yidhari:sRank', 'yixuan:aRank', 'yixuan:f2pRank', 'yixuan:sRank', 'zhao:sRank'],
   'Empty rank-specific entries must stay explicit; they intentionally do not imply a numeric mapping');
 const saveW0SettingsStart = html.indexOf('function saveW0VariantSettings()');
 const saveW0SettingsEnd = html.indexOf('\n    function ', saveW0SettingsStart + 20);
@@ -308,6 +308,19 @@ assert.equal(yixuanF2PW0Result.w0Audit.deltaSource, 'rank-specific');
 assert.deepEqual(yixuanF2PW0Result.w0Audit.adjustedKeys, []);
 assert.ok(yixuanF2PW0Result.notes.some(note => note.includes('並非精確的 W0 等效分數')),
   'Yixuan F2P Puzzle Sphere must visibly disclose that its numeric W0 delta is unverified');
+for (const agentId of ['yidhari', 'banyue', 's_billy']) {
+  for (const tier of ['sRank', 'aRank', 'f2pRank']) {
+    productionState.raterW0Tier = tier;
+    const variant = productionGetEffectiveVariant(agentId, 0, 0, 0);
+    const values = Object.fromEntries(variant.fields.map(field => [field.key, field.maxVal]));
+    const result = variant.score(values);
+    assert.equal(result.w0Audit.deltaSource, 'rank-specific', agentId + ' ' + tier + ' must bypass generic weapon fallback');
+    assert.deepEqual(result.w0Audit.adjustedKeys, [], agentId + ' ' + tier + ' remains unquantified until its weapon mapping is proven');
+    assert.ok(result.notes.some(note => note.includes('並非精確的 W0 等效分數')), agentId + ' ' + tier + ' must warn visibly');
+  }
+}
+assert.ok(html.includes("Wrathful Vajra") && html.includes("Starlight Rider Faceplate") && html.includes("Kraken's Cradle"),
+  'Rupture W0 alternatives must disclose each character signature identity');
 assert.ok(html.includes('S5 強化特殊技後暴傷 +25.6%') && html.includes('本命青溟籠舍為白值攻擊 743'),
   'Yixuan F2P weapon details must disclose the Lv.60 stats and conditional combat passive');
 
@@ -432,8 +445,8 @@ assert.equal(missingRankSpecificAgents.length, 34, 'Unverified tier fallbacks mu
 assert.equal(missingRankWithAgentFallback.length, 26, 'Agent-level weapon fallback coverage must remain explicit');
 assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
 assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three selectable weapon tiers');
-assert.equal(rankSpecificTierPairs.length, 60, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
-assert.equal(agentFallbackPairs.length, 96, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
+assert.equal(rankSpecificTierPairs.length, 69, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
+assert.equal(agentFallbackPairs.length, 87, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
 assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
 const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers]) =>
   Object.entries(tiers).filter(([, entry]) => !!entry.combatChanges).map(([tier, entry]) => ({ agentId, tier, changes: entry.combatChanges }))
@@ -481,4 +494,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 60 explicit rank-specific tier entries / 120 fallback tiers; all 60 delta sets are field-compatible across every variant; 9 empty-delta entries remain explicitly disclosed (96 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 154 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 69 explicit rank-specific tier entries / 111 fallback tiers; all 60 delta sets are field-compatible across every variant; 18 empty-delta entries remain explicitly disclosed (96 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 164 assertions.');
