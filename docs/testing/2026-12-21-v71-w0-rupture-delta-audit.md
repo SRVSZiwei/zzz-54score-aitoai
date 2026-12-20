@@ -129,3 +129,10 @@ Master Register 目前記錄：180 個角色 × tier 組合中，66 組有 rank-
 - Regression 新增／執行：未執行；待條件模型核定。
 - 原生 Node、Chromium、WP07 全量、WP15 Windows／pywebview、Google Sites、遊戲內驗收：未完成。
 - v70 FIX8：唯讀，未修改。
+
+
+## 本輪靜態斷言結果（2026-12-21）
+
+- 以隔離 JavaScript runtime 對正式 HTML 原始碼切出 W0／命破區段，執行 **17 assertions PASS**。
+- 通過項目：四名已有命破角色的 S/A/F2P 空差值存在；真斗不存在 `W0_RANK_SHIFTS` 數值項與 `WENGINE_STAT_SHIFTS` fallback；真斗替代音擎目前只列 A Rank；命破工廠預設 +32 與真斗個別 +42 均確認；no-delta 路徑為 `unadjusted-reference`；六項 ATK／HP 初估算術重算一致。
+- 這 17 項是本輪針對原始碼與算術的隔離靜態斷言，不是既有 182 assertions W0 regression 的重跑，也不是原生 Node、Chromium 或遊戲內測試。
