@@ -3119,7 +3119,8 @@
           const cObj = state.raterW0Custom || {};
           const ch = cObj.deltas || {};
           const pName = cObj.presetName ? `「${cObj.presetName}」` : '自訂數值';
-          w0TierShift = { changes: ch, msg: `W0 自訂下位（${pName}）：僅換算有對應評分欄位的手動差值；未填或不支援的屬性不會自動換算` };
+          const defaultCombatChanges = agentId === 'cissia' ? { crIn: -25, defIgnore: -0.28 } : {};
+          w0TierShift = { changes: ch, combatChanges: defaultCombatChanges, msg: `W0 自訂下位（${pName}）：僅換算有對應評分欄位的手動差值；未填或不支援的屬性不會自動換算` };
         } else {
           w0TierShift = configuredRankShift || fallbackRankShift;
         }
@@ -3216,6 +3217,9 @@
             }
             const selectedPreset = state.raterW0Custom?.preset || '';
             const isGenericPreset = w0Tier === 'custom' && !!selectedPreset && !!W0_CUSTOM_PRESETS[selectedPreset];
+            if (agentId === 'cissia' && w0Tier === 'custom') {
+              res.notes.unshift('希希芙自訂 W0 暫按移除專武固定 +25% 暴率與 +28% 電屬性 DEF 無視處理；替代音擎其他固定效果尚未核定。');
+            }
             if (isGenericPreset) {
               const genericWarning = currentLang === 'en'
                 ? 'W0 preset caution: this is a shared template; fixed deltas have not been recalculated for this Agent\'s base stats. Treat the resulting score as an estimate, not an exact W0 benchmark.'
