@@ -337,3 +337,13 @@
 - HTML Blob SHA：bf7cdd9490dc5140535d670f19509b37b6454f26；WP07 Blob SHA：c75500769f9eb7e76d9e58f8bcd99099b64318df。
 - 本測試仍是 V8 mock-host，不代表 Chromium、File System Access API、Windows／pywebview 或遊戲內驗收。WP15 Python 24 案例仍未執行。
 - 本輪主要 commits：cddef0a90156d964918ec64a5782ae2cc18a008f（維琳娜／賽斯／波可娜）、92af87ef663822793170c83244219b4d247ec73f（盧西婭／千夏）、895370940937a9d9af932e5c51ddd28d401319d2（橘福福）、18226a1c853e7868d571aaadd4c57ae29a94662f（四名擊破）、99c14a8e0b1c52953fcf3c130297ea5e109313fc（南宮羽）、ae885f48ed4766b398e5a97280509386561c97a4（WP07 tests）。
+
+
+### 強攻回能計分封頂與 bars 顯示分離（2026-12-20）
+- 交叉核對 `makeAttackAgent()` 發現奧菲絲與希希芙的局外回能配置參考為 3.74，但計分公式的回能轉攻擊轉化在 3.68 已封頂（+700 攻擊轉化）。原 bars 卻以 `cfg.erReq`（3.74）作為最大值，造成 3.68 已吃滿計分轉化時，進度條仍只有約 98.4%，與 notes「已吃滿 3.68」矛盾。
+- 已修正唯一 v71 主程式：回能 bar 最大值改為 3.68，標籤清楚區分「計分轉化上限 3.68」與「54 詞配置參考 3.74」，並保留實際面板數值與超額警示；欄位配置參考 3.74、benchmark 與 +700 轉化公式均不變，沒有把玩家目標強行降到 3.68。
+- WP07 新增奧菲絲、希希芙兩組動態 fixture：確認欄位仍保留 3.74、bar 上限為 3.68、bar 標籤區分兩種用途、3.68 與 3.74 的 score 相同、3.68 notes 正確顯示轉化已吃滿。
+- 本輪 V8 執行環境直接抽取正式 HTML 的 agent factory 與兩組 production configs，2 個 inline scripts 均成功 parse；兩角色共 10 項針對性動態檢查通過。這是針對性 V8 fixture 執行，不等同整份 WP07 1,232+ regression 全量重跑，也不是瀏覽器／遊戲實機驗收。
+- HTML Blob SHA：`fa0397c1faf1764331c4fe2a3f2dbea8fe1a48c5`；WP07 Blob SHA：`41a0a2a74ab76c187c6ace20b9de632cbdfbb87a`。
+- Commits：`59eeab2e932dd33e4b7c0e2abab38e76a32e1b94`（HTML bar 修正）、`<WP07_COMMIT>`（回歸測試）。
+- 狀態界線：此修正已提交分支並完成針對性 V8 fixture；Chromium／File System Access API、Windows／pywebview、遊戲內實際詞條與外部機制資料仍未驗證。
