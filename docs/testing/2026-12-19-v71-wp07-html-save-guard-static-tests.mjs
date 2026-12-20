@@ -747,6 +747,11 @@ assert.equal(orphie156.pct, orphie160.pct, 'Orphie base +280 ATK applies below t
 assert.ok(orphie170.pct > orphie160.pct, 'Orphie gains +20 ATK per 0.1 ER above 1.6');
 assert.equal(orphieCap.pct, orphieOver.pct, 'Orphie ER above 3.70 must not add score');
 assert.ok(orphieOver.notes.some(note => note.includes('+700 攻擊增益上限')));
+const orphieCombatAudit = orphieErVariant.score({ ...erBaseValues, er: 3.74 }).combatAudit;
+assert.ok(Math.abs(orphieCombatAudit.defIgnore - 0.55) < 1e-9,
+  'Orphie 0+1 assumes 25% Zeroed In + 30% Bellicose Blaze DEF ignore');
+assert.ok(orphieErVariant.score({ ...erBaseValues, er: 3.74 }).notes.some(note =>
+  note.includes('Bellicose Blaze 兩層 30% DEF 無視已疊滿')));
 
 const cissia140 = cissiaErVariant.score({ ...erBaseValues, er: 1.4 });
 const cissia156 = cissiaErVariant.score({ ...erBaseValues, er: 1.56 });
