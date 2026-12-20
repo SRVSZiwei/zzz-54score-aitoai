@@ -447,3 +447,13 @@
 - 最新 HTML Blob SHA：`1273c745b8f32bebe0d24e49689606a9db68ee4c`；W0 regression Blob SHA：`eea991966a2d335d059060c8c7b9e38765a45c8c`；WP07 Blob SHA：`d73d191fc439fd35dc1d0f44c943bd11c68c6f79`；機制稽核文件 Blob SHA：`9d920b3eed6280d4fed437b07fe222376d6add9b`。
 - 相關 commits：`06eb87bc01839078706cddb9c181f3c744463ec5`（Cissia combat overrides）、`904a50314a974d18adb75ffef095243f5ca07574`（Cissia W0 combat tests）、`11395e14dac671be1d3b7108fee2ca89a379847f`（WP07 combat fixtures）、`b5e38636a7ee801bf0531c14e305785cd95fea30`（combat delta schema regression）、`9b842c64928c58290a46daadebf5eb1e3f149ffc`（稽核文件）。
 - 外部交叉來源：Prydwen Cissia（40%全隊 CD +本人10%、Corrode Bone最高18% CR）；Icy Veins Serpentine Seeker（25% CR）；Icy Veins Heartstring Nocturne（24% CR）；Gachabase Marcato Desire（20% CR）；Prydwen Starlight Engine（ATK%副屬性、無CR副屬性）。詳細網址見 `2026-12-20-v71-attack-orphie-cissia-energy-mechanic-correction.md`。
+
+
+### 奧菲絲 0+1／W0 Aftershock DEF Ignore 分流（2026-12-20）
+- Prydwen Orphie 資料確認：Zeroed In 期間 Aftershock 傷害有 25% DEF Ignore；Bellicose Blaze 每次火屬性 Aftershock 觸發 15%，最多兩層 30%，且能與其他 DEF Ignore 來源疊加。
+- 已將 Orphie 0+1 模型加入 `coreDefIgnoreIn=0.25` 與 `defIgnoreIn=0.30`，基準合計 55% DEF Ignore。W0 的角色層級 W-Engine fallback 與自訂 W0 fail-safe 均移除專武 30%，保留 Zeroed In 25%。
+- DEF Ignore／DEF Reduction 依玩家驗證公式在同一防禦區加總；PEN Ratio 另乘、平面 PEN 最後扣除。這是第三方機制驗證，非官方公式文件。
+- Orphie 0+1 combat fixture 55%；W0 combat fixture 25%；實際 ER 2.80 時 Zeroed In +520 ATK，W0 不保留 Bellicose Blaze 30% DEF Ignore。W0 regression **105 assertions PASS**；WP07 Orphie／Cissia fixture **20 assertions PASS**。
+- Orphie S/A W0 替代武器的 CR、ATK、RES 被動差異尚未全量重算，仍保留 fallback 警示；本次只核定並修正可證實的 DEF Ignore 差異。
+- 最新 HTML Blob SHA：`09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`；W0 regression Blob SHA：`1c9f521a8c86f4ca68311694635d70c9e7509781`；WP07 Blob SHA：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；機制稽核文件 Blob SHA：`653ab9083a18dfaa5ec3e202eee7c2aac2a464ad`。
+- 相關 commits：`73ec5b16ef86705b8d4a24ad708c13e3b764eac6`（Orphie core／weapon DEF Ignore）、`30da249d5290e5fef5256d5613c209012b42994e`（Orphie W0 regression）、`64658078458d8f1084afe5f1ef9a0e8d4fd23954`（浮點容差）、`e9fc79d4bd01329bcef97e204a98cccbce269aed`（WP07 fixtures）、`8d3bc30604e00ee311f924cc5f6465ed86fedc7d`（稽核文件）。
