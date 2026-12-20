@@ -268,7 +268,7 @@ assert.ok(attackConfigStart >= 0 && attackConfigEnd > attackConfigStart,
   'Production ATTACK_CONFIGS must be locatable');
 const attackConfigs = new Function(html.slice(attackConfigStart, attackConfigEnd) + '\nreturn ATTACK_CONFIGS;')();
 const attack54Totals = attackConfigs.map(config =>
-  [...config.sub.matchAll(/(\\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)]
+  [...config.sub.matchAll(/(\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)]
     .map(match => Number(match[1])).reduce((sum, value) => sum + value, 0)
 );
 assert.equal(attackConfigs.length, 14);
