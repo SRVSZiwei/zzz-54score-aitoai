@@ -8727,6 +8727,16 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             const stagedLang = data.lang || currentLang;
             const hasPrefs = Object.prototype.hasOwnProperty.call(data, 'prefs');
             const stagedPrefs = hasPrefs ? { ...data.prefs } : null;
+            // A valid Native copy may be used in memory, but it must not
+            // silently replace a corrupt Browser recovery string. Keep each
+            // damaged Browser section blocked until an explicit valid import
+            // repairs that section.
+            const browserCorruption = {
+              box: boxStorageReadBlocked,
+              notes: notesStorageReadBlocked,
+              portraits: portraitsStorageReadBlocked,
+              prefs: prefsStorageReadBlocked
+            };
             if (Object.keys(data.box).length > 0 && Object.keys(stagedBox).length === 0) {
               throw new Error('Native save contains no valid Box records.');
             }
@@ -8746,34 +8756,36 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             userNotes = stagedNotes;
             userPortraits = stagedPortraits;
             currentLang = stagedLang;
-            boxStorageReadBlocked = false;
+            boxStorageReadBlocked = browserCorruption.box;
             boxStorageRecoveryWarned = false;
-            if (Object.prototype.hasOwnProperty.call(data, 'notes')) notesStorageReadBlocked = false;
-            if (Object.prototype.hasOwnProperty.call(data, 'portraits')) portraitsStorageReadBlocked = false;
+            if (Object.prototype.hasOwnProperty.call(data, 'notes')) notesStorageReadBlocked = browserCorruption.notes;
+            if (Object.prototype.hasOwnProperty.call(data, 'portraits')) portraitsStorageReadBlocked = browserCorruption.portraits;
             if (hasPrefs) {
               if (!applyPrefsSnapshot(stagedPrefs)) {
                 throw new Error('Native save preferences failed the apply phase.');
               }
+              prefsStorageReadBlocked = browserCorruption.prefs;
             } else {
               applyLanguage();
               if (state.view === 'box') renderBoxView();
             }
             nativeSaveReadOk = true;
 
-            // Recovery-cache writes happen only after the full in-memory
-            // commit. A failed individual browser write does not invalidate
-            // the canonical native payload and is reported to the user.
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
-            catch(e) { warnStorageWriteFailure(); }
-            if (Object.prototype.hasOwnProperty.call(data, 'notes')) {
+            // Only healthy Browser cache sections may be refreshed. Corrupt
+            // raw strings are left byte-for-byte untouched for recovery.
+            if (!browserCorruption.box) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
+              catch(e) { warnStorageWriteFailure(); }
+            }
+            if (Object.prototype.hasOwnProperty.call(data, 'notes') && !browserCorruption.notes) {
               try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
               catch(e) { warnStorageWriteFailure(); }
             }
-            if (Object.prototype.hasOwnProperty.call(data, 'portraits')) {
+            if (Object.prototype.hasOwnProperty.call(data, 'portraits') && !browserCorruption.portraits) {
               try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
               catch(e) { warnStorageWriteFailure(); }
             }
-            if (hasPrefs) {
+            if (hasPrefs && !browserCorruption.prefs) {
               try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); }
               catch(e) { warnStorageWriteFailure(); }
             }
@@ -8813,8 +8825,11 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
               } else {
                 showShareToast(localizeText('瀏覽器備份含有無法解析的資料區塊；已保留原始資料，暫停首次桌面存檔初始化。'));
               }
-            } else {
+            } else if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
+                       !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
               syncDesktopDiskSave();
+            } else {
+              showShareToast(localizeText('已讀取有效桌面存檔，但瀏覽器復原區仍有損壞資料；原始字串已保留，請先匯入有效備份修復後再恢復自動同步。'));
             }
           }
           try {
