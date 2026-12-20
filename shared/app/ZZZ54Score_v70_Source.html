@@ -1684,7 +1684,13 @@
         ],
         score(v) {
           const pct = Math.min(105, (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2420) + 0.15 * Math.min(1.05, v.cr / 65.0) + 0.14 * Math.min(1.05, v.cd / 130.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100);
-          return { pct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
+          const notes = [];
+          if (v.imp < 194) notes.push('衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。'); else notes.push('衝擊力已達 194 參考門檻。');
+          if (v.atk < 2420) notes.push(`攻擊力 ${Math.round(v.atk)}，尚未達 2,420 參考基準。`); else notes.push('攻擊力已達 2,420 參考基準。');
+          if (v.cr < 65) notes.push(`暴率 ${v.cr.toFixed(1)}%，尚未達 65% 個人參考基準。`); else notes.push('暴率已達 65% 個人參考基準。');
+          if (v.cd < 130) notes.push(`暴傷 ${v.cd.toFixed(1)}%，尚未達 130% 個人參考基準。`); else notes.push('暴傷已達 130% 個人參考基準。');
+          if ((v.pen || 0) < 27) notes.push(`穿透值 ${Math.round(v.pen || 0)}，尚未達 27 參考基準。`); else notes.push('穿透值已達 27 參考基準。');
+          return { pct, notes, bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2420, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '暴擊率', cur: v.cr, max: 65.0, fmt: (x) => x.toFixed(1) + '%' },
@@ -1706,7 +1712,12 @@
         ],
         score(v) {
           const pct = Math.min(105, (0.50 * Math.min(1.0, v.imp / 194) + 0.20 * Math.min(1.05, v.atk / 2350) + 0.15 * Math.min(1.05, v.cr / 60) + 0.15 * Math.min(1.05, v.cd / 120)) * 100);
-          return { pct, notes: [v.imp < 194 ? `請優先補齊 6 號衝擊盤與震星 2 件套（上限 194）。` : `衝擊力已吃滿 194，速切雙暴達標即可！`], bars: [
+          const notes = [];
+          if (v.imp < 194) notes.push('請優先補齊 6 號衝擊盤與震星 2 件套（上限 194）。'); else notes.push('衝擊力已達 194 參考門檻。');
+          if (v.atk < 2350) notes.push(`攻擊力 ${Math.round(v.atk)}，尚未達 2,350 個人輸出參考基準。`); else notes.push('攻擊力已達 2,350 個人輸出參考基準。');
+          if (v.cr < 60) notes.push(`暴率 ${v.cr.toFixed(1)}%，尚未達 60% 個人輸出參考基準。`); else notes.push('暴率已達 60% 個人輸出參考基準。');
+          if (v.cd < 120) notes.push(`暴傷 ${v.cd.toFixed(1)}%，尚未達 120% 個人輸出參考基準。`); else notes.push('暴傷已達 120% 個人輸出參考基準。');
+          return { pct, notes, bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2350, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '暴擊率', cur: v.cr, max: 60, fmt: (x) => x.toFixed(1) + '%' },
@@ -1728,7 +1739,13 @@
         ],
         score(v) {
           const pct = Math.min(105, (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2480) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100);
-          return { pct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
+          const notes = [];
+          if (v.imp < 194) notes.push('衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。'); else notes.push('衝擊力已達 194 參考門檻。');
+          if (v.atk < 2480) notes.push(`攻擊力 ${Math.round(v.atk)}，尚未達 2,480 個人輸出參考基準。`); else notes.push('攻擊力已達 2,480 個人輸出參考基準。');
+          if (v.cr < 70) notes.push(`暴率 ${v.cr.toFixed(1)}%，尚未達 70% 個人輸出參考基準。`); else notes.push('暴率已達 70% 個人輸出參考基準。');
+          if (v.cd < 140) notes.push(`暴傷 ${v.cd.toFixed(1)}%，尚未達 140% 個人輸出參考基準。`); else notes.push('暴傷已達 140% 個人輸出參考基準。');
+          if ((v.pen || 0) < 27) notes.push(`穿透值 ${Math.round(v.pen || 0)}，尚未達 27 參考基準。`); else notes.push('穿透值已達 27 參考基準。');
+          return { pct, notes, bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2480, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '暴擊率', cur: v.cr, max: 70.0, fmt: (x) => x.toFixed(1) + '%' },
@@ -1751,7 +1768,13 @@
         ],
         score(v) {
           const pct = Math.min(105, (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2450) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100);
-          return { pct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
+          const notes = [];
+          if (v.imp < 194) notes.push('衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。'); else notes.push('衝擊力已達 194 參考門檻。');
+          if (v.atk < 2450) notes.push(`攻擊力 ${Math.round(v.atk)}，尚未達 2,450 個人輸出參考基準。`); else notes.push('攻擊力已達 2,450 個人輸出參考基準。');
+          if (v.cr < 70) notes.push(`暴率 ${v.cr.toFixed(1)}%，尚未達 70% 個人輸出參考基準。`); else notes.push('暴率已達 70% 個人輸出參考基準。');
+          if (v.cd < 140) notes.push(`暴傷 ${v.cd.toFixed(1)}%，尚未達 140% 個人輸出參考基準。`); else notes.push('暴傷已達 140% 個人輸出參考基準。');
+          if ((v.pen || 0) < 27) notes.push(`穿透值 ${Math.round(v.pen || 0)}，尚未達 27 參考基準。`); else notes.push('穿透值已達 27 參考基準。');
+          return { pct, notes, bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2450, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '暴擊率', cur: v.cr, max: 70.0, fmt: (x) => x.toFixed(1) + '%' },
