@@ -206,6 +206,15 @@ assert.equal(cissiaW0Result.w0Audit.combatBonuses.crIn, 42,
   'Cissia S-rank Heartstring Nocturne must replace signature 25% CR with 24% CR');
 assert.equal(cissiaW0Result.w0Audit.combatBonuses.cdIn, 50,
   'Cissia must include the 40% team + 10% personal CRIT DMG bonus');
+assert.equal(cissiaW0Result.w0Audit.combatChanges.defIgnore, -0.28);
+assert.equal(cissiaW0Result.w0Audit.combatBonuses.defIgnore, 0.25,
+  'W0 Cissia keeps the 25% ER-based core DEF ignore but removes the signature 28%');
+assert.ok(cissiaW0Result.notes.some(note => note.includes('不含專武額外 28% DEF 無視')));
+const cissiaBaseCombat = productionAgents.cissia.variants[0].score(
+  productionValues(productionAgents.cissia.variants[0], 3.74)
+).combatAudit;
+assert.equal(cissiaBaseCombat.defIgnore, 0.53,
+  'Cissia 0+1 baseline assumes 25% core + 28% signature DEF ignore');
 
 productionState.raterW0Tier = 'aRank';
 const cissiaAResult = productionGetEffectiveVariant('cissia', 0, 0, 0);
@@ -218,6 +227,15 @@ const cissiaF2PResult = productionGetEffectiveVariant('cissia', 0, 0, 0);
 const cissiaF2PValues = Object.fromEntries(cissiaF2PResult.fields.map(field => [field.key, field.maxVal]));
 assert.equal(cissiaF2PResult.score(cissiaF2PValues).w0Audit.combatBonuses.crIn, 18,
   'Cissia F2P Starlight Engine must not retain signature weapon CR');
+assert.equal(cissiaF2PResult.score(cissiaF2PValues).w0Audit.combatBonuses.defIgnore, 0.25);
+productionState.raterW0Tier = 'custom';
+const cissiaCustomVariant = productionGetEffectiveVariant('cissia', 0, 0, 0);
+const cissiaCustomValues = Object.fromEntries(cissiaCustomVariant.fields.map(field => [field.key, field.maxVal]));
+const cissiaCustomResult = cissiaCustomVariant.score(cissiaCustomValues);
+assert.equal(cissiaCustomResult.w0Audit.combatChanges.crIn, -25);
+assert.equal(cissiaCustomResult.w0Audit.combatChanges.defIgnore, -0.28);
+assert.equal(cissiaCustomResult.w0Audit.combatBonuses.crIn, 18);
+assert.equal(cissiaCustomResult.w0Audit.combatBonuses.defIgnore, 0.25);
 
 const orphieW0Variant = productionGetEffectiveVariant('orphie', 0, 0, 0);
 const orphieW0Actual = Object.fromEntries(orphieW0Variant.fields.map(field => [field.key, field.maxVal]));
@@ -279,7 +297,7 @@ const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers])
 );
 assert.equal(combatDeltaEntries.length, 3, 'All Cissia weapon tiers must declare their combat-stat delta');
 assert.ok(combatDeltaEntries.every(({ changes }) =>
-  Object.keys(changes).every(key => ['crIn', 'cdIn'].includes(key) && Number.isFinite(changes[key]))
+  Object.keys(changes).every(key => ['crIn', 'cdIn', 'defIgnore'].includes(key) && Number.isFinite(changes[key]))
 ), 'Combat deltas must use supported finite combat-bonus keys');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
@@ -320,4 +338,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 combat-stat deltas, 92 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 CR / DEF-ignore / custom combat deltas, 90 assertions.');
