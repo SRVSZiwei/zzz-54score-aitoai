@@ -126,6 +126,32 @@ const productionRankShifts = extractDeclaration(
 const productionCustomPresets = extractDeclaration(
   'const W0_CUSTOM_PRESETS =', 'let state =', 'W0_CUSTOM_PRESETS'
 );
+const rankDeltaEntries = Object.entries(productionRankShifts).flatMap(([agentId, tiers]) =>
+  Object.entries(tiers).map(([tier, entry]) => ({ agentId, tier, entry }))
+);
+assert.equal(Object.keys(productionRankShifts).length, 26, 'W0 rank table agent coverage must remain explicit');
+assert.equal(rankDeltaEntries.length, 56, 'W0 rank-specific tier entry count must remain audited');
+const invalidRankDeltaFields = [];
+for (const { agentId, tier, entry } of rankDeltaEntries) {
+  const deltaKeys = Object.keys(entry.changes || {});
+  for (let variantIdx = 0; variantIdx < productionAgents[agentId].variants.length; variantIdx++) {
+    const variant = productionAgents[agentId].variants[variantIdx];
+    for (const key of deltaKeys) {
+      if (!variant.fields.some(field => field.key === key)) {
+        invalidRankDeltaFields.push(agentId + ':' + tier + ':' + variant.id + ':' + key);
+      }
+    }
+  }
+}
+assert.deepEqual(invalidRankDeltaFields, [],
+  'Every W0 rank-specific stat delta must exist in every supported variant, not silently disappear');
+const emptyRankDeltaEntries = rankDeltaEntries.filter(({ entry }) =>
+  Object.keys(entry.changes || {}).length === 0
+).map(({ agentId, tier }) => agentId + ':' + tier).sort();
+assert.deepEqual(emptyRankDeltaEntries,
+  ['caesar:sRank', 'dialyn:sRank', 'lucia:sRank', 'rina:sRank', 'robin:sRank', 'zhao:sRank'],
+  'Empty rank-specific entries must stay explicit; they intentionally do not imply a numeric mapping');
+
 const effectiveStart = html.indexOf('function getEffectiveVariant(');
 const effectiveEnd = html.indexOf('\n    function ', effectiveStart + 20);
 const productionState = { raterW0Tier: 'f2pRank', raterW0Custom: { preset: '', presetName: '', deltas: {} } };
@@ -369,4 +395,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific mappings / 124 fallback tiers (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 115 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 115 assertions.');
