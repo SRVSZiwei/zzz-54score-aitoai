@@ -425,3 +425,12 @@
 - `w0Audit.actualErDerived` 現記錄實際 ER 導出的效果種類與數值；W0 regression **72 assertions PASS**，包含 248 次正式角色 × variant × tier smoke。
 - 最新 HTML Blob SHA：`5c9366239a2a244b20046643bf6549fcfbd5134f`；W0 regression Blob SHA：`7c0a2b9b02d473beab8eec434b5dd7f4b8557578`。
 - 這只補上兩名有回能機制角色的實際效果顯示；其他角色的 W0 實際面板、被動與替代音擎差值仍須逐項核定。
+
+
+### 固定 +1000 ATK 模型假設揭露（2026-12-20）
+- 盤點確認多個強攻／異常／特定角色公式會在玩家輸入攻擊力之外固定加上 `+1000 ATK`。目前沒有證據可證明這是所有角色、所有隊伍都必定取得的通用增益，因此沒有擅自改掉分數公式或把它說成遊戲保證。
+- 已在使用該常數的 benchmarkText 顯示「模型固定額外 +1000 ATK（隊伍條件未核定）」，涵蓋通用強攻／異常工廠與星見雅、葉瞬光、蕾米埃爾、卡芙卡、維琳娜等特殊公式。
+- 交叉來源：Prydwen Astra Yao 說明其全隊 ATK 增益為自身初始 ATK 的 35%、上限 1200，並依 Quick Assist 觸發與維持；這只能證明 Astra 的特定隊伍增益，不足以證明所有模型都固定有 +1000。來源：https://www.prydwen.gg/zenless/characters/astra-yao
+- 目前只完成揭露，沒有把 +1000 變成可調欄位；後續仍須逐角色確認該常數的原始來源、隊伍條件、持續時間與是否重複計入。
+- 最新 HTML Blob SHA：`9b4d4d589ea466172cc46b750ae7d2d999aeeb24`；W0 regression Blob SHA：`3fcd9b8888ddc963914ccd4e7933e54e78dfc146`。W0 regression 在隔離 V8 mock 環境 **85 assertions PASS**，248 次正式 W0 tier/variant score smoke 通過。
+- 相關 commits：`b3e32281baf24407167a0b6c9ee0f168637cf9c3`（benchmark 假設揭露）、`d81f3c9d0dc26a27340fd8315b64f3e9039af833`（揭露測試）、`e559416fe647b58be7834127e0c56fdc38f9bbe1`（修正實際 assertion 計數）。
