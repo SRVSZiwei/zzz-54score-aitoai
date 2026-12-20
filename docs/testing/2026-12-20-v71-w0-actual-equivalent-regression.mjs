@@ -26,10 +26,10 @@ function makeVariant() {
     }
   };
 }
-function buildMapper({ tier = 'custom', deltas = { atk: -10 }, wEngineShift = {}, preset = '' } = {}) {
+function buildMapper({ tier = 'custom', deltas = { atk: -10 }, wEngineShift = {}, rankShifts = {}, preset = '' } = {}) {
   const AGENTS = { fixture: { variants: [makeVariant()] } };
   const state = { raterW0Tier: tier, raterW0Custom: { preset, presetName: 'fixture weapon', deltas } };
-  const W0_RANK_SHIFTS = {};
+  const W0_RANK_SHIFTS = rankShifts;
   const MINDSCAPE_STAT_SHIFTS = {};
   const WENGINE_STAT_SHIFTS = wEngineShift;
   const W0_CUSTOM_PRESETS = preset ? { [preset]: { role: '強攻' } } : {};
@@ -77,7 +77,23 @@ assert.equal(fallbackResult.w0Audit.equivalentValues.atk, 87);
 assert.equal(fallbackResult.bars[0].cur, 87);
 assert.equal(fallbackResult.w0Audit.mappingApplied, false);
 assert.deepEqual(fallbackResult.w0Audit.adjustedKeys, []);
-assert.ok(fallbackResult.notes[0].includes('未調整的 0+1 參考值'));
+assert.equal(fallbackResult.w0Audit.deltaSource, 'agent-weapon-fallback');
+assert.ok(fallbackResult.notes.some(note => note.includes('未調整的 0+1 參考值')));
+assert.ok(fallbackResult.notes.some(note => note.includes('角色 × 所選音擎')));
+assert.equal(fallbackResult.w0Audit.rankShiftFallbackUsed, false);
+
+const rankSpecificMapper = buildMapper({
+  tier: 'sRank',
+  rankShifts: { fixture: { sRank: { changes: { atk: -20 }, msg: 'exact rank weapon fixture' } } },
+  wEngineShift: { fixture: w => w === 0 ? ({ changes: { atk: -10 }, msg: 'generic fallback must not win' }) : null }
+});
+const rankSpecificVariant = rankSpecificMapper('fixture', 0, 0, 0);
+assert.equal(rankSpecificVariant.fields[0].maxVal, 80);
+const rankSpecificResult = rankSpecificVariant.score({ atk: 80 });
+assert.equal(rankSpecificResult.w0Audit.deltaSource, 'rank-specific');
+assert.equal(rankSpecificResult.w0Audit.rankShiftFallbackUsed, false);
+assert.ok(!rankSpecificResult.notes.some(note => note.includes('角色 × 所選音擎')));
+
 const customPresets = extractObject('const W0_CUSTOM_PRESETS =', 'let state =');
 assert.deepEqual(customPresets.compiler.deltas, {}, 'Fusion Compiler PEN Ratio must not be converted to flat PEN');
 assert.ok(customPresets.compiler.label.includes('不折算為穿透值'));
