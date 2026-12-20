@@ -294,3 +294,9 @@
 - Roxy king4 現分開檢查局外暴率 76% 與回能 2.88；任一未達均獨立提示，不再固定宣稱兩者皆達標。
 - Chinatsu atk6 現分開檢查攻擊 3,500 與回能 2.00；攻擊達標不再掩蓋回能不足。
 - WP07 regression 新增三個變體的靜態門檻與文案斷言；需重新執行 regression 才能標示測試結果。本次尚未執行 Chromium／遊戲內驗收。
+
+### 多條件提示修正後的 regression 結果（2026-12-20）
+- 更新後 WP07 regression 已用 V8 mock-host 實際執行，結果 PASS；包含 inline script parse、既有 teamSlots／C1／W0／存檔保護斷言，以及本輪 Robin hp6、Roxy king4、Chinatsu atk6 三個新變體提示守門。
+- WP07 regression Blob SHA：19f6981b0653140859542c2bdc4219132bcad923；v71 HTML Blob SHA：ade36b6251eb25b0f438afcbcda356925e8a3052。
+- 此結果只代表 V8 mock-host 中的 JavaScript parse 與靜態／合成斷言通過，不代表 Chromium、File System Access API、Windows pywebview 或遊戲內驗收。
+- 相關 commits：be381fc3503904b1b30128523c06d07368e070f7（HTML 三變體提示修正）、440b6c27d8d0dbe3d4822067e53e9f2cdc854e59（WP07 regression 新增斷言）。
