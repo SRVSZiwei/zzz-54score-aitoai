@@ -131,4 +131,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 24 assertions.');
+console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 24 assertions.');
