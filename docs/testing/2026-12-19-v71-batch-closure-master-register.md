@@ -491,3 +491,11 @@
 - W0 regression：**108 實際 assertion calls PASS**；248 次正式 W0 tier/variant score smoke；14/14 強攻設定的54詞算術總和 PASS。WP07 ER／combat 針對性 fixture：**20 assertions PASS**。HTML inline scripts：2/2 parse。
 - 最新 commit 沒有對應 GitHub Actions push workflow run。完整 WP07 Node 全量腳本、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機均未驗收。
 - 未 merge、rebase、force push、部署 Google Sites；未修改 v70 FIX8。
+
+
+### Orphie S 級 W0 精確差值與 Heartstring 描述修正（2026-12-20）
+- 核對發現舊版把 Heartstring Nocturne 誤寫成 +24% CR；實際是 +50% CD，另對 Chain／Ultimate 有 Fire RES Ignore。已修正武器理由文字。
+- 新增 Orphie × S 級 Heartstring Nocturne 專屬差值：`ER -0.94`、`CR +20`、`CD -50`；combat delta 移除 Bellicose Blaze 30% DEF Ignore，保留 Zeroed In 25%。S 級不再使用角色層級 fallback。
+- Orphie × A 級強音熱望仍是 fallback：武器基礎攻擊與條件式 ATK 被動未完成精確重算，明確保留估算警示。
+- W0 rank table：26 名角色；56/180 tier 組合有明確角色×音擎差值；其餘124組為估算或無差值 fallback（100組角色層級估算、24組無數值）。W0 regression **115 實際 assertion calls PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置54詞算術總和通過。
+- 最新 HTML Blob SHA：`4e0f2ba89ea5fe3f9169fe2ab7b4719e1c03a761`；W0 regression Blob SHA：`57c0a872e760e72ab1a17947cefdf28462467cde`；機制稽核文件 Blob SHA：`b46d614d535100ec15391df3e2eb0f0b1dc401de`。
