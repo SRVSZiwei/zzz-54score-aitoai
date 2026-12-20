@@ -8659,67 +8659,105 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
         try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_START', ''); } catch (e) {}
         await refreshRuntimeModeBanner();
         let nativeSaveReadOk = false;
+        let nativeSaveAbsent = false;
         try {
           const raw = await Promise.race([
             Promise.resolve(window.pywebview.api.load_save()),
             new Promise((_, reject) => setTimeout(() => reject(new Error('Native save read timed out')), 6000))
           ]);
-          if (raw === null || raw === undefined) { nativeSaveReadOk = true; return; }
-          const data = JSON.parse(raw);
-          if (!isValidDesktopPayload(data)) {
-            throw new Error('Native save root or player-data schema is invalid.');
-          }
-          isBootstrapping = true;
-          if (Object.keys(data.box).some(k => !AGENTS[k])) throw new Error('Native save contains unrecognized Box records.');
-          if (data && data.box && typeof data.box === 'object' && !Array.isArray(data.box)) {
-            const nativeBox = sanitizeBoxData(data.box);
-            if (Object.keys(data.box).length > 0 && Object.keys(nativeBox).length === 0) {
+
+          // A missing native file is a first-run migration case: preserve the
+          // already validated browser state and seed native storage from it.
+          // Corrupt browser sections remain blocked by their read guards below.
+          if (raw === null || raw === undefined) {
+            nativeSaveAbsent = true;
+            nativeSaveReadOk = true;
+          } else {
+            const data = JSON.parse(raw);
+            if (!isValidDesktopPayload(data)) {
+              throw new Error('Native save root or player-data schema is invalid.');
+            }
+
+            // Stage every player-data section before mutating live state.
+            // No localStorage or native write is allowed until the entire
+            // payload has passed validation and all sanitizers have completed.
+            const stagedBox = sanitizeBoxData(data.box);
+            const stagedNotes = Object.prototype.hasOwnProperty.call(data, 'notes')
+              ? sanitizeNotesData(data.notes) : userNotes;
+            const stagedPortraits = Object.prototype.hasOwnProperty.call(data, 'portraits')
+              ? sanitizePortraitsData(data.portraits) : userPortraits;
+            const stagedLang = data.lang || currentLang;
+            const hasPrefs = Object.prototype.hasOwnProperty.call(data, 'prefs');
+            const stagedPrefs = hasPrefs ? { ...data.prefs } : null;
+            if (Object.keys(data.box).length > 0 && Object.keys(stagedBox).length === 0) {
               throw new Error('Native save contains no valid Box records.');
             }
-            userBox = nativeBox;
+
+            // Commit in-memory data only after the complete staging pass.
+            isBootstrapping = true;
+            userBox = stagedBox;
+            userNotes = stagedNotes;
+            userPortraits = stagedPortraits;
+            currentLang = stagedLang;
             boxStorageReadBlocked = false;
             boxStorageRecoveryWarned = false;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+            if (Object.prototype.hasOwnProperty.call(data, 'notes')) notesStorageReadBlocked = false;
+            if (Object.prototype.hasOwnProperty.call(data, 'portraits')) portraitsStorageReadBlocked = false;
+            if (hasPrefs) {
+              if (!applyPrefsSnapshot(stagedPrefs)) {
+                throw new Error('Native save preferences failed the apply phase.');
+              }
+            } else {
+              applyLanguage();
+              if (state.view === 'box') renderBoxView();
+            }
+            nativeSaveReadOk = true;
+
+            // Recovery-cache writes happen only after the full in-memory
+            // commit. A failed individual browser write does not invalidate
+            // the canonical native payload and is reported to the user.
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
+            catch(e) { warnStorageWriteFailure(); }
+            if (Object.prototype.hasOwnProperty.call(data, 'notes')) {
+              try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
+              catch(e) { warnStorageWriteFailure(); }
+            }
+            if (Object.prototype.hasOwnProperty.call(data, 'portraits')) {
+              try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
+              catch(e) { warnStorageWriteFailure(); }
+            }
+            if (hasPrefs) {
+              try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); }
+              catch(e) { warnStorageWriteFailure(); }
+            }
           }
-          if (Object.prototype.hasOwnProperty.call(data, 'notes')) {
-            if (isValidNotesData(data.notes)) {
-              notesStorageReadBlocked = false;
-              userNotes = sanitizeNotesData(data.notes);
-              try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
-            } else notesStorageReadBlocked = true;
-          }
-          if (Object.prototype.hasOwnProperty.call(data, 'portraits')) {
-            if (isValidPortraitsData(data.portraits)) {
-              portraitsStorageReadBlocked = false;
-              userPortraits = sanitizePortraitsData(data.portraits);
-              try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
-            } else portraitsStorageReadBlocked = true;
-          }
-          if (data.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(data.lang)) currentLang = data.lang;
-          if (Object.prototype.hasOwnProperty.call(data, 'prefs')) {
-            if (!applyPrefsSnapshot(data.prefs)) prefsStorageReadBlocked = true;
-          } else {
-            applyLanguage();
-            if (state.view === 'box') renderBoxView();
-          }
-          nativeSaveReadOk = true;
         } catch(e) {
+          nativeSaveReadOk = false;
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
           isBootstrapping = false;
-          // A failed/invalid native read must not rewrite browser recovery data from
-          // partially hydrated in-memory state. Only a validated read (or an
-          // explicitly absent save, represented by null) may refresh localStorage.
+          // Only a fully validated native payload, or a confirmed absent file
+          // (first-run browser-to-native migration), may initialize native save.
           if (nativeSaveReadOk) {
-            if (!boxStorageReadBlocked) {
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+            if (nativeSaveAbsent) {
+              if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
+                  !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
+                syncDesktopDiskSave();
+              } else {
+                showShareToast(localizeText('瀏覽器備份含有無法解析的資料區塊；已保留原始資料，暫停首次桌面存檔初始化。'));
+              }
+            } else {
+              syncDesktopDiskSave();
             }
-            if (!prefsStorageReadBlocked) {
-              try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
-            }
-            syncDesktopDiskSave();
           }
-          try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_DONE', 'ok=' + String(nativeSaveReadOk)); } catch (e) {}
+          try {
+            if (typeof window.pywebview.api.log_client_stage === 'function') {
+              window.pywebview.api.log_client_stage('HYDRATE_DONE',
+                'ok=' + String(nativeSaveReadOk) + ';absent=' + String(nativeSaveAbsent));
+            }
+          } catch (e) {}
+          // The UI may continue with the browser recovery copy after a failed
+          // native read; the failure is logged and never treated as a save.
           if (window.__ZZZ_MARK_NATIVE_HYDRATED) window.__ZZZ_MARK_NATIVE_HYDRATED();
         }
       };
