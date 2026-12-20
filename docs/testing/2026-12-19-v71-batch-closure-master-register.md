@@ -287,3 +287,10 @@
 - Builder Blob SHA：a54a223f6728a0a89d06b3b97fec646f521b13e6；WP-15 測試 Blob SHA：e6a77b256e92927b3b41673de47a89c3667d6a7b。
 - Commits：7b94ff2e3006920c2320c258cc918447e9658b08（Builder fail-closed）、1e14256ad7b29439ccb8ab19e41a8605e207d8ba（新增故障測試）、a9d32eec8421e72fb97e5da9ffdef7e5f2f672ed（修復測試檔換行）。
 - 存檔 queue 靜態追查：Native 與 Linked 各自使用 Promise chain 串行化；flush 會清除延遲 timer、補排 Linked 最新 payload，再等待兩條 chain 並檢查結果。未發現明確的 chain 自我等待／循環等待；pywebview closing callback 是否在實際 Windows UI thread 上造成阻塞，仍須 Windows 實機驗證。
+
+### 多條件角色變體提示修正（2026-12-20）
+- 重新核對 F-217 原始案例，確認 Robin hp6、Roxy king4、Chinatsu atk6 三處舊提示仍會在必要條件不足時宣稱整段達標。
+- Robin hp6 現分成 26,000 基礎生命滿拐、32,500 的 140% 追擊生命加成上限兩階段；中間區間明示差距，不再提前宣稱追擊倍率拉滿。
+- Roxy king4 現分開檢查局外暴率 76% 與回能 2.88；任一未達均獨立提示，不再固定宣稱兩者皆達標。
+- Chinatsu atk6 現分開檢查攻擊 3,500 與回能 2.00；攻擊達標不再掩蓋回能不足。
+- WP07 regression 新增三個變體的靜態門檻與文案斷言；需重新執行 regression 才能標示測試結果。本次尚未執行 Chromium／遊戲內驗收。
