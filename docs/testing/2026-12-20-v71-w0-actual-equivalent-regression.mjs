@@ -71,7 +71,13 @@ const fallbackResult = fallbackVariant.score({ atk: 87 });
 assert.equal(fallbackResult.w0Audit.actualValues.atk, 87);
 assert.equal(fallbackResult.w0Audit.equivalentValues.atk, 87);
 assert.equal(fallbackResult.bars[0].cur, 87);
-assert.ok(fallbackResult.notes[0].includes('0+1 等效基準值'));
+assert.equal(fallbackResult.w0Audit.mappingApplied, false);
+assert.deepEqual(fallbackResult.w0Audit.adjustedKeys, []);
+assert.ok(fallbackResult.notes[0].includes('未調整的 0+1 參考值'));
+const customPresets = extractObject('const W0_CUSTOM_PRESETS =', 'let state =');
+assert.deepEqual(customPresets.compiler.deltas, {}, 'Fusion Compiler PEN Ratio must not be converted to flat PEN');
+assert.ok(customPresets.compiler.label.includes('不折算為穿透值'));
+assert.ok(!JSON.stringify(customPresets.compiler.deltas).includes('pen: 120'));
 
 const normalVariant = fallbackMapper('fixture', 0, 0, 1);
 assert.equal(normalVariant.shiftMsg, '');
@@ -131,4 +137,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 24 assertions.');
+console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 27 assertions.');
