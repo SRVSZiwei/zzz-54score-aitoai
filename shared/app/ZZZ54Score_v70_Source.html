@@ -1872,7 +1872,13 @@
         ],
         score(v) {
           const pct = Math.min(105, (0.42 * Math.min(1.0, v.am / 211) + 0.33 * Math.min(1.05, v.ap / 410) + 0.17 * Math.min(1.05, v.atk / 2259) + 0.08 * Math.min(1.05, (v.pen || 0) / 54)) * 100);
-          return { pct, notes: ['專武「霓虹妄想」補滿 211 異常掌控，兼顧擊破與異常紊亂輸出。'], bars: [
+          const notes = [];
+          if ((v.am || 0) < 211) notes.push(`異常掌控 ${Math.round(v.am || 0)}，尚未達專武配置 211 參考基準。`); else notes.push('異常掌控已達專武配置 211 參考基準。');
+          if ((v.ap || 0) < 410) notes.push(`異常精通 ${Math.round(v.ap || 0)}，尚未達 410 個人異常輸出參考基準。`); else notes.push('異常精通已達 410 個人異常輸出參考基準。');
+          if ((v.atk || 0) < 2259) notes.push(`攻擊力 ${Math.round(v.atk || 0)}，尚未達 2,259 個人輸出參考基準。`); else notes.push('攻擊力已達 2,259 個人輸出參考基準。');
+          if ((v.pen || 0) < 54) notes.push(`穿透值 ${Math.round(v.pen || 0)}，尚未達 54 參考基準。`); else notes.push('穿透值已達 54 參考基準。');
+          notes.push('專武「霓虹妄想」提供的掌控加成需依實際裝備確認，面板輸入值不會自動推定專武已裝備。');
+          return { pct, notes, bars: [
             { name: '異常掌控（專武 211）', cur: v.am, max: 211, fmt: (x) => Math.round(x) },
             { name: '異常精通', cur: v.ap, max: 410, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2259, fmt: (x) => Math.round(x).toLocaleString() },
