@@ -241,3 +241,12 @@
 - Commits：`05e736eeb5c0f8abdbb8f3dbc9fdb8e73d7402c1`（staging）、`eb427d7908f31ab9b8c67780c218ca7a6762553e`（rollback）、`508af0f2439a2aadc8f7d38e08f67054261ff4cb`（staging/rollback regression）、`c7917731f82adfe1fff0586eb6a137914284e1ce`（prefs guard regression）。
 - V8 mock-host regression：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、6 same-variant keep callsites，全部 PASS。Native hydrate staging、rollback、absent-file gating 與 Linked JSON 綁定順序靜態斷言 PASS。
 - 驗證限制：尚未執行真正瀏覽器 localStorage corruption/reload 測試、pywebview Windows 實機、檔案系統損壞／鎖定／磁碟滿壓力測試。這一批不得標示為完整實機驗收。
+
+### 後續補強：Linked JSON 原子還原與 Browser 損壞字串保留（2026-12-20）
+- Linked JSON 非空檔案現在先 staging Box、notes、portraits、lang、prefs，建立原始記憶體／state／storage flags 快照；所有還原與畫面套用成功後才寫 Browser recovery cache、啟用 linked handle。套用或 render 發生例外時回復原始記憶體與畫面狀態，不會留下半套用資料或把來源檔綁成自動寫入目標。
+- Native hydrate 進一步保存 Browser 初始損壞 flags。即使 Native payload 有效，也不會自動清除 Browser corruption flag 或覆寫對應損壞的 localStorage 原始字串；健康區塊才允許更新 recovery cache。只要任一 Browser 區塊仍損壞，Native 自動寫入同步保持暫停並提示使用者先匯入有效備份修復，避免把未知損壞資料當成空值。
+- Linked JSON 若明確提供有效對應區塊，可修復該區塊；未提供的損壞區塊仍保持 write-block，不會因為只匯入 Box 就解除其他資料保護。
+- 最新 HTML Blob SHA：`790b39783e6c12763b48b54b4007f4d121ae8a95`；Regression Blob SHA：`8c4cafddd8be05aad4c742eff9d3da29bc6e63d1`。
+- Commits：`4dcdf35c9ae72260aca676397603511cb04ba188`（Linked staging/rollback）、`d24d0a56db678f2506748493c91d85d6e98983ee`（Linked regression）、`51059851d8900649a7630a07760d8b4f3c3bf839`（keep-callsite regression）、`9224319d98ebd6c126ffd433d2bb1be01d8f8163`（保留 Browser corruption 原始字串）、`1341426e5c7018c0973f918ac7d367223ecc7a02`（corruption regression）。
+- 最新 V8 mock-host regression 再次 PASS：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、7 same-variant keep callsites；包含 Native staging/rollback、Browser corruption flags、Native first-run gating、Linked staging/rollback、Linked handle 延後啟用與序列化佇列靜態守門。
+- 狀態界線：程式碼與隔離回歸已完成；尚未完成真正 Chromium localStorage corruption/reload、File System Access API 多次快速寫入／關閉、Windows pywebview 多來源還原實機驗收。不得標示整個存檔系統已完成實機驗收。
