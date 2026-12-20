@@ -306,3 +306,9 @@
 - 蒼角提示原本只檢查 2,500 攻擊，未提示 2.16 回能與 220 異常精通；現拆成攻擊、回能、精通三項獨立狀態。
 - 潘引壺提示原本只檢查 3,000 攻擊，未提示 2.16 回能與 13,500 生命；現拆成攻擊、回能、生命三項獨立狀態。
 - WP07 regression 新增三個支援角色的門檻一致性斷言；尚待本輪重新執行。
+
+### 支援角色多門檻提示 regression 結果（2026-12-20）
+- 更新後 WP07 regression 已再次以 V8 mock-host 執行，結果 PASS；涵蓋妮可 2.88 回能基準、蒼角攻擊／回能／異常精通、潘引壺攻擊／回能／生命三組獨立提示守門，以及前輪三個角色變體修正。
+- WP07 regression Blob SHA：4465c7982966e2e8a1ed9e7b2c23d358711c16d7；v71 HTML Blob SHA：4bedd3446245601124a463b27c1a891b5f1d8cef。
+- 此為 V8 mock-host JavaScript parse 與靜態斷言結果，不代表瀏覽器或遊戲實機驗收。
+- WP15 環境盤點：目前可用本機 Python 為 3.13.5，非專案要求的 Python 3.15；Container 對 raw.githubusercontent.com DNS 解析失敗，無法將 GitHub 上的完整 Builder／WP15 檔案拉入本機執行。Repo 分支未設 `.github/workflows` 目錄，沒有可用的專案 CI workflow 代跑。故 WP15 24 個案例仍未執行，不能標示 PASS；Windows／pywebview 與 Chromium／File System Access API 仍待實機驗收。
