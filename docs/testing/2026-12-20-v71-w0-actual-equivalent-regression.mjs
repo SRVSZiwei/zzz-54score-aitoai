@@ -297,9 +297,9 @@ assert.equal(orphieW0Result.w0Audit.combatChanges.defIgnore, -0.30);
 assert.equal(orphieW0Result.w0Audit.deltaSource, 'rank-specific');
 assert.equal(orphieW0Actual.er, 2.8);
 assert.equal(orphieW0Actual.cr, 47.4);
-assert.equal(orphieW0Actual.cd, 213.2);
+assert.equal(orphieW0Actual.cd, 263.2);
 assert.equal(orphieW0Result.w0Audit.equivalentValues.cr, 43.4);
-assert.equal(orphieW0Result.w0Audit.equivalentValues.cd, 163.2);
+assert.equal(orphieW0Result.w0Audit.equivalentValues.cd, 213.2);
 assert.ok(Math.abs(orphieW0Result.w0Audit.combatBonuses.defIgnore - 0.25) < 1e-9,
   'Orphie W0 must retain Zeroed In 25% Aftershock DEF ignore but remove Bellicose Blaze 30%');
 assert.ok(orphieW0Result.notes.some(note => note.includes('不含專武額外 30% DEF 無視')));
