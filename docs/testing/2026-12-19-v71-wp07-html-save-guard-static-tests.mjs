@@ -503,12 +503,16 @@ const nativeHydrateFailurePreservationCases = 4;
 
 
 const prefsWrites = [...html.matchAll(/localStorage\.setItem\(PREFS_KEY/g)];
-assert.equal(prefsWrites.length, 2, 'Expected only savePrefs and native-hydrate prefs writes');
+assert.equal(prefsWrites.length, 3, 'Expected savePrefs, manual-import, and native-hydrate prefs writes');
 const savePrefsWrite = prefsWrites[0];
-const hydratePrefsWrite = prefsWrites[1];
+const importPrefsWrite = prefsWrites[1];
+const hydratePrefsWrite = prefsWrites[2];
 assert.ok(html.slice(savePrefsWrite.index - 500, savePrefsWrite.index).includes('if (prefsStorageReadBlocked)'),
   'User-triggered prefs writes must be blocked when the browser prefs source is corrupt');
 const hydratePrefsContext = html.slice(hydratePrefsWrite.index - 1800, hydratePrefsWrite.index);
+assert.ok(html.slice(importPrefsWrite.index - 1600, importPrefsWrite.index).includes('if (hasPrefs)') &&
+  html.slice(importPrefsWrite.index - 1600, importPrefsWrite.index).includes('isBootstrapping = false;'),
+  'Manual-import prefs cache write must follow successful staged application');
 assert.ok(hydratePrefsContext.includes('if (hasPrefs)') &&
   hydratePrefsContext.includes('applyPrefsSnapshot(stagedPrefs)') &&
   hydratePrefsContext.includes('nativeSaveReadOk = true;'),
