@@ -103,6 +103,65 @@ const normalVariant = fallbackMapper('fixture', 0, 0, 1);
 assert.equal(normalVariant.shiftMsg, '');
 assert.equal(normalVariant.score({ atk: 87 }).w0Audit, undefined);
 
+function extractDeclaration(declaration, nextDeclaration, name) {
+  const start = html.indexOf(declaration);
+  const end = html.indexOf(nextDeclaration, start);
+  assert.ok(start >= 0 && end > start, 'Could not locate ' + declaration);
+  return new Function(html.slice(start, end) + '\\nreturn ' + name + ';')();
+}
+const productionAgentStart = html.indexOf('function getCritRateStatusNote(');
+const productionAgentEnd = html.indexOf('const ROLES =', productionAgentStart);
+const productionAgents = new Function(
+  'currentLang', html.slice(productionAgentStart, productionAgentEnd) + '\\nreturn AGENTS;'
+)('zh-TW');
+const productionMindscape = extractDeclaration(
+  'const MINDSCAPE_STAT_SHIFTS =', 'const WENGINE_STAT_SHIFTS =', 'MINDSCAPE_STAT_SHIFTS'
+);
+const productionWeaponShifts = extractDeclaration(
+  'const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =', 'WENGINE_STAT_SHIFTS'
+);
+const productionRankShifts = extractDeclaration(
+  'const W0_RANK_SHIFTS =', 'const W0_ALTERNATIVES =', 'W0_RANK_SHIFTS'
+);
+const productionCustomPresets = extractDeclaration(
+  'const W0_CUSTOM_PRESETS =', 'let state =', 'W0_CUSTOM_PRESETS'
+);
+const effectiveStart = html.indexOf('function getEffectiveVariant(');
+const effectiveEnd = html.indexOf('\\n    function ', effectiveStart + 20);
+const productionState = { raterW0Tier: 'f2pRank', raterW0Custom: { preset: '', presetName: '', deltas: {} } };
+const productionGetEffectiveVariant = new Function(
+  'AGENTS', 'state', 'MINDSCAPE_STAT_SHIFTS', 'WENGINE_STAT_SHIFTS',
+  'W0_RANK_SHIFTS', 'W0_CUSTOM_PRESETS', 'currentLang', 'localizeText',
+  html.slice(effectiveStart, effectiveEnd) + '\\nreturn getEffectiveVariant;'
+)(
+  productionAgents, productionState, productionMindscape, productionWeaponShifts,
+  productionRankShifts, productionCustomPresets, 'zh-TW', value => value
+);
+let productionVariantCount = 0;
+let productionW0Calls = 0;
+const productionW0Failures = [];
+for (const [agentId, agent] of Object.entries(productionAgents)) {
+  for (let variantIdx = 0; variantIdx < agent.variants.length; variantIdx++) {
+    const baseVariant = agent.variants[variantIdx];
+    productionVariantCount++;
+    for (const tier of ['sRank', 'aRank', 'f2pRank', 'custom']) {
+      productionState.raterW0Tier = tier;
+      const effective = productionGetEffectiveVariant(agentId, variantIdx, 0, 0);
+      const actualValues = Object.fromEntries(effective.fields.map(field => [field.key, field.maxVal]));
+      const result = effective.score(actualValues);
+      productionW0Calls++;
+      if (!result.w0Audit || !Number.isFinite(result.pct) ||
+          !Array.isArray(result.bars) || result.bars.length !== baseVariant.fields.length ||
+          result.bars.some(bar => !Number.isFinite(bar.cur) || !Number.isFinite(bar.max))) {
+        productionW0Failures.push(agentId + ':' + baseVariant.id + ':' + tier);
+      }
+    }
+  }
+}
+assert.equal(Object.keys(productionAgents).length, 60);
+assert.equal(productionVariantCount, 62);
+assert.equal(productionW0Calls, 248);
+assert.deepEqual(productionW0Failures, [], 'All production W0 tier/variant score calls must remain finite and auditable');
 
 function extractObject(declaration, nextDeclaration) {
   const declarationStart = html.indexOf(declaration);
