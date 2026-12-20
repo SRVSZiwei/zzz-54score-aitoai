@@ -7754,7 +7754,13 @@
               throw new Error('Linked JSON contains no recognized Box records.');
             }
           }
-          // Bind only after the existing file has passed JSON and root/Box checks.
+          // A blank file is a new write destination, not a validated backup.
+          // Require an explicit initialization decision before any autosave can touch it.
+          if (!txt && !confirm(localizeText('選取的 JSON 檔案目前是空白。若繼續，系統會以目前畫面中的玩家資料初始化並寫入此檔案。是否繼續？'))) {
+            return;
+          }
+          // Bind only after the existing file has passed JSON and root/Box checks,
+          // or the user explicitly confirms initialization of a blank destination.
           // Invalid files must never become write targets for later autosaves.
           linkedFileHandle = handle;
           boxStorageReadBlocked = false;
