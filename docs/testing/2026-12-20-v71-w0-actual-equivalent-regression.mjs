@@ -114,7 +114,7 @@ function extractObject(declaration, nextDeclaration) {
   return new Function('return (' + html.slice(objectStart, close + 1) + ');')();
 }
 const rankSectionStart = html.indexOf('const W0_RANK_SHIFTS =');
-const rankSectionEnd = html.indexOf('function getW0F2PDefault(', rankSectionStart);
+const rankSectionEnd = html.indexOf('const W0_ALTERNATIVES =', rankSectionStart);
 const rankSection = html.slice(rankSectionStart, rankSectionEnd);
 const rankAgents = [...rankSection.matchAll(/^\s{6}([a-z0-9_]+): \{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
