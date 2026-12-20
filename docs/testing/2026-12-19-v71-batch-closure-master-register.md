@@ -609,3 +609,11 @@
 - 此為隔離 V8 regression 與靜態語法檢查，不是原生 Node filesystem、Chromium、Windows／pywebview、Google Sites 或遊戲內實機驗收。
 - 本輪未修改 v70 FIX8、未 merge／rebase／force push、未部署 Google Sites。
 - 本輪產品 HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；W0 regression Blob：`c4ae12a5d275e0f6c88195fc9582a07873c41f7e`；本 Master Register 更新前 Blob：`db97a4b5c6e96b95495277eeaab59288627b6c72`。
+
+
+### 最新分支狀態（2026-12-21 本輪收尾）
+- 工作分支相對 `main`：ahead 474、behind 2、diverged；本輪未 merge／rebase／force push。Compare 94 個差異檔案中沒有 v70 FIX8 檔案路徑。
+- 產品 HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；W0 regression Blob：`c4ae12a5d275e0f6c88195fc9582a07873c41f7e`；Master Register 更新前 Blob：`ef9f9f2d2da5811fd33969d5d0725b7e1aa74ae4`。
+- W0 regression 隔離 V8 assert shim：182 assertions PASS；248 次正式 W0 tier／variant score calls；66 rank-specific tier entries、114 fallback tiers、99 rank delta keys、80 weapon delta keys；18 個 rank-specific 空差值明確揭露。HTML inline scripts 2/2 語法解析通過。
+- 最新 Master Register 更新前 commit：`c606d735b181a1c91d75952991a5e4a79a473bba`；該 commit 的 GitHub Actions push workflow runs 為 0。
+- 仍未完成原生 Node filesystem、完整 WP07、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機驗收；未部署 Google Sites，v70 FIX8 維持唯讀。
