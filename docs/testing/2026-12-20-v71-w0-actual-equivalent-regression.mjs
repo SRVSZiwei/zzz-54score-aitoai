@@ -26,21 +26,22 @@ function makeVariant() {
     }
   };
 }
-function buildMapper({ tier = 'custom', deltas = { atk: -10 }, wEngineShift = {} } = {}) {
+function buildMapper({ tier = 'custom', deltas = { atk: -10 }, wEngineShift = {}, preset = '' } = {}) {
   const AGENTS = { fixture: { variants: [makeVariant()] } };
-  const state = { raterW0Tier: tier, raterW0Custom: { presetName: 'fixture weapon', deltas } };
+  const state = { raterW0Tier: tier, raterW0Custom: { preset, presetName: 'fixture weapon', deltas } };
   const W0_RANK_SHIFTS = {};
   const MINDSCAPE_STAT_SHIFTS = {};
   const WENGINE_STAT_SHIFTS = wEngineShift;
+  const W0_CUSTOM_PRESETS = preset ? { [preset]: { role: '強攻' } } : {};
   const localizeText = value => value;
   return new Function(
     'AGENTS', 'state', 'W0_RANK_SHIFTS', 'MINDSCAPE_STAT_SHIFTS',
-    'WENGINE_STAT_SHIFTS', 'currentLang', 'localizeText',
+    'WENGINE_STAT_SHIFTS', 'W0_CUSTOM_PRESETS', 'currentLang', 'localizeText',
     source + '\nreturn getEffectiveVariant;'
-  )(AGENTS, state, W0_RANK_SHIFTS, MINDSCAPE_STAT_SHIFTS, WENGINE_STAT_SHIFTS, 'zh-TW', localizeText);
+  )(AGENTS, state, W0_RANK_SHIFTS, MINDSCAPE_STAT_SHIFTS, WENGINE_STAT_SHIFTS, W0_CUSTOM_PRESETS, 'zh-TW', localizeText);
 }
 
-const minusMapper = buildMapper({ deltas: { atk: -10 } });
+const minusMapper = buildMapper({ deltas: { atk: -10 }, preset: 'fixture-template' });
 const minusVariant = minusMapper('fixture', 0, 0, 0);
 const minusResult = minusVariant.score({ atk: 90 });
 assert.equal(minusVariant.fields[0].maxVal, 90);
@@ -49,8 +50,11 @@ assert.equal(minusResult.w0Audit.equivalentValues.atk, 100);
 assert.equal(minusResult.bars[0].cur, 90);
 assert.equal(minusResult.bars[0].max, 90);
 assert.deepEqual(minusResult.w0Audit.adjustedKeys, ['atk']);
-assert.ok(minusResult.notes[0].includes('實際的局外面板'));
-assert.ok(minusResult.notes[0].includes('0+1 等效基準值'));
+assert.equal(minusResult.w0Audit.mappingApplied, true);
+assert.equal(minusResult.w0Audit.genericPreset, true);
+assert.ok(minusResult.notes.some(note => note.includes('實際的局外面板')));
+assert.ok(minusResult.notes.some(note => note.includes('0+1 等效基準值')));
+assert.ok(minusResult.notes.some(note => note.includes('跨角色共用模板')));
 
 const plusMapper = buildMapper({ deltas: { atk: 20 } });
 const plusVariant = plusMapper('fixture', 0, 0, 0);
@@ -137,4 +141,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 27 assertions.');
+console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 30 assertions.');
