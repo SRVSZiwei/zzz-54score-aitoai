@@ -118,6 +118,15 @@ const rankSectionEnd = html.indexOf('function getW0F2PDefault(', rankSectionStar
 const rankSection = html.slice(rankSectionStart, rankSectionEnd);
 const rankAgents = [...rankSection.matchAll(/^\s{6}([a-z0-9_]+): \{/gm)];
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
+const alternatives = extractObject('const W0_ALTERNATIVES =', 'function getW0F2PDefault(');
+const missingRankSpecificAgents = Object.keys(alternatives).filter(agentId => !rankAgents.some(match => match[1] === agentId));
+const missingRankWithAgentFallback = missingRankSpecificAgents.filter(agentId => !!weaponShifts[agentId]);
+const missingRankWithoutAgentFallback = missingRankSpecificAgents.filter(agentId => !weaponShifts[agentId]);
+assert.equal(Object.keys(alternatives).length, 60, 'Every production Agent must expose a W0 weapon alternative');
+assert.equal(rankAgents.length, 25, 'Exact character × weapon tier deltas must be counted explicitly');
+assert.equal(missingRankSpecificAgents.length, 35, 'Unverified tier fallbacks must not be silently treated as exact');
+assert.equal(missingRankWithAgentFallback.length, 27, 'Agent-level weapon fallback coverage must remain explicit');
+assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
 const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\nreturn AGENTS;')('zh-TW');
@@ -157,4 +166,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 39 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 tier-specific / 35 warned fallbacks, 27 Agent-level fallbacks / 8 no-delta fallbacks, ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, 44 assertions.');
