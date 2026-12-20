@@ -625,6 +625,34 @@ assert.ok(chinatsuAtk6Source.includes('v.atk < 3500') &&
 assert.ok(!chinatsuAtk6Source.includes('並維持 2.00 局外回能！'),
   'Chinatsu atk6 must not claim ER is met from attack alone');
 
+
+const nicoleStart = html.indexOf("name: '妮可'");
+const nicoleEnd = html.indexOf("name: '露西'", nicoleStart);
+assert.ok(nicoleStart >= 0 && nicoleEnd > nicoleStart, 'Nicole support config must remain discoverable');
+const nicoleSource = html.slice(nicoleStart, nicoleEnd);
+assert.ok(nicoleSource.includes('(v.er || 0) < 2.88') &&
+  !nicoleSource.includes('(v.er || 0) < 2.5') &&
+  nicoleSource.includes('尚未達 2.88 循環基準'),
+  'Nicole note threshold must match the 2.88 score/benchmark target');
+
+const soukakuStart = html.indexOf("name: '蒼角'");
+const soukakuEnd = html.indexOf("name: '潘引壺'", soukakuStart);
+assert.ok(soukakuStart >= 0 && soukakuEnd > soukakuStart, 'Soukaku support config must remain discoverable');
+const soukakuSource = html.slice(soukakuStart, soukakuEnd);
+assert.ok(soukakuSource.includes('(v.atk || 0) < 2500') &&
+  soukakuSource.includes('(v.er || 0) < 2.16') &&
+  soukakuSource.includes('(v.ap || 0) < 220'),
+  'Soukaku notes must independently evaluate attack, ER and AP');
+
+const panyinhuStart = html.indexOf("name: '潘引壺'");
+const panyinhuEnd = html.indexOf("name: '波可娜'", panyinhuStart);
+assert.ok(panyinhuStart >= 0 && panyinhuEnd > panyinhuStart, 'Panyinhu support config must remain discoverable');
+const panyinhuSource = html.slice(panyinhuStart, panyinhuEnd);
+assert.ok(panyinhuSource.includes('(v.atk || 0) < 3000') &&
+  panyinhuSource.includes('(v.er || 0) < 2.16') &&
+  panyinhuSource.includes('(v.hp || 0) < 13500'),
+  'Panyinhu notes must independently evaluate attack, ER and HP');
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
