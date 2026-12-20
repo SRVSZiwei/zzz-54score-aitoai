@@ -548,3 +548,13 @@
 - 以隔離 V8 執行完整 W0 regression 內容（注入已取得的 HTML 作為唯讀檔案來源及 assert shim）：**134 assertions PASS**；248 次正式角色 × variant × tier score smoke、56 組 rank delta 欄位相容性、六組空差值盤點及 14 組強攻 54 詞算術檢查均通過。這不是原生 Node filesystem、Chromium、Windows／pywebview 或遊戲內實機驗收。
 - 本輪已修改唯一產品 HTML、W0 regression 與本 Master Register；未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
 
+### W0 星見雅 S／A 級音擎差值重算（2026-12-21）
+
+- 延伸檢查 124 組未有角色×音擎專屬 tier mapping 的 fallback 時，發現星見雅 S／A Rank 都會套用通用 `WENGINE_STAT_SHIFTS.miyabi`（`cr:-14, cd:-10`），與實際選定音擎屬性不符。
+- 外部資料核對：本命 Hailstorm Shrine Lv.60 為 743 基礎攻擊、24% 暴率，並有 +50% 暴傷被動；替代 Heartstring Nocturne Lv.60 為 713 基礎攻擊、24% 暴率、+50% 暴傷被動，但屬強攻特性，星見雅是異常特性，不能把強攻專屬被動算入星見雅。資料：<https://www.prydwen.gg/zenless/w-engines>、<https://zzz.gachabase.net/w-engines/14132/heartstring-nocturne/release/3.4.0/21075041>、<https://zzz.gachabase.net/w-engines/14109/hailstorm-shrine/release/3.4.0/20966653>；音擎被動需符合特性限制的說明：<https://bloxodes.com/wiki/zenless-zone-zero/w-engines>。
+- A Rank「觸電唇彩」Lv.60 為 594 基礎攻擊、75 異常精通；相對 Hailstorm Shrine 的面板差值為攻擊 -149、暴率 -24、暴傷被動 -50、異常精通 +75。其異常敵人條件下 +10% 攻擊與 +15% 傷害是戰鬥被動，不折成局外面板數值。資料：<https://zzz.gachabase.net/w-engines/13009/electro-lip-gloss/release/2.6.0/14028417>。
+- 已在唯一產品主程式新增 `W0_RANK_SHIFTS.miyabi.sRank` 與 `aRank`：S 級換算 `atk:-30, cd:-50`；A 級換算 `atk:-149, cr:-24, cd:-50, ap:+75`。保留既有 F2P「雙生泣星」tier mapping，未把其既有估算誤稱為本輪外證完成。
+- Regression 新增星見雅兩種 tier 的屬性差值與被動排除斷言；tier coverage 更新為 58 組 rank-specific entries、122 組 fallback tiers、116 個 rank delta keys、80 個 weapon delta keys；完整隔離 V8 regression **138 assertions PASS**，248 次正式角色×variant×tier score smoke。所有 58 組 rank delta keys 均存在於各角色所有 variants 的 fields。
+- 這是資料源與程式邏輯的隔離測試，尚未完成 Chromium、Windows／pywebview、遊戲內面板或實戰傷害驗收。星見雅 F2P 雙生泣星 tier、其餘 122 組 fallback 及其餘五組空差值仍待逐一核對。
+- 本輪修改唯一產品 HTML、W0 regression 與本 Master Register；未動 v70 FIX8，未 merge/rebase/force push，未部署 Google Sites。
+
