@@ -3084,7 +3084,7 @@
           const cObj = state.raterW0Custom || {};
           const ch = cObj.deltas || {};
           const pName = cObj.presetName ? `「${cObj.presetName}」` : '自訂數值';
-          w0TierShift = { changes: ch, msg: `W0 自訂下位（${pName}）：已依手動輸入之局外數值差即時重算 54 詞條目標面板` };
+          w0TierShift = { changes: ch, msg: `W0 自訂下位（${pName}）：僅換算有對應評分欄位的手動差值；未填或不支援的屬性不會自動換算` };
         } else if (W0_RANK_SHIFTS[agentId]) {
           w0TierShift = W0_RANK_SHIFTS[agentId][w0Tier] || (w0Tier === 'f2pRank' ? W0_RANK_SHIFTS[agentId].aRank : null);
         }
@@ -3138,17 +3138,26 @@
             return b;
           });
           if (wVal === 0 && wShift) {
-            const note = currentLang === 'en'
-              ? 'W0 distinction: entered stats and bars show your actual out-of-combat values; threshold notes and score conversion use the 0+1-equivalent benchmark mapping. This is a scoring conversion, not your in-game displayed stat.'
-              : (currentLang === 'ja'
-                ? 'W0 の区別：入力値とバーは実際の戦闘外ステータスです。閾値ノートとスコア換算は 0+1 相当基準へ変換した値を使用します。ゲーム内表示値そのものではありません。'
-                : 'W0 數值區分：欄位輸入與進度條顯示你實際的局外面板；下方門檻提示及評分換算使用的是 0+1 等效基準值，不是遊戲內顯示的原始數字。');
+            const adjustedKeys = Object.keys(ratioMap).filter(k => Math.abs((ratioMap[k] || 1) - 1) > 1e-9);
+            const mappingApplied = adjustedKeys.length > 0;
+            const note = mappingApplied
+              ? (currentLang === 'en'
+                ? 'W0 distinction: entered stats and bars show your actual out-of-combat values; threshold notes and score conversion use the 0+1-equivalent benchmark mapping. This is a scoring conversion, not your in-game displayed stat.'
+                : (currentLang === 'ja'
+                  ? 'W0 の区別：入力値とバーは実際の戦闘外ステータスです。閾値ノートとスコア換算は 0+1 相当基準へ変換した値を使用します。ゲーム内表示値そのものではありません。'
+                  : 'W0 數值區分：欄位輸入與進度條顯示你實際的局外面板；下方門檻提示及評分換算使用的是 0+1 等效基準值，不是遊戲內顯示的原始數字。'))
+              : (currentLang === 'en'
+                ? 'W0 warning: no compatible numeric stat delta was applied. The score remains an unadjusted 0+1 reference and is NOT an exact W0-equivalent score; verify or enter supported stat deltas manually.'
+                : (currentLang === 'ja'
+                  ? 'W0 注意：対応する数値差分は適用されていません。スコアは未調整の 0+1 参考値であり、正確な W0 換算ではありません。対応ステータス差分を確認・手入力してください。'
+                  : 'W0 注意：目前沒有套用可對應評分欄位的數值差值；分數仍是未調整的 0+1 參考值，並非精確的 W0 等效分數。請核對或手動填入可支援的屬性差值。'));
             res.notes = Array.isArray(res.notes) ? res.notes : [];
             res.notes.unshift(note);
             res.w0Audit = {
               actualValues: { ...vals },
               equivalentValues: { ...mappedVals },
-              adjustedKeys: Object.keys(ratioMap).filter(k => Math.abs((ratioMap[k] || 1) - 1) > 1e-9)
+              adjustedKeys,
+              mappingApplied
             };
           }
           return res;
@@ -4939,7 +4948,7 @@
       'starlight_replica': { role: '強攻', label: '[強攻] 可歪 A：仿製星徽引擎 (+25% 攻擊)', deltas: { atk: 180 } },
       'cannon_rotor': { role: '強攻', label: '[強攻] 大月卡：加農轉子 (+20% 暴率)', deltas: { cr: 10.0 } },
       // 異常 Anomaly
-      'compiler': { role: '異常', label: '[異常] 常駐 S：嵌合編譯器 (+24% 穿透率)', deltas: { pen: 120 } },
+      'compiler': { role: '異常', label: '[異常] 常駐 S：嵌合編譯器（+24% 穿透率；不折算為穿透值）', deltas: {} },
       'weeping': { role: '異常', label: '[異常] 玩具店：雙生泣星 (+25% 攻擊)', deltas: { atk: 160 } },
       'rainforest': { role: '異常', label: '[異常] 玩具店：雨林饕客 (+75 精通)', deltas: { ap: 45 } },
       'roaring_ride': { role: '異常', label: '[異常] 可歪 A：轟鳴座駕 (+25% 攻擊)', deltas: { atk: 160 } },
