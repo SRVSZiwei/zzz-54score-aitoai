@@ -146,7 +146,7 @@ const rankDeltaEntries = Object.entries(productionRankShifts).flatMap(([agentId,
   Object.entries(tiers).map(([tier, entry]) => ({ agentId, tier, entry }))
 );
 assert.equal(Object.keys(productionRankShifts).length, 26, 'W0 rank table agent coverage must remain explicit');
-assert.equal(rankDeltaEntries.length, 56, 'W0 rank-specific tier entry count must remain audited');
+assert.equal(rankDeltaEntries.length, 58, 'W0 rank-specific tier entry count must remain audited');
 const invalidRankDeltaFields = [];
 for (const { agentId, tier, entry } of rankDeltaEntries) {
   const deltaKeys = Object.keys(entry.changes || {});
@@ -391,8 +391,8 @@ assert.equal(missingRankSpecificAgents.length, 34, 'Unverified tier fallbacks mu
 assert.equal(missingRankWithAgentFallback.length, 26, 'Agent-level weapon fallback coverage must remain explicit');
 assert.equal(missingRankWithoutAgentFallback.length, 8, 'No-delta fallbacks must remain explicit');
 assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three selectable weapon tiers');
-assert.equal(rankSpecificTierPairs.length, 56, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
-assert.equal(agentFallbackPairs.length, 100, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
+assert.equal(rankSpecificTierPairs.length, 58, 'Only explicitly configured Agent × weapon tiers count as rank-specific; this does not imply external in-game validation');
+assert.equal(agentFallbackPairs.length, 98, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
 assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
 const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers]) =>
   Object.entries(tiers).filter(([, entry]) => !!entry.combatChanges).map(([tier, entry]) => ({ agentId, tier, changes: entry.combatChanges }))
@@ -440,4 +440,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 138 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 58 explicit rank-specific tier entries / 122 fallback tiers; all 58 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (98 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 138 assertions.');
