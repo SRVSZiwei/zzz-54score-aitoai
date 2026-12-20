@@ -64,7 +64,7 @@ assert.equal(plusResult.bars[0].max, 120);
 const fallbackMapper = buildMapper({
   tier: 'f2pRank',
   deltas: {},
-  wEngineShift: { fixture: () => ({ changes: {}, msg: 'W0 fallback fixture' }) }
+  wEngineShift: { fixture: w => w === 0 ? ({ changes: {}, msg: 'W0 fallback fixture' }) : null }
 });
 const fallbackVariant = fallbackMapper('fixture', 0, 0, 0);
 const fallbackResult = fallbackVariant.score({ atk: 87 });
@@ -77,4 +77,4 @@ const normalVariant = fallbackMapper('fixture', 0, 0, 1);
 assert.equal(normalVariant.shiftMsg, '');
 assert.equal(normalVariant.score({ atk: 87 }).w0Audit, undefined);
 
-console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 19 assertions.');
+console.log('PASS: 3 W0 mapping scenarios, 1 non-W0 control, 21 assertions.');
