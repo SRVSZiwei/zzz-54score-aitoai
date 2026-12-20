@@ -434,3 +434,16 @@
 - 目前只完成揭露，沒有把 +1000 變成可調欄位；後續仍須逐角色確認該常數的原始來源、隊伍條件、持續時間與是否重複計入。
 - 最新 HTML Blob SHA：`9b4d4d589ea466172cc46b750ae7d2d999aeeb24`；W0 regression Blob SHA：`3fcd9b8888ddc963914ccd4e7933e54e78dfc146`。W0 regression 在隔離 V8 mock 環境 **85 assertions PASS**，248 次正式 W0 tier/variant score smoke 通過。
 - 相關 commits：`b3e32281baf24407167a0b6c9ee0f168637cf9c3`（benchmark 假設揭露）、`d81f3c9d0dc26a27340fd8315b64f3e9039af833`（揭露測試）、`e559416fe647b58be7834127e0c56fdc38f9bbe1`（修正實際 assertion 計數）。
+
+
+### Cissia W0 戰鬥暴率／暴傷固定增益分流（2026-12-20）
+- 外部交叉資料確認 Cissia 0+1 的固定戰鬥增益：Corrode Bone 最多疊 3 層、每層 +6% CR（合計18%）；Serpentine Seeker 提供 +25% CR，因此 0+1 的 `crIn=43`。Additional Ability 為全隊 +40% CD，Cissia 本人額外 +10%，原模型 `cdIn=40` 少算，已改為 `cdIn=50`。
+- 已補 W0 音擎的固定戰鬥暴率差值，不再讓 W0 沿用專武 +25% CR：
+  - S 級 Heartstring Nocturne +24% CR，`combatChanges.crIn=-1`，有效 `crIn=42`。
+  - A 級 Marcato Desire／強音熱望 +20% CR，`combatChanges.crIn=-5`，有效 `crIn=38`。
+  - 零課 Starlight Engine 無 CR 副屬性，`combatChanges.crIn=-25`，有效 `crIn=18`。
+- `makeAttackAgent()` 現支援 `combatOverrides`；W0 的 `getEffectiveVariant()` 會傳入 `combatChanges`，並在 `w0Audit.combatBonuses` 記錄有效 CR／CD 固定戰鬥增益。
+- 回歸：S／A／F2P W0 combat CR 42／38／18、0+1 baseline 43、Cissia CD 50；W0 regression **92 assertions PASS**，248 次正式 W0 tier/variant score smoke 通過。WP07 ER／combat fixture 區塊 **16 assertions PASS**；完整 WP07 Node 腳本仍未全量執行。
+- 最新 HTML Blob SHA：`1273c745b8f32bebe0d24e49689606a9db68ee4c`；W0 regression Blob SHA：`eea991966a2d335d059060c8c7b9e38765a45c8c`；WP07 Blob SHA：`d73d191fc439fd35dc1d0f44c943bd11c68c6f79`；機制稽核文件 Blob SHA：`9d920b3eed6280d4fed437b07fe222376d6add9b`。
+- 相關 commits：`06eb87bc01839078706cddb9c181f3c744463ec5`（Cissia combat overrides）、`904a50314a974d18adb75ffef095243f5ca07574`（Cissia W0 combat tests）、`11395e14dac671be1d3b7108fee2ca89a379847f`（WP07 combat fixtures）、`b5e38636a7ee801bf0531c14e305785cd95fea30`（combat delta schema regression）、`9b842c64928c58290a46daadebf5eb1e3f149ffc`（稽核文件）。
+- 外部交叉來源：Prydwen Cissia（40%全隊 CD +本人10%、Corrode Bone最高18% CR）；Icy Veins Serpentine Seeker（25% CR）；Icy Veins Heartstring Nocturne（24% CR）；Gachabase Marcato Desire（20% CR）；Prydwen Starlight Engine（ATK%副屬性、無CR副屬性）。詳細網址見 `2026-12-20-v71-attack-orphie-cissia-energy-mechanic-correction.md`。
