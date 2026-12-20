@@ -465,3 +465,13 @@
 - 防禦模型把 DEF Ignore／DEF Reduction 放同一加總區，PEN Ratio 另乘、flat PEN 最後扣除；依第三方玩家驗證公式，非官方文件。
 - W0 regression **105 assertions PASS**（含 248 次正式 W0 tier/variant smoke）；WP07 Orphie／Cissia 局部 fixture **20 assertions PASS**。
 - 最新稽核文件 Blob SHA：`6b412d539c9645894b737fb96eb11d5e32b056f2`；HTML Blob SHA仍為 `09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`；W0 regression Blob SHA仍為 `1c9f521a8c86f4ca68311694635d70c9e7509781`。
+
+
+### 最新 Repository 與交付狀態（2026-12-20 14:40 後續核對）
+- Repository：`SRVSZiwei/zzz-54score-aitoai`；branch：`audit/w0-custom-state-flow-2026-12-18`。
+- 最新 branch HEAD：`812c9a81400e0acd7f520d41e53a4ccb2e8ff314`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；branch 相對 main **ahead 413、behind 2、diverged**。
+- 唯一 v71 HTML Blob：`09ba47b1a54e1a3952e68bbf0c2704310dcd2bf0`。
+- Desktop Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Python test Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`；WP07 regression Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；W0 regression Blob：`1c9f521a8c86f4ca68311694635d70c9e7509781`。
+- 目前未對 main merge/rebase/force push；未部署 Google Sites；未修改 v70 FIX8。GitHub Repository 修改不代表網站上線。
+- 最新 HEAD 未找到對應的 GitHub Actions push workflow run。完整 WP07 Node 全量腳本本輪未能執行；只有 ER／combat 針對性 fixture 20 assertions PASS。WP15 仍未在 Python 3.15／Windows pywebview 實機執行。
+- 已完成本輪隔離 V8：正式 HTML inline scripts 2/2 parse；W0 regression 105 assertions PASS、248 次 W0 tier/variant score smoke；WP07 ER／combat fixture 20 assertions PASS。未完成 Chromium、Windows／pywebview、Google Sites、遊戲內實機驗收。
