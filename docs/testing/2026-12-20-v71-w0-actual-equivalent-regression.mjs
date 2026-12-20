@@ -87,7 +87,7 @@ function extractObject(declaration, nextDeclaration) {
   const close = html.lastIndexOf('}', objectEnd);
   return new Function('return (' + html.slice(objectStart, close + 1) + ');')();
 }
-const w0RankShifts = extractObject('const W0_RANK_SHIFTS =', 'function getEffectiveVariant(');
+const w0RankShifts = extractObject('const W0_RANK_SHIFTS =', 'function getW0F2PDefault(');
 const weaponShifts = extractObject('const WENGINE_STAT_SHIFTS =', 'const W0_RANK_SHIFTS =');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
