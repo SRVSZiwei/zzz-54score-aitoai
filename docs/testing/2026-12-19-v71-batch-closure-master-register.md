@@ -494,11 +494,11 @@
 
 
 ### Orphie S 級 W0 精確差值與 Heartstring 描述修正（2026-12-20）
-- 核對發現舊版把 Heartstring Nocturne 誤寫成 +24% CR；實際是 +50% CD，另對 Chain／Ultimate 有 Fire RES Ignore。已修正武器理由文字。
-- 新增 Orphie × S 級 Heartstring Nocturne 專屬差值：`ER -0.94`、`CR +20`、`CD -50`；combat delta 移除 Bellicose Blaze 30% DEF Ignore，保留 Zeroed In 25%。S 級不再使用角色層級 fallback。
+- Prydwen W-Engine 資料確認 Heartstring Nocturne Lv.60 為 +24% CR，另有 +50% CD 被動及 Chain／Ultimate 火抗無視；已將武器理由補成精確數值。
+- 新增 Orphie × S 級 Heartstring Nocturne 專屬差值：`ER -0.94`、`CR -4`（替代音擎24%暴率比專武20%高4%）、`CD -50`；combat delta 移除 Bellicose Blaze 30% DEF Ignore，保留 Zeroed In 25%。S 級不再使用角色層級 fallback。
 - Orphie × A 級強音熱望仍是 fallback：武器基礎攻擊與條件式 ATK 被動未完成精確重算，明確保留估算警示。
 - W0 rank table：26 名角色；56/180 tier 組合有明確角色×音擎差值；其餘124組為估算或無差值 fallback（100組角色層級估算、24組無數值）。W0 regression **115 實際 assertion calls PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置54詞算術總和通過。
-- 最新 HTML Blob SHA：`4e0f2ba89ea5fe3f9169fe2ab7b4719e1c03a761`；W0 regression Blob SHA：`57c0a872e760e72ab1a17947cefdf28462467cde`；機制稽核文件 Blob SHA：`b46d614d535100ec15391df3e2eb0f0b1dc401de`。
+- 最新 HTML Blob SHA：`431de2af7e2b31a2f753ca86a874fc39a6521d41`；W0 regression Blob SHA：`a3d1b072e25c691c60d8fbb0234f44f2da8e33cc`；機制稽核文件 Blob SHA：`374860b4cc7974aca066deb33fb8a5c464f5d7b2`。
 
 
 ### 最終狀態快照（本次 register 更新前）
