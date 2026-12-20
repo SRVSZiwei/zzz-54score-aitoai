@@ -579,3 +579,14 @@
 - 注意：產品 JS 物件曾有重複 yixuan key，後者僅含 F2P tier，會覆蓋前面新加的 S／A mapping；已合併為單一 yixuan entry，並由 regression 驗證 S／A／F2P 都保留。這項重複 key 問題是本輪修正過程中發現並已排除。
 - 尚未完成原生 Node filesystem、Chromium、Windows／pywebview、遊戲內面板與實戰驗收；儀玄 F2P mapping 及其餘 120 組 fallback 仍待逐一核驗。本輪未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
 - 版本追溯：產品 HTML commits `fdabb385617b333e96e7e3b4c8710ed7d356e6e3`（首次加入 S／A rank mapping）與 `841c9887dba9daf863537a2faff5dcba3672d394`（合併保留 F2P mapping）；最終 HTML Blob `ccdc765d50a121b14b021adea7fb5758f7fbfa62`。Regression commit `7a029f887580718664b2224025aec14c6c79a202`，Blob `71454d084ff05d6a80ec562134591526c7b87df2`。本節初版 Master Register commit `a9b74ee4c7baee4382a48cc7f44ed6e35a1a9bab`，Blob `1be3006ce89f05c7704d066505afcff712880c00`；後續追溯更新另行記錄於新 commit。
+
+
+### W0 儀玄 F2P 幻變魔方差值撤回未核定（2026-12-21）
+
+- 延續前輪 S／A 替代音擎差值隔離，重新核對儀玄 F2P「幻變魔方」原 mapping：`hp:-2200, atk:+140, cr:-8, cd:-10`。這組數值沒有可追溯的完整推導，且把局外主屬性差異與條件式戰鬥被動混成固定面板差值，不能繼續當作已驗證等效換算。
+- 外部核對：幻變魔方 Lv.60 白值攻擊 594、攻擊力 +25%；S5 發動強化特殊技後暴傷 +25.6%、持續 12 秒，目標生命低於 50% 時強化特殊技傷害另 +32%。可由 AstraVoy 與 Gachabase 交叉核對。來源：<https://astravoy.net/zh-Hant/zzz/w-engines/puzzle-sphere>、<https://zzz.gachabase.net/w-engines/13012/puzzle-sphere/beta/3.3.2/18895034?lang=cht>。
+- 儀玄本命青溟籠舍 Lv.60 白值攻擊 743、生命 +30%、R1 常駐暴率 +20%；幻變魔方的攻擊白值較低、主屬性也不同，暴傷與強化特殊技增傷則是有觸發條件／持續時間的戰鬥被動，不能直接折成局外 HP、攻擊、暴率、暴傷四項差值。來源：<https://www.4gamers.com.tw/news/detail/72225/zenless-zone-zero-yixuan-guide>、<https://www.prydwen.gg/zenless/characters/yixuan>。
+- 已在唯一產品 HTML 將儀玄 `f2pRank` 的數值差值改為明確空值，訊息列出幻變魔方 Lv.60／S5 屬性、被動條件及本命對照，說明數值未核定、分數僅供 0+1 參考；同步將 `W0_ALTERNATIVES.yixuan.f2pRank` 改成明確武器資料，不再只使用命破通用預設描述。原本的四項未核定估值已撤回，不代表幻變魔方沒有戰鬥收益。
+- Regression 新增 F2P 執行期 rank-specific 空差值、無 adjusted keys、未核定提示與武器資料描述斷言；空差值盤點加入 `yixuan:f2pRank`。隔離 V8 assert shim 執行 **154 assertions PASS**、248 次正式 W0 tier／variant score calls；60 組 rank-specific tier entries、120 組 fallback tiers、108 個 rank delta keys、80 個 weapon delta keys；9 組 rank-specific 空差值明確揭露。這是隔離 V8 執行，不是原生 Node filesystem、Chromium、Windows／pywebview 或遊戲內驗收。
+- 本輪修改唯一產品 HTML、W0 regression 與本 Master Register。未修改 v70 FIX8、未 merge／rebase／force push、未部署 Google Sites。
+- 本輪版本：產品 HTML commit `cf5e28e56d98cee3b2a617e04c2abb7f51866bc3`，Blob `055111a88f5f3f95c0f8fc4ef9292788a9e455af`；Regression 最後修正 commit `f6a4448ad0072623789fbddd9dc8eb8568a07f33`，Blob `04d8d4483d220212c3db786bd97c9dd06499bd65`；本 Master Register 待本次提交後更新。
