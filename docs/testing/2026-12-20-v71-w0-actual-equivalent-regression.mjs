@@ -165,7 +165,7 @@ const emptyRankDeltaEntries = rankDeltaEntries.filter(({ entry }) =>
   Object.keys(entry.changes || {}).length === 0
 ).map(({ agentId, tier }) => agentId + ':' + tier).sort();
 assert.deepEqual(emptyRankDeltaEntries,
-  ['caesar:sRank', 'dialyn:sRank', 'lucia:sRank', 'rina:sRank', 'robin:sRank', 'yixuan:aRank', 'yixuan:sRank', 'zhao:sRank'],
+  ['caesar:sRank', 'dialyn:sRank', 'lucia:sRank', 'rina:sRank', 'robin:sRank', 'yixuan:aRank', 'yixuan:f2pRank', 'yixuan:sRank', 'zhao:sRank'],
   'Empty rank-specific entries must stay explicit; they intentionally do not imply a numeric mapping');
 const saveW0SettingsStart = html.indexOf('function saveW0VariantSettings()');
 const saveW0SettingsEnd = html.indexOf('\n    function ', saveW0SettingsStart + 20);
@@ -300,6 +300,16 @@ const yixuanAW0Result = yixuanAW0Variant.score(yixuanAW0Values);
 assert.equal(yixuanAW0Result.w0Audit.deltaSource, 'rank-specific');
 assert.ok(yixuanAW0Result.notes.some(note => note.includes('並非精確的 W0 等效分數')),
   'Yixuan A-rank with empty weapon-specific deltas must visibly warn that its score is an unadjusted 0+1 reference');
+productionState.raterW0Tier = 'f2pRank';
+const yixuanF2PW0Variant = productionGetEffectiveVariant('yixuan', 0, 0, 0);
+const yixuanF2PW0Values = Object.fromEntries(yixuanF2PW0Variant.fields.map(field => [field.key, field.maxVal]));
+const yixuanF2PW0Result = yixuanF2PW0Variant.score(yixuanF2PW0Values);
+assert.equal(yixuanF2PW0Result.w0Audit.deltaSource, 'rank-specific');
+assert.deepEqual(yixuanF2PW0Result.w0Audit.adjustedKeys, []);
+assert.ok(yixuanF2PW0Result.notes.some(note => note.includes('並非精確的 W0 等效分數')),
+  'Yixuan F2P Puzzle Sphere must visibly disclose that its numeric W0 delta is unverified');
+assert.ok(html.includes('S5 強化特殊技後暴傷 +25.6%') && html.includes('本命青溟籠舍為白值攻擊 743'),
+  'Yixuan F2P weapon details must disclose the Lv.60 stats and conditional combat passive');
 
 productionState.raterW0Tier = 'sRank';
 const orphieW0Variant = productionGetEffectiveVariant('orphie', 0, 0, 0);
