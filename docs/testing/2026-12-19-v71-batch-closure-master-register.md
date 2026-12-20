@@ -396,3 +396,10 @@
 - 共執行 **248 次正式 W0 score 呼叫**；248/248 均產生 `w0Audit`、有限分數、有效 bars，且 bars 數量與 variant fields 一致，沒有例外或缺失稽核資料。
 - 已將上述正式 AGENTS 全量 W0 smoke 納入 `docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs`。該回歸在 V8 mock `require`／檔案讀取環境執行，**49 assertions PASS**；不是實際 Node filesystem、Chromium、Windows／pywebview 或遊戲內驗收。
 - 最新 W0 regression Blob SHA：`c244b22ab5dba1b5ee53a60beda01e56216eadeb`。此 smoke 只確認各 tier/variant 可執行、數值有限與診斷資料存在；不代表 35 個缺少 tier 專屬差值的音擎已完成實際數值重算，也不代表角色公式、被動或隊伍 buff 已驗證。
+
+
+### W0 180 個可選音擎 tier 組合覆蓋更正（2026-12-20）
+- 進一步把 60 名角色 × S Rank／A Rank／F2P Rank 三種替代音擎選項展開為 180 個 tier 組合。只有 **55/180** 組合有明確的角色 × 音擎 tier 專屬差值；其餘 **125/180** 組合屬 fallback，其中 101 組沿用角色層級 W-Engine 差值、24 組沒有可用數值差值。
+- 前一節的「35 名角色缺少 tier 表」是以角色去重後的統計：其中 27 名仍有角色層級 fallback，8 名沒有數值 fallback。這與 180 組合統計的 101／24 不同，兩種分母不可混用。
+- 回歸已加入 180 組合完整盤點，分開驗證 exact tier、角色層級 fallback 與 no-delta fallback；另保留 248 次正式 W0 score 執行 smoke。最新 W0 regression Blob SHA：`3e6363421a2110d00ad54b1d2e99aecb702e1cf5`；**53 assertions PASS**。
+- 尚未完成：125 組 fallback 音擎仍需以實際角色白值、音擎 Lv.60 白值、副屬性與被動逐項重算。現階段的警示是防止錯誤宣稱精確，並未把估算轉成已核定資料。
