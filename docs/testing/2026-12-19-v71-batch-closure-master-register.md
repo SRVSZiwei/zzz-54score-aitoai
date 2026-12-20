@@ -499,3 +499,11 @@
 - Orphie × A 級強音熱望仍是 fallback：武器基礎攻擊與條件式 ATK 被動未完成精確重算，明確保留估算警示。
 - W0 rank table：26 名角色；56/180 tier 組合有明確角色×音擎差值；其餘124組為估算或無差值 fallback（100組角色層級估算、24組無數值）。W0 regression **115 實際 assertion calls PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置54詞算術總和通過。
 - 最新 HTML Blob SHA：`4e0f2ba89ea5fe3f9169fe2ab7b4719e1c03a761`；W0 regression Blob SHA：`57c0a872e760e72ab1a17947cefdf28462467cde`；機制稽核文件 Blob SHA：`b46d614d535100ec15391df3e2eb0f0b1dc401de`。
+
+
+### 最終狀態快照（本次 register 更新前）
+- Branch HEAD：`f36a5e4e409803c3493c57289ca5434a8151004f`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 425、behind 2、diverged。
+- HTML Blob：`4e0f2ba89ea5fe3f9169fe2ab7b4719e1c03a761`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；W0 regression Blob：`57c0a872e760e72ab1a17947cefdf28462467cde`；mechanics audit Blob：`b46d614d535100ec15391df3e2eb0f0b1dc401de`。
+- W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14 名強攻配置 54 詞總和 14/14；W0 56/180 tier 有明確差值，124/180 仍是估算或無數值 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
+- Compare 清單無 FIX8 檔案變更。未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
+- 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收；最新 HEAD 沒有對應 GitHub Actions push workflow run。
