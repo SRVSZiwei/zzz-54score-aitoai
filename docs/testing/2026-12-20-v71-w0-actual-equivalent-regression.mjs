@@ -245,7 +245,7 @@ assert.equal(orphieW0Result.w0Audit.actualErDerived.kind, 'attack-buff');
 assert.equal(orphieW0Result.w0Audit.actualErDerived.value, 520,
   'Orphie W0 actual ER 2.80 must show the actual +520 Zeroed In attack buff');
 assert.equal(orphieW0Result.w0Audit.combatChanges.defIgnore, -0.30);
-assert.equal(orphieW0Result.w0Audit.combatBonuses.defIgnore, 0.25,
+assert.ok(Math.abs(orphieW0Result.w0Audit.combatBonuses.defIgnore - 0.25) < 1e-9,
   'Orphie W0 must retain Zeroed In 25% Aftershock DEF ignore but remove Bellicose Blaze 30%');
 assert.ok(orphieW0Result.notes.some(note => note.includes('不含專武額外 30% DEF 無視')));
 const orphieBaseCombat = productionAgents.orphie.variants[0].score(
