@@ -3137,6 +3137,20 @@
             }
             return b;
           });
+          if (wVal === 0 && wShift) {
+            const note = currentLang === 'en'
+              ? 'W0 distinction: entered stats and bars show your actual out-of-combat values; threshold notes and score conversion use the 0+1-equivalent benchmark mapping. This is a scoring conversion, not your in-game displayed stat.'
+              : (currentLang === 'ja'
+                ? 'W0 の区別：入力値とバーは実際の戦闘外ステータスです。閾値ノートとスコア換算は 0+1 相当基準へ変換した値を使用します。ゲーム内表示値そのものではありません。'
+                : 'W0 數值區分：欄位輸入與進度條顯示你實際的局外面板；下方門檻提示及評分換算使用的是 0+1 等效基準值，不是遊戲內顯示的原始數字。');
+            res.notes = Array.isArray(res.notes) ? res.notes : [];
+            res.notes.unshift(note);
+            res.w0Audit = {
+              actualValues: { ...vals },
+              equivalentValues: { ...mappedVals },
+              adjustedKeys: Object.keys(ratioMap).filter(k => Math.abs((ratioMap[k] || 1) - 1) > 1e-9)
+            };
+          }
           return res;
         }
       };
