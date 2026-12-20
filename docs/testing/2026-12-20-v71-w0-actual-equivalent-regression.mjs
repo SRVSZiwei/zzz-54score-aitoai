@@ -237,6 +237,7 @@ assert.equal(cissiaCustomResult.w0Audit.combatChanges.defIgnore, -0.28);
 assert.equal(cissiaCustomResult.w0Audit.combatBonuses.crIn, 18);
 assert.equal(cissiaCustomResult.w0Audit.combatBonuses.defIgnore, 0.25);
 
+productionState.raterW0Tier = 'sRank';
 const orphieW0Variant = productionGetEffectiveVariant('orphie', 0, 0, 0);
 const orphieW0Actual = Object.fromEntries(orphieW0Variant.fields.map(field => [field.key, field.maxVal]));
 const orphieW0Result = orphieW0Variant.score(orphieW0Actual);
