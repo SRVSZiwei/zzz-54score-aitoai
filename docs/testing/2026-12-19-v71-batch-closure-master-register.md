@@ -372,3 +372,9 @@
 - Drive Disc 外部資料：每盤最多 4 副詞條，主詞條與同名副詞條不能同盤共存；S 級單次強化數值包括 ATK% 3%、暴率 2.4%、暴傷 4.8%、穿透值 9、異常精通 9。這支持詞條槽位互斥與每次 roll 算術，但來源頁面最後更新 2024-07-04，需搭配現行遊戲版本資料再次確認後才可作正式封版基準。
 - 來源：Prydwen W-Engines（更新 2026-12-02）`https://www.prydwen.gg/zenless/w-engines`；Prydwen Agent Stats（更新 2026-12-06）`https://www.prydwen.gg/zenless/stats`；Prydwen Drive Disks Stats（更新 2024-07-04）`https://www.prydwen.gg/zenless/guides/disk-drives-stats`。
 - 尚未完成：43 個通用預設中的固定百分比轉點數值仍有角色依賴性，現階段已明示估算，不得宣稱精確；需要角色基礎白值與每把音擎數值資料逐項重算。公式中的 PEN Ratio、固定攻擊加成、角色被動與套裝觸發條件仍需獨立納入正確計算模型，不能以扁平欄位代替。
+
+
+### W0 覆蓋率與角色 score smoke 補充（2026-12-20）
+- 60/60 個正式 AGENTS 均有至少一條 W0 專屬資料路徑：`W0_RANK_SHIFTS` 或 `WENGINE_STAT_SHIFTS`；其中 8 個 A 級／支援角色由 rank shift 表提供，沒有遺漏成完全無資料的角色。
+- 重新對 60 名角色、62 個 variants 各跑一次全零與各欄位 maxVal 合成輸入：124/124 score 呼叫均回傳有限分數，bars 數量等於 fields 數量，無例外。
+- 此 smoke 僅確認執行穩定與欄位結構，不代表每個 score 的遊戲公式、係數或門檻都已經外部驗證。
