@@ -823,7 +823,17 @@ def copy_and_verify_legacy_save(src_path, dst_path, overwrite=False, state_path=
     backup_sha256 = ""
 
     if dst.exists():
-        raw_existing = dst.read_bytes()
+        try:
+            raw_existing = dst.read_bytes()
+        except Exception as exc:
+            return {
+                "ok": False,
+                "status": "destination_read_failed",
+                "reason": "destination_read_failed",
+                "error": repr(exc),
+                "source_preserved": src.exists(),
+                "destination_preserved": dst.exists(),
+            }
         existing_hash = hashlib.sha256(raw_existing).hexdigest()
         if not overwrite:
             return {
@@ -836,16 +846,29 @@ def copy_and_verify_legacy_save(src_path, dst_path, overwrite=False, state_path=
                 "same_content": (existing_hash == src_hash),
                 "source_preserved": src.exists(),
             }
-        ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        seq = 0
-        while True:
-            candidate = dst.with_name(f"zzz-54score-save.backup.{ts}-{seq:02d}.json")
-            if not candidate.exists():
-                backup_file = candidate
-                break
-            seq += 1
-        backup_sha256 = _atomic_write_verified_bytes(backup_file, raw_existing, existing_hash)
-        backup_path = str(backup_file)
+        try:
+            ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+            seq = 0
+            while True:
+                candidate = dst.with_name(f"zzz-54score-save.backup.{ts}-{seq:02d}.json")
+                if not candidate.exists():
+                    backup_file = candidate
+                    break
+                seq += 1
+            backup_sha256 = _atomic_write_verified_bytes(backup_file, raw_existing, existing_hash)
+            backup_path = str(backup_file)
+        except Exception as exc:
+            return {
+                "ok": False,
+                "status": "destination_backup_failed",
+                "reason": "destination_backup_failed",
+                "error": repr(exc),
+                "backup_path": str(backup_file) if "backup_file" in locals() else "",
+                "backup_sha256": backup_sha256,
+                "source_preserved": src.exists(),
+                "destination_preserved": dst.exists(),
+                "destination_sha256": existing_hash,
+            }
 
     try:
         dst_hash = _atomic_write_verified_bytes(dst, raw_src, src_hash)
