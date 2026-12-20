@@ -358,6 +358,12 @@ assert.deepEqual(rankShifts.rina.sRank.changes, {},
   'Rina W0 S-rank remains unscored until a genuine non-signature S-rank weapon is validated');
 assert.ok(rankShifts.rina.sRank.msg.includes('未核定'),
   'Rina W0 S-rank score note must disclose that the mapping is not verified');
+assert.ok(alternatives.rina.aRank.why.includes('20% 穿透率'),
+  'Rina Slice of Time alternative must state its actual Lv.60 PEN Ratio substat');
+assert.ok(!alternatives.rina.aRank.why.includes('24% 穿透率'),
+  'Rina Slice of Time must not inherit Weeping Cradle\'s 24% PEN Ratio value');
+assert.equal(rankShifts.rina.aRank.changes.pen_p, -4,
+  'Rina W0 A-rank mapping must convert 24% signature PEN to 20% Slice of Time PEN');
 const missingRankSpecificAgents = Object.keys(alternatives).filter(agentId => !rankAgents.some(match => match[1] === agentId));
 const missingRankWithAgentFallback = missingRankSpecificAgents.filter(agentId => !!weaponShifts[agentId]);
 const missingRankWithoutAgentFallback = missingRankSpecificAgents.filter(agentId => !weaponShifts[agentId]);
@@ -426,4 +432,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 131 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 134 assertions.');
