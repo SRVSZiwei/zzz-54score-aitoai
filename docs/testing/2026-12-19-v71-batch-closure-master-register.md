@@ -589,4 +589,11 @@
 - 已在唯一產品 HTML 將儀玄 `f2pRank` 的數值差值改為明確空值，訊息列出幻變魔方 Lv.60／S5 屬性、被動條件及本命對照，說明數值未核定、分數僅供 0+1 參考；同步將 `W0_ALTERNATIVES.yixuan.f2pRank` 改成明確武器資料，不再只使用命破通用預設描述。原本的四項未核定估值已撤回，不代表幻變魔方沒有戰鬥收益。
 - Regression 新增 F2P 執行期 rank-specific 空差值、無 adjusted keys、未核定提示與武器資料描述斷言；空差值盤點加入 `yixuan:f2pRank`。隔離 V8 assert shim 執行 **154 assertions PASS**、248 次正式 W0 tier／variant score calls；60 組 rank-specific tier entries、120 組 fallback tiers、108 個 rank delta keys、80 個 weapon delta keys；9 組 rank-specific 空差值明確揭露。這是隔離 V8 執行，不是原生 Node filesystem、Chromium、Windows／pywebview 或遊戲內驗收。
 - 本輪修改唯一產品 HTML、W0 regression 與本 Master Register。未修改 v70 FIX8、未 merge／rebase／force push、未部署 Google Sites。
-- 本輪版本：產品 HTML commit `cf5e28e56d98cee3b2a617e04c2abb7f51866bc3`，Blob `055111a88f5f3f95c0f8fc4ef9292788a9e455af`；Regression 最後修正 commit `f6a4448ad0072623789fbddd9dc8eb8568a07f33`，Blob `04d8d4483d220212c3db786bd97c9dd06499bd65`；本 Master Register 待本次提交後更新。
+- 本輪版本：產品 HTML commit `cf5e28e56d98cee3b2a617e04c2abb7f51866bc3`，Blob `055111a88f5f3f95c0f8fc4ef9292788a9e455af`；Regression 最後修正 commit `6d347875c374586d8c9bf2fb8519e8c687c23bc1`，Blob `c9769986d317165cecd4979429e303a45ef48a45`；本節提交前 Master Register commit `9fb9ef3b349a5f735b98efdedf7d59f05922fb91`。
+
+
+### 本輪最終 Repository 狀態（2026-12-21）
+- 工作分支 `audit/w0-custom-state-flow-2026-12-18` 與 `main` compare：ahead 465、behind 2、diverged；本輪無 merge／rebase／force push。
+- 最新產品 HTML Blob：`055111a88f5f3f95c0f8fc4ef9292788a9e455af`；最新 W0 regression Blob：`c9769986d317165cecd4979429e303a45ef48a45`；本節 Master Register 更新前 Blob：`e7afab231c8eb7f53efdf3b378967f624bc2fdc0`。
+- 最新 HTML 內 inline scripts 2/2 語法解析通過；隔離 V8 assert shim regression 154 assertions PASS、248 次正式 W0 tier／variant score calls。未執行原生 Node filesystem、完整 WP07、Chromium、Windows／pywebview、Google Sites 或遊戲內實機驗收。
+- v70 FIX8 唯讀且未修改；未部署 Google Sites。
