@@ -347,3 +347,13 @@
 - HTML Blob SHA：`fa0397c1faf1764331c4fe2a3f2dbea8fe1a48c5`；WP07 Blob SHA：`41a0a2a74ab76c187c6ace20b9de632cbdfbb87a`。
 - Commits：`59eeab2e932dd33e4b7c0e2abab38e76a32e1b94`（HTML bar 修正）、`4127e15825269ab5aef9c58ee201588f3732040e`（回歸測試）。
 - 狀態界線：此修正已提交分支並完成針對性 V8 fixture；Chromium／File System Access API、Windows／pywebview、遊戲內實際詞條與外部機制資料仍未驗證。
+
+
+### 角色／variant 全量執行覆核與 54 詞回歸擴充（2026-12-20）
+- 以目前 v71 主程式 Blob `fa0397c1faf1764331c4fe2a3f2dbea8fe1a48c5` 動態載入正式 AGENTS factory，逐一對 60 名角色、62 個 variants 使用各自欄位的合成 0 值執行 score；62/62 均回傳有限分數、無例外，且 bars 數量與輸入 fields 數量一致。
+- 另以目前 `ATTACK_CONFIGS` JSON 重新抽取 14 名強攻角色 `sub` 配置描述，逐筆依暴率／暴傷／大攻／小攻／穿透值數字加總；14/14 均為 54 詞。
+- 這是程式模型合成輸入的結構與算術檢查，不代表所有 notes 門檻、遊戲 buff 觸發、面板數字來源或實際裝備掉落均已驗證；54 詞槽位存在性仍依 F-210 的既有數學見證，不能擴張成角色面板驗收。
+- WP07 新增 62 variants 有限分數／bars 欄位數量一致性守門，以及 14 筆強攻 54 詞加總守門。測試檔最新 Blob SHA：`ca0c7a81e5f30fa4949d1cacbe0b7c681092ccc2`。
+- WP07 新增回歸 commits：`453709570c5ba23e729327699c626687fdf9255b`（全量 fixture）、`03ef4990f09c187fc54851893433ba0c81137567`（修正測試 regex escaping）。
+- 本輪已在 V8 直接抽取正式 factory 執行 60/62 variants、14/14 詞條算術及奧菲絲／希希芙 3.68／3.74 差異測試；未宣稱整份 Node WP07 測試腳本全量 PASS。
+- W0 仍有獨立未結案：`getEffectiveVariant()` 將玩家實際輸入映射為 0+1 基準值後呼叫 base score，現有 notes／固定武器描述可能把映射值誤呈為 W0 實際面板；角色 × 音擎的通用 preset delta 亦未完成全量差值重算。此類需重建實際輸入與計分映射雙資料流，不能只改文案或套一組全職業 delta。
