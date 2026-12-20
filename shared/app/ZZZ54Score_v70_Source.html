@@ -7759,12 +7759,8 @@
           if (!txt && !confirm(localizeText('選取的 JSON 檔案目前是空白。若繼續，系統會以目前畫面中的玩家資料初始化並寫入此檔案。是否繼續？'))) {
             return;
           }
-          // Bind only after the existing file has passed JSON and root/Box checks,
-          // or the user explicitly confirms initialization of a blank destination.
-          // Invalid files must never become write targets for later autosaves.
-          linkedFileHandle = handle;
-          boxStorageReadBlocked = false;
-          boxStorageRecoveryWarned = false;
+          // Do not activate the write target until validation and all applicable
+          // in-memory restoration steps have completed successfully.
           if (txt) {
               userBox = cleanedBox;
               isBootstrapping = true;
@@ -7789,6 +7785,9 @@
               } finally {
                 isBootstrapping = false;
               }
+              linkedFileHandle = handle;
+              boxStorageReadBlocked = false;
+              boxStorageRecoveryWarned = false;
               saveStorage();
               applyLanguage();
               if (typeof renderBoxView === 'function') renderBoxView();
@@ -7801,6 +7800,11 @@
           showShareToast(localizeText('JSON 綁定失敗，原有存檔未更動：') + String(e));
           return;
         }
+        // Blank-file initialization was explicitly confirmed above; only now
+        // may this newly selected destination receive the current full payload.
+        linkedFileHandle = handle;
+        boxStorageReadBlocked = false;
+        boxStorageRecoveryWarned = false;
         syncDesktopDiskSave();
         showShareToast(currentLang === 'en' ? 'Auto-save bound to JSON!' : (currentLang === 'ja' ? 'JSON自動保存を設定しました！' : localizeText('已綁定本機自動存檔，往後修改即時寫入！')));
         openDesktopModal();
