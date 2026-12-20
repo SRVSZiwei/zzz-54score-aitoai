@@ -558,3 +558,12 @@
 - 這是資料源與程式邏輯的隔離測試，尚未完成 Chromium、Windows／pywebview、遊戲內面板或實戰傷害驗收。星見雅 F2P 雙生泣星 tier、其餘 122 組 fallback 及其餘五組空差值仍待逐一核對。
 - 本輪修改唯一產品 HTML、W0 regression 與本 Master Register；未動 v70 FIX8，未 merge/rebase/force push，未部署 Google Sites。
 
+### W0 奧菲絲 S 級 Heartstring 雙暴差值符號修正（2026-12-21）
+
+- 核對既有 `W0_RANK_SHIFTS.orphie.sRank` 後發現，替代 Heartstring Nocturne 相對本命 Bellicose Blaze 的暴率／暴傷差值符號顛倒：本命 Bellicose Blaze 為 20% 暴率與 60% 回能；替代 Heartstring Nocturne 為 24% 暴率與 50% 暴傷。奧菲絲為強攻角色，能使用 Heartstring 的強攻被動。
+- 外部資料：Prydwen 奧菲絲角色頁列出 Bellicose Blaze Lv.60 713 白值、60% 回能、20% 暴率；Heartstring Nocturne 為 +50% 暴傷並列作奧菲絲可用替代。參考：<https://www.prydwen.gg/zenless/characters/orphie-and-magus>、<https://www.prydwen.gg/zenless/w-engines>；Bellicose Blaze Lv.60 屬性：<https://zzz.gachabase.net/w-engines/14130/bellicose-blaze/release/2.2.0/9787792>。
+- 已修正 S Rank W0 差值為 `er:-0.94, cr:+4, cd:+50`，並保留移除專武 30% Aftershock DEF 無視（`combatChanges.defIgnore:-0.30`）。0.94 ER 是 1.56 基礎回能 × 60% 主屬性的換算；Heartstring 的連攜／終結技火抗無視仍未納入 Aftershock 基準。
+- 修正後 production regression 的 W0 實際面板與 0+1 等效面板方向已同步更新：W0 實際暴率 47.4、暴傷 263.2；換算回 0+1 等效暴率 43.4、暴傷 213.2；實際回能 2.80，Zeroed In 攻擊增益 +520，專武 30% DEF 無視移除、Zeroed In 25% Aftershock DEF 無視保留。
+- Regression 加入暴率 +4、暴傷 +50、回能 -0.94 與 DEF 無視 -30% 的明確斷言；完整隔離 V8 W0 regression **141 assertions PASS**。tier coverage 維持 58 rank-specific entries、122 fallback tiers、116 rank delta keys、80 weapon delta keys；248 次正式角色×variant×tier score smoke。
+- 尚未完成原生 Node filesystem、Chromium、Windows／pywebview、遊戲內面板與實戰驗收；其餘 122 組 fallback 與其他空差值仍須繼續核對。本輪未修改 v70 FIX8、未 merge/rebase/force push、未部署 Google Sites。
+
