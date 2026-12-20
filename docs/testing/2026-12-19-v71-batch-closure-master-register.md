@@ -250,3 +250,13 @@
 - Commits：`4dcdf35c9ae72260aca676397603511cb04ba188`（Linked staging/rollback）、`d24d0a56db678f2506748493c91d85d6e98983ee`（Linked regression）、`51059851d8900649a7630a07760d8b4f3c3bf839`（keep-callsite regression）、`9224319d98ebd6c126ffd433d2bb1be01d8f8163`（保留 Browser corruption 原始字串）、`1341426e5c7018c0973f918ac7d367223ecc7a02`（corruption regression）。
 - 最新 V8 mock-host regression 再次 PASS：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、7 same-variant keep callsites；包含 Native staging/rollback、Browser corruption flags、Native first-run gating、Linked staging/rollback、Linked handle 延後啟用與序列化佇列靜態守門。
 - 狀態界線：程式碼與隔離回歸已完成；尚未完成真正 Chromium localStorage corruption/reload、File System Access API 多次快速寫入／關閉、Windows pywebview 多來源還原實機驗收。不得標示整個存檔系統已完成實機驗收。
+
+### 再補強：手動 JSON 匯入原子化與逐區塊修復（2026-12-20）
+- 延伸檢查發現：手動 JSON 匯入舊流程雖然先驗證 JSON schema，卻先改寫 userBox／notes／portraits，再呼叫 prefs apply；若 apply 或 render 失敗，可能留下部分套用。另有 prefs apply 回傳值未檢查的風險。
+- 現在手動匯入先 staging Box、notes、portraits、lang，快照原始資料、storage corruption flags、字體設定與 UI state；所有套用及 render 成功後才寫 Browser recovery cache。失敗會回復原始記憶體與 UI。
+- 匯入只修復該檔案實際提供且通過驗證的區塊；例如 Box-only 匯入不會解除損壞的 notes／portraits／prefs write-block，也不會覆寫其原始 localStorage 字串。所有區塊都健康後才恢復完整 Native 同步。
+- Linked JSON 完整匯入若含有效 prefs，現在明確解除 prefs corruption guard；未提供的其他損壞區塊仍維持保護。
+- 最新 HTML Blob SHA：`d7fd86cfa1c290c980105980060df74cc329b4de`；Regression Blob SHA：`51d5d915eaa4733863d79d5efe5608caac79d7d8`。
+- Commits：`48d122f205f74ccc65c0f6162f389b9dba33d39d`（Linked prefs repair）、`53cdbe3b7bfc293253bc7c5664063de205ccdfcb`（Linked prefs regression）、`bc0ddd1ddd8ba8a6988aacad93b875d34c1e7339`（manual import atomic staging/rollback）、`7ac2fb9ade143046496b0312693143d8a2a8b37a`（import regression）、`08823185d8bf2e543f799d72e37578d4a88b48ad`（keep-callsite regression）、`6b50062967e1bebf8b23b752e0d193f2bea1f83d`（prefs write regression）。
+- V8 mock-host regression PASS：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、8 same-variant keep callsites；新增 manual import staging／rollback、逐區塊修復與 prefs write 順序守門。
+- 尚未進行 Chromium 實機 localStorage 損壞重載及 Windows pywebview 真實檔案流程驗收。
