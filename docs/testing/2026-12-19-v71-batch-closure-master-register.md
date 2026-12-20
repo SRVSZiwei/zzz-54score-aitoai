@@ -389,3 +389,10 @@
 - 最新 HTML Blob SHA：`8cdb933dc4cc449a1ec55ab4e7467cc05c7906bf`；W0 regression Blob SHA：`3ac2ebe1374f091e8d13cf7d06e3622f79e8ddbd`。
 - 相關 commits：`82f1d52fe46a66f03a5dd8a66747a3206d33c402`（W0 fallback guard）、`d78fd7c5441b3508078afb0fb1142eefeb2b9268`（fallback fixtures）、`2fa803686e6dde2e2e692d0f2fffb12b93defd46`（情境／assert 計數）、`01e07a2cff9aa8dbfdc83da16277e5ea3661ace2`（tier coverage）、`7995bf14e3fddbfb8aba731e1132dc9f141dcc54`（修正 rank table 測試邊界）。
 - 尚未完成：35 個缺少 tier 專屬差值的角色 × S／A／零課實際音擎，仍須按角色基礎白值、音擎 Lv.60 白值、副屬性、被動觸發條件與精煉逐項重算；目前採 fail-visible 警示，不宣稱精確。遊戲內 buff、套裝觸發及官方數值來源仍需逐項覆核。
+
+
+### W0 全角色 × variant × tier 執行 smoke（2026-12-20）
+- 將正式 `AGENTS`、`MINDSCAPE_STAT_SHIFTS`、`WENGINE_STAT_SHIFTS`、`W0_RANK_SHIFTS`、`W0_CUSTOM_PRESETS` 與正式 `getEffectiveVariant()` 抽取至隔離 V8 環境，逐一執行 60 名角色、62 個 variants，並對每個 variant 分別測試 S Rank、A Rank、F2P Rank、Custom 四種 W0 tier。
+- 共執行 **248 次正式 W0 score 呼叫**；248/248 均產生 `w0Audit`、有限分數、有效 bars，且 bars 數量與 variant fields 一致，沒有例外或缺失稽核資料。
+- 已將上述正式 AGENTS 全量 W0 smoke 納入 `docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs`。該回歸在 V8 mock `require`／檔案讀取環境執行，**49 assertions PASS**；不是實際 Node filesystem、Chromium、Windows／pywebview 或遊戲內驗收。
+- 最新 W0 regression Blob SHA：`c244b22ab5dba1b5ee53a60beda01e56216eadeb`。此 smoke 只確認各 tier/variant 可執行、數值有限與診斷資料存在；不代表 35 個缺少 tier 專屬差值的音擎已完成實際數值重算，也不代表角色公式、被動或隊伍 buff 已驗證。
