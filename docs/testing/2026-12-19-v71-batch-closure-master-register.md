@@ -279,3 +279,11 @@
 - 已補上 destination_read_failed 與 destination_backup_failed；兩種情況均在目的檔寫入前返回，保留來源，不會進入覆蓋流程。備份失敗時一併回報目的檔 SHA 與保留狀態。
 - WP15 新增兩個合成故障注入案例：目的路徑不可讀（以目錄代替檔案）及備份 writer 拋錯；測試檔另修正 3 處誤寫的字面 \\n，恢復為真正換行，避免 Python 語法解析失敗。
 - 本次程式與測試檔尚未在 Python 3.15／Windows pywebview 實際執行；只完成來源修改，不能標示 PASS。
+
+### WP-15 搬遷備份故障防護與測試檔語法修復（2026-12-20 追加）
+- Builder 已補目的檔讀取失敗狀態 destination_read_failed、備份建立／驗證失敗狀態 destination_backup_failed；兩者均在寫入目的存檔前返回，來源保留，目的檔不進入覆蓋流程。
+- WP-15 測試新增目的檔讀取失敗與備份 writer 故障注入兩例，目前測試方法共 24 個；這是案例數，不代表已執行或通過。
+- 額外修正 WP-15 測試檔 3 處字面反斜線+n，避免 Python 原始碼語法錯誤。重新讀取確認 literal backslash-n 數量為 0；尚未以 Python 3.15 執行 AST parse 或 unittest，不能標示 PASS。
+- Builder Blob SHA：a54a223f6728a0a89d06b3b97fec646f521b13e6；WP-15 測試 Blob SHA：e6a77b256e92927b3b41673de47a89c3667d6a7b。
+- Commits：7b94ff2e3006920c2320c258cc918447e9658b08（Builder fail-closed）、1e14256ad7b29439ccb8ab19e41a8605e207d8ba（新增故障測試）、a9d32eec8421e72fb97e5da9ffdef7e5f2f672ed（修復測試檔換行）。
+- 存檔 queue 靜態追查：Native 與 Linked 各自使用 Promise chain 串行化；flush 會清除延遲 timer、補排 Linked 最新 payload，再等待兩條 chain 並檢查結果。未發現明確的 chain 自我等待／循環等待；pywebview closing callback 是否在實際 Windows UI thread 上造成阻塞，仍須 Windows 實機驗證。
