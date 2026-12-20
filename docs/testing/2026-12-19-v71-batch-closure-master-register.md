@@ -220,3 +220,24 @@
 - 第二輪產品 HTML Blob SHA：`123318d30c7c8fe49e8ba424a2a795a5c414b592`；回歸腳本 Blob SHA：`1322ead33d9a3ee7f6ecb68859496bc2205f6fc5`。
 - 第二輪 commits：`7dfc57af930c3208e52e4e38ed09eb0498832562`（延後 handle 啟用）、`20becb9d8518d3a5e65561d46c9d2a5885e3aabe`（增加回歸守門）。
 - 更新後 V8 mock-host regression 再次通過：2 個 inline scripts parse、9 個 teamSlots fixtures、4 個 C1 pairs、5 個 same-variant keep callsites；新增 linked blank-file 與 delayed-handle 靜態斷言通過。這仍非真實瀏覽器／Windows 實機驗收。
+
+## 2026-12-20｜Native hydrate 原子 staging／回復與多來源衝突政策
+
+### 正式資料來源優先序（此版本採用）
+1. 啟動時先讀取 Browser localStorage 作為可用的復原快取；每個區塊獨立驗證，損壞區塊保留原始字串並設定 write-block，不可靜默清空後覆寫。
+2. Native 存檔存在且完整通過 root、Box、notes、portraits、prefs 驗證時，Native 為桌面版權威來源；所有區塊先 staging/sanitize，再一次進入記憶體套用流程。缺少 optional 區塊沿用已驗證的 Browser 快取；若 Browser 對應區塊損壞，保留其 blocked 狀態，不允許整包 Native 寫回覆蓋該損壞快取。
+3. Native 檔案不存在（Python `load_save()` 明確回傳 `None`）才屬首次初始化：Browser 快取所有區塊均健康時，才允許 Browser → Native 初始化；任一區塊損壞則暫停初始化並保留原始資料。
+4. Native 讀取例外、timeout、JSON/schema 無效，均不是「不存在」；保留 Browser 畫面資料，不對 Native 寫入。
+5. 使用者手動選擇 Linked JSON 時，該檔案為本次明確選定的還原來源；完整驗證及還原成功後才啟用該檔案 handle。空白檔案需使用者明確確認初始化。綁定後寫入沿用單一 Promise chain 序列化，避免舊 payload 逆序覆蓋。
+6. 任何來源都不以時間戳自動猜新舊；不做跨來源靜默合併。Native 的 optional 區塊 fallback 至 Browser 是舊格式相容／保留既有資料策略，不是版本衝突解決。未來若需自動同步多裝置，必須另訂 revision/hash 與使用者可見衝突處理。
+
+### 本次實作
+- Native hydrate 改成先驗證完整 payload，再 staging Box、notes、portraits、lang、prefs；完成所有 sanitize 後才開始修改 live state。
+- 在 live state commit 前快照 Box、notes、portraits、語言、storage-block flags、字體設定與 state；若 prefs apply／render 發生例外，回復快照並重新套用舊畫面狀態。
+- localStorage recovery cache 寫入移到完整 prefs apply 成功之後；任何 staging/apply 失敗不會先寫入部分資料。
+- 首次 Native save 不存在時，只有四個 Browser 區塊全部健康才會初始化 native；任一損壞即停寫並提示，避免將空物件當成玩家資料。
+- Python Builder 實際 `load_save()` 已確認：檔案不存在回傳 `None`；讀取例外 raise RuntimeError。因此上述首次初始化判斷有 Python 端語意依據。
+- HTML Blob SHA：`5ce18446a322eb029f6d8252d5fb69f1a5a7b60a`；回歸腳本 Blob SHA：`9887677092bd8337ef4173d1ac5636d4ed62e102`。
+- Commits：`05e736eeb5c0f8abdbb8f3dbc9fdb8e73d7402c1`（staging）、`eb427d7908f31ab9b8c67780c218ca7a6762553e`（rollback）、`508af0f2439a2aadc8f7d38e08f67054261ff4cb`（staging/rollback regression）、`c7917731f82adfe1fff0586eb6a137914284e1ce`（prefs guard regression）。
+- V8 mock-host regression：2 inline scripts parse、9 teamSlots fixtures、4 C1 pairs、6 same-variant keep callsites，全部 PASS。Native hydrate staging、rollback、absent-file gating 與 Linked JSON 綁定順序靜態斷言 PASS。
+- 驗證限制：尚未執行真正瀏覽器 localStorage corruption/reload 測試、pywebview Windows 實機、檔案系統損壞／鎖定／磁碟滿壓力測試。這一批不得標示為完整實機驗收。
