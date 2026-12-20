@@ -3182,6 +3182,16 @@
                   : 'W0 注意：目前沒有套用可對應評分欄位的數值差值；分數仍是未調整的 0+1 參考值，並非精確的 W0 等效分數。請核對或手動填入可支援的屬性差值。'));
             res.notes = Array.isArray(res.notes) ? res.notes : [];
             res.notes.unshift(note);
+            let actualErDerived = null;
+            if (agentId === 'orphie' && Number.isFinite(vals.er)) {
+              const actualAtkBuff = Math.min(700, 280 + Math.max(0, (vals.er - 1.6) / 0.1 * 20));
+              actualErDerived = { kind: 'attack-buff', value: actualAtkBuff };
+              res.notes.unshift(`W0 實際面板回能 ${vals.er.toFixed(2)}：若 Zeroed In 已觸發，奧菲絲全隊攻擊增益約 +${Math.round(actualAtkBuff)}；此行依實際輸入值計算。`);
+            } else if (agentId === 'cissia' && Number.isFinite(vals.er)) {
+              const actualDefIgnore = Math.min(0.25, 0.06 + Math.max(0, (vals.er - 1.4) / 0.12 * 0.01));
+              actualErDerived = { kind: 'electric-defense-ignore', value: actualDefIgnore };
+              res.notes.unshift(`W0 實際面板回能 ${vals.er.toFixed(2)}：若持有 Venom，希希芙電屬性傷害無視防禦約 ${(actualDefIgnore * 100).toFixed(1)}%；此行依實際輸入值計算。`);
+            }
             if (w0Tier !== 'custom' && w0DeltaSource !== 'rank-specific') {
               const tierWarning = currentLang === 'en'
                 ? (w0DeltaSource === 'aRank-fallback'
@@ -3209,7 +3219,8 @@
               mappingApplied,
               genericPreset: isGenericPreset,
               deltaSource: w0DeltaSource,
-              rankShiftFallbackUsed
+              rankShiftFallbackUsed,
+              actualErDerived
             };
           }
           return res;
