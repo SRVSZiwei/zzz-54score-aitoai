@@ -403,3 +403,16 @@
 - 前一節的「35 名角色缺少 tier 表」是以角色去重後的統計：其中 27 名仍有角色層級 fallback，8 名沒有數值 fallback。這與 180 組合統計的 101／24 不同，兩種分母不可混用。
 - 回歸已加入 180 組合完整盤點，分開驗證 exact tier、角色層級 fallback 與 no-delta fallback；另保留 248 次正式 W0 score 執行 smoke。最新 W0 regression Blob SHA：`3e6363421a2110d00ad54b1d2e99aecb702e1cf5`；**53 assertions PASS**。
 - 尚未完成：125 組 fallback 音擎仍需以實際角色白值、音擎 Lv.60 白值、副屬性與被動逐項重算。現階段的警示是防止錯誤宣稱精確，並未把估算轉成已核定資料。
+
+
+### 強攻回能機制分流：奧菲絲／希希芙（2026-12-20）
+- 找到共用 `makeAttackAgent()` 把所有 `erReq` 角色都轉成 +700 ATK 的公式錯誤。希希芙（Cissia）的回能不是轉攻擊，而是提升電屬性傷害的敵方 DEF 無視；原模型因此把希希芙的回能收益算錯乘區。
+- 已在唯一 v71 HTML 將 `ATTACK_CONFIGS.orphie.erMode='attack'`、`ATTACK_CONFIGS.cissia.erMode='defense-ignore'`，並分開 score、notes 與 bar。
+- 奧菲絲：模型採基礎 +280 ATK，初始回能 1.6 起每 0.1 增加 +20，總上限 +700；依公式在 3.70 達到計分上限，3.74 保留為 54 詞配置參考。Prydwen 的角色說明指出預設 +280、上限 +700，並列出 3.744 實戰面板目標；3.70 是依被動增量算出的模型飽和點，兩者不混為一談。
+- 希希芙：模型採電屬性 DEF 無視 `min(25%, 6% + max(0, (ER - 1.4) / 0.12 × 1%))`；3.68 達 25% 上限，3.74 保留為配置參考。該收益進入敵方有效 DEF，不再錯加 +700 ATK。
+- 正式 AGENTS fixture：奧菲絲 1.56／1.60 基礎 +280 相同、1.70 高於1.60、3.70與3.74同分；希希芙1.56高於1.40、3.68與3.74同分。notes、bars與機制文字分流均通過。
+- W0 regression 現為 **65 assertions PASS**，另有 248 次正式 W0 tier/variant score smoke；WP07 的新 ER fixture 區塊另外以 V8 執行 **14 assertions PASS**。完整 WP07 Node 腳本仍未能在本輪執行，不把局部 fixture PASS 擴大成完整 WP07 PASS。
+- 最新 HTML Blob SHA：`e30128c56521c436a121b0c2e96d2d6afdce9f17`；WP07 Blob SHA：`6c6f744c72de68901d1eccdeeb3c9e46e5f9db95`；W0 regression Blob SHA：`deef2de3aca3d9a73b0edd9dc6b877379bed5eab`；機制稽核文件 Blob SHA：`ba158d500bdf97d1ce10454db58ba24e10dadfe8`。
+- 相關 commits：`13862e937735432010165a2219ef4f69cd29bda8`（主程式機制分流）、`a4fbc335885cc9ee41bb24c08db87f877f9e15ce`（65項 W0 regression）、`8090eec9183d9b04bfefea7aa6bb04e71852f81b`（WP07 ER fixtures）、`621f49fe0e461298a051af3dc3c0c622cb82a764`（稽核文件）。
+- 外部交叉來源：Prydwen Orphie（https://www.prydwen.gg/zenless/characters/orphie-and-magus，2026-12-02 更新）；Prydwen Cissia（https://www.prydwen.gg/zenless/characters/cissia，2026-12-02 更新）；防禦／穿透公式整理（https://141store.com/blogs/articles/zzz-defense-and-pen）。均為第三方機制交叉參考，不是 HoYoverse 官方公式文件。
+- 尚未核定：強攻／異常／命破共用固定 `+1000 ATK` 仍未證實適用所有角色與隊伍。Astra Yao 的全隊 ATK buff 是自身初始 ATK 的 35%、上限 1200，且需觸發與維持；不能直接當作所有隊伍固定 +1000。各角色 `crIn`／`cdIn`／固定 ATK／穿透與隊友 buff 仍須逐角色拆分驗證。
