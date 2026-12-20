@@ -163,6 +163,35 @@ assert.equal(productionVariantCount, 62);
 assert.equal(productionW0Calls, 248);
 assert.deepEqual(productionW0Failures, [], 'All production W0 tier/variant score calls must remain finite and auditable');
 
+function productionValues(variant, er) {
+  return Object.fromEntries(variant.fields.map(field => [field.key, field.key === 'er' ? er : field.maxVal]));
+}
+const orphieVariant = productionAgents.orphie.variants[0];
+const cissiaVariant = productionAgents.cissia.variants[0];
+const orphie156 = orphieVariant.score(productionValues(orphieVariant, 1.56));
+const orphie160 = orphieVariant.score(productionValues(orphieVariant, 1.6));
+const orphie170 = orphieVariant.score(productionValues(orphieVariant, 1.7));
+const orphie370 = orphieVariant.score(productionValues(orphieVariant, 3.7));
+const orphie374 = orphieVariant.score(productionValues(orphieVariant, 3.74));
+const cissia140 = cissiaVariant.score(productionValues(cissiaVariant, 1.4));
+const cissia156 = cissiaVariant.score(productionValues(cissiaVariant, 1.56));
+const cissia368 = cissiaVariant.score(productionValues(cissiaVariant, 3.68));
+const cissia374 = cissiaVariant.score(productionValues(cissiaVariant, 3.74));
+const orphieErBar = orphie370.bars.find(bar => bar.name.includes('能量自動回復'));
+const cissiaErBar = cissia368.bars.find(bar => bar.name.includes('能量自動回復'));
+assert.equal(orphieErBar.max, 3.7, 'Orphie ATK conversion cap must be 3.70');
+assert.equal(cissiaErBar.max, 3.68, 'Cissia DEF-ignore cap must be 3.68');
+assert.ok(orphieErBar.name.includes('全隊攻擊增益上限 3.70'));
+assert.ok(cissiaErBar.name.includes('電屬性 DEF 無視上限 3.68'));
+assert.equal(orphie156.pct, orphie160.pct, 'Orphie baseline +280 ATK applies below the 1.6 extra-scaling threshold');
+assert.ok(orphie170.pct > orphie160.pct, 'Orphie gains +20 ATK per 0.1 ER above 1.6');
+assert.equal(orphie370.pct, orphie374.pct, 'Orphie score must stop increasing at the +700 ATK cap');
+assert.ok(orphie374.notes.some(note => note.includes('+700 攻擊增益上限')));
+assert.ok(cissia156.pct > cissia140.pct, 'Cissia ER above 1.4 must increase Electric DEF ignore');
+assert.equal(cissia368.pct, cissia374.pct, 'Cissia score must stop increasing at 25% DEF ignore');
+assert.ok(cissia374.notes.some(note => note.includes('無視防禦 25% 上限')));
+assert.ok(!cissia374.notes.some(note => note.includes('+700 攻擊轉化')));
+
 function extractObject(declaration, nextDeclaration) {
   const declarationStart = html.indexOf(declaration);
   const objectStart = html.indexOf('{', declarationStart);
@@ -242,4 +271,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, 53 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, 65 assertions.');
