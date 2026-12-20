@@ -64,3 +64,32 @@
 - 日文 ZZZ 傷害計算與等級係數整理：https://game.mintparm.jp/zenlesszonezero/calculation-of-damage/
 
 外部攻略與玩家驗證屬機制交叉參考，非 HoYoverse 官方公式文件；角色技能文字與數值仍應以遊戲內版本為最終依據。
+
+
+## Cissia 0+1 與 W0 的暴擊增益分離（追加，2026-12-20）
+
+後續核對發現原模型還有兩個與回能分流不同、但同樣影響希希芙的戰鬥增益問題：
+
+- 核心被動 Corrode Bone 最多疊 3 層，每層 +6% 暴率，合計 +18%；0+1 專武 Serpentine Seeker 另提供 +25% 暴率，因此原本 `crIn: 43` 是 18% + 25% 的 0+1 基準。
+- Cissia 的 Additional Ability 提供全隊 +40% 暴傷，希希芙本人額外 +10%，個人合計 +50%；原本 `cdIn: 40` 少算了本人 +10%，已修正為 `cdIn: 50`。
+- W0 替代音擎不能繼續保留 Serpentine Seeker 的 +25% 暴率。已新增 `combatChanges`，並讓 `getEffectiveVariant()` 將戰鬥固定增益差值傳入 score：
+  - S 級 Heartstring Nocturne：Lv.60 暴率 +24%，相對專武 -1%，有效 `crIn=42%)。
+  - A 級 Marcato Desire（強音熱望）：Lv.60 暴率 +20%，相對專武 -5%，有效 `crIn=38%)。
+  - 零課 Starlight Engine：沒有暴率副屬性，對照專武 -25%，有效 `crIn=18%)。
+- 三種 W0 tier 均保留希希芙 +50% 個人暴傷增益；`w0Audit.combatChanges` 與 `combatBonuses` 會記錄套用值。這些戰鬥增益不再假裝是局外面板欄位。
+
+## 追加回歸
+
+- Cissia S／A／F2P W0 combat CR 分別驗證為 42／38／18；0+1 baseline 為 43；CRIT DMG 固定增益為 50。
+- W0 regression **92 assertions PASS**，含 248 次正式 W0 tier/variant score smoke。
+- WP07 的 Orphie／Cissia ER 與 Cissia combat audit fixture 區塊 **16 assertions PASS**；完整 WP07 Node 腳本仍未完成全量執行。
+
+## 追加外部交叉來源
+
+- Prydwen Cissia：Additional Ability 為全隊 +40% CRIT DMG、Cissia 額外 +10%；Corrode Bone 每次 +6% CR，最多 18%；https://www.prydwen.gg/zenless/characters/cissia
+- Serpentine Seeker：Lv.60 +25% CR、+60% ER；https://www.icy-veins.com/zenless-zone-zero/w-engines/14152
+- Heartstring Nocturne：Lv.60 +24% CR；https://www.icy-veins.com/zenless-zone-zero/w-engines/14132
+- Marcato Desire（強音熱望）：Lv.60 +20% CR；https://zzz.gachabase.net/w-engines/13015/marcato-desire/creator?lang=cht
+- Starlight Engine：Lv.60 +25% ATK 副屬性，沒有 CR 副屬性；https://www.prydwen.gg/zenless/w-engines
+
+第三方角色／音擎資料用於交叉核對，仍以遊戲內當前版本數值為最終依據。
