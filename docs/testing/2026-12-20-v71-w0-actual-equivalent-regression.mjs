@@ -274,6 +274,13 @@ assert.equal(tierPairs.length, 180, 'All 60 Agents must be checked across three 
 assert.equal(exactTierPairs.length, 55, 'Only explicitly configured Agent × weapon tiers count as exact');
 assert.equal(agentFallbackPairs.length, 101, 'Missing tiers using Agent-level weapon deltas must be counted as estimates');
 assert.equal(noDeltaPairs.length, 24, 'Missing tiers without numeric deltas must be counted separately');
+const combatDeltaEntries = Object.entries(rankShifts).flatMap(([agentId, tiers]) =>
+  Object.entries(tiers).filter(([, entry]) => !!entry.combatChanges).map(([tier, entry]) => ({ agentId, tier, changes: entry.combatChanges }))
+);
+assert.equal(combatDeltaEntries.length, 3, 'All Cissia weapon tiers must declare their combat-stat delta');
+assert.ok(combatDeltaEntries.every(({ changes }) =>
+  Object.keys(changes).every(key => ['crIn', 'cdIn'].includes(key) && Number.isFinite(changes[key]))
+), 'Combat deltas must use supported finite combat-bonus keys');
 const agentStart = html.indexOf('function getCritRateStatusNote(');
 const agentEnd = html.indexOf('const ROLES =', agentStart);
 const AGENTS = new Function('currentLang', html.slice(agentStart, agentEnd) + '\nreturn AGENTS;')('zh-TW');
@@ -313,4 +320,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 combat-stat deltas, 79 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 combat-stat deltas, 92 assertions.');
