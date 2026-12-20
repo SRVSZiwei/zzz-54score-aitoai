@@ -93,3 +93,14 @@
 - Starlight Engine：Lv.60 +25% ATK 副屬性，沒有 CR 副屬性；https://www.prydwen.gg/zenless/w-engines
 
 第三方角色／音擎資料用於交叉核對，仍以遊戲內當前版本數值為最終依據。
+
+
+## 奧菲絲 Aftershock DEF 無視與專武效果（追加，2026-12-20）
+
+- Prydwen 的 Orphie 頁面指出：Zeroed In 期間，Aftershock 傷害有 25% DEF Ignore；Bellicose Blaze 每次火屬性 Aftershock 觸發 15% DEF Ignore，最多兩層 30%，並明確說明能與其他 DEF Ignore 來源疊加。
+- 已在 0+1 模型加入 `coreDefIgnoreIn: 0.25`（Zeroed In Aftershock）及 `defIgnoreIn: 0.30`（Bellicose Blaze 兩層）。依 DEF Ignore 與 DEF Reduction 同一區、可加總，PEN Ratio 另乘的玩家驗證公式，模型總 DEF Reduction 為 55%，再套用 PEN Ratio／平面 PEN。
+- Orphie W0 的 `WENGINE_STAT_SHIFTS` 現明確移除專武 30% DEF Ignore；保留 Zeroed In 的 25%。自訂 W0 也採移除專武 30% 的 fail-safe 預設，notes 會揭露。
+- W0 S/A 替代音擎的 CR、ATK、RES 等被動差異尚未完成逐項重算，因此仍保留角色層級 fallback 警示；本次只修正可確認的專武 DEF Ignore，不宣稱所有替代武器被動已覆蓋。
+- Orphie 0+1 combat fixture：總 DEF Ignore 55%；W0 combat fixture：25%；實際回能 2.80 時 +520 ATK；W0 不再保留專武 30% DEF Ignore。W0 regression **105 assertions PASS**，WP07 Orphie／Cissia fixture 區塊 **20 assertions PASS**。
+- 來源：Prydwen Orphie（Zeroed In 25% Aftershock DEF Ignore、Bellicose Blaze 15% × 2 stacks、可與其他來源疊加）：https://www.prydwen.gg/zenless/characters/orphie-and-magus
+- 防禦乘區來源：141Store 機制整理指出 Ignore DEF 與 DEF Reduction 在公式中等效加總，而 PEN Ratio 另乘；https://141store.com/blogs/articles/zzz-defense-and-pen 。此為第三方玩家機制整理，不是官方公式文件。
