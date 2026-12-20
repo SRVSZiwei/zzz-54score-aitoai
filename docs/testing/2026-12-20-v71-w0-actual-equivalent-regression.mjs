@@ -244,6 +244,15 @@ const orphieW0Result = orphieW0Variant.score(orphieW0Actual);
 assert.equal(orphieW0Result.w0Audit.actualErDerived.kind, 'attack-buff');
 assert.equal(orphieW0Result.w0Audit.actualErDerived.value, 520,
   'Orphie W0 actual ER 2.80 must show the actual +520 Zeroed In attack buff');
+assert.equal(orphieW0Result.w0Audit.combatChanges.defIgnore, -0.30);
+assert.equal(orphieW0Result.w0Audit.combatBonuses.defIgnore, 0.25,
+  'Orphie W0 must retain Zeroed In 25% Aftershock DEF ignore but remove Bellicose Blaze 30%');
+assert.ok(orphieW0Result.notes.some(note => note.includes('不含專武額外 30% DEF 無視')));
+const orphieBaseCombat = productionAgents.orphie.variants[0].score(
+  productionValues(productionAgents.orphie.variants[0], 3.74)
+).combatAudit;
+assert.equal(orphieBaseCombat.defIgnore, 0.55,
+  'Orphie 0+1 baseline assumes 25% Zeroed In + 30% Bellicose Blaze DEF ignore');
 
 const fixedAtkLabel = '模型固定額外 +1000 ATK（隊伍條件未核定）';
 for (const agentId of ['orphie', 'cissia', 'jane', 'shunguang', 'remiel', 'kafka', 'velina']) {
@@ -339,4 +348,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 CR / DEF-ignore / custom combat deltas, 101 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 94 assertions.');
