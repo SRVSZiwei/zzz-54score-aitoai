@@ -475,3 +475,10 @@
 - 目前未對 main merge/rebase/force push；未部署 Google Sites；未修改 v70 FIX8。GitHub Repository 修改不代表網站上線。
 - 最新 HEAD 未找到對應的 GitHub Actions push workflow run。完整 WP07 Node 全量腳本本輪未能執行；只有 ER／combat 針對性 fixture 20 assertions PASS。WP15 仍未在 Python 3.15／Windows pywebview 實機執行。
 - 已完成本輪隔離 V8：正式 HTML inline scripts 2/2 parse；W0 regression 105 assertions PASS、248 次 W0 tier/variant score smoke；WP07 ER／combat fixture 20 assertions PASS。未完成 Chromium、Windows／pywebview、Google Sites、遊戲內實機驗收。
+
+
+### 54 詞算術回歸併入 W0 regression（2026-12-20）
+- W0 regression 新增正式 `ATTACK_CONFIGS` 抽取，檢查 14 名強攻角色的 `sub` 分配，14/14 數字總和皆為54。
+- W0 regression 現為 **108 次實際 assertion calls PASS**，並保留 248 次正式 W0 tier/variant score smoke；這是 V8 mock harness 執行，不是 Node filesystem／Chromium／遊戲內驗收。
+- 最新 W0 regression Blob SHA：`acd05875c7fec34445209e80ca7132f8f738df57`；機制稽核文件 Blob SHA：`f3d0b814d7ee2b61bffbbc16338a37d395678696`。
+- 54 詞檢查只證明目前 14 組 `sub` 字串的算術總和為54；不等於角色基礎白值、武器副屬性、主詞條限制、每件驅動盤可行分配與遊戲內最終面板已完整推導。
