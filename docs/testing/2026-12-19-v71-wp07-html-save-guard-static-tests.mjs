@@ -557,6 +557,8 @@ assert.ok(linkedBindSource.includes('const stagedNotes =') &&
   linkedBindSource.includes('const rollback = {') &&
   linkedBindSource.includes('Object.assign(state, rollback.state);'),
   'Linked JSON restore must stage all sections and rollback failed application');
+assert.ok(linkedBindSource.includes('if (hasPrefs) prefsStorageReadBlocked = false;'),
+  'A valid linked prefs section must explicitly repair the Browser prefs corruption guard');
 assert.ok(linkedBindSource.indexOf('localStorage.setItem(NOTES_KEY') >
   linkedBindSource.indexOf('applyLanguage();', nonEmptyRestoreStart),
   'Linked JSON recovery-cache writes must happen after successful in-memory restore');
