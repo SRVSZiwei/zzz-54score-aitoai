@@ -104,3 +104,13 @@
 - Orphie 0+1 combat fixture：總 DEF Ignore 55%；W0 combat fixture：25%；實際回能 2.80 時 +520 ATK；W0 不再保留專武 30% DEF Ignore。W0 regression **105 assertions PASS**，WP07 Orphie／Cissia fixture 區塊 **20 assertions PASS**。
 - 來源：Prydwen Orphie（Zeroed In 25% Aftershock DEF Ignore、Bellicose Blaze 15% × 2 stacks、可與其他來源疊加）：https://www.prydwen.gg/zenless/characters/orphie-and-magus
 - 防禦乘區來源：141Store 機制整理指出 Ignore DEF 與 DEF Reduction 在公式中等效加總，而 PEN Ratio 另乘；https://141store.com/blogs/articles/zzz-defense-and-pen 。此為第三方玩家機制整理，不是官方公式文件。
+
+
+## Cissia 專武 28% 電屬性 DEF 無視（追加，2026-12-20）
+
+- Serpentine Seeker 的被動在消耗能量後提供最多 28% 電屬性 DEF 無視；每次至少消耗 20 能量才觸發，持續時間會隨消耗量延長。0+1 模型新增 `defIgnoreIn: 0.28)，並在 notes 明示這是已觸發的基準假設。
+- Cissia 回能核心被動最多 25% DEF 無視；與專武 28% DEF 無視依玩家驗證公式加總，0+1 的最高 DEF Reduction 為 53%。PEN Ratio 仍是另一乘區，flat PEN 仍最後扣除。
+- W0 S／A／F2P 三種替代音擎皆移除專武 28% DEF 無視，保留 ER 核心被動；`combatChanges.defIgnore=-0.28`。自訂 W0 也 fail-safe 移除該專武效果，並提醒替代音擎其他被動未核定。
+- W0 實際值提示明示替代音擎不含專武 28%；0+1 則明示需觸發專武效果。避免把條件式 buff 當作常駐面板值。
+- 來源：Prydwen Cissia 角色頁的 Serpentine Seeker 武器段落（28% 電屬性 DEF 無視、消耗能量觸發）：https://www.prydwen.gg/zenless/characters/cissia
+- DEF Ignore／DEF Reduction 加總、PEN Ratio 另乘：第三方機制整理 https://141store.com/blogs/articles/zzz-defense-and-pen 。不是 HoYoverse 官方公式文件。
