@@ -493,7 +493,7 @@
 - 未 merge、rebase、force push、部署 Google Sites；未修改 v70 FIX8。
 
 
-### Orphie S 級 W0 精確差值與 Heartstring 描述修正（2026-12-20）
+### Orphie S 級 W0 明確差值與 Heartstring 描述修正（2026-12-20）
 - Prydwen W-Engine 資料確認 Heartstring Nocturne Lv.60 為 +24% CR，另有 +50% CD 被動及 Chain／Ultimate 火抗無視；已將武器理由補成精確數值。
 - 新增 Orphie × S 級 Heartstring Nocturne 專屬差值：`ER -0.94`、`CR -4`（替代音擎24%暴率比專武20%高4%）、`CD -50`；combat delta 移除 Bellicose Blaze 30% DEF Ignore，保留 Zeroed In 25%。S 級不再使用角色層級 fallback。
 - Orphie × A 級強音熱望仍是 fallback：武器基礎攻擊與條件式 ATK 被動未完成精確重算，明確保留估算警示。
@@ -516,3 +516,12 @@
 - W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置54詞算術總和通過；W0 56/180 tier 有明確差值，124/180 仍是 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
 - Compare 無 FIX8 檔案變更。未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
 - 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收；最新 HEAD 沒有 GitHub Actions push workflow run。
+
+
+### 最終回歸與 Repository 狀態（本次 register 更新前）
+- Branch HEAD：`61ddadfd301f5f5f771928ba5b5d6710c01cfaa6`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 432、behind 2、diverged。
+- 唯一 v71 HTML Blob：`431de2af7e2b31a2f753ca86a874fc39a6521d41`；W0 regression Blob：`975f62a6455f038b4b820bd2cf9843c794834f17`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`。
+- Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Python test Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`；機制稽核文件 Blob：`374860b4cc7974aca066deb33fb8a5c464f5d7b2`。
+- W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置 54 詞算術總和通過；56/180 為明確 rank-specific mapping（不等於全部經遊戲實測），124/180 仍為 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
+- Compare 無 FIX8 檔案變更；未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
+- 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites、遊戲內實機仍未驗收；最新 HEAD 沒有 GitHub Actions push workflow run。
