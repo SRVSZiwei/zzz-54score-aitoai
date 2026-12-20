@@ -215,3 +215,8 @@
 - Regression test Blob SHA：`60667ab076c8bbbc0b64f2c92b23716ace97f008`；HTML Blob SHA：`57400893fbea75c615c0396bd3c8e4c6f0767160`。
 - 本次 commits：`dd9b8747b1decbd2a4d8158929b2de9dd69f9cfa`（HTML）、`67cd0163fa3c335b65c2a0bc59f620345d6a91ef`（regression）。
 - 驗證界線：以上是 GitHub 實際檔案的 V8 mock-host／靜態回歸執行，不是 Chromium File System Access API 或 Windows pywebview 實機；未驗證真實檔案 SHA 往返、延遲寫入競態、關閉時 flush。Native hydrate 的全欄 staging／rollback 與 localStorage corrupt 原始值保留仍未結案。
+
+- 第二輪修正（2026-12-20）：非空 linked JSON 即使通過 schema 驗證，也延後到 Box／notes／portraits／prefs 還原流程完成後才正式指派 `linkedFileHandle`；若還原流程拋錯，該檔案不會成為後續自動保存目的地。空白檔仍須先取得明確初始化確認，再啟用 handle。
+- 第二輪產品 HTML Blob SHA：`123318d30c7c8fe49e8ba424a2a795a5c414b592`；回歸腳本 Blob SHA：`1322ead33d9a3ee7f6ecb68859496bc2205f6fc5`。
+- 第二輪 commits：`7dfc57af930c3208e52e4e38ed09eb0498832562`（延後 handle 啟用）、`20becb9d8518d3a5e65561d46c9d2a5885e3aabe`（增加回歸守門）。
+- 更新後 V8 mock-host regression 再次通過：2 個 inline scripts parse、9 個 teamSlots fixtures、4 個 C1 pairs、5 個 same-variant keep callsites；新增 linked blank-file 與 delayed-handle 靜態斷言通過。這仍非真實瀏覽器／Windows 實機驗收。
