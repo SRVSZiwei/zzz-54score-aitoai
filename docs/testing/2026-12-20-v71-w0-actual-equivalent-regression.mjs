@@ -262,6 +262,19 @@ for (const agentId of ['orphie', 'cissia', 'jane', 'shunguang', 'remiel', 'kafka
 assert.ok(productionAgents.miyabi.variants.every(variant => variant.benchmarkText.includes(fixedAtkLabel)),
   'All Miyabi variants using the fixed +1000 ATK formula must disclose the assumption');
 
+const attackConfigStart = html.indexOf('const ATTACK_CONFIGS =');
+const attackConfigEnd = html.indexOf('];', attackConfigStart) + 2;
+assert.ok(attackConfigStart >= 0 && attackConfigEnd > attackConfigStart,
+  'Production ATTACK_CONFIGS must be locatable');
+const attackConfigs = new Function(html.slice(attackConfigStart, attackConfigEnd) + '\nreturn ATTACK_CONFIGS;')();
+const attack54Totals = attackConfigs.map(config =>
+  [...config.sub.matchAll(/(\\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)]
+    .map(match => Number(match[1])).reduce((sum, value) => sum + value, 0)
+);
+assert.equal(attackConfigs.length, 14);
+assert.deepEqual(attack54Totals.filter(total => total !== 54), [],
+  'All 14 attack configs must have 54 allocated substat rolls');
+
 function extractObject(declaration, nextDeclaration) {
   const declarationStart = html.indexOf(declaration);
   const objectStart = html.indexOf('{', declarationStart);
@@ -348,4 +361,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 105 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 108 assertions.');
