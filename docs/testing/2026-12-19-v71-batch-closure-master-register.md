@@ -267,3 +267,9 @@
 - WP15 正式 Python 測試腳本新增對 JS fallback 必須為 `: false`、不得含 `: true` 的來源斷言。測試腳本已更新，但本輪未能在真實 Python 3.15／Windows pywebview 環境執行，不能標示該測試 PASS。
 - Builder Blob SHA：`d60179ab9b2b5407ac003dc6bffc70e686f6c755`；WP15 test Blob SHA：`0446d30d06636327f8e0adf9a632541a23306a6a`。
 - Commits：`2c15fedb29b0f326e7af921569649ccd1fcca201`（fail-closed）、`c2a727e1c2e1705e2a2df8238b0c59c58781f53d`（WP15 regression）。
+
+### WP15 擴充：Portable migration production-method fixtures（2026-12-20）
+- WP15 Python 測試腳本擴充 AST 抽取正式 Builder 的實際遷移函式：`_atomic_write_verified_bytes`、`read_migration_state`、`write_migration_state`、`evaluate_legacy_migration_status`、`copy_and_verify_legacy_save` 等；仍不匯入 Windows UI／pywebview 依賴。
+- 新增 5 個合成暫存檔測試：目的檔存在時拒絕覆蓋、首次搬遷並核對 migration state/hash、覆蓋前備份內容與 SHA、搬遷後目的檔遭修改可偵測 hash mismatch、migration-state 寫入失敗時明確回報 copy 已完成且保留來源。
+- 測試檔 Blob SHA：`f30f9c3dc0bbec45ca94c85ab0088facd651deee`。此為測試程式碼新增，尚未在 Python 3.15／Windows 實機執行；未標示 PASS。
+- 最新 Builder Blob SHA：`d60179ab9b2b5407ac003dc6bffc70e686f6c755`；關閉 flush fail-closed 的 WP15 斷言已納入同一測試檔。
