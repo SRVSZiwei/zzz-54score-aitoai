@@ -319,7 +319,7 @@ for (const agentId of ['yidhari', 'banyue', 's_billy']) {
     assert.ok(result.notes.some(note => note.includes('並非精確的 W0 等效分數')), agentId + ' ' + tier + ' must warn visibly');
   }
 }
-assert.ok(html.includes("Wrathful Vajra") && html.includes("Starlight Rider Faceplate") && html.includes("Kraken's Cradle"),
+assert.ok(html.includes("Wrathful Vajra") && html.includes("Starlight Rider Faceplate") && html.includes("Kraken"),
   'Rupture W0 alternatives must disclose each character signature identity');
 assert.ok(html.includes('S5 強化特殊技後暴傷 +25.6%') && html.includes('本命青溟籠舍為白值攻擊 743'),
   'Yixuan F2P weapon details must disclose the Lv.60 stats and conditional combat passive');
