@@ -762,6 +762,9 @@ assert.ok(!cissiaOver.notes.some(note => note.includes('+700 攻擊轉化')));
 const cissiaCombatAudit = cissiaErVariant.score({ ...erBaseValues, er: 3.74 }).combatAudit;
 assert.equal(cissiaCombatAudit.crIn, 43, 'Cissia 0+1 combat CR must include 18% passive + 25% signature');
 assert.equal(cissiaCombatAudit.cdIn, 50, 'Cissia must include 40% team + 10% personal CRIT DMG');
+assert.equal(cissiaCombatAudit.defIgnore, 0.53, 'Cissia 0+1 assumes 25% ER core + 28% signature DEF ignore');
+assert.ok(cissiaErVariant.score({ ...erBaseValues, er: 3.74 }).notes.some(note => note.includes('28% 電屬性 DEF 無視已觸發')),
+  'Cissia 0+1 notes must disclose the conditional 28% signature DEF-ignore assumption');
 
 
 
