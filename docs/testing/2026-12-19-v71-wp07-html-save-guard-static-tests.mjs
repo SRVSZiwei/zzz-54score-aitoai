@@ -653,6 +653,34 @@ assert.ok(panyinhuSource.includes('(v.atk || 0) < 3000') &&
   panyinhuSource.includes('(v.hp || 0) < 13500'),
   'Panyinhu notes must independently evaluate attack, ER and HP');
 
+
+const velinaStart = html.indexOf("name: '維琳娜'");
+const velinaEnd = html.indexOf("sunbringer:", velinaStart);
+assert.ok(velinaStart >= 0 && velinaEnd > velinaStart, 'Velina anomaly config must remain discoverable');
+const velinaSource = html.slice(velinaStart, velinaEnd);
+assert.ok(velinaSource.includes('(v.er || 0) < 2.88') &&
+  !velinaSource.includes('(v.er || 0) < 2.85'),
+  'Velina ER note threshold must match the 2.88 score conversion cap');
+
+const pulchraStart = html.indexOf("name: '波可娜'");
+const pulchraEnd = html.indexOf("name: '派派'", pulchraStart);
+assert.ok(pulchraStart >= 0 && pulchraEnd > pulchraStart, 'Pulchra config must remain discoverable');
+const pulchraSource = html.slice(pulchraStart, pulchraEnd);
+assert.ok(pulchraSource.includes('v.cr || 0) < 50') &&
+  pulchraSource.includes('v.cr || 0) < 55') &&
+  pulchraSource.includes('55% 個人暴率參考上限'),
+  'Pulchra notes must distinguish the 50% set activation threshold from the 55% personal target');
+
+const sethStart = html.indexOf("name: '賽斯'");
+const sethEnd = html.indexOf('Object.entries(A_RANK_AGENTS)', sethStart);
+assert.ok(sethStart >= 0 && sethEnd > sethStart, 'Seth config must remain discoverable');
+const sethSource = html.slice(sethStart, sethEnd);
+assert.ok(sethSource.includes('(v.atk || 0) < 2850') &&
+  sethSource.includes('(v.er || 0) < 2.04') &&
+  sethSource.includes('(v.ap || 0) < 240') &&
+  sethSource.includes('技能效果，不以此面板精通欄位判定'),
+  'Seth notes must independently evaluate shield, ER and personal AP without conflating the skill buff');
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
