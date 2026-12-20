@@ -568,6 +568,27 @@ assert.ok(html.includes('let linkedFileSaveChain = Promise.resolve();') &&
 const linkedJsonBlankInitializationCases = 2;
 const linkedJsonWriteSerializationCases = 1;
 
+const importStart = html.indexOf("document.getElementById('btn-io-confirm')?.addEventListener('click'");
+const importEnd = html.indexOf('function openDesktopModal()', importStart);
+assert.ok(importStart >= 0 && importEnd > importStart,
+  'Manual JSON import flow must remain discoverable');
+const importSource = html.slice(importStart, importEnd);
+assert.ok(importSource.includes('const stagedNotes =') &&
+  importSource.includes('const stagedPortraits =') &&
+  importSource.includes('const rollback = {') &&
+  importSource.includes('Object.assign(state, rollback.state);'),
+  'Manual JSON import must stage all supplied sections and rollback failed application');
+assert.ok(importSource.includes("if (hasPrefs) prefsStorageReadBlocked = false;") &&
+  importSource.includes('if (hasNotes) notesStorageReadBlocked = false;') &&
+  importSource.includes('if (hasPortraits) portraitsStorageReadBlocked = false;'),
+  'Manual import must repair only the explicitly supplied, valid sections');
+assert.ok(importSource.indexOf('localStorage.setItem(STORAGE_KEY') >
+  importSource.indexOf('isBootstrapping = false;'),
+  'Manual import must not write Browser recovery data before the complete apply phase');
+assert.ok(importSource.includes('if (!boxStorageReadBlocked && !notesStorageReadBlocked &&') &&
+  importSource.includes('syncDesktopDiskSave();'),
+  'Manual import must resume full native synchronization only after every corruption block is repaired');
+
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
   cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
   ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
