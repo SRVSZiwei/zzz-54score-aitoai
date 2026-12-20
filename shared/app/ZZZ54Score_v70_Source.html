@@ -7789,6 +7789,7 @@
                 if (hasPrefs && !applyPrefsSnapshot(parsed.prefs)) {
                   throw new Error('Linked JSON preferences schema is invalid.');
                 }
+                if (hasPrefs) prefsStorageReadBlocked = false;
                 applyLanguage();
                 if (typeof renderBoxView === 'function') renderBoxView();
                 if (state.view === 'team') renderTeamView();
