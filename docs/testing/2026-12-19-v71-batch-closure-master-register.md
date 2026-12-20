@@ -525,3 +525,15 @@
 - W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置 54 詞算術總和通過；56/180 為明確 rank-specific mapping（不等於全部經遊戲實測），124/180 仍為 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
 - Compare 無 FIX8 檔案變更；未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
 - 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites、遊戲內實機仍未驗收；最新 HEAD 沒有 GitHub Actions push workflow run。
+
+
+### W0 全量 rank-delta × variant 相容性稽核（2026-12-21）
+- 新增逐一交叉驗證：26名有 rank table 的角色、56組 rank-specific tier entries，將每組 delta keys 與該角色所有 variants.fields 比對；**0 個不支援欄位**，104個 rank delta keys 全部可在每個對應 variant 找到。
+- 明確辨識6組空數值差值：Caesar／Dialyn／Lucia／Rina／Robin／Zhao 的 S-rank；不將「有 rank entry」誤當「有數值換算」。這些仍需外部音擎屬性與角色配置證據確認是否應為零差值。
+- 加入 W0 custom save path 靜態回歸：儲存前必須以 active variant 的 field keys 過濾自訂 delta；避免角色／variant 切換後把不支援欄位寫入目前設定。
+- W0 regression 最新實際執行 **121 assertions PASS**；涵蓋4種W0 mapping scenario、1個非W0 control、248次正式角色×variant×tier score smoke、56組delta field compatibility、6組空差值明確盤點、14組強攻54詞算術檢查。
+- 本次只新增 regression 與稽核紀錄，未改產品 HTML；不把124組 fallback 或6組空差值標成已驗證。
+- 本次提交前 HEAD：`6f4c6505ea75943220df88ec6f0bc18cdafdb2a0`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 436、behind 2、diverged。
+- HTML Blob：`431de2af7e2b31a2f753ca86a874fc39a6521d41`；W0 regression Blob：`ec82c598c7e10dc232b85753cd8a2cb52aa3fb39`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`。
+- Compare 無 FIX8 檔案變更；未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
+- 完整 WP07 Node、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收。
