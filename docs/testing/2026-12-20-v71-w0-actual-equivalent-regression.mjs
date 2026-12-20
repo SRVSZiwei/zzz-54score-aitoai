@@ -94,6 +94,22 @@ assert.equal(rankSpecificResult.w0Audit.deltaSource, 'rank-specific');
 assert.equal(rankSpecificResult.w0Audit.rankShiftFallbackUsed, false);
 assert.ok(!rankSpecificResult.notes.some(note => note.includes('角色 × 所選音擎')));
 
+// An explicit rank-specific empty delta is an intentional override, not permission
+// to silently borrow a different generic weapon's incompatible stat delta.
+const emptyRankSpecificMapper = buildMapper({
+  tier: 'sRank',
+  rankShifts: { fixture: { sRank: { changes: {}, msg: 'exact rank-specific zero stat delta' } } },
+  wEngineShift: { fixture: w => w === 0 ? ({ changes: { atk: -10 }, msg: 'generic fallback must not win' }) : null }
+});
+const emptyRankSpecificVariant = emptyRankSpecificMapper('fixture', 0, 0, 0);
+const emptyRankSpecificResult = emptyRankSpecificVariant.score({ atk: 87 });
+assert.equal(emptyRankSpecificVariant.fields[0].maxVal, 100);
+assert.equal(emptyRankSpecificResult.w0Audit.deltaSource, 'rank-specific');
+assert.equal(emptyRankSpecificResult.w0Audit.mappingApplied, false);
+assert.equal(emptyRankSpecificResult.w0Audit.equivalentValues.atk, 87);
+assert.ok(!emptyRankSpecificResult.notes.some(note => note.includes('generic fallback must not win')));
+assert.ok(emptyRankSpecificResult.notes.some(note => note.includes('未調整的 0+1 參考值')));
+
 const customPresets = extractObject('const W0_CUSTOM_PRESETS =', 'let state =');
 assert.deepEqual(customPresets.compiler.deltas, {}, 'Fusion Compiler PEN Ratio must not be converted to flat PEN');
 assert.ok(customPresets.compiler.label.includes('不折算為穿透值'));
@@ -402,4 +418,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 121 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 26 Agents with tier tables / 56 explicit rank-specific tier entries / 124 fallback tiers; all 56 delta sets are field-compatible across every variant; 6 empty-delta entries remain explicitly disclosed (100 Agent-level / 24 no-delta), 34 Agents without tier tables (26 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia and Orphie W0 combat DEF-ignore deltas, 14 attack configs × 54-roll arithmetic, 127 assertions.');
