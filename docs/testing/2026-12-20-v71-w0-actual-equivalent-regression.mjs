@@ -201,6 +201,23 @@ assert.equal(cissiaW0Result.w0Audit.equivalentValues.er, 3.74, 'Cissia W0 scorin
 assert.equal(cissiaW0Result.w0Audit.actualErDerived.kind, 'electric-defense-ignore');
 assert.ok(cissiaW0Result.notes.some(note => note.includes('實際面板回能 2.80') && note.includes('17.7%')));
 assert.ok(cissiaW0Result.notes.some(note => note.includes('25% 上限') && note.includes('3.68')));
+assert.equal(cissiaW0Result.w0Audit.combatChanges.crIn, -1);
+assert.equal(cissiaW0Result.w0Audit.combatBonuses.crIn, 42,
+  'Cissia S-rank Heartstring Nocturne must replace signature 25% CR with 24% CR');
+assert.equal(cissiaW0Result.w0Audit.combatBonuses.cdIn, 50,
+  'Cissia must include the 40% team + 10% personal CRIT DMG bonus');
+
+productionState.raterW0Tier = 'aRank';
+const cissiaAResult = productionGetEffectiveVariant('cissia', 0, 0, 0);
+const cissiaAValues = Object.fromEntries(cissiaAResult.fields.map(field => [field.key, field.maxVal]));
+assert.equal(cissiaAResult.score(cissiaAValues).w0Audit.combatBonuses.crIn, 38,
+  'Cissia A-rank Marcato Desire must use 18% passive + 20% weapon CR');
+
+productionState.raterW0Tier = 'f2pRank';
+const cissiaF2PResult = productionGetEffectiveVariant('cissia', 0, 0, 0);
+const cissiaF2PValues = Object.fromEntries(cissiaF2PResult.fields.map(field => [field.key, field.maxVal]));
+assert.equal(cissiaF2PResult.score(cissiaF2PValues).w0Audit.combatBonuses.crIn, 18,
+  'Cissia F2P Starlight Engine must not retain signature weapon CR');
 
 const orphieW0Variant = productionGetEffectiveVariant('orphie', 0, 0, 0);
 const orphieW0Actual = Object.fromEntries(orphieW0Variant.fields.map(field => [field.key, field.maxVal]));
@@ -296,4 +313,4 @@ const caesarBlock = rankSection.slice(rankSection.indexOf('caesar: {'), rankSect
 assert.ok(caesarBlock.includes('f2pRank: { changes: { imp: -18 }'),
   'Caesar F2P W0 shift must not carry an unused HP delta absent from its scored fields');
 
-console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, 85 assertions.');
+console.log('PASS: 4 W0 mapping scenarios, 1 non-W0 control, 60 alternatives / 25 Agents with tier tables / 55 exact tiers / 125 fallback tiers (101 Agent-level / 24 no-delta), 35 Agents without tier tables (27 Agent-level / 8 no-delta), ' + checkedRankDeltaKeys + ' rank delta keys, ' + checkedWeaponDeltaKeys + ' weapon delta keys, ' + productionW0Calls + ' production W0 tier/variant score calls, Orphie ER→ATK / Cissia ER→DEF fixtures, actual-versus-equivalent W0 ER notes, fixed +1000 ATK disclosure, Cissia W0 combat-stat deltas, 79 assertions.');
