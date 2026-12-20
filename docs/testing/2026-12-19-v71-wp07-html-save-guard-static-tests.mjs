@@ -450,8 +450,8 @@ for (const [name, input, expected] of cases) {
 }
 
 const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.variantIdx, 'keep')").length - 1;
-assert.equal(preservedSameVariantCalls, 5,
-  'W selection, three W0 same-variant actions, and language refresh preserve panel values');
+assert.equal(preservedSameVariantCalls, 6,
+  'W selection, W0 actions, language refresh, and hydrate rollback preserve panel values');
 
 for (const saveFunction of ['savePrefs', 'saveStorage', 'savePortraits', 'saveNotes']) {
   const start = html.indexOf('function ' + saveFunction + '(');
@@ -471,12 +471,23 @@ assert.ok(hydrateFinallyStart >= 0, 'Native hydrate must have a cleanup/finally 
 const hydrateFinally = hydrateSource.slice(hydrateFinallyStart);
 assert.ok(hydrateFinally.includes('if (nativeSaveReadOk) {'),
   'Only a validated native read or explicit absent-save result may refresh browser recovery storage');
-assert.ok(hydrateFinally.indexOf('localStorage.setItem(STORAGE_KEY') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
-  'Box recovery storage write must be inside the successful-read guard');
-assert.ok(hydrateFinally.indexOf('localStorage.setItem(PREFS_KEY') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
-  'Prefs recovery storage write must be inside the successful-read guard');
 assert.ok(hydrateFinally.indexOf('syncDesktopDiskSave();') > hydrateFinally.indexOf('if (nativeSaveReadOk) {'),
   'Native disk write must remain behind the validated-read guard');
+assert.ok(hydrateSource.includes('const stagedBox = sanitizeBoxData(data.box);') &&
+  hydrateSource.includes('const stagedNotes =') &&
+  hydrateSource.includes('const stagedPortraits =') &&
+  hydrateSource.includes('const stagedPrefs = hasPrefs ? { ...data.prefs } : null;'),
+  'All native player sections must be staged before live-state mutation');
+assert.ok(hydrateSource.indexOf('const stagedPrefs =') < hydrateSource.indexOf('userBox = stagedBox;'),
+  'Native Box state must not mutate before all sections are staged');
+assert.ok(hydrateSource.includes('hydrateRollback = {') &&
+  hydrateSource.includes('Object.assign(state, hydrateRollback.state);'),
+  'A failed native apply phase must restore the prior browser state');
+assert.ok(hydrateSource.indexOf('if (hasPrefs)') < hydrateSource.indexOf('localStorage.setItem(STORAGE_KEY'),
+  'Browser recovery writes must happen only after prefs apply succeeds');
+assert.ok(hydrateSource.includes('nativeSaveAbsent = true;') &&
+  hydrateSource.includes('!boxStorageReadBlocked && !notesStorageReadBlocked &&'),
+  'An absent native file may migrate browser data only when all browser sections are valid');
 const nativeHydrateFailurePreservationCases = 4;
 
 
