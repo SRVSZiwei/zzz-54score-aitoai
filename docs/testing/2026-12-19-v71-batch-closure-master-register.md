@@ -507,3 +507,12 @@
 - W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14 名強攻配置 54 詞總和 14/14；W0 56/180 tier 有明確差值，124/180 仍是估算或無數值 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
 - Compare 清單無 FIX8 檔案變更。未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
 - 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收；最新 HEAD 沒有對應 GitHub Actions push workflow run。
+
+
+### Final status after Heartstring Nocturne correction（本次 register 更新前）
+- Branch HEAD：`6ee3e8460e72f9c98371aca9608a58a015e3bc57`；main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 430、behind 2、diverged。
+- HTML Blob：`431de2af7e2b31a2f753ca86a874fc39a6521d41`；W0 regression Blob：`a3d1b072e25c691c60d8fbb0234f44f2da8e33cc`；WP07 Blob：`e7e412337e61a0cc47bf8ecd682ff7c18a628874`；mechanics audit Blob：`374860b4cc7974aca066deb33fb8a5c464f5d7b2`。
+- Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；WP15 Python test Blob：`e6a77b256e92927b3b41673de47a89c3667d6a7b`。
+- W0 regression **115 assertions PASS**、248 次正式 W0 tier/variant score smoke；14/14 強攻配置54詞算術總和通過；W0 56/180 tier 有明確差值，124/180 仍是 fallback。WP07 針對性 fixture **20 assertions PASS**；inline scripts 2/2 parse。
+- Compare 無 FIX8 檔案變更。未 merge/rebase/force push、未部署 Google Sites、未修改 v70 FIX8。
+- 完整 WP07 Node 全量、WP15 Python 3.15／Windows pywebview、Chromium、Google Sites 與遊戲內實機仍未驗收；最新 HEAD 沒有 GitHub Actions push workflow run。
