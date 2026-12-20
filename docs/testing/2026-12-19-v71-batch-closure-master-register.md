@@ -597,3 +597,15 @@
 - 最新產品 HTML Blob：`055111a88f5f3f95c0f8fc4ef9292788a9e455af`；最新 W0 regression Blob：`c9769986d317165cecd4979429e303a45ef48a45`；本節 Master Register 更新前 Blob：`e7afab231c8eb7f53efdf3b378967f624bc2fdc0`。
 - 最新 HTML 內 inline scripts 2/2 語法解析通過；隔離 V8 assert shim regression 154 assertions PASS、248 次正式 W0 tier／variant score calls。未執行原生 Node filesystem、完整 WP07、Chromium、Windows／pywebview、Google Sites 或遊戲內實機驗收。
 - v70 FIX8 唯讀且未修改；未部署 Google Sites。
+
+
+### W0 三名命破角色音擎通用 fallback 隔離（2026-12-21）
+
+- 延伸儀玄 F2P 幻變魔方撤回後，檢查伊德海莉、般岳、星徽·比利。原本三人的 F2P mapping 共用 `hp:-2200, atk:+140, cr:-8`，且沒有 S／A rank-specific 覆蓋，因此 S／A／F2P 三個 tier 都可能落入同一個角色層級 `WENGINE_STAT_SHIFTS` fallback（`cr:+12, hp:-1200`）。這會把不同武器被動當成同一種面板差值。
+- 三人的本命音擎雖同為 Lv.60 白值攻擊 713、生命 +30%、暴率 +20%，但被動不同：伊德海莉 Kraken's Cradle 的暴率需生命低於等於 50%，並有冰貫穿傷害疊層；般岳 Wrathful Vajra 為火貫穿傷害疊層；星徽·比利 Starlight Rider Faceplate 為物理貫穿傷害疊層。參考：<https://www.prydwen.gg/zenless/characters/yidhari>、<https://www.icy-veins.com/zenless-zone-zero/w-engines/14147>、<https://www.prydwen.gg/zenless/characters/billy-kid>、<https://zzz.gachabase.net/w-engines/14153/starlight-rider-faceplate/release/2.8.0/15637570?lang=en>。
+- 三人的 S 級替代青溟籠舍為 Lv.60 白值攻擊 743、生命 +30%、暴率 +20%，但 Ether 專屬增益不適用伊德海莉冰、般岳火、比利物理；A 級電波漫步為 Lv.60 白值攻擊 594、生命 +25%，S5 連攜／終結技每層 +128 貫穿力，最多 +384、持續 12 秒；零課幻變魔方為 Lv.60 白值攻擊 594、攻擊力 +25%，S5 強化特殊技後暴傷 +25.6% 持續 12 秒，目標生命低於 50% 時強化特殊技傷害另 +32%。參考：<https://www.icy-veins.com/zenless-zone-zero/w-engines/14147>、<https://www.astravoy.net/zh-Hant/zzz/w-engines/puzzle-sphere>、<https://www.prydwen.gg/zenless/characters/yidhari>。
+- 已在唯一產品 HTML 為伊德海莉、般岳、星徽·比利各自新增 S／A／F2P 三組 rank-specific 空差值，訊息分別說明替代音擎屬性、被動觸發條件與本命被動差異；明確阻止角色層級 `cr:+12, hp:-1200` fallback 套用。同步更新三人的 `W0_ALTERNATIVES`，揭露各自本命音擎身分與替代音擎實際資料。沒有把未知的攻擊／生命／暴率差值偽裝成精確分數。
+- Regression 新增三名角色 × 三種 tier 共 9 組執行期檢查：必須使用 rank-specific 空差值、不得產生 adjusted keys、notes 必須顯示「並非精確的 W0 等效分數」。另更新 rank-tier inventory 與空差值清單。隔離 V8 assert shim 執行 **182 assertions PASS**、248 次正式 W0 tier／variant score calls；66 組 rank-specific tier entries、114 組 fallback tiers、99 個 rank delta keys、80 個 weapon delta keys、18 組 rank-specific 空差值明確揭露；90 組 Agent-level fallback 與 24 組 no-delta fallback 仍待逐一核對。HTML inline scripts 2/2 語法解析通過。
+- 此為隔離 V8 regression 與靜態語法檢查，不是原生 Node filesystem、Chromium、Windows／pywebview、Google Sites 或遊戲內實機驗收。
+- 本輪未修改 v70 FIX8、未 merge／rebase／force push、未部署 Google Sites。
+- 本輪產品 HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；W0 regression Blob：`c4ae12a5d275e0f6c88195fc9582a07873c41f7e`；本 Master Register 更新前 Blob：`db97a4b5c6e96b95495277eeaab59288627b6c72`。
