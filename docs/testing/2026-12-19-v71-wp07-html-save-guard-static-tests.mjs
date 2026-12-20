@@ -521,6 +521,11 @@ assert.ok(linkedBindSource.includes("if (!txt && !confirm(localizeText('選取�
   'Blank linked JSON must require explicit initialization confirmation before becoming a write target');
 assert.ok(linkedBindSource.indexOf('if (!txt && !confirm(') < linkedBindSource.indexOf('linkedFileHandle = handle;'),
   'Blank linked JSON confirmation must occur before binding its write handle');
+const nonEmptyRestoreStart = linkedBindSource.indexOf('if (txt)');
+assert.ok(nonEmptyRestoreStart >= 0 &&
+  linkedBindSource.indexOf('linkedFileHandle = handle;', nonEmptyRestoreStart) >
+    linkedBindSource.indexOf('isBootstrapping = false;', nonEmptyRestoreStart),
+  'A non-empty linked file must not become a write target until restoration completes');
 assert.ok(html.includes('let linkedFileSaveChain = Promise.resolve();') &&
   html.includes('linkedFileSaveChain = linkedFileSaveChain.then(async () => {'),
   'Linked JSON writes must remain serialized through a shared promise chain');
