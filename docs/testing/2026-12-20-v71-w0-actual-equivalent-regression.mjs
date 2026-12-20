@@ -146,7 +146,7 @@ const rankDeltaEntries = Object.entries(productionRankShifts).flatMap(([agentId,
   Object.entries(tiers).map(([tier, entry]) => ({ agentId, tier, entry }))
 );
 assert.equal(Object.keys(productionRankShifts).length, 26, 'W0 rank table agent coverage must remain explicit');
-assert.equal(rankDeltaEntries.length, 60, 'W0 rank-specific tier entry count must remain audited');
+assert.equal(rankDeltaEntries.length, 69, 'W0 rank-specific tier entry count must remain audited');
 const invalidRankDeltaFields = [];
 for (const { agentId, tier, entry } of rankDeltaEntries) {
   const deltaKeys = Object.keys(entry.changes || {});
