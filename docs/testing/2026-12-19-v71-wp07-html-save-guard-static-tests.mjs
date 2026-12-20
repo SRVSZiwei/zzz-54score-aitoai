@@ -716,12 +716,12 @@ for (const [agentId, agent] of Object.entries(AGENTS)) {
 }
 assert.equal(agentVariantCoverage.length, 62, 'Expected full production coverage of 60 agents / 62 variants');
 
-const attackConfigMatch = html.match(/const ATTACK_CONFIGS = (\\[[\\s\\S]*?\\]);\\n    ATTACK_CONFIGS\\.forEach/);
+const attackConfigMatch = html.match(/const ATTACK_CONFIGS = (\[[\s\S]*?\]);\n    ATTACK_CONFIGS\.forEach/);
 assert.ok(attackConfigMatch, 'Production ATTACK_CONFIGS inventory must remain extractable');
 const attackConfigs = JSON.parse(attackConfigMatch[1]);
 assert.equal(attackConfigs.length, 14, 'Expected 14 production attack configurations');
 for (const config of attackConfigs) {
-  const rollCounts = [...config.sub.matchAll(/(\\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)].map(match => Number(match[1]));
+  const rollCounts = [...config.sub.matchAll(/(\d+)(?=暴率|暴傷|大攻|小攻|穿透值)/g)].map(match => Number(match[1]));
   assert.equal(rollCounts.reduce((sum, value) => sum + value, 0), 54,
     config.name + ' substat allocation description must total 54 rolls');
 }
