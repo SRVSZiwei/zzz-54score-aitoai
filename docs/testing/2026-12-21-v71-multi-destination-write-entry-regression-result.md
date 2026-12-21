@@ -162,3 +162,69 @@ GitHub Actions：
 - Branch 仍未合併 main；Google Sites 未部署。
 - 下一步：Linked bind 以真實產品 handler 建立 VM harness，驗證其他 section corruption flags 存在時，handle activation、成功提示及 linked write queue 是否發生；再對 linked write／close failure／abort 做 mock promise 故障注入。
 - WP-18／WP-24／empty Box policy 仍待負責人核定；本次 GO 不視為政策核准。
+
+
+## 11. Linked bind corruption-state runtime（GPT-6 7-3 追加）
+
+新增 harness：
+- `docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs`
+- Blob SHA：`37f92ad90ce23c33b622f7229f5c6cfc185da29f`
+- 直接擷取唯一產品 HTML 的 `btn-bind-local-save` click callback，以及真實 `saveStorage()`、`syncDesktopDiskSave()` function，在 Node VM 執行。
+- 使用合成 Box-only JSON；分別將 notes／portraits／prefs corruption flag 設為 true。
+
+結果：3 runtime cases；3 expected failures；0 passes。
+
+三個情境皆觀察到：
+1. linkedFileHandle 被設為新 handle（active）。
+2. 顯示「已讀取並綁定本機自動存檔！」成功訊息。
+3. 同時顯示資料區塊被封鎖、已暫停自動寫入警告。
+4. 真實 saveStorage guard 阻止 Browser localStorage 寫入。
+5. 真實 syncDesktopDiskSave guard 阻止 linked write timer／queue 排程。
+
+結論：linked bind handler 會在其他 section 仍 blocked 時，先啟用 handle 並顯示成功；但後續保存 guard 仍封鎖寫入，形成「已綁定成功」與「實際不能保存」的不一致狀態。這是實際產品 callback／guard 的 Node VM 隔離動態測試，非 Chromium／Windows／WebView2 實機驗收。
+
+## 12. Linked write／close／abort 故障注入 runtime
+
+新增 harness：
+- `docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs`
+- Blob SHA：`f01d4ce578929e73aa8bba96ded6e2182db50c2f`
+- 直接擷取產品 `queueLinkedFileWrite()` function，在 Node VM 對 createWritable／write／close／abort 注入合成 Promise 成功與失敗。
+
+結果：6 runtime cases；6 passes；0 failures。
+
+| 情境 | 呼叫順序／結果 | 驗收 |
+|---|---|---|
+| 正常保存 | createWritable → write → close；lastOk=true | PASS |
+| createWritable 失敗 | lastOk=false；warning；沒有 writable 可 abort | PASS |
+| write 失敗 | createWritable → write → abort；lastOk=false | PASS |
+| close 失敗 | createWritable → write → close → abort；lastOk=false | PASS |
+| write 失敗且 abort 也失敗 | abort rejection 被吞掉；lastOk=false | PASS |
+| close 失敗且 abort 也失敗 | abort rejection 被吞掉；lastOk=false | PASS |
+
+結論：目前 linked write queue 在隔離測試中能 await write／close，寫入失敗時嘗試 abort，abort 本身再失敗也不會把 linkedFileSaveLastOk 誤設為成功。這是對真實 queue function 的 mock-promise 動態測試，非 File System Access API 真實瀏覽器／磁碟實機測試。
+
+## 13. 本輪完整 Actions 證據
+
+- Run ID：`50793373252`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50793373252
+- Job ID：`156748970410`
+- Checkout SHA：`93cfd7ceb78550e5b1f56f6e02baed910060c36c`
+- Artifact ID：`17434054121`
+- ZIP SHA-256：`d936d4d05df84285000ad22636a44e26ebf45e1c0d8989312ce76a88b8cbd430`
+- Workflow conclusion：success。
+
+同次 workflow：
+- AUD probes：30 tests（20 expected failures／10 controls）。
+- Empty Box：2 runtime expected failures。
+- Native hydrate Browser write：1 runtime expected failure。
+- Linked bind blocked-section：3 runtime expected failures。
+- Linked write／close／abort：6 runtime passes。
+- Python production save guard：24 PASS。
+- Node HTML static suite：PASS（2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites）。
+- 所有 workflow harness exit code 0；上述 expected failures 是產品缺陷重現，linked write 6 passes 僅表示該 queue 的故障處理控制通過。
+
+## 14. 本輪界線與下一步
+
+- 新增兩個隔離 runtime harness、workflow 步驟及 trigger marker；產品 HTML／Builder／BAT／EXE／玩家資料未修改。
+- v70 FIX8 未觸碰；branch 未合併 main；Google Sites 未部署。
+- 下一步：盤點 linked bind 的 Browser cache section commit 與 native／linked 目的地狀態契約，並延伸撤權／permission／close timing 的真實瀏覽器驗收前置；產品修正仍需依正式政策核定，不以 GO 取代 WP-18／WP-24 決策。
