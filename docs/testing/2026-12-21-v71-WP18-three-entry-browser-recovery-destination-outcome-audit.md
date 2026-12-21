@@ -64,3 +64,19 @@
 - 尚未做 Chromium／Windows／WebView2、真實 localStorage、File System Access API、實際磁碟與 close timing 實機測試。
 - v70 FIX8、玩家資料、BAT、EXE、main、Google Sites 未修改；未 merge、未部署。
 - Google Sites 線上測試依 D-026，必須先交接 1-2（Gemini Hydrogen）並通知專案負責人。
+## 9. Linked bind queued write completion follow-up（Run 82）
+
+Run 81 的 Linked bind case 已證實 Browser Box failure／prefs sibling success，但尚未執行 debounce timer 與 Linked queue chain。為確認 Linked destination 本身是否完成，Run 82 將正式 queueLinkedFileWrite() 納入 harness，執行未取消 timer，並 await linkedFileSaveChain。
+
+- Run 82：50826521158；Job 156862440291；completed／success。
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50826521158
+- Checkout SHA：e60075f86c2443da150be6c6fffa8f10fac6388c。
+- Artifact ID：17447772794；7,612 bytes；digest：sha256:aff9be3ebdcc870a500a44bdb78ba1965f60d32f9cb3bafd8aa9dd7bed05a6c6。
+- Artifact 已下載至 /mnt/data/v71-audit-run-82.zip；本地 sha256sum 與 GitHub digest 一致；ZIP 內 11 logs。
+- Browser Box：attempted and failed；Browser prefs sibling：attempted and successful。
+- Linked mock：createWritable → write → close；linkedFileSaveLastOk=true。
+- UI 仍顯示 bind success，未揭露 Browser Box failure。
+
+結論：Browser、Linked destinations 的結果可在同一次 bind flow 中分歧；Linked mock 成功不代表 Browser recovery copy 成功。這是 Node VM synthetic API 驗證，不是實際 File System Access API／磁碟驗收。
+
+Run 82 test matrix：AUD-01／02 30 tests（20 expected failures／10 controls）；Empty Box 2 expected failures；Native hydrate 2 expected failures；Linked bind 4 expected failures；Linked write／close／abort 6 passes；Save／flush 9 cases（5 expected failures）；Combined destination 2 expected failures + single-flush Native call-count 1 pass；JSON import 3 cases（2 expected failures + 1 healthy control）；Python save guard 24 PASS；Node HTML static guard PASS。
