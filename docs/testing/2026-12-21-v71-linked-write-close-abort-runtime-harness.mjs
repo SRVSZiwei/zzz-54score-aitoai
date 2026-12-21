@@ -14,9 +14,9 @@ const queueSource=html.slice(start,end).trimEnd();
 async function runCase(failurePoint){
   const events=[], calls=[];
   const writable={
-    write:async payload=>{calls.push('write');if(failurePoint==='write')throw new Error('synthetic write failure');},
-    close:async()=>{calls.push('close');if(failurePoint==='close')throw new Error('synthetic close failure');},
-    abort:async()=>{calls.push('abort');if(failurePoint==='abort')throw new Error('synthetic abort failure');}
+    write:async payload=>{calls.push('write');if(failurePoint==='write'||failurePoint==='write_abort')throw new Error('synthetic write failure');},
+    close:async()=>{calls.push('close');if(failurePoint==='close'||failurePoint==='close_abort')throw new Error('synthetic close failure');},
+    abort:async()=>{calls.push('abort');if(failurePoint.endsWith('_abort'))throw new Error('synthetic abort failure');}
   };
   const handle={
     createWritable:async()=>{calls.push('createWritable');if(failurePoint==='createWritable')throw new Error('synthetic createWritable failure');return writable;}
@@ -27,7 +27,7 @@ async function runCase(failurePoint){
   };
   await vm.runInNewContext(queueSource+'\nqueueLinkedFileWrite(handle, "synthetic-payload");',context,{timeout:1000});
   await context.linkedFileSaveChain;
-  const expectedAbort=failurePoint==='write'||failurePoint==='close'||failurePoint==='abort';
+  const expectedAbort=['write','close','write_abort','close_abort'].includes(failurePoint);
   const failure=failurePoint!=='none';
   const pass=failure
     ? context.linkedFileSaveLastOk===false && events.length===1 &&
@@ -35,7 +35,7 @@ async function runCase(failurePoint){
     : context.linkedFileSaveLastOk===true && events.length===0 && calls.join(',')==='createWritable,write,close';
   return {failurePoint,calls,linkedFileSaveLastOk:context.linkedFileSaveLastOk,warnings:events.length,pass};
 }
-const cases=['none','createWritable','write','close','abort'];
+const cases=['none','createWritable','write','close','write_abort','close_abort'];
 const results=[];
 for(const point of cases)results.push(await runCase(point));
 for(const result of results)console.log('LINKED_WRITE_FAILURE_CASE='+JSON.stringify(result));
