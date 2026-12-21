@@ -209,3 +209,32 @@ HTML 另有 `pagehide` listener 呼叫 async flush，但事件處理沒有 await
 - Node HTML save guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites PASS；exit 0。
 - Workflow conclusion：success。Expected failures 仍是待修缺口；控制測試 PASS 只證明目前靜態契約符合探針，不代表 Windows／WebView2／瀏覽器實機通過。
 - Runner log 有 ENTRY_TEMPLATE 的兩個 Python invalid-escape SyntaxWarning（\`\\Z\`、\`\\_\`）；未造成測試失敗。本輪未修改 Builder，應列入後續 Python 版本相容性檢視，避免誤判成存檔功能缺陷。
+
+
+## 11. WP-16 一般 JSON 匯入現況校正：空 Box 確認仍缺失
+
+重新讀取 \`btn-io-confirm\` handler 後，確認 P0 §12 中部分舊描述已過期，但最重要的空 Box 風險仍存在。
+
+**目前已具備的保護：**
+- JSON parse 後拒絕 null／非 object／array root。
+- 若有 \`box\` 欄位，必須通過 \`isValidDesktopPayload()\`；Box-only object 會拒絕未知 agent key。
+- notes／portraits／prefs 若有提供，會先分別驗證。
+- 驗證後 staging，才進入套用；套用階段有 rollback snapshot。
+- Box-only 匯入不會默默清除未提供的 notes／portraits／prefs；只有有提供且驗證的區塊才解除對應 blocked flag。
+- 匯入後只修復實際提供的 localStorage sections；完整來源保護 flags 全部解除後才呼叫 native／linked sync。
+
+**仍然存在的明確缺口：**
+- Box-only \`{}\`：root object、無未知 key、\`isValidBoxData({})\` 為 true，\`cleaned={}\`，沒有空 Box confirm，會進入 \`userBox = cleaned\`。
+- Full payload \`{\"box\":{}}\`：可通過目前完整 payload validator；同樣沒有空 Box confirm，會把目前 Box 套用成空物件。
+- 匯入流程雖有使用者按下「確認匯入」按鈕，但這不等於針對「清空既有非空 Box」的二次確認；意外貼入空 object 仍可能清空 Box。
+- P0 §12.2 舊列出的 \`{\"foo\":1}\`、\`{\"box\":[]}\`、notes／portraits array 現在已有更嚴格拒絕路徑，不能再把它們全部當成目前仍可觸發的缺陷。
+- 因此 WP-16 狀態應標為「格式辨識、section validation、staging／rollback 已有基礎實作；empty Box destructive confirmation 缺失；多目的地結果與故障驗收仍待完成」。
+
+**新探針：**
+- 新增 Box-only empty object 缺少清空確認的 expected-failure。
+- 新增 full payload empty box 缺少清空確認的 expected-failure。
+- 新增未知 Box-only root 拒絕及完整 payload 先驗證再 mutation 的 controls。
+- 測試工具 Blob：\`47cf1fa385dc86e025b8dac58d3b13651f7fc6b6\`。
+- 觸發 marker Blob：\`0d420e6b37a1880fed66ff0ab6685d3014618d33\`。
+- 新 run：\`50784538758\`；觸發 head \`d210f2886d05010bfb5c39e241f4dd833aa34b5a\`；開始時 queued，待回讀結果。
+
