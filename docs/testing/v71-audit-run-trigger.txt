@@ -10,3 +10,4 @@ Native hydrate extraction boundary correction 2: 2026-12-21T19:36+08:00
 Linked bind corruption-state runtime harness trigger: GPT-6 7-3, 2026-12-21T20:10+08:00
 Linked bind harness exact callback extraction fix: GPT-6 7-3, 2026-12-21T20:13+08:00
 Linked bind VM callback closing-brace extraction correction: GPT-6 7-3, 2026-12-21T20:15+08:00
+Linked write/close/abort fault-injection harness trigger: GPT-6 7-3, 2026-12-21T20:18+08:00
