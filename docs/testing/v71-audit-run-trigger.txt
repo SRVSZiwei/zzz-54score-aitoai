@@ -17,3 +17,4 @@ Linked abort rejection scenario corrected to follow write/close failure: GPT-6 7
 GPT-6 7-3 save-flush runtime harness trigger
 GPT-6 7-5 extended native and linked flush fault matrix
 GPT-6 7-5 no-usable-destination fixture correction
+GPT-6 7-5 assertion correction for no usable destination
