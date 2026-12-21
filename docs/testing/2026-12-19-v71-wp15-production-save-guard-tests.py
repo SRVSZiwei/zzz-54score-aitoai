@@ -27,7 +27,15 @@ def log_stage(*args, **kwargs):
 
 def load_production_methods():
     source = BUILDER.read_text(encoding="utf-8")
-    tree = ast.parse(source, filename=str(BUILDER))
+    builder_tree = ast.parse(source, filename=str(BUILDER))
+    entry_node = next(
+        item.value for item in ast.walk(builder_tree)
+        if isinstance(item, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "ENTRY_TEMPLATE" for target in item.targets)
+    )
+    if not isinstance(entry_node, ast.Constant) or not isinstance(entry_node.value, str):
+        raise AssertionError("Builder ENTRY_TEMPLATE source is not a literal string")
+    tree = ast.parse(entry_node.value, filename=str(BUILDER) + "::ENTRY_TEMPLATE")
     wanted_helpers = {
         "_reject_nonstandard_json_constant",
         "_strict_json_loads",
