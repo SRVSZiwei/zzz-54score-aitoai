@@ -28,8 +28,8 @@ def load_builder_validator():
     source = BUILDER_PATH.read_text(encoding="utf-8")
     tree = ast.parse(source, filename=str(BUILDER_PATH))
     node = next(
-        item for item in tree.body
-        if isinstance(item, ast.FunctionDef)
+        item for item in ast.walk(tree)
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
         and item.name == "_is_valid_player_save_dict"
     )
     module = ast.Module(body=[node], type_ignores=[])
