@@ -21,7 +21,7 @@ const production = [
 ].join('\n\n');
 
 async function scenario(name, {
-  blocked=false, throwWrites=false, priorOk=true,
+  blocked=false, throwWrites=false, priorOk=true, preSave=true,
   nativeMode='absent', linkedMode='absent', pendingLinked=false
 }) {
   const writes=[], warnings=[], toasts=[], order=[];
@@ -67,7 +67,7 @@ async function scenario(name, {
   };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
   vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
-  if (!blocked) context.__saveStorage();
+  if (!blocked && preSave) context.__saveStorage();
   if(nativeMode==='pending') {
     const pendingFlush=context.__flush();
     const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
@@ -81,6 +81,16 @@ async function scenario(name, {
     desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,
     linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
 }
+const singleFlushNativeCall = await scenario('single-flush-native-call-count',{
+  preSave:false, nativeMode:'success', linkedMode:'absent', priorOk:false
+});
+console.log('SINGLE_FLUSH_NATIVE_CALL_COUNT='+JSON.stringify(singleFlushNativeCall));
+if (singleFlushNativeCall.flushResult !== true ||
+    singleFlushNativeCall.order.filter(event => event === 'native-write').length !== 1) {
+  throw new Error('A single flush must invoke Native write exactly once in the isolated Native-only fixture');
+}
+console.log('SINGLE_FLUSH_NATIVE_CALL_COUNT_PASS: exactly one Native write from one flush call.');
+
 const combinedResults = [
   await scenario('combined-native-reject-linked-close-reject',{
     nativeMode:'reject', linkedMode:'close-reject', pendingLinked:true, priorOk:true
