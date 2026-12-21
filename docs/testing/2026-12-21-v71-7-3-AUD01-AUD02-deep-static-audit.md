@@ -109,3 +109,82 @@ HTML 另有 `pagehide` listener 呼叫 async flush，但事件處理沒有 await
 - Node HTML save guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites PASS；exit 0。
 - Workflow conclusion：success。這只表示測試命令成功執行；13 個 expected failures 仍是產品缺陷，不可稱為修正完成。
 - 本次只有測試探針檔案修改，沒有產品 HTML／Builder 修改。
+
+
+## 8. 7-3 延伸核對：WP-17／WP-19／WP-20 現況校正
+
+本節重新讀取同一基線的 HTML／Builder 實際程式後補入。注意：P0 執行計畫中的部分「現況路徑」已落後於目前產品程式碼，不能直接照抄為現況。
+
+### 8.1 WP-19 Native load status：已存在部分保護，P0 舊矩陣需校正
+
+**Python \`ApiController.load_save()\` 現況：**
+- 檔案存在時讀取 UTF-8 文字並回傳；即使內容為空字串，也會回傳空字串。
+- 檔案不存在時回傳 \`None\`。
+- 讀取例外會記錄 \`PY_LOAD_SAVE_ERR\` 並 raise \`RuntimeError\`，不再把讀取錯誤回傳成空字串。
+- 因此 P0 §10.1 中「讀取權限／I/O 例外 → 空字串」的舊描述，對目前這個 Builder Blob 已不正確。
+
+**HTML \`hydrateFromPywebview()\` 現況：**
+- 以 6 秒 Promise.race timeout 保護 native read。
+- 僅 \`null／undefined\` 代表 native 檔案不存在，進入 first-run 分支。
+- 空字串會進入 JSON.parse 並失敗；malformed JSON、schema invalid、timeout、bridge reject 都進入 catch，將 \`nativeSaveReadOk=false\`。
+- finally 只有 \`nativeSaveReadOk\` 為 true 才呼叫 \`syncDesktopDiskSave()\`；讀取失敗不會由該 finally 初始化／覆寫 native。
+- hydrate 先 staging 完整 Box／notes／portraits／prefs，之後才套用；若套用失敗且已建立 rollback snapshot，會回復記憶體狀態。
+- Browser cache 各區塊只有在相應 corruption flag 為 false 時才 setItem；損壞區塊不會被該 hydrate 路徑覆寫。
+
+**仍未完成的 WP-19 項目：**
+- API 仍以 \`string／None／exception\` 三種形式表達，而非正式核定的 structured envelope；可區分基本缺檔／讀取失敗，但沒有明確 errorCode、exists、corrupt、incompatible 狀態物件。
+- \`load_save()\` 在 JSON parse／schema 驗證之前即回傳文字；有效性由 HTML 再判斷，API 自身沒有回傳完整驗證狀態。
+- Native 有效資料與 Browser 有效但不同資料時的來源優先／衝突處理，仍受 WP-18 未核定政策限制。
+- 6 秒 timeout 後底層 pywebview read promise 可能仍在執行；目前 Promise.race 讓 hydrate 進入失敗保護，但尚未實機驗證遲到 bridge callback、視窗關閉與後續狀態的完整時序。
+- 因此 WP-19 不是「完全未實作」；應標為「基本 absent/error 分流與失敗不寫入已有程式保護；structured status contract、遲到 callback／實機時序仍待驗收」。
+
+### 8.2 WP-17 localStorage corruption isolation：已擋一般覆寫，但 raw recovery snapshot 未保留
+
+**現況（靜態確認）：**
+- 四個 key（Box／prefs／notes／portraits）分別呼叫 \`localStorage.getItem()\`，若 key 不存在（回傳 null）則沿用空物件預設值。
+- 有值時 parse 並執行各自 validator；parse 失敗或型別／schema 不符會設定對應 \`*StorageReadBlocked\`。
+- getItem 本身拋例外也會進入 catch 並設定 blocked flag。
+- \`saveStorage()\`、\`savePrefs()\`、\`saveNotes()\`、\`savePortraits()\` 及 \`syncDesktopDiskSave()\` 有相應 read-blocked guard；完整 payload 不會在來源被標記損壞時照常自動寫入。
+- Native hydrate 會記錄各 browser corruption flag，只更新未損壞的 browser cache key；被標記損壞的 key 不由該路徑 setItem。
+
+**已確認缺口：**
+- \`rawNotes\`、\`rawPortraits\`、\`rawBoxSave\`、\`rawPrefs\` 只在各自初始化 try block 內是區域常數；未集中保留到 recovery state，沒有可供匯出／比對的 raw snapshot、原始長度／hash 或 parse error metadata。
+- Box parse catch 會將記憶體 \`userBox\` 設為空物件；雖然 blocked flag 會擋自動保存，但 UI／復原流程不能直接從專用 recovery state 取得原始字串。
+- 現有保護是「一般自動寫入閘」；尚未證明所有手動匯入、linked bind、原生 hydrate、其他未盤點寫入點都遵守同一逐 key 狀態機。
+- getItem SecurityError 與 JSON malformed 最終都只成為 blocked boolean，原因無法區分；也未保存 raw 與錯誤類型。
+- 因此 WP-17 應標為「基礎 blocked guard 已實作；raw recovery snapshot／錯誤分類／全寫入點一致性／故障注入未完成」，不可說成完全沒有隔離。
+
+### 8.3 WP-20 linked JSON bind：P0 舊現況敘述亦已過期
+
+**目前程式已具備的保護：**
+- 先選擇 handle，再讀取 file/text 及 JSON.parse；尚未將 handle 指派給 \`linkedFileHandle\`。
+- 非空 JSON 會檢查 root、notes／portraits／prefs section；若為 full payload，呼叫 \`isValidDesktopPayload()\`；若為 Box-only，檢查 agent keys 與 \`isValidBoxData()\`。
+- 先 staging／套用，若 restore/apply 失敗會 rollback；完成後才將 \`linkedFileHandle = handle\`。
+- 空白檔案不是默認有效備份；必須先取得明確 confirm，確認後才會啟用該 handle 並寫入目前資料。
+- 讀取／parse／schema／apply 失敗會顯示「原有存檔未更動」提示並 return，不會把該 handle 設為寫入目的地。
+
+**仍需驗收：**
+- 既有 Browser corruption flags、各區塊缺席的 Box-only／full payload、localStorage setItem 失敗與 linked handle 啟用時序的交互組合。
+- 讀取合法 linked JSON 後，Browser cache setItem 若失敗只提示；目前沒有把該目的地結果納入 flush structured result。
+- linked bind 的「已讀取並綁定」提示不等於 Browser／native／linked 每個目的地都保存成功。
+- File System Access API permission、createWritable／write／close／abort 失敗、使用者撤銷權限及 Windows／Chromium WebView 行為尚未實機測試。
+
+### 8.4 修正 P0 現況矩陣的處理原則
+
+- P0 執行計畫仍是正式風險／驗收規格來源；但其中 §10.1、§11.1、WP-20 現況文字需視為較早時間點的稽核快照。
+- 7-3 本次按當前 HTML／Builder Blob SHA 重新核對後，將「已實作保護」與「未完成驗收」拆開記錄；沒有直接改寫原 P0 計畫，以免覆蓋歷史規格或未經核准更動正式文件。
+- 後續應另提 P0 現況校正版，保留原始基線與差異，不將舊文字直接當成現行程式證據。
+
+## 9. 7-3 延伸回歸探針
+
+已擴充 \`docs/testing/2026-12-21-v71-7-2-AUD01-AUD02-regression-probes.py\`，新增：
+- Native load missing／read error 分流靜態控制。
+- hydrate read failure 不觸發 native sync 的靜態控制。
+- linked file 在 schema validation 前不啟用 handle 的靜態控制。
+- 空白 linked file 必須明確確認初始化的靜態控制。
+- localStorage raw recovery snapshot 未保留的 expected-failure 探針。
+
+修改後 Blob SHA：\`34526a29e793988bf4039f4f7941ea0ae04fdf58\`。
+觸發 marker Blob SHA：\`d9361fb637592098a300d2675fdcc190c187424c\`。
+- 變更只涉及測試工具與 trigger marker；沒有修改產品 HTML／Builder。
+- GitHub Actions 新 run：\`50784346795\`；觸發 head \`511e0f1886a8d4d56648eaf40db2645c958dc4be\`；開始時狀態 queued，尚待完成及讀取原始輸出。
