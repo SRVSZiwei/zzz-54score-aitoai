@@ -26,6 +26,7 @@ async function scenario(name, {blocked=false, throwWrites=false, priorOk=true}) 
     window:{addEventListener:()=>{}},
     setTimeout:()=>1,clearTimeout:()=>{},
     document:{getElementById:()=>({value:'localappdata'})},
+    STORAGE_KEY:'synthetic-box',PREFS_KEY:'synthetic-prefs',NOTES_KEY:'synthetic-notes',PORTRAITS_KEY:'synthetic-portraits',LANG_KEY:'synthetic-lang',
     localStorage:{setItem:(key,value)=>{
       writes.push({key,value:String(value)});
       if (throwWrites) { const e=new Error('Synthetic SecurityError'); e.name='SecurityError'; throw e; }
