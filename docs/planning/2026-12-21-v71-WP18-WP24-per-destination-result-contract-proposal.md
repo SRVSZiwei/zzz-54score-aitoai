@@ -208,7 +208,7 @@ C. Flush／close integration
 - Product HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
 - Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`。
 - DECISIONS Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`。
-- 本文件僅為提案；尚未新增產品程式、尚未新增 runtime PoC、尚未執行本文件 R01–R15。
+- 本文件僅為提案；尚未新增產品程式。runtime-only PoC 與 R01–R15 測試另行記錄，不代表產品 callback 已修正。
 - 未修改 v70 FIX8、產品 HTML、Builder、玩家資料、BAT、EXE、main、Google Sites；未 merge、未部署。
 
 ## 10. 接續工作
