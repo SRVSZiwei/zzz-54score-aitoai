@@ -7,8 +7,8 @@
  * Compiles inline JavaScript and executes production sanitizers / compatibility
  * helpers with synthetic inputs. Not a substitute for browser or Windows tests.
  */
-const fs = require('node:fs');
-const assert = require('node:assert/strict');
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
 
 const htmlPath = 'shared/app/ZZZ54Score_v70_Source.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
