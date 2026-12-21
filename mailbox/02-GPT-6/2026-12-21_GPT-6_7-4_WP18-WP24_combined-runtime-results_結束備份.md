@@ -18,7 +18,7 @@
 - Workflow `.github/workflows/v71-aud01-aud02-audit.yml` 未修改，Blob SHA：`ba6d13493bd4c3d4cba73978580591df254e8584`。
 - Combined harness `docs/testing/2026-12-21-v71-WP18-WP24-combined-destination-fault-harness.mjs`，Blob SHA：`68cca9b959aba08261a8371aca952e19c0fae671`。
 - Trigger file `docs/testing/v71-audit-run-trigger.txt`，Blob SHA：`63bde9f1b7a4352d93ab4ba72a4d594a9dc53e17`。
-- Worklog `docs/testing/2026-12-21-v71-GPT-6-7-4-WP18-WP24-combined-destination-worklog.md`，最新 Blob SHA：`391d61897613096b9da71697ad77cf43d3793df2`。
+- Worklog `docs/testing/2026-12-21-v71-GPT-6-7-4-WP18-WP24-combined-destination-worklog.md`，最新 Blob SHA：`826aa5925aa3d19d14500c6aa12c4bb53208a734`。
 
 ## 3. 測試工具修正
 - 首次 combined runtime runner 執行時，harness assertion 用連續字串比對事件序列，因 Native event 插入於 Linked close 前而失敗。
