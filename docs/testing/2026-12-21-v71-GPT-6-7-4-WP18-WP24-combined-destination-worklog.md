@@ -258,3 +258,31 @@ Harness source trace 已定位兩次 Native event 的測試來源：每個 scena
 - WP-18 authority/revision、WP-24 destination result/close policy、Empty Box destructive confirmation、P0 §9.6 unknown role/field policy 仍未核定。
 - 所有結果均為 Node 22／GitHub runner VM callback execution；未驗證 Chromium、Windows、WebView2、真實 localStorage、File System Access API、實際磁碟與 close timing。
 - 依 D-026，Google Sites 線上實機測試前仍須先交接 1-2（Gemini Hydrogen）並通知專案負責人。
+## 11. GPT-6 7-4 Linked bind 實際 queue／write／close 結果補測（2026-12-21 22:50 UTC+8）
+
+### 11.1 Harness 補強
+- Run 81 已確認 Linked bind selective case 的 Browser Box failure／prefs success，但當時只檢查 queued timer，尚未執行 timer callback 與 Linked write chain。
+- 本輪進一步將正式 queueLinkedFileWrite() 加入 VM harness；以 synthetic timer 執行未取消的 debounce callback，並 await linkedFileSaveChain。
+- Linked handle mock 現在記錄 createWritable／write／close／abort，另讀取 linkedFileSaveLastOk。
+- 最新 Linked bind harness Blob SHA：fd4b23aee63b6678cbf151086ea7770cb85c4017。
+
+### 11.2 Run 82 實際結果
+- Run：50826521158；Job：156862440291；Run number：82。
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50826521158
+- Checkout SHA：e60075f86c2443da150be6c6fffa8f10fac6388c。
+- 狀態：completed／success；全部 workflow exit-code gates=0。
+- Linked selective case：Browser synthetic-box attempted and failed；synthetic-prefs attempted and successful；Linked destination calls exactly createWritable → write → close；linkedFileSaveLastOk=true；Linked handle active；UI still displays bind success。
+- 3 blocked-section cases：Linked handle active and success toast shown while Browser writes=0 and no Linked write was queued。
+- 結論：當 Browser Box recovery write failed、prefs sibling succeeded 時，mocked Linked destination 仍可成功完成寫入；但 UI 只報整體綁定成功，沒有揭露 Browser Box failure。這證實各目的地結果確實可能分歧，必須分開呈現；不是實際磁碟寫入驗收。
+
+### 11.3 Artifact
+- Artifact ID：17447772794；size：7,612 bytes。
+- GitHub digest：sha256:aff9be3ebdcc870a500a44bdb78ba1965f60d32f9cb3bafd8aa9dd7bed05a6c6。
+- 已下載至 /mnt/data/v71-audit-run-82.zip；本地 sha256sum 與 GitHub digest 一致；ZIP 內 11 個 log。
+- Run 82 的其他 test matrix 與 Run 81 相同：AUD-01／02 30 tests（20 expected failures／10 controls）；Empty Box 2 expected failures；Native hydrate 2 expected failures；Linked bind 4 expected failures；Linked write／close／abort 6 passes；Save／flush 9 cases（5 expected failures）；Combined destination 2 expected failures + single-flush Native call-count 1 pass；JSON import 3 cases（2 expected failures + 1 healthy control）；Python save guard 24 PASS；Node HTML static guard PASS。
+
+### 11.4 Run 82 基線與未變項
+- Run 82 checkout／branch HEAD：e60075f86c2443da150be6c6fffa8f10fac6388c。
+- main HEAD：8f1a43d76c5a8be6b35e49719de00e7ff359b645；compare ahead 647／behind 2（本節文件提交前）。
+- Product HTML Blob：d9d9f0b2b5c823fb6245699c5b11b8407ae82dee；Builder Blob：a54a223f6728a0a89d06b3b97fec646f521b13e6；DECISIONS Blob：0f32a703c98cbb0969e9d0e0db5498f7669a6964，均未修改。
+- v70 FIX8、玩家資料、BAT、EXE、main、Google Sites 均未修改；未 merge、未部署。
