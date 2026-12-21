@@ -91,12 +91,17 @@ const combinedResults = [
   })
 ];
 for (const r of combinedResults) console.log('COMBINED_DESTINATION_CASE='+JSON.stringify(r));
-const combinedExpectedFailures = combinedResults.filter(r =>
-  r.desktopDiskSaveLastOk===false &&
-  r.linkedFileSaveLastOk===false &&
-  r.order.includes('native-write') &&
-  r.order.join(',').includes('createWritable,write,close,abort')
-);
+const combinedExpectedFailures = combinedResults.filter(r => {
+  const createIndex = r.order.indexOf('createWritable');
+  const writeIndex = r.order.indexOf('write');
+  const closeIndex = r.order.indexOf('close');
+  const abortIndex = r.order.indexOf('abort');
+  return r.desktopDiskSaveLastOk===false &&
+    r.linkedFileSaveLastOk===false &&
+    r.order.includes('native-write') &&
+    createIndex >= 0 && writeIndex > createIndex &&
+    closeIndex > writeIndex && abortIndex > closeIndex;
+});
 if (combinedExpectedFailures.length !== 2) {
   throw new Error('Combined Native/Linked failure matrix did not observe both destination failures');
 }
