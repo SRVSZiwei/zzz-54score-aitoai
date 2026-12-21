@@ -1,0 +1,35 @@
+name: v71 WP18-WP24 Result Contract Model v2
+
+on:
+  push:
+    branches:
+      - audit/w0-rupture-delta-continuation-2026-12-21
+    paths:
+      - docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness-v2.mjs
+      - .github/workflows/v71-result-contract-model-v2.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run corrected runtime-only result model tests
+        shell: bash
+        run: |
+          mkdir -p audit-results
+          node --test docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness-v2.mjs 2>&1 | tee audit-results/result-contract-model-v2.log
+      - name: Upload model test log
+        uses: actions/upload-artifact@v4
+        with:
+          name: v71-result-contract-model-v2
+          path: audit-results/result-contract-model-v2.log
+          if-no-files-found: error
