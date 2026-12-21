@@ -33,6 +33,7 @@ async function runCase(blockedFlag, failKeys=[]){
   };
   const context={
     window:{showSaveFilePicker:async()=>handle},
+    STORAGE_KEY:'synthetic-box',PREFS_KEY:'synthetic-prefs',NOTES_KEY:'synthetic-notes',PORTRAITS_KEY:'synthetic-portraits',
     confirm:()=>true,
     AGENTS:{sunbringer:{}},
     currentLang:'zh-TW',
