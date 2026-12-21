@@ -238,3 +238,23 @@ HTML 另有 `pagehide` listener 呼叫 async flush，但事件處理沒有 await
 - 觸發 marker Blob：\`0d420e6b37a1880fed66ff0ab6685d3014618d33\`。
 - 新 run：\`50784538758\`；觸發 head \`d210f2886d05010bfb5c39e241f4dd833aa34b5a\`；開始時 queued，待回讀結果。
 
+
+
+## 12. WP-16 empty Box probes 實際執行結果
+
+- GitHub Actions run：\`50784538758\`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50784538758
+- Job ID：\`156719162544\`
+- Checkout SHA：\`d210f2886d05010bfb5c39e241f4dd833aa34b5a\`
+- Artifact ID：\`17430931030\`
+- Artifact ZIP SHA-256：\`f6720d8d39e9d5197af1c1cb71d43f2972f32963fcc2f8def82e012417be0499\`
+- Runner：GitHub-hosted Ubuntu；Python 3.12.16；Node v22.24.0。
+- AUD probes：25 tests；16 expected failures；9 controls passed；exit 0。
+  - 13 項 AUD-01／AUD-02 既有缺陷。
+  - 1 項 WP-17 raw recovery snapshot 缺口。
+  - 2 項 WP-16 empty Box 二次確認缺口（Box-only \`{}\`、full payload \`{\"box\":{}}\`）。
+  - 9 項 controls 包含 native load／hydrate、linked bind、未知 root 拒絕、full payload 先驗證再套用等。
+- Python production save guard：24 tests PASS；exit 0。
+- Node HTML save guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites PASS；exit 0。
+- Workflow conclusion：success；16 expected failures 仍是待修缺口，9 controls PASS 不等於瀏覽器或 Windows 實機驗收。
+
