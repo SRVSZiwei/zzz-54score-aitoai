@@ -18,3 +18,5 @@ GPT-6 7-3 save-flush runtime harness trigger
 GPT-6 7-5 extended native and linked flush fault matrix
 GPT-6 7-5 no-usable-destination fixture correction
 GPT-6 7-5 assertion correction for no usable destination
+
+GPT-6 7-4 WP18/WP24 combined Browser-Native-Linked destination fault matrix: 2026-12-21
