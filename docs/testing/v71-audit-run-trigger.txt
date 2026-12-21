@@ -7,3 +7,4 @@ GPT-6 7-3 continuation: WP16 empty Box import probes
 Native hydrate isolated runtime harness trigger: GPT-6 7-3, 2026-12-21T19:33+08:00
 Native hydrate callback extraction fix: 2026-12-21T19:35+08:00
 Native hydrate extraction boundary correction 2: 2026-12-21T19:36+08:00
+Linked bind corruption-state runtime harness trigger: GPT-6 7-3, 2026-12-21T20:10+08:00
