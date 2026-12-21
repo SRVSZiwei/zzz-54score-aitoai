@@ -1,2 +1,4 @@
 Trigger-only marker for rerunning v71 AUD-01/AUD-02 tests after correcting test harness loaders.
 No product source or player data.
+
+GPT-6 7-3 continuation: WP-17/WP-19/WP-20 static recovery probes
