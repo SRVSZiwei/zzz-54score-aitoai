@@ -149,4 +149,5 @@ jobs:
           echo "Native hydrate runtime harness exit: $NATIVE_HYDRATE_RUNTIME"
           echo "Linked bind runtime harness exit: $LINKED_BIND_RUNTIME"
           echo "Linked write close abort runtime harness exit: $LINKED_WRITE_RUNTIME"
+          echo "Save/flush runtime harness exit: $SAVE_FLUSH_RUNTIME"
           test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0"
