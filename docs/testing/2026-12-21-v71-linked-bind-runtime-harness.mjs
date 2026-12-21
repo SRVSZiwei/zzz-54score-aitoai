@@ -18,9 +18,9 @@ function sliceBetween(source,startMarker,endMarker,replaceFrom,replaceTo){
   if(replaceFrom)out=out.replace(replaceFrom,replaceTo);
   return out;
 }
-const handlerSource=sliceBetween(html,'async () => {', '\\n    });\\n\\n    function buildCleanOfflineHtmlString','async () => {','async function bindHandler() {');
-const saveSource=sliceBetween(html,saveMarker,'\\n\\n\\n    // Dual-build variants');
-const syncSource=sliceBetween(html,syncMarker,'\\n    function queueLinkedFileWrite');
+const handlerSource=sliceBetween(html,'async () => {', '\n    });\n\n    function buildCleanOfflineHtmlString','async () => {','async function bindHandler() {');
+const saveSource=sliceBetween(html,saveMarker,'\n\n\n    // Dual-build variants');
+const syncSource=sliceBetween(html,syncMarker,'\n    function queueLinkedFileWrite');
 async function runCase(blockedFlag){
   const events=[], localWrites=[], timers=[];
   const handle={
@@ -57,7 +57,7 @@ async function runCase(blockedFlag){
     isViewingSharedSnapshot:false
   };
   context[blockedFlag]=true;
-  const source=saveSource+'\\n'+syncSource+'\\n'+handlerSource+'\\nbindHandler()';
+  const source=saveSource+'\n'+syncSource+'\n'+handlerSource+'\nbindHandler()';
   await vm.runInNewContext(source,context,{timeout:1500});
   const linkedActive=!!context.linkedFileHandle;
   const successToast=events.some(e=>e.type==='toast'&&e.message.includes('已讀取並綁定本機自動存檔'));
