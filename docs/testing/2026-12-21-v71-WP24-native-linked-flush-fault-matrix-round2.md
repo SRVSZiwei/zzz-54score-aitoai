@@ -67,7 +67,7 @@ Builder `flush_window_saves_before_close(window, timeout=12.0)` 透過 pywebview
 - Job ID：`156776018392`
 - Checkout SHA：`2fe45cd50e1b75c55c5eb0d9aa7bcc385c418788`
 - Artifact ID：`17436234484`
-- Artifact 名稱：`v71-aud01-aud02-audit-2fe45cd50e1b75d5347caa682a10061c01189cbe`
+- Artifact 名稱：`v71-aud01-aud02-audit-2fe45cd50e1b75c55c5eb0d9aa7bcc385c418788`
 - Artifact ZIP digest（GitHub API）：`sha256:27fe6ee9a1326d88eda3ae88a883fc925b50fd30e4440200a4ef60f656602c67`
 - Workflow conclusion：success。
 
