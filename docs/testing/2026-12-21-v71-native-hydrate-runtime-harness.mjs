@@ -21,7 +21,7 @@ async function runCase() {
   const events=[], writes=[];
   const nativePayload=JSON.stringify({
     version:'v70', box:{sunbringer:{owned:true,pct:80,m:2,w:1}},
-    notes:{sunbringer:'synthetic'}, portraits:{}
+    notes:{sunbringer:'synthetic'}, portraits:{}, prefs:{view:'rater'}
   });
   const context={
     window:{pywebview:{api:{
