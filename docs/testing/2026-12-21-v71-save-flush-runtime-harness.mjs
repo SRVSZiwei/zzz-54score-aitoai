@@ -101,7 +101,7 @@ if(byName['blocked-after-previous-success'].flushResult===true && byName['blocke
   defects.push('blocked current attempt inherits prior successful destination flags');
 if(byName['browser-only-success'].flushResult===true && byName['browser-only-success'].writes.length>0)
   defects.push('flush true is indistinguishable from native/linked destination success when only Browser storage exists');
-if(byName['no-usable-destination'].flushResult===true && byName['no-destination'].order.length===0)
+if(byName['no-usable-destination'].flushResult===true && byName['no-usable-destination'].order.length===0)
   defects.push('flush reports success when no persistence destination exists');
 if(byName['native-write-pending'].timeoutObservation.settled===false)
   defects.push('flush has no deadline and remains pending while native write promise never settles');
