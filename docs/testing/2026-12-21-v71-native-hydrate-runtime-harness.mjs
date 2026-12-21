@@ -11,7 +11,7 @@ function extractCallback(source, marker) {
   if (start < 0) throw new Error('Missing production callback: ' + marker);
   // The production declaration has a stable following declaration boundary.
   // Slice through its exact closing brace rather than lexing JS regex/template syntax.
-  const nextDeclaration = "\\n      let pywebviewBootStarted";
+  const nextDeclaration = "\n      let pywebviewBootStarted";
   const end = source.indexOf(nextDeclaration, start);
   if (end < 0) throw new Error('Could not locate hydrate callback terminator');
   return source.slice(start, end).trimEnd();
