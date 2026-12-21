@@ -24,7 +24,7 @@ async function scenario(name, {
   blocked=false, throwWrites=false, priorOk=true, preSave=true,
   nativeMode='absent', linkedMode='absent', pendingLinked=false
 }) {
-  const writes=[], warnings=[], toasts=[], order=[];
+  const writes=[], successfulWrites=[], warnings=[], toasts=[], order=[];
   let releaseNative;
   const nativePromise = nativeMode === 'pending'
     ? new Promise(resolve => { releaseNative=resolve; })
@@ -49,6 +49,7 @@ async function scenario(name, {
     localStorage:{setItem:(key,value)=>{
       writes.push({key,value:String(value)});
       if (throwWrites===true || (Array.isArray(throwWrites) && throwWrites.includes(key))) { const e=new Error('Synthetic SecurityError'); e.name='SecurityError'; throw e; }
+      successfulWrites.push(key);
     }},
     isViewingSharedSnapshot:false,isBootstrapping:false,
     boxStorageReadBlocked:blocked,notesStorageReadBlocked:false,
@@ -73,11 +74,11 @@ async function scenario(name, {
     const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
     releaseNative(true);
     const eventual=await pendingFlush;
-    return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
+    return {name,writes:writes.map(x=>x.key),successfulWrites,warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
       desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
   }
   const flushResult = await context.__flush();
-  return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,flushResult,
+  return {name,writes:writes.map(x=>x.key),successfulWrites,warningCount:warnings.length,flushResult,
     desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,
     linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
 }
@@ -115,9 +116,9 @@ const combinedExpectedFailures = combinedResults.filter(r => {
 if (combinedExpectedFailures.length !== 2) {
   throw new Error('Combined Native/Linked failure matrix did not observe both destination failures');
 }
-if (combinedResults[1].writes.includes('synthetic-box') &&
-    !combinedResults[1].writes.includes('synthetic-prefs')) {
-  throw new Error('Selective Browser failure fixture did not exercise a successful sibling key');
+if (combinedResults[1].successfulWrites.includes('synthetic-box') ||
+    !combinedResults[1].successfulWrites.includes('synthetic-prefs')) {
+  throw new Error('Selective Browser failure fixture did not prove Box failure plus successful sibling prefs write');
 }
 console.log('COMBINED_SUMMARY: 2 isolated combined-destination cases; 2 expected failure observations; selective Browser Box failure with sibling prefs write observed.');
 
