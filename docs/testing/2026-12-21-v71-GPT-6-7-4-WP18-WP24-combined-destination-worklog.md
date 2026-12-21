@@ -127,7 +127,7 @@ Harness 預期檢查的條件不是測試結果：兩組情境應觀察 Native l
 
 兩組觀察到的 event order 均為：
 `native-write → createWritable → write → native-write → close → abort`。
-這個重複 Native event 已如實記錄；其觸發路徑仍需獨立追蹤，不能在沒有進一步 call-site tracing 前推斷是重複磁碟寫入缺陷。
+Harness source trace 已定位兩次 Native event 的測試來源：每個 scenario 先於第 70 行明確呼叫 `__saveStorage()` 模擬既有 queued save，再於第 79 行呼叫 `__flush()`；因此 event 序列中的兩次 `native-write` 分別來自初始 save 與 flush，不足以證明同一輪產品邏輯重複寫入。這是 harness 設計可解釋的兩次呼叫，後續若要測試單次 flush 的 native call count，應另設隔離 case。
 
 ### 8.4 同一 Actions run 其他測試結果
 - AUD-01／AUD-02：30 tests，20 expected failures，10 controls；整體 test runner exit 0。
