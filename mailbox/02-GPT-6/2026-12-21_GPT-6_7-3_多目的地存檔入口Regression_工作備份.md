@@ -1,0 +1,90 @@
+# GPT-6 7-3｜多目的地存檔入口 Regression Probes｜工作備份
+
+> **接手提醒：開始工作前，先回報最新記憶紀錄：GPT 對話編號、紀錄時間、備份路徑、接續來源及 Repository 基線。**
+>
+> **本文件 GPT 對話編號：GPT-6 7-3**
+> **紀錄日期：2026-12-21**
+> **時區：台灣時間 UTC+8**
+> **接續來源：GPT-6 7-3「保存寫入入口第二輪稽核」工作備份。**
+> **前一備份：`mailbox/02-GPT-6/2026-12-21_GPT-6_7-3_保存寫入入口第二輪稽核_工作備份.md`**
+>
+> 本文件是 GPT handoff 工作紀錄，不是使用者原始決策，也不授權變更產品行為。
+
+## 1. Repository 最新基線
+
+- Repo：`SRVSZiwei/zzz-54score-aitoai`
+- Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
+- 本輪測試 Commit：`1b6e55c2520d1f93e861de83aa745d8567f390a4`
+- 測試檔更新 Commit：`1b6e55c2520d1f93e861de83aa745d8567f390a4`
+- 測試檔 Blob：`d37114e4cb568e9733250802c5e02f80b8ee3218`
+- HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`（未修改）
+- Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`（未修改）
+- DECISIONS Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- compare：diverged，ahead 536／behind 2。
+- v70 FIX8 唯讀，未觸碰。
+
+## 2. 本輪實際工作
+
+- 在既有 AUD-01／AUD-02 probes 新增四項 expected-failure：
+  1. Native hydrate Browser cache setItem failure 未進 structured destination result。
+  2. Linked bind 未檢查其他 section corruption flags 就可能啟用 handle。
+  3. Linked bind success message 未等待可確認寫入或明確唯讀狀態。
+  4. Flush 未區分 Browser-only persistence 與 no destination。
+- 新增一項 control：linked write 會 await write／close，失敗時嘗試 abort。
+- 第一次 Actions run 50788075344 因新測試類別位於 unittest.main() 之後而未執行新增測試；已修正 main block 移至檔尾，第一次 run 不作新探針通過證據。
+- 第二次 Actions run 50788159923 正確執行 30 tests。
+
+## 3. 第二次 Actions 驗收
+
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50788159923
+- Job ID：`156731367368`
+- Checkout SHA：`1b6e55c2520d1f93e861de83aa745d8567f390a4`
+- Runner Ubuntu 26.04.1；Python 3.12.16；Node v22.24.0。
+- AUD probes：30 tests；20 expected failures；10 controls passed；exit 0。
+- Python production save guard：24 PASS；exit 0。
+- Node HTML static suite：PASS；2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites。
+- Artifact ID：`17432606322`
+- ZIP SHA-256：`36f3cd5b733ded89ef00b942cab552a1b704fcb9372557da031a2342894ab846`
+- Workflow conclusion：success。
+
+測試結果報告：
+`docs/testing/2026-12-21-v71-multi-destination-write-entry-regression-result.md`
+建立 Commit：`2343ac6ca3fb2747022f64ce7a53bb0b82612bb8`。
+
+## 4. 決策邊界
+
+Master Register 已明確記錄：
+- WP-18 權威來源／revision 仲裁仍待負責人核定。
+- 空 Box 清空確認政策仍需原始對話或負責人重新核定。
+- WP-24 flush 本次保存狀態與安全關閉需分離。
+- D-026 線上網站實機測試前先交接 1-2（Gemini Hydrogen），並通知負責人。
+
+不得自行選定來源優先序、未知欄位政策、空 Box 清空政策或 close policy。不得把提案當核准。
+
+## 5. 狀態
+
+已完成：
+- 新增 4 expected-failure probes + 1 control。
+- 修正 unittest discovery ordering。
+- 第二次 Actions 真正執行 30 tests，20 expected failures／10 controls。
+- Python 24 PASS；Node static suite PASS。
+- 稽核結果文件已建立。
+
+尚未完成：
+- Empty Box 原始 localStorage bytes／SHA 前後不變的 runtime 驗收；本輪尚未建立瀏覽器模擬 harness。
+- Native hydrate／linked bind 的 mock Browser storage／File System Access API 動態狀態測試。
+- 瀏覽器／Windows／WebView2 實機故障注入。
+- WP-18／WP-24 負責人政策核定。
+- Google Sites 未部署、未線上測試。
+
+產品 HTML、Builder、BAT、EXE、玩家資料均未修改。
+
+## 6. 下一步
+
+1. 建立隔離的 JS runtime fixture（僅虛構測試資料），mock localStorage、pywebview API、File System Access API。
+2. 對 Box-only `{}` 與 full payload `{"box":{}}` 驗證匯入前後原始 STORAGE_KEY bytes／SHA-256；確認拒絕或取消後完全不變。
+3. 驗證 Native hydrate 的 Browser setItem throw 是否能被目的地結果捕捉。
+4. 驗證 linked bind 遇其他 section blocked 時不會假報成功或排入未核准寫入。
+5. 不修改產品 HTML，除非負責人已核定對應政策。
+6. 完成靜態及隔離 runtime 後，再依 D-026 交接 1-2 並安排瀏覽器／Windows／WebView2 實機測試。
