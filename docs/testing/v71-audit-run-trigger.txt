@@ -22,3 +22,4 @@ GPT-6 7-5 assertion correction for no usable destination
 GPT-6 7-4 WP18/WP24 combined Browser-Native-Linked destination fault matrix: 2026-12-21
 GPT-6 7-4 combined destination runtime execution trigger (append-only; audit branch only; no product files).
 GPT-6 7-4 combined destination harness assertion-fix rerun trigger.
+GPT-6 7-4 single-flush Native call-count isolated case: harness Blob b06fe36b800b48e06621a593d78e3b5120c1306d; execute combined destination runtime matrix.
