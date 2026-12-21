@@ -92,8 +92,13 @@ const attackFactoryStart = html.indexOf('function makeAttackAgent(');
 const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactoryStart);
 assert.ok(attackFactoryStart >= 0 && attackFactoryEnd > attackFactoryStart,
   'Production attack-agent factory must be locatable');
+const modelAssumptionStart = html.indexOf('const MODEL_FIXED_ATK_ASSUMPTION_LABEL =');
+const modelAssumptionEnd = html.indexOf(';', modelAssumptionStart) + 1;
+assert.ok(modelAssumptionStart >= 0 && modelAssumptionEnd > modelAssumptionStart,
+  'Production fixed-ATK assumption label must be locatable');
 const makeAttackAgent = new Function('cfg', 'currentLang',
   html.slice(critHelperStart, critHelperEnd) +
+  html.slice(modelAssumptionStart, modelAssumptionEnd) +
   html.slice(attackFactoryStart, attackFactoryEnd) + '\nreturn makeAttackAgent(cfg);');
 const attackFixture = {
   name: 'Crit fixture', tag: 'fixture', role: '強攻', accent: 'blue', crIn: 15,
