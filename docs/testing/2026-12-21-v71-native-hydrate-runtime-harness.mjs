@@ -50,7 +50,7 @@ async function runCase() {
     selectAgent:()=>{},switchView:()=>{},
     setTimeout:()=>1,clearTimeout:()=>{}
   };
-  await vm.runInNewContext('(' + callbackSource + ')()',context,{timeout:1000});
+  await vm.runInNewContext(callbackSource + '\\nhydrateFromPywebview()',context,{timeout:1000});
   const done=events.find(x=>x.stage==='HYDRATE_DONE');
   const syncCount=events.filter(x=>x.stage==='SYNC_DESKTOP_DISK_SAVE').length;
   const structuredDestinationResult=events.some(x=>x.stage==='DESTINATION_RESULT');
