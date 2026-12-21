@@ -149,3 +149,48 @@ Master Register 已明確記錄：
 - HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；Master Register Blob：`b3258ee4159f439ca6e716cee9f153f7f82eacb7`；正式 `docs/DECISIONS.md` Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`。
 - 本輪產品 HTML／Builder／BAT／EXE／玩家資料未修改；v70 FIX8 唯讀；Google Sites 未部署。
 - 下一步：linked bind 真實 handler VM harness（corruption flags、handle activation、success toast、write queue），再 linked write／close failure／abort 故障注入。
+
+
+## 12. Linked bind corruption-state runtime（追加）
+
+- Harness：`docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs`
+- Blob SHA：`37f92ad90ce23c33b622f7229f5c6cfc185da29f`
+- 直接執行產品 `btn-bind-local-save` callback、`saveStorage()`、`syncDesktopDiskSave()`。
+- notes／portraits／prefs 三種 corruption-blocked 情境分別測試。
+- 3 runtime cases；3 expected failures；0 passes。
+- 三種情境皆是 linkedFileHandle 啟用、顯示綁定成功，但 saveStorage／sync guard 阻止 Browser write 與 linked timer queue。實際結果是成功提示與不可保存狀態矛盾。
+- Node VM 隔離測試，非 Chromium／Windows／WebView2 實機驗收。
+
+## 13. Linked write／close／abort runtime（追加）
+
+- Harness：`docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs`
+- Blob SHA：`f01d4ce578929e73aa8bba96ded6e2182db50c2f`
+- 直接執行產品 `queueLinkedFileWrite()`，注入 createWritable／write／close／abort Promise 故障。
+- 6 runtime cases；6 passes；0 failures。
+- 正常 close 成功、createWritable 失敗、write 失敗後 abort、close 失敗後 abort，以及 abort 自身失敗均符合預期：failure 時 lastOk=false；可用 writable 時會嘗試 abort。
+- Mock Promise 隔離測試，非真實 File System Access API／磁碟實機測試。
+
+## 14. 本輪 Actions 完整證據
+
+- Run：`50793373252`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50793373252
+- Job：`156748970410`
+- Checkout SHA：`93cfd7ceb78550e5b1f56f6e02baed910060c36c`
+- Artifact ID：`17434054121`
+- ZIP SHA-256：`d936d4d05df84285000ad22636a44e26ebf45e1c0d8989312ce76a88b8cbd430`
+- Workflow success。
+- AUD probes 30／20 expected failures／10 controls；Empty Box 2 expected failures；Native hydrate 1 expected failure；Linked bind 3 expected failures；Linked write/close/abort 6 passes；Python 24 PASS；Node HTML static suite PASS。
+- 所有測試步驟 exit code 0。Expected failures 是缺陷重現，不代表產品修復完成。
+
+## 15. 本輪界線
+
+- 本輪新增 linked bind 與 linked write 故障注入 harness、workflow steps、trigger marker、稽核報告；產品 HTML／Builder／BAT／EXE／玩家資料未修改。
+- v70 FIX8 唯讀；Google Sites 未部署；尚未做 Chromium／Windows／WebView2 實機測試。
+- 下一步：確認 linked bind 來源 section commit 與每目的地狀態契約；之後才進行瀏覽器撤權、permission、close timing 實機驗收。WP-18／WP-24／Empty Box 政策仍待正式核定。
+
+## 16. 本輪測試 checkout 與基線
+
+- Actions tested checkout：`93cfd7ceb78550e5b1f56f6e02baed910060c36c`。
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
+- 測試 checkout 當時 compare：diverged，ahead 575／behind 2（後續文件提交會增加 ahead）。
+- HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；DECISIONS Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`。
