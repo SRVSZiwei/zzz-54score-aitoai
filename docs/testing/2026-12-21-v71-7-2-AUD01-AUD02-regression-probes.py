@@ -163,6 +163,24 @@ class FlushContractProbes(unittest.TestCase):
             r"blocked_preserved|no_destination|partial_failure|readonly",
         )
 
+    @unittest.expectedFailure
+    def test_flush_without_any_persistent_destination_is_not_reported_as_success(self):
+        # A fresh page starts with both historical flags True. The flush contract
+        # must explicitly distinguish no destination from a completed save.
+        self.assertRegex(
+            self.flush,
+            r"no_destination|hasPersistentDestination|hasWriteDestination",
+        )
+
+    @unittest.expectedFailure
+    def test_browser_storage_write_failure_is_included_in_flush_result(self):
+        # localStorage setItem failures currently only show a toast; the flush
+        # result has no browser-storage outcome to prevent a false success.
+        self.assertRegex(
+            self.flush,
+            r"browserStorage|localStorageWrite|storageWriteStatus",
+        )
+
     def test_builder_close_does_cancel_on_false_result(self):
         self.assertIn("if not flush_ok:", self.close)
         self.assertIn("return False", self.close)
