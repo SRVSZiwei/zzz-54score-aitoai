@@ -9,6 +9,7 @@ on:
       - docs/testing/2026-12-21-v71-empty-box-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs
+      - docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
@@ -81,6 +82,16 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/linked-bind-runtime.log
           exit 0
+      - name: Run isolated Linked write close abort failure harness
+        id: linked_write_runtime
+        shell: bash
+        run: |
+          set +e
+          node docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs > audit-results/linked-write-close-abort-runtime.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/linked-write-close-abort-runtime.log
+          exit 0
       - name: Run existing Python production save guard tests
         id: python_suite
         shell: bash
@@ -118,6 +129,7 @@ jobs:
           EMPTY_BOX_RUNTIME: ${{ steps.empty_box_runtime.outputs.exit_code }}
           NATIVE_HYDRATE_RUNTIME: ${{ steps.native_hydrate_runtime.outputs.exit_code }}
           LINKED_BIND_RUNTIME: ${{ steps.linked_bind_runtime.outputs.exit_code }}
+          LINKED_WRITE_RUNTIME: ${{ steps.linked_write_runtime.outputs.exit_code }}
         run: |
           echo "AUD-01/AUD-02 probes exit: $PROBES"
           echo "Python suite exit: $PYTHON_SUITE"
@@ -125,4 +137,5 @@ jobs:
           echo "Empty Box runtime harness exit: $EMPTY_BOX_RUNTIME"
           echo "Native hydrate runtime harness exit: $NATIVE_HYDRATE_RUNTIME"
           echo "Linked bind runtime harness exit: $LINKED_BIND_RUNTIME"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0"
+          echo "Linked write close abort runtime harness exit: $LINKED_WRITE_RUNTIME"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0"
