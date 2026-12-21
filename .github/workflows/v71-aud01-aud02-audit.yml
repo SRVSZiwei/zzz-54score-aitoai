@@ -11,6 +11,7 @@ on:
       - docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs
+      - docs/testing/2026-12-21-v71-WP18-WP24-combined-destination-fault-harness.mjs
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
@@ -151,4 +152,4 @@ jobs:
           echo "Linked bind runtime harness exit: $LINKED_BIND_RUNTIME"
           echo "Linked write close abort runtime harness exit: $LINKED_WRITE_RUNTIME"
           echo "Save/flush runtime harness exit: $SAVE_FLUSH_RUNTIME"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0"
