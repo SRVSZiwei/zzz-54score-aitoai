@@ -96,7 +96,7 @@ const modelAssumptionStart = html.indexOf('const MODEL_FIXED_ATK_ASSUMPTION_LABE
 const modelAssumptionEnd = html.indexOf(';', modelAssumptionStart) + 1;
 assert.ok(modelAssumptionStart >= 0 && modelAssumptionEnd > modelAssumptionStart,
   'Production fixed-ATK assumption label must be locatable');
-const makeAttackAgent = new Function('cfg', 'currentLang', 'MODEL_FIXED_ATK_ASSUMPTION_LABEL',
+const makeAttackAgent = new Function('cfg', 'currentLang',
   html.slice(critHelperStart, critHelperEnd) +
   html.slice(modelAssumptionStart, modelAssumptionEnd) +
   html.slice(attackFactoryStart, attackFactoryEnd) + '\nreturn makeAttackAgent(cfg);');
@@ -106,7 +106,7 @@ const attackFixture = {
   atk: 3000, cr: 85, cd: 200, pen: 20, cdIn: 40, isPen5: false,
 };
 // The label affects benchmark display only; the isolated score fixture supplies an empty label.
-const attackScore = makeAttackAgent(attackFixture, 'zh-TW', '').variants[0].score;
+const attackScore = makeAttackAgent(attackFixture, 'zh-TW').variants[0].score;
 const critAtCap = attackScore({ atk: 3000, cr: 85, cd: 200, pen: 20 });
 const critUnder = attackScore({ atk: 3000, cr: 84.9, cd: 200, pen: 20 });
 const critOver = attackScore({ atk: 3000, cr: 87, cd: 200, pen: 20 });
