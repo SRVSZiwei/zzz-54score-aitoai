@@ -10,6 +10,7 @@ on:
       - docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs
+      - docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
@@ -91,6 +92,16 @@ jobs:
           rc=$?
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/linked-write-close-abort-runtime.log
+          exit 0
+      - name: Run isolated save and flush destination-result harness
+        id: save_flush_runtime
+        shell: bash
+        run: |
+          set +e
+          node docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs > audit-results/save-flush-runtime.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/save-flush-runtime.log
           exit 0
       - name: Run existing Python production save guard tests
         id: python_suite
