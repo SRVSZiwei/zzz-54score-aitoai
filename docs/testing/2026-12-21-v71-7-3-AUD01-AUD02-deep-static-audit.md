@@ -95,3 +95,17 @@ HTML 另有 `pagehide` listener 呼叫 async flush，但事件處理沒有 await
 7. 靜態測試後再安排 browser quota／SecurityError、linked permission／write／close 失敗、native false／exception／timeout，以及 Windows／WebView2 實機測試。
 
 **狀態：本輪完成深層靜態發現及測試探針擴充；未修改產品 HTML／Builder、存檔格式、玩家資料、BAT／EXE 或 Google Sites。AUD-01／AUD-02 產品缺陷仍未修正。**
+
+
+## 7. 7-3 擴充探針實際執行結果
+
+- GitHub Actions run：[#50779050676](https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50779050676)
+- Checkout／head SHA：`9fd14a55a34e9069631dc0ce226252baba63fae7`
+- Artifact ID：`17427874050`
+- Artifact ZIP SHA-256：`d51596f9a73f48f00c5ad2ac0ea28b9f123cf35fa275ba7005117d91e83d5d24`
+- Runner：GitHub-hosted Ubuntu；Python 3.12.16；Node 22。
+- AUD probes：16 tests；13 expected failures；3 controls passed；exit 0。新增的 no-destination 與 browser-storage-result 兩項均以 expected failure 重現。
+- Python production save guard：24 tests PASS；exit 0。
+- Node HTML save guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites PASS；exit 0。
+- Workflow conclusion：success。這只表示測試命令成功執行；13 個 expected failures 仍是產品缺陷，不可稱為修正完成。
+- 本次只有測試探針檔案修改，沒有產品 HTML／Builder 修改。
