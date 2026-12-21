@@ -59,7 +59,7 @@ def extract_named_js_function(source: str, signature: str, next_marker: str) -> 
 class SchemaParityProbes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.validate = load_builder_validator()
+        cls.validate = staticmethod(load_builder_validator())
 
     def rejected(self, payload):
         return self.assertFalse(
