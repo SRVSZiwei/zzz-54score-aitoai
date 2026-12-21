@@ -20,11 +20,18 @@ function sliceBetween(source,startMarker,endMarker,replaceFrom,replaceTo){
 }
 const bindStart=html.indexOf(handlerMarker);
 const callbackStart=html.indexOf('async () => {',bindStart);
-const callbackEnd=html.indexOf('\n    });\n\n    function buildCleanOfflineHtmlString',callbackStart);
+const callbackEnd=html.indexOf('
+    });
+
+    function buildCleanOfflineHtmlString',callbackStart);
 if(bindStart<0||callbackStart<0||callbackEnd<0)throw new Error('Linked bind callback boundaries not found');
 const handlerSource=html.slice(callbackStart,callbackEnd+6).trimEnd().replace('async () => {','async function bindHandler() {');
-const saveSource=sliceBetween(html,saveMarker,'\n\n\n    // Dual-build variants');
-const syncSource=sliceBetween(html,syncMarker,'\n    function queueLinkedFileWrite');
+const saveSource=sliceBetween(html,saveMarker,'
+
+
+    // Dual-build variants');
+const syncSource=sliceBetween(html,syncMarker,'
+    function queueLinkedFileWrite');
 async function runCase(blockedFlag, failKeys=[]){
   const events=[], localWrites=[], timers=[];
   const handle={
@@ -61,20 +68,26 @@ async function runCase(blockedFlag, failKeys=[]){
     isViewingSharedSnapshot:false
   };
   if(blockedFlag) context[blockedFlag]=true;
-  const source=saveSource+'\n'+syncSource+'\n'+handlerSource+'\nbindHandler()';
+  const source=saveSource+'
+'+syncSource+'
+'+handlerSource+'
+bindHandler()';
   await vm.runInNewContext(source,context,{timeout:1500});
   const linkedActive=!!context.linkedFileHandle;
   const successToast=events.some(e=>e.type==='toast'&&e.message.includes('已讀取並綁定本機自動存檔'));
   // Exercise the real sync guard after the handle is active.
   context.syncDesktopDiskSave();
-  return {blockedFlag,linkedActive,successToast,localStorageWrites:localWrites.length,
-    queuedTimers:timers.length,events};
+  return {blockedFlag,failKeys,linkedActive,successToast,attemptedWrites:localWrites.map(x=>x.k),successfulWrites,failedWrites:localWrites.map(x=>x.k).filter(k=>!successfulWrites.includes(k)),queuedTimers:timers.length,events};
 }
 const flags=['notesStorageReadBlocked','portraitsStorageReadBlocked','prefsStorageReadBlocked'];
 const results=[];
 for(const flag of flags)results.push(await runCase(flag));
+results.push(await runCase(null,['synthetic-box']));
 for(const r of results)console.log('LINKED_BIND_BLOCKED_SECTION_CASE='+JSON.stringify(r));
-const failures=results.slice(0,3).filter(r=>r.linkedActive&&r.successToast&&r.queuedTimers===0&&r.attemptedWrites.length===0);\nconst partial=results[3];
+const failures=results.slice(0,3).filter(r=>r.linkedActive&&r.successToast&&r.queuedTimers===0&&r.attemptedWrites.length===0);
+const partial=results[3];
 console.log((failures.length===results.length?'EXPECTED_FAILURE':'PASS')+
   ': linked handle is activated and success is shown despite another section remaining blocked; save guards then prevent Browser write and linked queue scheduling.');
-const partialDefect=partial.linkedActive&&partial.successToast&&partial.failedWrites.includes('synthetic-box')&&partial.successfulWrites.includes('synthetic-prefs')&&partial.queuedTimers>0;\nconsole.log((partialDefect?'EXPECTED_FAILURE':'PASS')+': linked bind reports success and activates Linked destination despite Browser Box recovery write failure; prefs sibling succeeds.');\nconsole.log('SUMMARY: '+results.length+' isolated runtime cases; '+(failures.length+(partialDefect?1:0))+' expected failures; '+(results.length-failures.length-(partialDefect?1:0))+' passes.');
+const partialDefect=partial.linkedActive&&partial.successToast&&partial.failedWrites.includes('synthetic-box')&&partial.successfulWrites.includes('synthetic-prefs')&&partial.queuedTimers>0;
+console.log((partialDefect?'EXPECTED_FAILURE':'PASS')+': linked bind reports success and activates Linked destination despite Browser Box recovery write failure; prefs sibling succeeds.');
+console.log('SUMMARY: '+results.length+' isolated runtime cases; '+(failures.length+(partialDefect?1:0))+' expected failures; '+(results.length-failures.length-(partialDefect?1:0))+' passes.');
