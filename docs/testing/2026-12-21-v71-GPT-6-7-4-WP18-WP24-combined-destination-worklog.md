@@ -1,5 +1,7 @@
 # GPT-6 7-4 WP-18／WP-24 Browser／Native／Linked 組合故障矩陣工作紀錄
 
+> 狀態更新：本文件第 8 節記錄後續實際 runner 結果，並取代前面第 4–6 節當時「尚未執行／尚無 runner」的暫時狀態；歷史紀錄保留以供追溯。
+
 - GPT 對話編號：GPT-6 7-4（接續工作）
 - 紀錄時間：2026-12-21（台灣時間 UTC+8）
 - Repo：`SRVSZiwei/zzz-54score-aitoai`
