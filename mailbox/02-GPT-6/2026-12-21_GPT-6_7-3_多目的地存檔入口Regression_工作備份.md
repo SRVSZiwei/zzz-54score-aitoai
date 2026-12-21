@@ -143,9 +143,9 @@ Master Register 已明確記錄：
 
 ## 11. 最新接續基線
 
-- 最新 Repository HEAD（本次備份更新後）：`8a4a12bf9b06875b5b852bf9e6b943445a8c2bb1`；本次 Actions 測試 checkout：`ad1fc5eb66bf0a816bb33b42c5d223b1ad2b2712`。
+- Repository HEAD（本次最後一筆備份更新前）：`84fa33846f4842d3d0e17fb242b5c63f8f812207`；本次 Actions 測試 checkout：`ad1fc5eb66bf0a816bb33b42c5d223b1ad2b2712`。
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
-- Compare：diverged，ahead 555／behind 2；main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
+- Compare（本次最後一筆備份更新前）：diverged，ahead 556／behind 2；main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
 - HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；Master Register Blob：`b3258ee4159f439ca6e716cee9f153f7f82eacb7`；正式 `docs/DECISIONS.md` Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`。
 - 本輪產品 HTML／Builder／BAT／EXE／玩家資料未修改；v70 FIX8 唯讀；Google Sites 未部署。
 - 下一步：linked bind 真實 handler VM harness（corruption flags、handle activation、success toast、write queue），再 linked write／close failure／abort 故障注入。
