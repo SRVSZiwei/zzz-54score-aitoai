@@ -23,7 +23,7 @@ async function runCase(failurePoint){
   };
   const context={
     linkedFileSaveChain:Promise.resolve(),linkedFileSaveWarned:false,linkedFileSaveLastOk:true,
-    currentLang:'zh-TW',localizeText:x=>x,showShareToast:m=>events.push(String(m))
+    currentLang:'zh-TW',localizeText:x=>x,showShareToast:m=>events.push(String(m)),handle
   };
   await vm.runInNewContext(queueSource+'\nqueueLinkedFileWrite(handle, "synthetic-payload");',context,{timeout:1000});
   await context.linkedFileSaveChain;
