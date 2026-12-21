@@ -101,7 +101,7 @@ GitHub Actions：
 - URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50788568694
 - Job ID：`156732724985`
 - Checkout SHA：`0b064c48078144db04883806dfa4dbd0f2f977fd`
-- Artifact ID：`待讀取 Actions artifact 清單`
+- Artifact ID：`17430614897`
 - Artifact ZIP SHA-256：`5b812050777e3aa448acadd07112728e04b986401c6f1609324b06c274918d53`
 
 實際 SHA 結果：
