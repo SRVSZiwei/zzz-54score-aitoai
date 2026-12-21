@@ -16,3 +16,4 @@ Linked write harness VM handle binding correction: GPT-6 7-3, 2026-12-21T20:21+0
 Linked abort rejection scenario corrected to follow write/close failure: GPT-6 7-3, 2026-12-21T20:23+08:00
 GPT-6 7-3 save-flush runtime harness trigger
 GPT-6 7-5 extended native and linked flush fault matrix
+GPT-6 7-5 no-usable-destination fixture correction
