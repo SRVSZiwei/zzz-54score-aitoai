@@ -88,3 +88,33 @@ Master Register 已明確記錄：
 4. 驗證 linked bind 遇其他 section blocked 時不會假報成功或排入未核准寫入。
 5. 不修改產品 HTML，除非負責人已核定對應政策。
 6. 完成靜態及隔離 runtime 後，再依 D-026 交接 1-2 並安排瀏覽器／Windows／WebView2 實機測試。
+
+
+## 7. Empty Box 隔離 runtime SHA 驗證追加
+
+- Harness：`docs/testing/2026-12-21-v71-empty-box-runtime-harness.mjs`
+- Harness Blob：`f1cd26035a5a86ca6d93112f2707615eaa1290ab`
+- Workflow 已加入獨立 Node VM harness step，Workflow YAML Blob：`e44a0efe40b5d73e5c4b6112c22cf369da9ba013`。
+- Actions Run：`50788568694`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50788568694
+- Job：`156732724985`
+- Checkout SHA：`0b064c48078144db04883806dfa4dbd0f2f977fd`
+- Artifact ID：`17430614897`
+- Artifact ZIP SHA-256：`5b812050777e3aa448acadd07112728e04b986401c6f1609324b06c274918d53`
+- Runtime harness：2 cases／2 expected failures／0 passes。
+- Box-only `{}` 與 full payload `{"box":{}}` 都將 STORAGE_KEY 原始 SHA `301ef8405923f7ce528d0db76e25fc7dcda159001fa9f71e4ec042c007d57d5c` 改成空物件 SHA `44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a`，原始非空 synthetic Box 被改寫為 `{}`。
+- 這是 Node VM 隔離測試，執行從產品 HTML 擷取的真實 import callback；mock Browser localStorage/document。不是實際 Chromium／Windows／WebView2 測試。
+
+## 8. 最新報告
+
+`docs/testing/2026-12-21-v71-multi-destination-write-entry-regression-result.md`
+最新 Blob：`3400febbfb904899040cff532da9e71e0db8224f`
+已追加 runtime SHA 證據及 artifact ID。
+
+## 9. 下一步
+
+- Native hydrate mock localStorage.setItem throw，檢查 Browser destination result。
+- Linked bind 在其他 section blocked 時的 handle activation／成功提示／write queue 動態控制流。
+- linked write／close failure／abort mock promise 故障注入。
+- 不修改產品 HTML，直到 WP-18／WP-24／empty Box 保存政策正式核定。
+- 隔離測試完成後才安排瀏覽器、Windows、WebView2 實機測試。
