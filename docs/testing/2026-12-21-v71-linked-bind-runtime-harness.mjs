@@ -25,7 +25,7 @@ if(bindStart<0||callbackStart<0||callbackEnd<0)throw new Error('Linked bind call
 const handlerSource=html.slice(callbackStart,callbackEnd+6).trimEnd().replace('async () => {','async function bindHandler() {');
 const saveSource=sliceBetween(html,saveMarker,'\n\n\n    // Dual-build variants');
 const syncSource=sliceBetween(html,syncMarker,'\n    function queueLinkedFileWrite');
-async function runCase(blockedFlag){
+async function runCase(blockedFlag, failKeys=[]){
   const events=[], localWrites=[], timers=[];
   const handle={
     getFile:async()=>({text:async()=>JSON.stringify({sunbringer:{owned:true,pct:82,m:2,w:1}})}),
