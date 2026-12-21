@@ -18,7 +18,7 @@
 - Workflow `.github/workflows/v71-aud01-aud02-audit.yml` 未修改，Blob SHA：`ba6d13493bd4c3d4cba73978580591df254e8584`。
 - Combined harness `docs/testing/2026-12-21-v71-WP18-WP24-combined-destination-fault-harness.mjs`，Blob SHA：`68cca9b959aba08261a8371aca952e19c0fae671`。
 - Trigger file `docs/testing/v71-audit-run-trigger.txt`，Blob SHA：`63bde9f1b7a4352d93ab4ba72a4d594a9dc53e17`。
-- Worklog `docs/testing/2026-12-21-v71-GPT-6-7-4-WP18-WP24-combined-destination-worklog.md`，Blob SHA：`41780dc9a2084aba5e38ebdf4a286d02137be03f`。
+- Worklog `docs/testing/2026-12-21-v71-GPT-6-7-4-WP18-WP24-combined-destination-worklog.md`，最新 Blob SHA：`391d61897613096b9da71697ad77cf43d3793df2`。
 
 ## 3. 測試工具修正
 - 首次 combined runtime runner 執行時，harness assertion 用連續字串比對事件序列，因 Native event 插入於 Linked close 前而失敗。
@@ -101,4 +101,4 @@
 ## 11. 備份驗收
 - 備份路徑：`mailbox/02-GPT-6/2026-12-21_GPT-6_7-4_WP18-WP24_combined-runtime-results_結束備份.md`
 - 建立前 branch HEAD：`b6c5e09c2ff0d7a0e1bfd9b8227a5ab2af1aaab8`。
-- 建立後 commit SHA／備份 Blob SHA／回讀確認，需由本次提交後的 fetch_file 結果補登；未回讀前不可稱備份驗收完成。
+- 初版備份 commit SHA：`65daac21ee06a04cb6f431b1db5cbd90082423b9`；初版備份 Blob SHA：`08534f513d5a6b10a98b96149e01fa4ee81c484b`。已由 GitHub fetch_file 回讀，內容首段、結尾與建立內容一致，Blob SHA 完全吻合。
