@@ -68,5 +68,3 @@ const defect=allFail.failedWrites.length===4 && allFail.done?.detail?.includes('
 console.log((defect?'EXPECTED_FAILURE':'PASS')+
  ': Browser recovery writes can fail or partially succeed, but Native hydrate still reports read ok and proceeds to Native sync without a per-destination result.');
 console.log('SUMMARY: 2 isolated runtime cases; '+(defect?'2 expected failure observations':'0 expected failures')+'; '+(defect?'0 passes':'2 passes')+'.');
-console.log('SUMMARY: 1 isolated runtime case; ' + (defect?'1 expected failure':'0 expected failures') +
-  '; ' + (defect?'0 passes':'1 pass') + '.');
