@@ -49,7 +49,7 @@ async function runCase(failKeys) {
 const cases=[
  await runCase([]),
  await runCase(['box']),
- await runCase(['notes','portraits','prefs','lang'])
+ await runCase(['box','notes','portraits','prefs','lang'])
 ];
 for(const c of cases)console.log('JSON_IMPORT_DESTINATION_CASE='+JSON.stringify(c));
 const partial=cases[1];
