@@ -206,3 +206,55 @@ Harness source trace 已定位兩次 Native event 的測試來源：每個 scena
 - WP-18 source authority/revision、WP-24 destination result/close policy、Empty Box confirmation、P0 §9.6 unknown role/field policy 均未核定；不可改存檔格式或代負責人決策。
 - 尚未進行 Chromium／Windows／WebView2、真實 localStorage、File System Access API、實際磁碟與 close timing 實機測試。
 - 依 D-026，任何 Google Sites 線上實機測試前仍須先交接 1-2（Gemini Hydrogen）並通知專案負責人。
+## 10. GPT-6 7-4 三入口 Browser recovery destination outcome 稽核（2026-12-21 22:48 UTC+8）
+
+### 10.1 新增與擴充 harness
+- 新增 JSON import callback runtime harness：docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs；Blob SHA 345bf0f7a7a49b2b7d1caea561ab15b692f865ab。
+- 擴充 Native hydrate harness：docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs；Blob SHA 1208787987cb9253b780060616582016f7097bc9。加入 attempted／successful／failed Browser writes 與 selective failure case。
+- 擴充 Linked bind harness：docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs；Blob SHA 0bf1c356379d131185f5ebe84d7bc177c92b2dec。加入 attempted／successful／failed Browser writes 與 Box failure／prefs sibling success case。
+- Workflow 已加入 JSON import harness 執行及 exit-code gate；Workflow Blob SHA 5adf47fd802e1e169a586cfcf34b8d6a612f8e4b。
+
+### 10.2 JSON import 實際觀察（3 cases）
+- Healthy control：box、notes、portraits、prefs、lang 五個 Browser key 全部成功；Native sync attempt 1；匯入成功 toast。
+- Selective failure：box setItem failed；notes／portraits／prefs／lang 成功；仍 Native sync attempt 1 並顯示匯入成功。
+- Full Browser recovery failure：五個 key 全部 failed；仍 Native sync attempt 1 並顯示匯入成功。
+- 結論：JSON import 的 Browser recovery writes 目前不是匯入成功判定的一部分；部分或全部 Browser key 失敗仍會回報匯入成功，且仍進行 Native sync。2 expected failure observations，1 healthy control。
+
+### 10.3 Linked bind 實際觀察（4 cases）
+- notes／portraits／prefs 各自 blocked 的 3 cases：Linked handle 均被啟用，並顯示「已讀取並綁定」成功；但 attempted Browser writes=0、queued timer=0。3 expected failure observations。
+- Selective Browser failure case：synthetic-box attempted and failed；synthetic-prefs attempted and succeeded；Linked handle active；成功 toast 顯示；queued timer count=2。1 expected failure observation。
+- 結論：Linked bind 的成功 toast／handle activation 沒有反映 Browser recovery destination 的完整結果；blocked guard 會使寫入及排程未發生，但 UI 仍報成功。當 Box Browser recovery write 失敗而 prefs sibling 成功時，也仍報綁定成功。
+
+### 10.4 Native hydrate 實際觀察（2 cases）
+- Full Browser recovery failure：Box／notes／portraits／prefs 四個 Browser key 全部 failed；Native hydrate log 仍為 ok=true;absent=false；Native sync attempt=1；沒有 structured destination result。
+- Selective failure：Box failed；notes／portraits／prefs successful；Native hydrate log 仍為 ok=true;absent=false；Native sync attempt=1；沒有 structured destination result。
+- 結論：nativeSaveReadOk 代表 Native payload 讀取／套用階段成功，卻沒有獨立反映 Browser recovery copy 成功狀態；Browser write failure 不會改變 hydrate ok 狀態，也不會阻止後續 Native sync。2 expected failure observations。
+
+### 10.5 GitHub Actions Run 81
+- Run：50826064395；Job：156860827356；Run number：81。
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50826064395
+- Event：push；branch：audit/w0-rupture-delta-continuation-2026-12-21。
+- Checkout SHA：469a2439e7f939b12ac18869a763b5a8398279c4。
+- 狀態：completed／success；所有 workflow exit-code gates 均為 0。
+- Artifact ID：17448816207；size：7,576 bytes；GitHub digest：sha256:fce4c4c7b937fcdd916625156031be7b98306112760ea6bbf344777e8f71ecb5。
+- Artifact 已下載至 /mnt/data/v71-audit-run-81.zip；本地 sha256sum 與 GitHub digest 一致；ZIP 內 11 個 log 檔案。
+- AUD-01／AUD-02：30 tests（20 expected failures／10 controls）。
+- Empty Box：2 expected failures；Native hydrate：2 expected failures；Linked bind：4 expected failures；Linked write／close／abort：6 passes。
+- Save／flush：9 cases、5 expected failure observations；Combined destination：2 expected failure observations + single-flush Native call-count 1 pass。
+- JSON import：3 cases、2 expected failure observations + 1 healthy control。
+- Python production save guard：24 PASS；Node HTML static guard：PASS。
+
+### 10.6 基線與未變項
+- Run 81 checkout／current branch HEAD：469a2439e7f939b12ac18869a763b5a8398279c4。
+- main HEAD：8f1a43d76c5a8be6b35e49719de00e7ff359b645；compare ahead 643／behind 2。
+- Product HTML Blob：d9d9f0b2b5c823fb6245699c5b11b8407ae82dee（未修改）。
+- Builder Blob：a54a223f6728a0a89d06b3b97fec646f521b13e6（未修改）。
+- DECISIONS Blob：0f32a703c98cbb0969e9d0e0db5498f7669a6964（未修改）。
+- v70 FIX8、玩家資料、BAT、EXE、main、Google Sites 均未修改；未 merge、未部署。
+
+### 10.7 未完成與政策邊界
+- 三入口仍缺共同且可追蹤的 per-destination attempt／success／failure result contract；成功提示目前不等於 Browser／Native／Linked 所有目的地均成功。
+- 本輪只增補測試，不修正產品 callback；沒有改動產品存檔格式。
+- WP-18 authority/revision、WP-24 destination result/close policy、Empty Box destructive confirmation、P0 §9.6 unknown role/field policy 仍未核定。
+- 所有結果均為 Node 22／GitHub runner VM callback execution；未驗證 Chromium、Windows、WebView2、真實 localStorage、File System Access API、實際磁碟與 close timing。
+- 依 D-026，Google Sites 線上實機測試前仍須先交接 1-2（Gemini Hydrogen）並通知專案負責人。
