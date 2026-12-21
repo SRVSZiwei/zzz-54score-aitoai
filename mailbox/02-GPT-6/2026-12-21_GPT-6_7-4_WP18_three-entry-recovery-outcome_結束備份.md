@@ -80,3 +80,34 @@
 4. 另行處理 flush stale flags、no destination false success、Promise deadline；不要把這些混為單次 Native write call-count。
 5. 任何線上實機測試前依 D-026 先交接 Gemini Hydrogen 1-2 並通知負責人。
 
+
+## 8. 後續補測：Linked bind queued write completion（Run 82）
+
+- 為避免只記錄 timer queued 而未驗證 Linked chain，已將正式 queueLinkedFileWrite() 加入 harness，執行未取消 debounce timer，並 await linkedFileSaveChain。
+- Linked selective case 實際 mock events：createWritable → write → close；linkedFileSaveLastOk=true。
+- 同一情境 Browser Box attempted／failed；Browser prefs attempted／successful；Linked destination success；UI 仍顯示 bind success，未揭露 Browser Box failure。
+- 3 blocked-section cases：Linked handle active／success toast，但 Browser writes=0、Linked calls=0。
+- Run 82：50826521158；Job 156862440291；completed／success；URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50826521158
+- Checkout／run HEAD：e60075f86c2443da150be6c6fffa8f10fac6388c。
+- Artifact ID：17447772794；7,612 bytes；digest：sha256:aff9be3ebdcc870a500a44bdb78ba1965f60d32f9cb3bafd8aa9dd7bed05a6c6；已下載至 /mnt/data/v71-audit-run-82.zip，sha256sum 一致，11 logs。
+- Linked harness Blob SHA：fd4b23aee63b6678cbf151086ea7770cb85c4017。
+- Run 82 全部 exit-code gates=0。Node VM synthetic tests，不是實際磁碟／File System Access API 驗收。
+
+## 9. 本備份更新前最新基線
+
+- Branch HEAD：bb1ba0648f905d018edb23c9b8e43395249044be。
+- main HEAD：8f1a43d76c5a8be6b35e49719de00e7ff359b645。
+- Compare：ahead 649／behind 2。
+- Worklog Blob：e483af3cbde6a28504c8e437a9b4724ffce21426。
+- Three-entry report Blob：9f6ab5505c6e678773cd343f14a72c2939a27e91。
+- Linked bind harness Blob：fd4b23aee63b6678cbf151086ea7770cb85c4017。
+- Product HTML Blob：d9d9f0b2b5c823fb6245699c5b11b8407ae82dee（未修改）。
+- Builder Blob：a54a223f6728a0a89d06b3b97fec646f521b13e6（未修改）。
+- DECISIONS Blob：0f32a703c98cbb0969e9d0e0db5498f7669a6964（未修改）。
+
+## 10. 接續重點補充
+
+- 現已直接證明 Browser／Linked destinations 可在同一 bind flow 分歧：Browser Box failure、prefs success、Linked mock success，而 UI 仍顯示整體 bind success。
+- 後續實作前仍需負責人核定 WP-18／WP-24 policy；不得自行定義 source authority／revision／close semantics。
+- 產品 HTML、Builder、BAT、EXE、玩家資料、main、Google Sites 均未修改；v70 FIX8 未碰；未 merge／部署。
+
