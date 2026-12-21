@@ -8,6 +8,7 @@ on:
       - docs/testing/2026-12-21-v71-7-2-AUD01-AUD02-regression-probes.py
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
+      - docs/testing/v71-audit-run-trigger.txt
   workflow_dispatch:
 permissions:
   contents: read
