@@ -238,5 +238,43 @@ class NativeLoadAndRecoveryProbes(unittest.TestCase):
         )
 
 
+class ImportTransactionProbes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = HTML_PATH.read_text(encoding="utf-8")
+        start = cls.html.find("document.getElementById('btn-io-confirm')?.addEventListener")
+        end = cls.html.find("document.getElementById('btn-io-download')", start)
+        if end < 0:
+            end = cls.html.find("function ", start + 50)
+        if start < 0 or end < 0:
+            raise AssertionError("Cannot isolate JSON import handler")
+        cls.import_handler = cls.html[start:end]
+
+    @unittest.expectedFailure
+    def test_empty_box_only_import_requires_explicit_clear_confirmation(self):
+        # {} currently passes isValidBoxData and is applied as an empty Box.
+        self.assertRegex(
+            self.import_handler,
+            r"Object\.keys\(cleaned\)\.length\s*===\s*0[\s\S]{0,500}confirm\(",
+        )
+
+    @unittest.expectedFailure
+    def test_empty_full_payload_box_requires_explicit_clear_confirmation(self):
+        # A valid full payload with box:{} also has no empty-Box confirmation.
+        self.assertRegex(
+            self.import_handler,
+            r"if\s*\(hasFullBox[\s\S]{0,1800}confirm\(",
+        )
+
+    def test_unknown_box_only_root_is_rejected_before_apply(self):
+        self.assertIn("Object.keys(parsed).some(k => !AGENTS[k])", self.import_handler)
+        self.assertIn("Unrecognized object", self.import_handler)
+
+    def test_full_payload_is_validated_before_state_mutation(self):
+        self.assertIn("if (hasFullBox && !isValidDesktopPayload(parsed))", self.import_handler)
+        self.assertLess(self.import_handler.find("isValidDesktopPayload(parsed)"),
+                        self.import_handler.find("userBox = cleaned"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
