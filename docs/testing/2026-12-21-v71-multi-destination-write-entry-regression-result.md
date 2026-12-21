@@ -120,3 +120,45 @@ GitHub Actions：
 3. 對 linked write／close 失敗與 abort 進行 mock promise 故障注入。
 4. WP-18／WP-24／empty Box 政策仍待負責人核定；不得改產品行為。
 5. 完成隔離測試後，才安排瀏覽器／Windows／WebView2 實機驗收。
+
+
+## 9. Native hydrate Browser destination failure 隔離 runtime（GPT-6 7-3 追加）
+
+新增 harness：
+- `docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs`
+- 最終 Blob SHA：`c52121c50ba0d9ae1336ee2cdadae4d49786cc8c`
+- 直接從唯一產品 HTML 擷取 `const hydrateFromPywebview` 真實 callback，Node VM 執行；以 synthetic native payload 與 mock localStorage 提供故障注入。
+- Browser `localStorage.setItem` 對 Box／notes／portraits 三次全部 throw synthetic SecurityError。
+
+最終 Actions：
+- Run ID：`50792094091`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50792094091
+- Job ID：`156744601640`
+- Checkout／HEAD SHA：`ad1fc5eb66bf0a816bb33b42c5d223b1ad2b2712`
+- Artifact ID：`17432794338`
+- Artifact ZIP SHA-256：`094f916f5bcbc70e28ab9a14b5a07e31ebe857fe6dccf508d1392b6ac6b7fd42`
+- Workflow conclusion：success。
+
+隔離 runtime 實際結果：
+- 三次 Browser `setItem` 都 throw，僅出現一般 warning。
+- Native hydrate 最後仍記錄 `HYDRATE_DONE ok=true;absent=false`。
+- 隨後呼叫 `syncDesktopDiskSave()` 一次。
+- 沒有任何獨立 Browser destination result（harness 觀察到 `structuredDestinationResult=false`）。
+- 1 runtime case；1 expected failure；0 passes。
+
+結論：目前 Native hydrate 的「Native payload 讀取／驗證成功」與「Browser cache 寫入成功」未被分離成可觀察的目的地結果。Browser cache 寫入失敗不會把 `nativeSaveReadOk` 改為 false，亦不會阻止 finally 後續 sync。這是對實際產品 callback 的 Node VM 隔離動態測試，不是 Chromium、Windows、WebView2 或使用者瀏覽器實機驗收；不得擴大解讀成 Native 寫入必然成功。
+
+同次完整 workflow：
+- AUD probes：30 tests；20 expected failures；10 controls passed。
+- Empty Box harness：2 runtime cases；2 expected failures；0 passes（既有兩種空 Box 匯入仍破壞 Browser STORAGE_KEY）。
+- Native hydrate harness：1 runtime case；1 expected failure；0 passes。
+- Python production save guard：24 tests PASS。
+- Node HTML static suite：PASS（2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites）。
+- 全部 harness exit code 0，Actions workflow success；expected failures 是缺陷重現，不是產品修復通過。
+
+## 10. 本輪界線與下一步
+
+- 只新增 Native hydrate runtime harness、workflow 執行步驟及 trigger marker；產品 HTML／Builder／BAT／EXE／玩家資料均未修改。
+- Branch 仍未合併 main；Google Sites 未部署。
+- 下一步：Linked bind 以真實產品 handler 建立 VM harness，驗證其他 section corruption flags 存在時，handle activation、成功提示及 linked write queue 是否發生；再對 linked write／close failure／abort 做 mock promise 故障注入。
+- WP-18／WP-24／empty Box policy 仍待負責人核定；本次 GO 不視為政策核准。
