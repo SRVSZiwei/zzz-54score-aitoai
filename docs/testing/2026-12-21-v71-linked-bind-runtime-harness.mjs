@@ -18,7 +18,11 @@ function sliceBetween(source,startMarker,endMarker,replaceFrom,replaceTo){
   if(replaceFrom)out=out.replace(replaceFrom,replaceTo);
   return out;
 }
-const handlerSource=sliceBetween(html,'async () => {', '\n    });\n\n    function buildCleanOfflineHtmlString','async () => {','async function bindHandler() {');
+const bindStart=html.indexOf(handlerMarker);
+const callbackStart=html.indexOf('async () => {',bindStart);
+const callbackEnd=html.indexOf('\\n    });\\n\\n    function buildCleanOfflineHtmlString',callbackStart);
+if(bindStart<0||callbackStart<0||callbackEnd<0)throw new Error('Linked bind callback boundaries not found');
+const handlerSource=html.slice(callbackStart,callbackEnd).replace('async () => {','async function bindHandler() {');
 const saveSource=sliceBetween(html,saveMarker,'\n\n\n    // Dual-build variants');
 const syncSource=sliceBetween(html,syncMarker,'\n    function queueLinkedFileWrite');
 async function runCase(blockedFlag){
