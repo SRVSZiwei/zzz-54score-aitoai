@@ -118,3 +118,34 @@ Master Register 已明確記錄：
 - linked write／close failure／abort mock promise 故障注入。
 - 不修改產品 HTML，直到 WP-18／WP-24／empty Box 保存政策正式核定。
 - 隔離測試完成後才安排瀏覽器、Windows、WebView2 實機測試。
+
+
+## 10. Native hydrate Browser destination failure 隔離 runtime（追加）
+
+- Harness：`docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs`
+- 最終 Blob SHA：`c52121c50ba0d9ae1336ee2cdadae4d49786cc8c`
+- 最終 Actions Run：`50792094091`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50792094091
+- Job ID：`156744601640`
+- Checkout SHA：`ad1fc5eb66bf0a816bb33b42c5d223b1ad2b2712`
+- Artifact ID：`17432794338`
+- ZIP SHA-256：`094f916f5bcbc70e28ab9a14b5a07e31ebe857fe6dccf508d1392b6ac6b7fd42`
+- Workflow conclusion：success。
+
+實際 callback 動態結果：
+- mock Browser localStorage.setItem 對 Box／notes／portraits 三次 throw synthetic SecurityError。
+- Native hydrate 仍記錄 `HYDRATE_DONE ok=true;absent=false`，並呼叫 `syncDesktopDiskSave()` 一次。
+- 沒有 per-destination result。
+- 1 runtime case／1 expected failure／0 passes。
+- 這是 Node VM 隔離測試，非 Chromium／Windows／WebView2 實機測試。
+
+同次完整 workflow：AUD probes 30／20 expected failures／10 controls；Empty Box runtime 2／2 expected failures；Native hydrate runtime 1／1 expected failure；Python 24 PASS；Node HTML static suite PASS；workflow success。Expected failures 均是缺陷重現，並非產品修復完成。
+
+## 11. 最新接續基線
+
+- 最新測試 HEAD：`ad1fc5eb66bf0a816bb33b42c5d223b1ad2b2712`。
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
+- Compare：diverged，ahead 543／behind 2（更新後須以最新 compare 再核對）。
+- HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；Decision Register Blob：`b3258ee4159f439ca6e716cee9f153f7f82eacb7`（DECISIONS.md 原檔另有其 Blob）。
+- 本輪產品 HTML／Builder／BAT／EXE／玩家資料未修改；v70 FIX8 唯讀；Google Sites 未部署。
+- 下一步：linked bind 真實 handler VM harness（corruption flags、handle activation、success toast、write queue），再 linked write／close failure／abort 故障注入。
