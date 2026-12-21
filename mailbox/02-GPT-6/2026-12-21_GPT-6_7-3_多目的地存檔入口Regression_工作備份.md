@@ -194,3 +194,12 @@ Master Register 已明確記錄：
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
 - 測試 checkout 當時 compare：diverged，ahead 575／behind 2（後續文件提交會增加 ahead）。
 - HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`；DECISIONS Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`。
+
+
+## 17. 備份提交追蹤（本次最後一次追加前）
+
+- 前一版工作備份 Commit：`2d550b083a64ec9a56ea3750c6a1487e37f6029e`
+- 前一版工作備份 Blob：`f66c31c0d5eafdfbe3b7aab28ca752e06e1e12fe`
+- 前一版稽核報告 Blob：`ea5aab0c84c7a7f1e06eb57128c114e62dd9167e`
+- 本輪最終測試 Actions：`50793373252`（workflow success；artifact `17434054121`；ZIP SHA-256 `d936d4d05df84285000ad22636a44e26ebf45e1c0d8989312ce76a88b8cbd430`）。
+- Repository branch 最新基線應以接手時即時讀取 refs／compare 為準；本次讀回時 branch HEAD 為 `2d550b083a64ec9a56ea3750c6a1487e37f6029e`，compare ahead 577／behind 2。
