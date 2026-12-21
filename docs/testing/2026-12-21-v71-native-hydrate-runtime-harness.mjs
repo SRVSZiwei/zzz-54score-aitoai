@@ -9,21 +9,12 @@ const html = fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html', 'utf8');
 function extractCallback(source, marker) {
   const start = source.indexOf(marker);
   if (start < 0) throw new Error('Missing production callback: ' + marker);
-  const brace = source.indexOf('{', start);
-  let depth=0, quote=null, escaped=false, line=false, block=false, end=-1;
-  for(let i=brace;i<source.length;i++){
-    const ch=source[i], next=source[i+1];
-    if(line){if(ch==='\\n')line=false;continue;}
-    if(block){if(ch==='*'&&next==='/'){block=false;i++;}continue;}
-    if(quote){if(escaped){escaped=false;continue;}if(ch==='\\\\'){escaped=true;continue;}if(ch===quote)quote=null;continue;}
-    if(ch==='/'&&next==='/'){line=true;i++;continue;}
-    if(ch==='/'&&next==='*'){block=true;i++;continue;}
-    if(ch==="'"||ch==='"'||ch==='`'){quote=ch;continue;}
-    if(ch==='{')depth++;
-    if(ch==='}'&&--depth===0){end=i+1;break;}
-  }
-  if(end<0)throw new Error('Could not balance production callback');
-  return source.slice(start,end);
+  // The production declaration has a stable following declaration boundary.
+  // Slice through its exact closing brace rather than lexing JS regex/template syntax.
+  const terminator = "\\n      };\\n      let pywebviewBootStarted";
+  const end = source.indexOf(terminator, start);
+  if (end < 0) throw new Error('Could not locate hydrate callback terminator');
+  return source.slice(start, end + 8);
 }
 const callbackSource = extractCallback(html, "const hydrateFromPywebview = async () => {");
 async function runCase() {
