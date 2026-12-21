@@ -278,3 +278,81 @@ class ImportTransactionProbes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class MultiDestinationWriteEntryProbes(unittest.TestCase):
+    """Static contracts for cross-destination write outcomes and linked bind."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = HTML_PATH.read_text(encoding="utf-8")
+        hydrate_start = cls.html.find("const hydrateFromPywebview = async () =>")
+        hydrate_end = cls.html.find("let pywebviewBootStarted", hydrate_start)
+        if hydrate_start < 0 or hydrate_end < 0:
+            raise AssertionError("Cannot isolate native hydrate function")
+        cls.hydrate = cls.html[hydrate_start:hydrate_end]
+
+        bind_start = cls.html.find(
+            "document.getElementById('btn-bind-local-save')?.addEventListener"
+        )
+        bind_end = cls.html.find("function buildCleanOfflineHtmlString()", bind_start)
+        if bind_start < 0 or bind_end < 0:
+            raise AssertionError("Cannot isolate linked JSON bind handler")
+        cls.bind = cls.html[bind_start:bind_end]
+
+        cls.flush = extract_named_js_function(
+            cls.html,
+            "async function flushPendingSaves()",
+            "window.__ZZZ54_FLUSH_SAVES",
+        )
+
+    @unittest.expectedFailure
+    def test_native_hydrate_browser_cache_write_failure_has_explicit_result(self):
+        # A warning toast is not a per-destination persistence result.
+        self.assertRegex(
+            self.hydrate,
+            r"browserStorage(?:Write)?(?:Status|Result|Ok)|storageWriteResults",
+        )
+
+    @unittest.expectedFailure
+    def test_linked_bind_refuses_activation_while_unrepaired_sections_are_blocked(self):
+        activation = self.bind.find("linkedFileHandle = handle")
+        self.assertGreater(activation, 0)
+        guard = re.search(
+            r"if\s*\(\s*boxStorageReadBlocked\s*\|\|\s*notesStorageReadBlocked"
+            r"\s*\|\|\s*portraitsStorageReadBlocked\s*\|\|\s*prefsStorageReadBlocked",
+            self.bind[:activation],
+        )
+        self.assertIsNotNone(
+            guard,
+            "Linked destination must not be activated as writable while any unrepaired section is blocked",
+        )
+
+    @unittest.expectedFailure
+    def test_linked_bind_success_message_requires_a_confirmed_write_or_readonly_state(self):
+        message = self.bind.find("已讀取並綁定本機自動存檔")
+        self.assertGreater(message, 0)
+        before_message = self.bind[:message]
+        self.assertRegex(
+            before_message,
+            r"await\s+(?:flushPendingSaves|flushAllSaves|writeLinkedFileNow)\s*\(",
+        )
+
+    @unittest.expectedFailure
+    def test_flush_distinguishes_browser_only_persistence_from_no_destination(self):
+        self.assertRegex(
+            self.flush,
+            r"browserStorageOnly|browser_storage_only|localStorageDestination",
+        )
+
+    def test_linked_write_waits_for_close_and_attempts_abort_on_failure(self):
+        queue = extract_named_js_function(
+            self.html,
+            "function queueLinkedFileWrite(",
+            "async function flushPendingSaves()",
+        )
+        self.assertIn("await writable.write(payloadStr)", queue)
+        self.assertIn("await writable.close()", queue)
+        self.assertIn("await writable.abort()", queue)
+
+
