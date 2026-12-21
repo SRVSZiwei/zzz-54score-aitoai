@@ -86,3 +86,37 @@ GitHub Actions：
 - Windows／WebView2 實機及 D-026 線上交接。
 
 下一步：將 empty Box 測試提升為可控瀏覽器 runtime fixture，使用虛構測試資料記錄 import 前後 STORAGE_KEY 原始 bytes／SHA-256；並為 native hydrate／linked bind 加入 mock localStorage 與 File System Access API 的可執行狀態測試。不得修改產品程式，直到相關保存政策核定。
+
+
+## 7. Empty Box 隔離 runtime SHA harness（追加執行）
+
+新增測試工具：
+- `docs/testing/2026-12-21-v71-empty-box-runtime-harness.mjs`
+- Blob SHA：`f1cd26035a5a86ca6d93112f2707615eaa1290ab`
+- 以 Node VM 執行從唯一產品 HTML 擷取的實際 JSON import callback；Browser document／localStorage 以隔離 mock 提供，僅使用 synthetic player data。
+- 不修改產品 HTML，不是完整瀏覽器實機測試。
+
+GitHub Actions：
+- Run ID：`50788568694`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50788568694
+- Job ID：`156732724985`
+- Checkout SHA：`0b064c48078144db04883806dfa4dbd0f2f977fd`
+- Artifact ID：`待讀取 Actions artifact 清單`
+- Artifact ZIP SHA-256：`5b812050777e3aa448acadd07112728e04b986401c6f1609324b06c274918d53`
+
+實際 SHA 結果：
+- Box-only `{}`：原始 STORAGE_KEY SHA-256 `301ef8405923f7ce528d0db76e25fc7dcda159001fa9f71e4ec042c007d57d5c`；匯入後 SHA-256 `44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a`；原始非空資料被改成 `{}`。
+- Full payload `{"box":{}}`：同樣由上述原始 SHA 變成空物件 SHA，原始非空資料被改成 `{}`。
+- Summary：2 runtime cases；2 expected failures；0 passes。
+
+這是隔離 Node VM 對實際產品 callback 的動態測試，證明兩種 empty Box 匯入目前都會改寫 Browser STORAGE_KEY。它不是實際 Chromium localStorage／使用者瀏覽器環境驗收；不能擴大宣稱為 Windows／WebView2 或 Google Sites 驗收。
+
+同次 Actions 亦再次確認：AUD probes 30 tests／20 expected failures／10 controls；Python 24 PASS；Node HTML suite PASS；全部 exit 0，workflow conclusion success。
+
+## 8. 最新後續工作
+
+1. 把同一種隔離 VM harness 延伸至 Native hydrate：mock `localStorage.setItem` throw，觀察 Browser destination failure 是否有獨立結果（目前預期缺口）。
+2. 延伸至 linked bind：其他 section blocked 時，驗證 handle activation、成功提示及 linked write queue 的實際控制流。
+3. 對 linked write／close 失敗與 abort 進行 mock promise 故障注入。
+4. WP-18／WP-24／empty Box 政策仍待負責人核定；不得改產品行為。
+5. 完成隔離測試後，才安排瀏覽器／Windows／WebView2 實機驗收。
