@@ -25,11 +25,12 @@ if(bindStart<0||callbackStart<0||callbackEnd<0)throw new Error('Linked bind call
 const handlerSource=html.slice(callbackStart,callbackEnd+6).trimEnd().replace('async () => {','async function bindHandler() {');
 const saveSource=sliceBetween(html,saveMarker,'\n\n\n    // Dual-build variants');
 const syncSource=sliceBetween(html,syncMarker,'\n    function queueLinkedFileWrite');
+const queueSource=sliceBetween(html,'function queueLinkedFileWrite(', 'async function flushPendingSaves()');
 async function runCase(blockedFlag, failKeys=[]){
-  const events=[], localWrites=[], successfulWrites=[], timers=[];
+  const events=[], localWrites=[], successfulWrites=[], timers=[], linkedCalls=[];
   const handle={
     getFile:async()=>({text:async()=>JSON.stringify({sunbringer:{owned:true,pct:82,m:2,w:1}})}),
-    createWritable:async()=>({write:async()=>{},close:async()=>{},abort:async()=>{}})
+    createWritable:async()=>{linkedCalls.push('createWritable');return {write:async()=>{linkedCalls.push('write');},close:async()=>{linkedCalls.push('close');},abort:async()=>{linkedCalls.push('abort');}};}
   };
   const context={
     window:{showSaveFilePicker:async()=>handle},
@@ -42,7 +43,7 @@ async function runCase(blockedFlag, failKeys=[]){
     boxStorageReadBlocked:false,notesStorageReadBlocked:false,portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
     boxStorageRecoveryWarned:false,storageBlockedWarned:false,
     uiFontScale:1,miniFontScale:1.15,
-    linkedFileHandle:null,fileSaveTimer:null,
+    linkedFileHandle:null,fileSaveTimer:null,linkedFileSaveWarned:false,linkedFileSaveLastOk:true,
     showShareToast:m=>events.push({type:'toast',message:String(m)}),
     localizeText:x=>x,
     isValidNotesData:()=>true,isValidPortraitsData:()=>true,isValidPrefsData:()=>true,
@@ -54,21 +55,23 @@ async function runCase(blockedFlag, failKeys=[]){
     localStorage:{setItem:(k,v)=>{localWrites.push({k,v});if(failKeys.includes(k))throw new Error('Synthetic SecurityError');successfulWrites.push(k);}},
     warnStorageWriteFailure:()=>events.push({type:'browser-warning'}),
     savePrefs:()=>{events.push({type:'save-prefs'});try{context.localStorage.setItem('synthetic-prefs','{}');}catch(e){context.warnStorageWriteFailure();}context.syncDesktopDiskSave();},
-    setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
-    clearTimeout:()=>{},
+    setTimeout:(fn,ms)=>{const id=timers.length+1;timers.push({id,fn,ms,cancelled:false});return id;},
+    clearTimeout:id=>{const timer=timers.find(t=>t.id===id);if(timer)timer.cancelled=true;},
     document:{getElementById:()=>({value:'localappdata'})},
     buildFullDesktopPayload:()=>({version:'v70',box:{},notes:{},portraits:{},prefs:{}}),
     linkedFileSaveChain:Promise.resolve(),
     isViewingSharedSnapshot:false
   };
   if(blockedFlag) context[blockedFlag]=true;
-  const source=saveSource+'\n'+syncSource+'\n'+handlerSource+'\nbindHandler()';
+  const source=saveSource+'\n'+syncSource+'\n'+queueSource+'\n'+handlerSource+'\nbindHandler()';
   await vm.runInNewContext(source,context,{timeout:1500});
   const linkedActive=!!context.linkedFileHandle;
   const successToast=events.some(e=>e.type==='toast'&&e.message.includes('已讀取並綁定本機自動存檔'));
-  // Exercise the real sync guard after the handle is active.
+  // Exercise the real sync guard, then execute only non-cancelled debounce timers.
   context.syncDesktopDiskSave();
-  return {blockedFlag,failKeys,linkedActive,successToast,attemptedWrites:localWrites.map(x=>x.k),successfulWrites,failedWrites:localWrites.map(x=>x.k).filter(k=>!successfulWrites.includes(k)),queuedTimers:timers.length,events};
+  for(const timer of timers){if(!timer.cancelled)timer.fn();}
+  await context.linkedFileSaveChain;
+  return {blockedFlag,failKeys,linkedActive,successToast,attemptedWrites:localWrites.map(x=>x.k),successfulWrites,failedWrites:localWrites.map(x=>x.k).filter(k=>!successfulWrites.includes(k)),queuedTimers:timers.filter(t=>!t.cancelled).length,linkedCalls,linkedSuccess:context.linkedFileSaveLastOk,events};
 }
 const flags=['notesStorageReadBlocked','portraitsStorageReadBlocked','prefsStorageReadBlocked'];
 const results=[];
@@ -79,6 +82,6 @@ const failures=results.slice(0,3).filter(r=>r.linkedActive&&r.successToast&&r.qu
 const partial=results[3];
 console.log((failures.length===results.length?'EXPECTED_FAILURE':'PASS')+
   ': linked handle is activated and success is shown despite another section remaining blocked; save guards then prevent Browser write and linked queue scheduling.');
-const partialDefect=partial.linkedActive&&partial.successToast&&partial.failedWrites.includes('synthetic-box')&&partial.successfulWrites.includes('synthetic-prefs')&&partial.queuedTimers>0;
-console.log((partialDefect?'EXPECTED_FAILURE':'PASS')+': linked bind reports success and activates Linked destination despite Browser Box recovery write failure; prefs sibling succeeds.');
+const partialDefect=partial.linkedActive&&partial.successToast&&partial.failedWrites.includes('synthetic-box')&&partial.successfulWrites.includes('synthetic-prefs')&&partial.linkedSuccess===true&&partial.linkedCalls.join(',')==='createWritable,write,close';
+console.log((partialDefect?'EXPECTED_FAILURE':'PASS')+': linked bind reports success despite Browser Box recovery write failure; prefs sibling and actual mocked Linked write succeed.');
 console.log('SUMMARY: '+results.length+' isolated runtime cases; '+(failures.length+(partialDefect?1:0))+' expected failures; '+(results.length-failures.length-(partialDefect?1:0))+' passes.');
