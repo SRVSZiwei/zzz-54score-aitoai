@@ -1,0 +1,88 @@
+# v71 多目的地存檔入口 regression probes 執行結果
+
+- GPT 對話編號：GPT-6 7-3
+- 日期：2026-12-21（台灣時間 UTC+8）
+- Repository：`SRVSZiwei/zzz-54score-aitoai`
+- Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
+- 測試 Commit：`1b6e55c2520d1f93e861de83aa745d8567f390a4`
+- 唯一產品 HTML Blob：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`
+- Builder Blob：`a54a223f6728a0a89d06b3b97fec646f521b13e6`
+- DECISIONS Blob：`0f32a703c98cbb0969e9d0e0db5498f7669a6964`
+- 性質：只新增／調整測試探針及測試結果文件；未修改產品 HTML、Builder、BAT、EXE 或玩家資料。
+
+## 1. Regression probes
+
+測試檔：
+`docs/testing/2026-12-21-v71-7-2-AUD01-AUD02-regression-probes.py`
+
+測試檔 Blob SHA：`d37114e4cb568e9733250802c5e02f80b8ee3218`
+
+新增四項 expected-failure probes：
+1. Native hydrate 的 Browser cache setItem 失敗，沒有獨立目的地結果。
+2. Linked bind 在其他 section corruption flags 尚未解除時，仍可能啟用 linked handle。
+3. Linked bind 成功提示沒有等待確認寫入，也沒有明確唯讀狀態契約。
+4. flush 沒有區分 Browser-only persistence 與 no destination。
+
+新增一項 control：
+- linked write path 目前會 await write／close，失敗時嘗試 abort。
+
+## 2. 測試工具自身漏測修正
+
+第一次執行 Run `50788075344`（Commit `ded75f161a056c6c654a9eb3a8f636d024e28c5b`）雖然 workflow success，但 log 顯示仍只有原本 25 tests／16 expected failures。追查發現新增測試類別被追加在 `if __name__ == "__main__": unittest.main()` 之後，導致 unittest.main 啟動時尚未載入該類別。
+
+已將 main block 移至測試檔最後，並以新 Commit 重跑。第一次 run 不作為新探針通過證據。
+
+## 3. 正式執行結果
+
+GitHub Actions：
+- Run ID：`50788159923`
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50788159923
+- Job ID：`156731367368`
+- Checkout SHA：`1b6e55c2520d1f93e861de83aa745d8567f390a4`
+- Runner：Ubuntu 26.04.1
+- Python：3.12.16
+- Node：v22.24.0
+- Artifact ID：`17432606322`
+- Artifact ZIP SHA-256：`36f3cd5b733ded89ef00b942cab552a1b704fcb9372557da031a2342894ab846`
+
+結果：
+- AUD-01／AUD-02 regression probes：30 tests；20 expected failures；10 controls passed；exit 0。
+- Python production save guard：24 tests PASS；exit 0。
+- Node HTML static save guard：PASS；2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites。
+- Actions job／workflow conclusion：success。
+- Runner log 仍有 Builder ENTRY_TEMPLATE 的 invalid escape SyntaxWarning（`\\Z`、`\\_`）；未造成測試失敗，屬既有 Python template 相容性提醒，非本輪存檔測試通過證據。
+
+四項新增 expected failures 均實際被 unittest 執行並如預期失敗；linked write close／abort control 通過。Expected failure 代表已重現的靜態缺口，不是產品修正完成。
+
+## 4. 決策核對
+
+讀取 `docs/planning/2026-12-21-v71-historical-decisions-and-defect-tracking-master-register.md`：
+- WP-18 權威來源與 revision 仲裁仍明確待負責人核定。
+- 空 Box 匯入／清空確認政策仍列為需原始對話或負責人重新核定。
+- WP-24 要求將 flush 本次保存狀態與是否安全關閉分離。
+- D-026 已決定：Google Sites 線上檢驗前先交接 1-2（Gemini Hydrogen），並告知負責人。
+因此本輪只補探針，未更動任何產品政策或程式。
+
+## 5. Repository 最終狀態
+
+- 分支相對 main：ahead 536／behind 2，diverged。
+- HTML／Builder／DECISIONS Blob SHA 與本輪起始基線相同。
+- v70 FIX8 唯讀，未觸碰。
+- Google Sites 未部署；沒有線上網站實機測試。
+- 未進行瀏覽器、Windows、WebView2、File System Access API 權限／quota／磁碟滿／close 失敗故障注入。
+
+## 6. 驗收界線與下一步
+
+已完成：
+- 30 項 regression probes 已在正確載入順序下執行。
+- 20 項 expected failures、10 項 controls 的數量已由 Actions log 核實。
+- Python 24 tests、Node HTML static suite 均通過。
+- 原始 log 與 artifact 已上傳並保留。
+
+尚未完成：
+- Empty Box 的原始 localStorage bytes／SHA 不變目前仍是待實作產品政策與 runtime harness 的驗收要求；本輪既有兩項 empty Box tests 仍是靜態 expected failures，不能宣稱已做實際 SHA 前後測。
+- F-17-02／F-20-02 的瀏覽器實際故障注入。
+- WP-18／WP-24 正式政策核定。
+- Windows／WebView2 實機及 D-026 線上交接。
+
+下一步：將 empty Box 測試提升為可控瀏覽器 runtime fixture，使用虛構測試資料記錄 import 前後 STORAGE_KEY 原始 bytes／SHA-256；並為 native hydrate／linked bind 加入 mock localStorage 與 File System Access API 的可執行狀態測試。不得修改產品程式，直到相關保存政策核定。
