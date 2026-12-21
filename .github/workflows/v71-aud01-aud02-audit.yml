@@ -7,6 +7,7 @@ on:
       - .github/workflows/v71-aud01-aud02-audit.yml
       - docs/testing/2026-12-21-v71-7-2-AUD01-AUD02-regression-probes.py
       - docs/testing/2026-12-21-v71-empty-box-runtime-harness.mjs
+      - docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
@@ -59,6 +60,16 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/empty-box-runtime.log
           exit 0
+      - name: Run isolated Native hydrate Browser-write failure harness
+        id: native_hydrate_runtime
+        shell: bash
+        run: |
+          set +e
+          node docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs > audit-results/native-hydrate-runtime.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/native-hydrate-runtime.log
+          exit 0
       - name: Run existing Python production save guard tests
         id: python_suite
         shell: bash
@@ -94,9 +105,11 @@ jobs:
           PYTHON_SUITE: ${{ steps.python_suite.outputs.exit_code }}
           NODE_SUITE: ${{ steps.node_suite.outputs.exit_code }}
           EMPTY_BOX_RUNTIME: ${{ steps.empty_box_runtime.outputs.exit_code }}
+          NATIVE_HYDRATE_RUNTIME: ${{ steps.native_hydrate_runtime.outputs.exit_code }}
         run: |
           echo "AUD-01/AUD-02 probes exit: $PROBES"
           echo "Python suite exit: $PYTHON_SUITE"
           echo "Node suite exit: $NODE_SUITE"
           echo "Empty Box runtime harness exit: $EMPTY_BOX_RUNTIME"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0"
+          echo "Native hydrate runtime harness exit: $NATIVE_HYDRATE_RUNTIME"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0"
