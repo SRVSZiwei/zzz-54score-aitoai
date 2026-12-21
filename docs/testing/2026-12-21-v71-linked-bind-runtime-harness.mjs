@@ -68,10 +68,7 @@ async function runCase(blockedFlag, failKeys=[]){
     isViewingSharedSnapshot:false
   };
   if(blockedFlag) context[blockedFlag]=true;
-  const source=saveSource+'
-'+syncSource+'
-'+handlerSource+'
-bindHandler()';
+  const source=saveSource+'\n'+syncSource+'\n'+handlerSource+'\nbindHandler()';
   await vm.runInNewContext(source,context,{timeout:1500});
   const linkedActive=!!context.linkedFileHandle;
   const successToast=events.some(e=>e.type==='toast'&&e.message.includes('已讀取並綁定本機自動存檔'));
