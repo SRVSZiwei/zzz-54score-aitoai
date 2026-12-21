@@ -12,3 +12,4 @@ Linked bind harness exact callback extraction fix: GPT-6 7-3, 2026-12-21T20:13+0
 Linked bind VM callback closing-brace extraction correction: GPT-6 7-3, 2026-12-21T20:15+08:00
 Linked write/close/abort fault-injection harness trigger: GPT-6 7-3, 2026-12-21T20:18+08:00
 Linked write harness newline boundary fix: GPT-6 7-3, 2026-12-21T20:20+08:00
+Linked write harness VM handle binding correction: GPT-6 7-3, 2026-12-21T20:21+08:00
