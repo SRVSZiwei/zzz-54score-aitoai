@@ -141,6 +141,7 @@ jobs:
           NATIVE_HYDRATE_RUNTIME: ${{ steps.native_hydrate_runtime.outputs.exit_code }}
           LINKED_BIND_RUNTIME: ${{ steps.linked_bind_runtime.outputs.exit_code }}
           LINKED_WRITE_RUNTIME: ${{ steps.linked_write_runtime.outputs.exit_code }}
+          SAVE_FLUSH_RUNTIME: ${{ steps.save_flush_runtime.outputs.exit_code }}
         run: |
           echo "AUD-01/AUD-02 probes exit: $PROBES"
           echo "Python suite exit: $PYTHON_SUITE"
@@ -150,4 +151,4 @@ jobs:
           echo "Linked bind runtime harness exit: $LINKED_BIND_RUNTIME"
           echo "Linked write close abort runtime harness exit: $LINKED_WRITE_RUNTIME"
           echo "Save/flush runtime harness exit: $SAVE_FLUSH_RUNTIME"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0"
