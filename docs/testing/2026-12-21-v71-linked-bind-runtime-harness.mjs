@@ -33,7 +33,7 @@ const saveSource=sliceBetween(html,saveMarker,'
 const syncSource=sliceBetween(html,syncMarker,'
     function queueLinkedFileWrite');
 async function runCase(blockedFlag, failKeys=[]){
-  const events=[], localWrites=[], timers=[];
+  const events=[], localWrites=[], successfulWrites=[], timers=[];
   const handle={
     getFile:async()=>({text:async()=>JSON.stringify({sunbringer:{owned:true,pct:82,m:2,w:1}})}),
     createWritable:async()=>({write:async()=>{},close:async()=>{},abort:async()=>{}})
