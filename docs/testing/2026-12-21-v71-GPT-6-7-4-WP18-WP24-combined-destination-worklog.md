@@ -155,3 +155,54 @@ Harness source trace 已定位兩次 Native event 的測試來源：每個 scena
 - 尚未完成：重複 Native event 的 call-site tracing；產品層修復；Browser／Native／Linked per-destination result contract。
 - 尚未驗證：Chromium／Windows／WebView2、真實 localStorage、File System Access API、實際磁碟及 close timing。
 - 正式政策仍待核定：WP-18 authority/revision；WP-24 result/close policy；Empty Box confirmation；P0 §9.6 unknown role/field policy。
+## 9. GPT-6 7-4 單次 flush Native call-count 與 Browser write outcome 複核（2026-12-21 22:30 UTC+8）
+
+### 9.1 單次 flush Native call-count 隔離測試
+- 在 combined destination harness 增加 preSave 控制，讓新情境略過先前的 __saveStorage()，只執行一次 __flush()。
+- 新增 single-flush-native-call-count：Native-only、Native Promise success、沒有 Linked handle、沒有前置 save。
+- Node 22 GitHub runner 實際輸出：flushResult=true；order=["native-write"]；Native write 呼叫次數恰為 1。
+- 結論：單次 flush 只呼叫一次 Native write。先前 combined case 的兩次 native-write 是 harness 明確先呼叫 __saveStorage()，再呼叫 __flush() 所致；不是單次 flush 重複呼叫的證據。
+
+### 9.2 Browser write 成功／失敗觀察修正
+- 複核舊 harness 發現：原本 writes.push(key) 在 synthetic setItem throw 前執行，因此 writes 只代表「嘗試寫入」，不能證明成功寫入。
+- 已修正 harness，新增 successfulWrites，只在該 key 沒有 throw 後才記錄成功；並將 selective-failure assertion 改為檢查成功集合。
+- 新 Actions Run 64 實際輸出：Browser Box 的 writes 有 synthetic-box，但 successfulWrites 沒有它（失敗）；Browser prefs 的 successfulWrites 有 synthetic-prefs（成功）。
+- 因此已直接證實同一情境 Browser Box 失敗、sibling prefs 成功。
+- 更正範圍：先前僅根據 writes attempted list 描述 sibling success 的紀錄，在這次修正前證據不足；現在以 successfulWrites runner output 補足。未更改產品 HTML。
+
+### 9.3 GitHub Actions Run 64
+- Run：50822416387；Job：156848128786；Run number：64。
+- URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50822416387
+- Event：push；branch：audit/w0-rupture-delta-continuation-2026-12-21。
+- Checkout SHA：831a102a27f3d644fb1f00665ff8be47cb6d12b3。
+- 狀態：completed / success。
+- Artifact ID：17446998021；size：6,756 bytes；digest：sha256:3f2bb3860794f1474ab36509c46f9288f4058e03ab1b9915771c7f1ef068d98f。
+- Artifact ZIP 已下載至執行環境並列出 10 個 log；本地 sha256sum 與 GitHub digest 一致：3f2bb3860794f1474ab36509c46f9288f4058e03ab1b9915771c7f1ef068d98f。
+- Combined harness Blob SHA：7b62aaa5d6e86b5504523a20e47e9ca87916bc07。
+- Trigger Blob SHA：029a14fc239334f28dc5ba3b787aca1e00fc2823。
+
+### 9.4 Run 64 其餘結果
+- AUD-01／AUD-02：30 tests；20 expected failures；10 controls。
+- Empty Box：2 expected failure observations。
+- Native hydrate Browser-write：1 expected failure observation。
+- Linked bind blocked-section：3 expected failure observations。
+- Linked write／close／abort：6 passes。
+- Save/flush：9 isolated cases；5 expected failure observations。
+- Combined destination：2 cases；2 expected failure observations；新增單次 flush Native call-count control 1 pass。
+- Python production save guard：24 PASS。
+- Node HTML static guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites，PASS。
+- Workflow overall：success。這些是 Node 22／GitHub runner synthetic tests，不是 Chromium／Windows／WebView2 實機驗收。
+
+### 9.5 本輪基線及未變項
+- Final branch HEAD（備份提交前）：9cf70dd927df92568dac0eddb9525c9bcdbaf3ff。
+- main HEAD：8f1a43d76c5a8be6b35e49719de00e7ff359b645；compare ahead 620／behind 2。
+- Product HTML Blob：d9d9f0b2b5c823fb6245699c5b11b8407ae82dee（未修改）。
+- Builder Blob：a54a223f6728a0a89d06b3b97fec646f521b13e6（未修改）。
+- DECISIONS Blob：0f32a703c98cbb0969e9d0e0db5498f7669a6964（未修改）。
+- v70 FIX8、玩家資料、BAT、EXE、main、Google Sites 均未修改；未 merge、未部署。
+
+### 9.6 待續與限制
+- 產品缺陷仍存在：Browser setItem failure 不進 flush result；stale last-ok flags；no destination 仍可 flush true；flush Promise 無自身 deadline；JSON import／Linked bind／Native hydrate 各入口 recovery write failure 的逐目的地結果不一致。
+- WP-18 source authority/revision、WP-24 destination result/close policy、Empty Box confirmation、P0 §9.6 unknown role/field policy 均未核定；不可改存檔格式或代負責人決策。
+- 尚未進行 Chromium／Windows／WebView2、真實 localStorage、File System Access API、實際磁碟與 close timing 實機測試。
+- 依 D-026，任何 Google Sites 線上實機測試前仍須先交接 1-2（Gemini Hydrogen）並通知專案負責人。
