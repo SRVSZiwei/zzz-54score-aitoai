@@ -45,11 +45,11 @@ def load_production_methods():
     }
     helper_nodes = [
         copy.deepcopy(node)
-        for node in tree.body
-        if isinstance(node, ast.FunctionDef) and node.name in wanted_helpers
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in wanted_helpers
     ]
     api_class = next(
-        node for node in tree.body
+        node for node in ast.walk(tree)
         if isinstance(node, ast.ClassDef) and node.name == "ApiController"
     )
     methods = [
