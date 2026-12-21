@@ -1,0 +1,85 @@
+name: v71 AUD-01 AUD-02 executable audit
+on:
+  push:
+    branches:
+      - audit/w0-rupture-delta-continuation-2026-12-21
+    paths:
+      - .github/workflows/v71-aud01-aud02-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact audit branch commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record environment
+        run: |
+          mkdir -p audit-results
+          {
+            echo "commit=${GITHUB_SHA}"
+            python --version
+            node --version
+            git status --short
+          } | tee audit-results/environment.txt
+      - name: Run AUD-01 and AUD-02 regression probes
+        id: probes
+        shell: bash
+        run: |
+          set +e
+          python docs/testing/2026-12-21-v71-7-2-AUD01-AUD02-regression-probes.py > audit-results/aud01-aud02-probes.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/aud01-aud02-probes.log
+          exit 0
+      - name: Run existing Python production save guard tests
+        id: python_suite
+        shell: bash
+        run: |
+          set +e
+          python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py > audit-results/python-save-guard.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/python-save-guard.log
+          exit 0
+      - name: Run existing Node HTML save guard tests
+        id: node_suite
+        shell: bash
+        run: |
+          set +e
+          node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs > audit-results/node-html-save-guard.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/node-html-save-guard.log
+          exit 0
+      - name: Upload raw audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v71-aud01-aud02-audit-${{ github.sha }}
+          path: audit-results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Enforce test exit codes
+        if: always()
+        env:
+          PROBES: ${{ steps.probes.outputs.exit_code }}
+          PYTHON_SUITE: ${{ steps.python_suite.outputs.exit_code }}
+          NODE_SUITE: ${{ steps.node_suite.outputs.exit_code }}
+        run: |
+          echo "AUD-01/AUD-02 probes exit: $PROBES"
+          echo "Python suite exit: $PYTHON_SUITE"
+          echo "Node suite exit: $NODE_SUITE"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0"
