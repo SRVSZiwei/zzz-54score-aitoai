@@ -24,6 +24,7 @@ async function scenario(name, {blocked=false, throwWrites=false, priorOk=true}) 
   const writes=[], warnings=[], toasts=[];
   const context = {
     window:{addEventListener:()=>{}},
+    setTimeout:()=>1,clearTimeout:()=>{},
     document:{getElementById:()=>({value:'localappdata'})},
     localStorage:{setItem:(key,value)=>{
       writes.push({key,value:String(value)});
