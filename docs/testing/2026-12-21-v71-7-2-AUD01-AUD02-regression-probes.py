@@ -186,5 +186,57 @@ class FlushContractProbes(unittest.TestCase):
         self.assertIn("return False", self.close)
 
 
+class NativeLoadAndRecoveryProbes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = HTML_PATH.read_text(encoding="utf-8")
+        cls.builder = BUILDER_PATH.read_text(encoding="utf-8")
+
+    def test_native_load_distinguishes_missing_file_from_read_error(self):
+        load_start = self.builder.find("    def load_save(self):")
+        load_end = self.builder.find("    def write_save(self, payload):", load_start)
+        self.assertGreaterEqual(load_start, 0)
+        self.assertGreater(load_end, load_start)
+        load = self.builder[load_start:load_end]
+        self.assertIn("return None", load)
+        self.assertIn("raise RuntimeError", load)
+
+    def test_native_hydrate_does_not_sync_after_failed_read(self):
+        hydrate_start = self.html.find("const hydrateFromPywebview = async () =>")
+        hydrate_end = self.html.find("let pywebviewBootStarted", hydrate_start)
+        self.assertGreaterEqual(hydrate_start, 0)
+        hydrate = self.html[hydrate_start:hydrate_end]
+        self.assertIn("nativeSaveReadOk = false", hydrate)
+        self.assertRegex(hydrate, r"if \(nativeSaveReadOk\)\s*\{[\s\S]*?syncDesktopDiskSave\(\)")
+        self.assertIn("Native save read timed out", hydrate)
+
+    def test_linked_file_is_validated_before_handle_activation(self):
+        bind_start = self.html.find("document.getElementById('btn-bind-local-save')?.addEventListener")
+        bind_end = self.html.find("function buildCleanOfflineHtmlString()", bind_start)
+        self.assertGreaterEqual(bind_start, 0)
+        bind = self.html[bind_start:bind_end]
+        activation = bind.find("linkedFileHandle = handle")
+        self.assertGreater(activation, 0)
+        self.assertLess(bind.find("JSON.parse(txt)"), activation)
+        self.assertLess(bind.find("isValidDesktopPayload(parsed)"), activation)
+        self.assertLess(bind.find("isValidBoxData(parsed)"), activation)
+
+    def test_blank_linked_file_requires_explicit_initialization_confirmation(self):
+        bind_start = self.html.find("document.getElementById('btn-bind-local-save')?.addEventListener")
+        bind_end = self.html.find("function buildCleanOfflineHtmlString()", bind_start)
+        bind = self.html[bind_start:bind_end]
+        self.assertRegex(bind, r"if \(!txt\s*&&\s*!confirm\(")
+        self.assertIn("linkedFileHandle = handle", bind)
+
+    @unittest.expectedFailure
+    def test_localstorage_raw_values_are_retained_in_recovery_state(self):
+        # Current boot guards prevent routine overwrite, but raw strings are
+        # scoped to initializer try blocks and are not retained for recovery export.
+        self.assertRegex(
+            self.html,
+            r"(?:rawStorageSnapshot|storageRecoveryRaw|rawLocalStorageValues)\s*=",
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
