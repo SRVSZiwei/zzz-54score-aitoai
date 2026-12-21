@@ -276,8 +276,6 @@ class ImportTransactionProbes(unittest.TestCase):
                         self.import_handler.find("userBox = cleaned"))
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
 
 
 class MultiDestinationWriteEntryProbes(unittest.TestCase):
@@ -356,3 +354,5 @@ class MultiDestinationWriteEntryProbes(unittest.TestCase):
         self.assertIn("await writable.abort()", queue)
 
 
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
