@@ -13,6 +13,7 @@ on:
       - docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs
       - docs/testing/2026-12-21-v71-WP18-WP24-combined-destination-fault-harness.mjs
       - docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs
+      - docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness.mjs
       - docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
@@ -125,6 +126,16 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/json-import-runtime.log
           exit 0
+      - name: Run runtime-only per-destination result contract model harness
+        id: result_contract_model
+        shell: bash
+        run: |
+          set +e
+          node docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness.mjs > audit-results/result-contract-model.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/result-contract-model.log
+          exit 0
       - name: Run existing Python production save guard tests
         id: python_suite
         shell: bash
@@ -166,6 +177,7 @@ jobs:
           SAVE_FLUSH_RUNTIME: ${{ steps.save_flush_runtime.outputs.exit_code }}
           COMBINED_DESTINATION_RUNTIME: ${{ steps.combined_destination_runtime.outputs.exit_code }}
           JSON_IMPORT_RUNTIME: ${{ steps.json_import_runtime.outputs.exit_code }}
+          RESULT_CONTRACT_MODEL: ${{ steps.result_contract_model.outputs.exit_code }}
         run: |
           echo "AUD-01/AUD-02 probes exit: $PROBES"
           echo "Python suite exit: $PYTHON_SUITE"
@@ -177,4 +189,5 @@ jobs:
           echo "Save/flush runtime harness exit: $SAVE_FLUSH_RUNTIME"
           echo "Combined destination runtime harness exit: $COMBINED_DESTINATION_RUNTIME"
           echo "JSON import runtime harness exit: $JSON_IMPORT_RUNTIME"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0" && test "$JSON_IMPORT_RUNTIME" = "0"
+          echo "Result contract model harness exit: $RESULT_CONTRACT_MODEL"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0" && test "$JSON_IMPORT_RUNTIME" = "0" && test "$RESULT_CONTRACT_MODEL" = "0"
