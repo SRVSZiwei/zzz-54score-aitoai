@@ -50,9 +50,9 @@ async function runCase(blockedFlag){
     applyPrefsSnapshot:()=>true,applyLanguage:()=>{},renderBoxView:()=>{},renderTeamView:()=>{},
     selectAgent:()=>{},switchView:()=>{},applyUiFontScale:()=>{},
     openDesktopModal:()=>events.push({type:'open-modal'}),
-    localStorage:{setItem:(k,v)=>localWrites.push({k,v})},
+    localStorage:{setItem:(k,v)=>{localWrites.push({k,v});if(failKeys.includes(k))throw new Error('Synthetic SecurityError');successfulWrites.push(k);}},
     warnStorageWriteFailure:()=>events.push({type:'browser-warning'}),
-    savePrefs:()=>events.push({type:'save-prefs'}),
+    savePrefs:()=>{events.push({type:'save-prefs'});try{context.localStorage.setItem('synthetic-prefs','{}');}catch(e){context.warnStorageWriteFailure();}context.syncDesktopDiskSave();},
     setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
     clearTimeout:()=>{},
     document:{getElementById:()=>({value:'localappdata'})},
@@ -60,7 +60,7 @@ async function runCase(blockedFlag){
     linkedFileSaveChain:Promise.resolve(),
     isViewingSharedSnapshot:false
   };
-  context[blockedFlag]=true;
+  if(blockedFlag) context[blockedFlag]=true;
   const source=saveSource+'\n'+syncSource+'\n'+handlerSource+'\nbindHandler()';
   await vm.runInNewContext(source,context,{timeout:1500});
   const linkedActive=!!context.linkedFileHandle;
@@ -74,7 +74,7 @@ const flags=['notesStorageReadBlocked','portraitsStorageReadBlocked','prefsStora
 const results=[];
 for(const flag of flags)results.push(await runCase(flag));
 for(const r of results)console.log('LINKED_BIND_BLOCKED_SECTION_CASE='+JSON.stringify(r));
-const failures=results.filter(r=>r.linkedActive&&r.successToast&&r.queuedTimers===0&&r.localStorageWrites===0);
+const failures=results.slice(0,3).filter(r=>r.linkedActive&&r.successToast&&r.queuedTimers===0&&r.attemptedWrites.length===0);\nconst partial=results[3];
 console.log((failures.length===results.length?'EXPECTED_FAILURE':'PASS')+
   ': linked handle is activated and success is shown despite another section remaining blocked; save guards then prevent Browser write and linked queue scheduling.');
-console.log('SUMMARY: '+results.length+' isolated runtime cases; '+failures.length+' expected failures; '+(results.length-failures.length)+' passes.');
+const partialDefect=partial.linkedActive&&partial.successToast&&partial.failedWrites.includes('synthetic-box')&&partial.successfulWrites.includes('synthetic-prefs')&&partial.queuedTimers>0;\nconsole.log((partialDefect?'EXPECTED_FAILURE':'PASS')+': linked bind reports success and activates Linked destination despite Browser Box recovery write failure; prefs sibling succeeds.');\nconsole.log('SUMMARY: '+results.length+' isolated runtime cases; '+(failures.length+(partialDefect?1:0))+' expected failures; '+(results.length-failures.length-(partialDefect?1:0))+' passes.');
