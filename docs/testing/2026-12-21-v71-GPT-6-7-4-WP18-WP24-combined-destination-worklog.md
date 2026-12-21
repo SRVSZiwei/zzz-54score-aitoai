@@ -84,3 +84,72 @@ Harness 預期檢查的條件不是測試結果：兩組情境應觀察 Native l
 3. 若 harness 自身 assertion／fixture 有誤，先修正測試工具並重新執行；不可把 harness 錯誤算產品缺陷。
 4. 更新報告、保存 artifact digest、回讀報告與備份。
 5. 進入 Chromium／Windows／WebView2 前，依 D-026 先交接 1-2（Gemini Hydrogen）並通知專案負責人。
+## 8. GPT-6 7-4 combined runtime 執行結果（2026-12-21 22:09 UTC+8）
+
+### 8.1 首次 runner 執行與測試工具修正
+- 首次可讀取的 Actions Run `50812779887`（Job `156814895700`）執行時，combined harness assertion 因事件順序比對方式過度嚴格而失敗。
+- runner 實際事件順序包含額外的 `native-write`，導致原本以連續字串 `createWritable,write,close,abort` 驗證的 assertion 不成立；此為 harness assertion 問題，不計為產品缺陷。
+- 已將 assertion 改為檢查 createWritable、write、close、abort 的相對先後索引，允許其他事件插入；不改產品 HTML 或 Builder。
+- 修正後 harness Blob SHA：`68cca9b959aba08261a8371aca952e19c0fae671`。
+
+### 8.2 修正後 Actions 實際執行
+- Workflow Run：`50818446764`
+- Job：`156834439529`
+- Event：`push`
+- Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
+- Checkout Commit：`f9eb0166d0654324f09d349cf2eaeb5aa0aca408`
+- 狀態：`completed / success`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50818446764
+- Artifact ID：`17444083403`
+- Artifact name：`v71-aud01-aud02-audit-f9eb0166d0654324f09d349cf2eaeb5aa0aca408`
+- Artifact size：6,650 bytes
+- GitHub digest：`sha256:c07e3615c5e38c91361378d464bc52cf67b0e36936e75f962e736f921c1a5f02`
+- 已下載 ZIP 並在執行環境回讀；本地計算 SHA-256 與 GitHub digest 完全一致。ZIP 內含 10 個 log 檔案。
+
+### 8.3 Combined destination runtime 的實際觀察
+兩組 isolated cases 均由 Node 22 runner 執行並通過修正後 assertion，記為 **2 expected failure observations**（不是 2 個測試通過修復）：
+
+1. `combined-native-reject-linked-close-reject`
+   - Browser synthetic Box、prefs 兩個 key 均成功寫入。
+   - Native write 失敗，`desktopDiskSaveLastOk=false`。
+   - Linked close 失敗，`linkedFileSaveLastOk=false`，且有 abort。
+   - `flushResult=false`。
+   - `warningCount=0`。
+
+2. `combined-browser-box-failure-native-reject-linked-close-reject`
+   - Browser Box key 寫入失敗；同輪 sibling prefs key 寫入成功。
+   - `warningCount=1`。
+   - Native write 失敗，`desktopDiskSaveLastOk=false`。
+   - Linked close 失敗，`linkedFileSaveLastOk=false`，且有 abort。
+   - `flushResult=false`。
+
+兩組觀察到的 event order 均為：
+`native-write → createWritable → write → native-write → close → abort`。
+這個重複 Native event 已如實記錄；其觸發路徑仍需獨立追蹤，不能在沒有進一步 call-site tracing 前推斷是重複磁碟寫入缺陷。
+
+### 8.4 同一 Actions run 其他測試結果
+- AUD-01／AUD-02：30 tests，20 expected failures，10 controls；整體 test runner exit 0。
+- Save/flush runtime：9 isolated cases，5 expected failure observations。
+- Empty Box runtime：2 cases，2 expected failure observations。
+- Linked bind blocked-section runtime：3 cases，3 expected failure observations。
+- Linked write/close/abort runtime：6 cases，6 passes。
+- Native hydrate Browser-write runtime：1 case，1 expected failure observation。
+- Python production save guard：24 tests，24 PASS。
+- Node HTML static guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites，PASS。
+- Workflow overall：success。成功表示 runner/test commands 按預期完成；expected-failure observations 仍代表待修產品行為，不表示已修復。
+
+### 8.5 相關檔案基線與未變項
+- Product HTML Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`（未修改）。
+- Workflow Blob SHA：`ba6d13493bd4c3d4cba73978580591df254e8584`（未修改）。
+- Trigger file Blob SHA：`63bde9f1b7a4352d93ab4ba72a4d594a9dc53e17`。
+- Combined harness Blob SHA：`68cca9b959aba08261a8371aca952e19c0fae671`。
+- 本輪未修改 Builder、BAT、EXE、玩家資料；main 未修改；未 merge、未部署。
+- GitHub compare：ahead 612／behind 2；main HEAD 仍為 `8f1a43d76c5a8be6b35e49719de00e7ff359b645`。
+
+### 8.6 驗收分類
+- 已完成：Node 22 GitHub runner 實際執行 combined harness；修正 harness assertion 後重新執行成功；artifact ZIP 下載、回讀及 SHA-256 核對。
+- 已完成：2 組 combined destination fault observations，並有完整 JSON event records。
+- 靜態檢查／runner 測試：AUD-01／02、Python save guard、Node HTML static guard。
+- 尚未完成：重複 Native event 的 call-site tracing；產品層修復；Browser／Native／Linked per-destination result contract。
+- 尚未驗證：Chromium／Windows／WebView2、真實 localStorage、File System Access API、實際磁碟及 close timing。
+- 正式政策仍待核定：WP-18 authority/revision；WP-24 result/close policy；Empty Box confirmation；P0 §9.6 unknown role/field policy。
