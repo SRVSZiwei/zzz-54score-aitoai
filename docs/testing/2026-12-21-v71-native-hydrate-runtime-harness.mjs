@@ -17,7 +17,7 @@ function extractCallback(source, marker) {
   return source.slice(start, end).trimEnd();
 }
 const callbackSource = extractCallback(html, "const hydrateFromPywebview = async () => {");
-async function runCase() {
+async function runCase(failKeys) {
   const events=[], writes=[];
   const nativePayload=JSON.stringify({
     version:'v70', box:{sunbringer:{owned:true,pct:80,m:2,w:1}},
