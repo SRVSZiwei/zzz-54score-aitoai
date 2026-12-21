@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const html=fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html','utf8');
 const startMarker='function queueLinkedFileWrite(targetHandle, payloadStr) {';
-const endMarker='\\n    async function flushPendingSaves';
+const endMarker='\n    async function flushPendingSaves';
 const start=html.indexOf(startMarker), end=html.indexOf(endMarker,start);
 if(start<0||end<0)throw new Error('Missing production queue function boundaries');
 const queueSource=html.slice(start,end).trimEnd();
@@ -25,7 +25,7 @@ async function runCase(failurePoint){
     linkedFileSaveChain:Promise.resolve(),linkedFileSaveWarned:false,linkedFileSaveLastOk:true,
     currentLang:'zh-TW',localizeText:x=>x,showShareToast:m=>events.push(String(m))
   };
-  await vm.runInNewContext(queueSource+'\\nqueueLinkedFileWrite(handle, "synthetic-payload");',context,{timeout:1000});
+  await vm.runInNewContext(queueSource+'\nqueueLinkedFileWrite(handle, "synthetic-payload");',context,{timeout:1000});
   await context.linkedFileSaveChain;
   const expectedAbort=failurePoint==='write'||failurePoint==='close'||failurePoint==='abort';
   const failure=failurePoint!=='none';
