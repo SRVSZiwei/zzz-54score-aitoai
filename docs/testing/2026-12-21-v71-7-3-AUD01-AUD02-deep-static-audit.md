@@ -188,3 +188,24 @@ HTML 另有 `pagehide` listener 呼叫 async flush，但事件處理沒有 await
 觸發 marker Blob SHA：\`d9361fb637592098a300d2675fdcc190c187424c\`。
 - 變更只涉及測試工具與 trigger marker；沒有修改產品 HTML／Builder。
 - GitHub Actions 新 run：\`50784346795\`；觸發 head \`511e0f1886a8d4d56648eaf40db2645c958dc4be\`；開始時狀態 queued，尚待完成及讀取原始輸出。
+
+
+## 10. 延伸探針執行結果（GitHub Actions run 50784346795）
+
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/50784346795
+- Run ID：\`50784346795\`；job ID：\`156718499234\`
+- Checkout SHA：\`511e0f1886a8d4d56648eaf40db2645c958dc4be\`
+- Artifact ID：\`17429832673\`
+- Artifact ZIP SHA-256：\`15262dcc5372e0f5a62e101eb308665574ea2d48ccb5ec3b9f8bebf9523be0bc\`
+- Runner：GitHub-hosted Ubuntu；Python 3.12.16；Node v22.24.0。
+- AUD probes：21 tests；14 expected failures；其餘 7 controls passed；exit 0。
+  - 原 AUD-01／AUD-02：13 expected failures。
+  - 新增 WP-17 raw recovery snapshot：1 expected failure。
+  - Native load absent/error 分流：PASS。
+  - hydrate read failure 不 sync：PASS。
+  - linked JSON schema validation 先於 handle activation：PASS。
+  - blank linked file 要明確確認：PASS。
+- Python production save guard：24 tests PASS；exit 0。
+- Node HTML save guard：2 inline scripts parse、9 team-slot fixtures、4 C1 variant pairs、8 same-variant keep callsites PASS；exit 0。
+- Workflow conclusion：success。Expected failures 仍是待修缺口；控制測試 PASS 只證明目前靜態契約符合探針，不代表 Windows／WebView2／瀏覽器實機通過。
+- Runner log 有 ENTRY_TEMPLATE 的兩個 Python invalid-escape SyntaxWarning（\`\\Z\`、\`\\_\`）；未造成測試失敗。本輪未修改 Builder，應列入後續 Python 版本相容性檢視，避免誤判成存檔功能缺陷。
