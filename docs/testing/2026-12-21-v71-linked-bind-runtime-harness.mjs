@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+/** Execute the actual linked-bind click callback and actual save guards in Node VM.
+ * Synthetic JSON/player data and mocked File System Access APIs only.
+ * Not a real browser or OS permission test.
+ */
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const html=fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html','utf8');
+const handlerMarker="document.getElementById('btn-bind-local-save')?.addEventListener('click', async () => {";
+const saveMarker='function saveStorage() {';
+const syncMarker='function syncDesktopDiskSave() {';
+function sliceBetween(source,startMarker,endMarker,replaceFrom,replaceTo){
+  const start=source.indexOf(startMarker);
+  const end=source.indexOf(endMarker,start);
+  if(start<0||end<0)throw new Error('Missing source boundary: '+startMarker);
+  let out=source.slice(start,end).trimEnd();
+  if(replaceFrom)out=out.replace(replaceFrom,replaceTo);
+  return out;
+}
+const handlerSource=sliceBetween(html,'async () => {', '\\n    });\\n\\n    function buildCleanOfflineHtmlString','async () => {','async function bindHandler() {');
+const saveSource=sliceBetween(html,saveMarker,'\\n\\n\\n    // Dual-build variants');
+const syncSource=sliceBetween(html,syncMarker,'\\n    function queueLinkedFileWrite');
+async function runCase(blockedFlag){
+  const events=[], localWrites=[], timers=[];
+  const handle={
+    getFile:async()=>({text:async()=>JSON.stringify({sunbringer:{owned:true,pct:82,m:2,w:1}})}),
+    createWritable:async()=>({write:async()=>{},close:async()=>{},abort:async()=>{}})
+  };
+  const context={
+    window:{showSaveFilePicker:async()=>handle},
+    confirm:()=>true,
+    AGENTS:{sunbringer:{}},
+    currentLang:'zh-TW',
+    userBox:{old:{owned:true}},userNotes:{old:'preserve'},userPortraits:{},
+    state:{view:'rater',agent:'sunbringer',variantIdx:0},
+    boxStorageReadBlocked:false,notesStorageReadBlocked:false,portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
+    boxStorageRecoveryWarned:false,storageBlockedWarned:false,
+    uiFontScale:1,miniFontScale:1.15,
+    linkedFileHandle:null,fileSaveTimer:null,
+    showShareToast:m=>events.push({type:'toast',message:String(m)}),
+    localizeText:x=>x,
+    isValidNotesData:()=>true,isValidPortraitsData:()=>true,isValidPrefsData:()=>true,
+    isValidDesktopPayload:()=>true,isValidBoxData:()=>true,
+    sanitizeBoxData:x=>x,sanitizeNotesData:x=>x,sanitizePortraitsData:x=>x,
+    applyPrefsSnapshot:()=>true,applyLanguage:()=>{},renderBoxView:()=>{},renderTeamView:()=>{},
+    selectAgent:()=>{},switchView:()=>{},applyUiFontScale:()=>{},
+    openDesktopModal:()=>events.push({type:'open-modal'}),
+    localStorage:{setItem:(k,v)=>localWrites.push({k,v})},
+    warnStorageWriteFailure:()=>events.push({type:'browser-warning'}),
+    savePrefs:()=>events.push({type:'save-prefs'}),
+    setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
+    clearTimeout:()=>{},
+    document:{getElementById:()=>({value:'localappdata'})},
+    buildFullDesktopPayload:()=>({version:'v70',box:{},notes:{},portraits:{},prefs:{}}),
+    linkedFileSaveChain:Promise.resolve(),
+    isViewingSharedSnapshot:false
+  };
+  context[blockedFlag]=true;
+  const source=saveSource+'\\n'+syncSource+'\\n'+handlerSource+'\\nbindHandler()';
+  await vm.runInNewContext(source,context,{timeout:1500});
+  const linkedActive=!!context.linkedFileHandle;
+  const successToast=events.some(e=>e.type==='toast'&&e.message.includes('已讀取並綁定本機自動存檔'));
+  // Exercise the real sync guard after the handle is active.
+  context.syncDesktopDiskSave();
+  return {blockedFlag,linkedActive,successToast,localStorageWrites:localWrites.length,
+    queuedTimers:timers.length,events};
+}
+const flags=['notesStorageReadBlocked','portraitsStorageReadBlocked','prefsStorageReadBlocked'];
+const results=[];
+for(const flag of flags)results.push(await runCase(flag));
+for(const r of results)console.log('LINKED_BIND_BLOCKED_SECTION_CASE='+JSON.stringify(r));
+const failures=results.filter(r=>r.linkedActive&&r.successToast&&r.queuedTimers===0&&r.localStorageWrites===0);
+console.log((failures.length===results.length?'EXPECTED_FAILURE':'PASS')+
+  ': linked handle is activated and success is shown despite another section remaining blocked; save guards then prevent Browser write and linked queue scheduling.');
+console.log('SUMMARY: '+results.length+' isolated runtime cases; '+failures.length+' expected failures; '+(results.length-failures.length)+' passes.');
