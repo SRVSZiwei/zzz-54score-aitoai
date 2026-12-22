@@ -46,7 +46,7 @@ function setup({raw=full,failKeys=[],blocked={},pickerError=null,readError=null,
     applyLanguage:()=>events.push(['language']),renderBoxView:()=>events.push(['render-box']),renderTeamView:()=>events.push(['render-team']),
     applyUiFontScale:()=>{},selectAgent:()=>{},switchView:()=>{},warnStorageWriteFailure:()=>events.push(['warning']),
     showShareToast:m=>events.push(['toast',m]),openDesktopModal:()=>events.push(['open-modal']),
-    syncDesktopDiskSave:()=>{events.push(['linked-enqueue']);return new Promise(resolve=>{if(!pendingClose){events.push(['close-done']);resolve();}else{const old=finishClose;finishClose=()=>{old?.();resolve();};}})}
+    syncDesktopDiskSave:()=>{events.push(['linked-enqueue']);return (async()=>{const writable=await handle.createWritable();await writable.write('synthetic serialized save');await writable.close();events.push(['close-done']);})();}
   };
   vm.createContext(ctx);
   vm.runInContext("document.getElementById('btn-bind-local-save')?.addEventListener('click', "+callback+");",ctx);
@@ -63,13 +63,17 @@ test('CB05-01 actual saveStorage guard returns but production bind callback stil
 });
 test('CB05-02 success toast occurs while synthetic Linked close is still pending',async()=>{
   const h=setup();await h.click();assert.equal(h.ctx.linkedFileHandle,h.handle);
-  assert.ok(h.events.some(e=>e[0]==='linked-enqueue'));assert.ok(h.events.some(e=>e[0]==='toast'&&String(e[1]).includes('已讀取並綁定')));
-  assert.equal(h.events.some(e=>e[0]==='close-done'),false);h.finish();
+  assert.ok(h.events.some(e=>e[0]==='linked-enqueue'));assert.ok(h.events.some(e=>e[0]==='createWritable'));assert.ok(h.events.some(e=>e[0]==='write'));assert.ok(h.events.some(e=>e[0]==='close-start'));
+  const toastAt=h.events.findIndex(e=>e[0]==='toast'&&String(e[1]).includes('已讀取並綁定'));
+  assert.ok(toastAt>=0);assert.equal(h.events.some(e=>e[0]==='close-done'),false);h.finish();await new Promise(resolve=>setTimeout(resolve,0));
+  assert.ok(h.events.findIndex(e=>e[0]==='close-done')>toastAt);
 });
 test('CB06-01 notes Browser recovery write failure warns but later Linked enqueue and bound toast continue',async()=>{
   const h=setup({failKeys:['NOTES']});await h.click();
   const n=h.events.findIndex(e=>e[0]==='set'&&e[1]==='NOTES'),w=h.events.findIndex(e=>e[0]==='warning'),q=h.events.findIndex(e=>e[0]==='linked-enqueue'),t=h.events.findIndex(e=>e[0]==='toast'&&String(e[1]).includes('已讀取並綁定'));
-  assert.ok(n>=0&&w>n&&q>w&&t>q);assert.equal(h.ctx.linkedFileHandle,h.handle);assert.equal(h.events.some(e=>e[0]==='close-done'),false);h.finish();
+  assert.ok(n>=0&&w>n&&q>w&&t>q);assert.equal(h.ctx.linkedFileHandle,h.handle);
+  const closeStart=h.events.findIndex(e=>e[0]==='close-start');assert.ok(closeStart>t);assert.equal(h.events.some(e=>e[0]==='close-done'),false);
+  h.finish();await new Promise(resolve=>setTimeout(resolve,0));assert.ok(h.events.findIndex(e=>e[0]==='close-done')>t);
 });
 test('CB06-02 portraits Browser recovery write failure does not suppress bind success',async()=>{
   const h=setup({failKeys:['PORTRAITS']});await h.click();assert.ok(h.events.some(e=>e[0]==='warning'));
