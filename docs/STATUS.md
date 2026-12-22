@@ -847,3 +847,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 手機寬度下卡片堆疊、四語按鈕換行與導覽選單尚未實測；這是未測項目，不是已發現錯誤。
 - **Repository 對應尚未核實且有明顯版本差異：** 本回報說明已發布頁是「四類狀態盤點」版；當前 main 的 site/versions/index.html Blob 31bbf7f767eccd3beb89d34a505a7a3500ec6047 與 VERSION_REGISTRY.json Blob 8a509998b79448e501b6be8417d50d31c2a42a91 仍保存 D-025 五槽位資料（v63／v70.15／v63／v1）。本次回報未讀取本次更新後的 source/embed，因此不能聲稱線上頁對應這兩份 main 檔案。此差異先記為「線上已發布狀態與 Repository 尚待同步」，不可直接把舊 embed 重貼回線上，也不擅自改寫 D-025。
 - 處理原則：以此回報作為目前已發布頁面之實機觀察；不要求負責人重做已通過的桌面／四語項目，不再建立重複 Ver-P 發布任務。取得本版真正 source/embed 後，再同步 Repository；多語日期格式列低優先修正；手機只補尚未測的項目。
+
+
+## 2026-12-22｜Google Sites 現行正式網址更正與 Gemini 五頁檢驗結果
+
+- 專案負責人明確更正：Google Sites 網站識別字中的 `-all` 已刪除。現行正式五頁網址為 `https://sites.google.com/view/zzz-54score/{fp,ver-p,v70-15,v63,v1}`；完整逐頁清單見 D-026 與 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。舊 `zzz-54score-all/*` 僅屬歷史網址，不得再作為現行目標。
+- Gemini Hydrogen 2026-12-22 回報中，舊網域五頁 BLOCKED 不代表現行正式網址被登入阻擋；現行 `zzz-54score/*` 五頁外層免登入開啟 PASS。
+- 現行五頁 iframe 在回報者桌面瀏覽器代理環境全白，內部渲染與互動待人工複核；手機實機未測、無截圖檔。五頁整體不得標示 PASS。
+- 證據文件：`docs/testing/2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md`。此為外部回報（R），GPT-6 未獨立重現。
+- 本輪只校正網址權威及證據分類；未修改 Google Sites、網站權限、發布狀態、產品 HTML、Builder、BAT、EXE、v70 FIX8 或玩家存檔，未 merge／deploy。
