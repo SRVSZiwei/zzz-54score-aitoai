@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const productPath = path.join(root, 'shared/app/ZZZ54Score_v70_Source.html');
+const runnerPath = path.join(root, 'docs/testing/run-v71-isolated-chromium-fsa.py');
+const product = fs.readFileSync(productPath, 'utf8');
+const runner = fs.readFileSync(runnerPath, 'utf8');
+
+test('runner is pinned to the exact audited product HTML blob', () => {
+  const match = product.match(/EXPECTED_PRODUCT_BLOB_SHA1\s*=\s*"([0-9a-f]{40})"/);
+  assert.ok(match, 'runner must pin a Git blob SHA-1');
+  assert.equal(match[1], 'd9d9f0b2b5c823fb6245699c5b11b8407ae82dee');
+});
+
+test('synthetic fixture matches the production full-payload envelope', () => {
+  assert.match(runner, /"version":\s*"v70"/);
+  assert.match(runner, /"lang":\s*"zh-TW"/);
+  assert.match(runner, /"box":\s*\{"miyabi":\s*\{"owned":\s*True,\s*"pct":\s*80,\s*"m":\s*0,\s*"w":\s*1\}\}/);
+  assert.match(runner, /"notes":\s*\{\}/);
+  assert.match(runner, /"portraits":\s*\{\}/);
+  assert.match(runner, /"prefs":\s*\{\}/);
+
+  assert.match(product, /const allowed = new Set\(\['version', 'savedAt', 'lang', 'box', 'notes', 'portraits', 'prefs'\]\)/);
+  assert.match(product, /rawObj\.version !== 'v70'/);
+  assert.match(product, /function isValidBoxData\(rawObj\)/);
+  assert.match(product, /const allowedFields = new Set\(\['owned', 'pct', 'm', 'w'\]\)/);
+  assert.match(product, /\bmiyabi\s*:\s*\{/);
+});
+
+test('real linked-bind callback validates and stages before activating the handle', () => {
+  const start = product.indexOf("document.getElementById('btn-bind-local-save')?.addEventListener");
+  assert.notEqual(start, -1, 'production linked-bind callback must exist');
+  const end = product.indexOf("\n    });", start);
+  assert.notEqual(end, -1, 'production linked-bind callback must terminate');
+  const callback = product.slice(start, end);
+
+  assert.match(callback, /window\.showSaveFilePicker/);
+  assert.match(callback, /await handle\.getFile\(\)/);
+  assert.match(callback, /await f\.text\(\)/);
+  assert.match(callback, /isValidDesktopPayload\(parsed\)/);
+  assert.match(callback, /confirm\(/, 'blank-file initialization requires explicit confirmation');
+  assert.ok(callback.indexOf('linkedFileHandle = handle;') > callback.indexOf('finally {'),
+    'handle activation must follow the staged restore block');
+  assert.match(callback, /saveStorage\(\)/);
+});
+
+test('linked write awaits createWritable, write and close', () => {
+  const start = product.indexOf('function queueLinkedFileWrite(');
+  assert.notEqual(start, -1);
+  const end = product.indexOf('\n    function flushPendingSaves()', start);
+  assert.notEqual(end, -1);
+  const writer = product.slice(start, end);
+  assert.match(writer, /await targetHandle\.createWritable\(\)/);
+  assert.match(writer, /await writable\.write\(payloadStr\)/);
+  assert.match(writer, /await writable\.close\(\)/);
+});
+
+test('runner creates isolated temporary workspace and a dedicated Chromium profile', () => {
+  assert.match(runner, /tempfile\.mkdtemp\(prefix="zzz54score-v71-chromium-fsa-"\)/);
+  assert.match(runner, /profile = root \/ "isolated-browser-profile"/);
+  assert.match(runner, /--user-data-dir=\{profile\}/);
+  assert.match(runner, /QuietServer\(\("127\.0\.0\.1", 0\)\)/);
+  assert.match(runner, /EXPECTED_PRODUCT_BLOB_SHA1/);
+  assert.match(runner, /workspace_retained_for_manual_review": True/);
+  assert.doesNotMatch(runner, /Default\\User Data|Google\\Chrome\\User Data/,
+    'runner must not target a normal browser profile');
+});
+
+test('runner observation output is metadata-only and does not serialize fixture payload', () => {
+  assert.match(runner, /"fixture_initial_sha256"/);
+  assert.match(runner, /"fixture_final_sha256"/);
+  assert.match(runner, /"fixture_final_valid_json_object"/);
+  assert.match(runner, /"observed_changes"/);
+  assert.doesNotMatch(runner, /"fixture_payload"\s*:/);
+  assert.doesNotMatch(runner, /"player_data"\s*:/);
+});
