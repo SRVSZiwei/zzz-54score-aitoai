@@ -84,6 +84,7 @@ test('runner creates a manual record for browser preflight and operator observat
 });
 
 test('runner observation output is metadata-only and does not serialize fixture payload', () => {
+  assert.match(runner, /"manual_observation_file": manual_record_path\.name/);
   assert.match(runner, /"fixture_initial_sha256"/);
   assert.match(runner, /"fixture_final_sha256"/);
   assert.match(runner, /"fixture_final_valid_json_object"/);
