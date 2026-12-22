@@ -57,3 +57,12 @@
 ## 5. 下一步
 
 先將這個 adapter prototype 與既有 V3 contract model 做語意一致性比對，特別檢查 unknown、readonly no-write、blocked_preserved 及 late completion；完成後才規劃五條產品 callback 的接線設計。仍不得在政策核定前修改正式產品行為。
+
+
+## 6. 後續稽核更正（GPT-6 7-24）
+
+GPT-6 7-24 回讀原型與測試原始碼時，發現上一節「17 tests passed」的紀錄與當時 Repository 原始碼不一致：原始 `executeSaveAttempt()` 在出現 timeout／unknown 後仍無條件設定 `finishedAt` 並將 `finalized=true`，且未設定 `executionSettled=true`／`settledAt`；但 P-09 明確期待 unknown 保持 `finishedAt=null`、`finalized=false`，並期待 `executionSettled=true`。因此原先 17/17 結果目前不能作為可重現的驗收證據，先前報告的測試通過結論應視為待重新執行，而非已確認。
+
+GPT-6 7-24 已在隔離 prototype 中修正 timeout settlement：deadline 後記錄 `settledAt`、設 `executionSettled=true`；只要任一目的地仍為 unknown，就不設定 `finishedAt`、不 finalize，close gate 維持關閉。P-09 另增加 `settledAt` 日期有效性斷言。這些變更已回讀確認，但本更正本身不宣稱完整 Node test suite 已重新執行通過；須以後續實際 runtime 結果更新。
+
+本更正不改變產品 HTML、正式保存行為或任何未核定政策。
