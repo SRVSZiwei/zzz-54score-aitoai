@@ -27,7 +27,7 @@
 node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app/ZZZ54Score_v70_Source.html
 ```
 
-探針會從實際 checkout 的產品 HTML 定位 handler，檢查 callback 結構及關鍵呼叫順序。10 個檢查項目涵蓋 handler 定位、parse gate、rollback、Browser Box write catch、各 Browser section write、desktop sync 順序、modal／toast、目的地結果 gate 與 outer catch。
+探針會從實際 checkout 的產品 HTML 定位 handler，檢查 callback 結構及關鍵呼叫順序。12 個檢查項目涵蓋 handler 定位、parse gate、rollback、Browser Box write catch、各 Browser section write、desktop sync 順序、modal／toast、目的地結果 gate、outer catch，以及未 await 的非同步保存與 warning／success toast 順序。
 
 ## 3. 本輪執行結果與證據界線
 
@@ -37,21 +37,29 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 - 沒有觸發或確認 GitHub Actions CI。
 - 靜態結論：CB-01 的「Browser write catch 吞掉錯誤後，匯入成功 toast 仍可能出現」根因仍成立；本輪只增加可重現的 source-static 探針，未修產品。
 
-## 4. 正式決策邊界
+## 4. 補充靜態發現：Native／Linked 非同步完成時間
+
+- `syncDesktopDiskSave()` 對 Native 寫入採 Promise chain，對 Linked 寫入先設 250ms timer；匯入 handler 呼叫它時沒有 await。
+- 匯入 handler 隨後就關閉 modal 並顯示成功 toast，因此該 toast 不只沒有驗證 Browser Box 寫入，也沒有等待 Native／Linked 寫入完成。
+- Browser 寫入失敗時 `warnStorageWriteFailure()` 本身會顯示警告 toast；匯入流程後面仍呼叫成功 toast，後者可能覆蓋前者。
+- `flushPendingSaves()` 的實際結果另有狀態旗標，但匯入 handler 不讀取該結果；且 Browser localStorage 不在 Native／Linked flush chain 的結果內。
+- 以上均為靜態呼叫順序／程式結構觀察，尚未以真實 Promise／File System Access API 故障注入驗證。
+
+## 5. 正式決策邊界
 
 - WP-15 未核定 schema／未知欄位政策。
 - WP-16 空 Box 清空及二次確認政策未核定。
 - WP-18 來源權威與目的地 partial-failure 行為未核定。
 - 因此本輪不決定失敗後 rollback、停止其他目的地、允許 partial success 或改變保存格式；只確認失敗必須可觀察，不能冒充目的地成功。
 
-## 5. 變更範圍
+## 6. 變更範圍
 
 - 新增 CB-01 靜態探針與本結果文件。
 - 產品 HTML、Builder、BAT、EXE、v70 FIX8、main、Google Sites、玩家資料及正式存檔格式均未修改。
 - 未 merge、deploy 或 publish。
 - 回退方式：以本分支後續 commit revert 本輪新增／修改文件即可；沒有產品程式變更需要回退。
 
-## 6. 下一步
+## 7. 下一步
 
 1. 在完整 checkout 以本文命令執行 probe，記錄實際 product file SHA 與 10 項結果。
 2. 再建 production callback harness，精確載入原始 handler 並替換 closure dependencies；不得以 mock model 代替原始 callback。
