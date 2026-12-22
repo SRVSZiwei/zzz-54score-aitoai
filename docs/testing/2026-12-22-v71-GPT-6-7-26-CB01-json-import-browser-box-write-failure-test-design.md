@@ -53,6 +53,25 @@
 - 不可推定：應自動回滾 memory、停止其餘目的地、保留 partial success 或允許玩家關閉；D18-3／WP-24 尚待核定。
 - 不可推定：空 Box 匯入應清空或拒絕；D16-1 尚待核定。
 
+
+## 1.3 本輪重新解碼固定 SHA 後的精確行號
+
+本輪透過 GitHub API 以 base64 讀取同一產品 Blob，解碼後得到 889,400 bytes、9,708 lines；GitHub 回傳 Blob SHA 仍為 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。精確行號如下：
+
+- `warnStorageWriteFailure()` 定義：第 4579 行。
+- `syncDesktopDiskSave()` 定義：第 4789 行；corruption guard 第 4791–4797 行；Native／Linked 排程第 4798–4828 行。
+- `queueLinkedFileWrite()` 定義：第 4831 行；Linked `createWritable → write → close` 第 4835–4837 行。
+- `flushPendingSaves()` 定義：第 4860 行；它會先將 Native／Linked lastOk 設 true（第 4864–4865 行），再呼叫 sync（第 4866 行），最後回傳兩個 lastOk 的 AND（第 4884 行）。
+- JSON import handler：第 7748 行。
+- JSON parse／schema gate：第 7758–7780 行。
+- memory apply／rollback：第 7790–7835 行。
+- Browser Box setItem：第 7838–7839 行。
+- Native／Linked sync trigger：第 7856–7858 行。
+- import modal 關閉與成功 toast：第 7860–7861 行。
+- 整份產品 HTML 共 17 個 `localStorage.setItem(` 呼叫點；位置為 4749、4761、4931、4946、7838、7841、7845、7849、7853、8087、8090、8094、8740、9044、9048、9052、9056 行。
+
+**重要補充：** `flushPendingSaves()` 的 lastOk 是 Native／Linked 共用旗標，不包含 Browser localStorage；而且在呼叫 sync 前先設為 true。這再次說明不能拿該 Boolean 作為 CB-01 Browser Box 寫入結果，也不能拿它當 Browser-only save 的通用成功證明。這與前輪五 callback 靜態稽核的發現一致。
+
 ## 2. CB-01 測試目標與邊界
 
 **目標：** 在不碰真實玩家資料、不改正式產品行為的隔離環境中，確認 Browser Box write failure 能被單獨觀察，且不會被 memory apply success 或其他目的地成功掩蓋。
@@ -95,6 +114,18 @@ Harness 必須注入並記錄以下依賴，不能只用單一總成功布林值
 - Storage snapshot：保存匯入前各 key 的原始字串與 SHA-256；失敗注入後確認失敗 key 的原始 bytes 未被 mock 改寫。
 
 每筆案例輸出：產品 HTML SHA、測試 harness SHA、fixture ID、attempt ID、注入條件、各目的地狀態、memory 狀態、toast／modal 狀態、assertions、結果。
+
+
+## 4.1 既有 WP-24 prototype 測試覆蓋交叉表
+
+已重新讀取 prototype 與 test file：
+
+- Adapter Blob SHA：`27a8423ec716270205cec9a9dfaddcdf5ae7bb83`。
+- Test Blob SHA：`0e6abe3f317c64a8b3010ceae276b21837d60b98`。
+- 既有 test file 共 17 個測試（P-01～P-17）。
+- P-04 覆蓋 generic partial failure；P-05 覆蓋 blocked_preserved；P-07 覆蓋 no destination；P-08 覆蓋 callback 回傳 false；P-09／P-10／P-17 覆蓋 timeout／unknown／no auto retry；P-13 覆蓋 callback exception 對目的地隔離。
+- 這些是 injected callback 的 result-model 測試；目前沒有載入產品 HTML、沒有執行 `btn-io-confirm` handler，也沒有 Browser Storage key identity、memory rollback snapshot、warning／toast／modal assertion。
+- 因此既有 17 tests 不能算 CB-01 production callback test；也不能以 P-13 的 generic throw 測試代替 Box setItem 故障注入。
 
 ## 5. 驗收判定（分層）
 
