@@ -87,3 +87,15 @@ test('CB01-S10 this suite is source-static, not a runtime persistence test', () 
   assert.ok(handler.includes('localStorage.setItem('));
   assert.ok(handler.includes('warnStorageWriteFailure()'));
 });
+
+test('CB01-S11 desktop sync is invoked without awaiting its completion before success toast', () => {
+  const syncAt = pos('syncDesktopDiskSave();');
+  const toastAt = pos('showShareToast(');
+  assert.ok(syncAt >= 0 && toastAt > syncAt);
+  assert.equal(handler.includes('await syncDesktopDiskSave()'), false);
+});
+test('CB01-S12 warning toast and import-success toast are both reachable in the same handler', () => {
+  const warningAt = pos('warnStorageWriteFailure()');
+  const successAt = pos('showShareToast(');
+  assert.ok(warningAt >= 0 && successAt > warningAt);
+});
