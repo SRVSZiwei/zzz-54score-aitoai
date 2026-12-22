@@ -59,7 +59,29 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 - 未 merge、deploy 或 publish。
 - 回退方式：以本分支後續 commit revert 本輪新增／修改文件即可；沒有產品程式變更需要回退。
 
-## 7. 下一步
+## 7. GPT-6 7-9：原始 callback VM Harness 建立
+
+新增測試檔：
+
+`docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`
+
+執行方式（從 Repository root）：
+
+```bash
+node --test docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs
+```
+
+此 harness 不再只對字串做靜態比對：它從 checkout 的產品 HTML 擷取真正的 `btn-io-confirm` arrow callback，將原 callback expression 放入 Node `vm`，以虛構 DOM、localStorage、validators、render／toast／sync dependencies 執行。預定 5 個案例：
+
+- P01：正常 Browser Box write，確認 callback 實際執行與成功流程。
+- P02：Browser Box setItem 注入 QuotaExceededError，觀察 warning 後仍呼叫 sync 並顯示 import success。
+- P03：sync dependency 回傳永不 settle Promise，確認 callback 不等待該 Promise 即顯示 success。
+- P04：invalid JSON，確認目的地 write／sync 均未呼叫。
+- P05：render 階段 throw，確認 memory rollback 且沒有 Browser write。
+
+**執行狀態：** harness 已寫入 Repository 並完成原始碼回讀；本輪尚未在完整 checkout 執行 Node test。故 5 項均為 NOT RUN，不能宣稱 PASS。此 VM 仍使用 synthetic dependencies，不代表真實瀏覽器或 Native／Linked API。
+
+## 8. 正式決策邊界與後續
 
 1. 在完整 checkout 以本文命令執行 probe，記錄實際 product file SHA 與 12 項結果。
 2. 再建 production callback harness，精確載入原始 handler 並替換 closure dependencies；不得以 mock model 代替原始 callback。
