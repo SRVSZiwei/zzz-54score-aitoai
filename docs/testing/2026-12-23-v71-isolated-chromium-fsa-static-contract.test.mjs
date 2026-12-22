@@ -62,7 +62,7 @@ test('runner creates isolated temporary workspace and a dedicated Chromium profi
   assert.match(runner, /tempfile\.mkdtemp\(prefix="zzz54score-v71-chromium-fsa-"\)/);
   assert.match(runner, /profile = root \/ "isolated-browser-profile"/);
   assert.match(runner, /--user-data-dir=\{profile\}/);
-  assert.match(runner, /QuietServer\(\("127\.0\.0\.1", 0\)\)/);
+  assert.match(runner, /QuietServer\(\("127\.0\.0\.1", 0\), partial/);
   assert.match(runner, /EXPECTED_PRODUCT_BLOB_SHA1/);
   assert.match(runner, /workspace_retained_for_manual_review": True/);
   assert.doesNotMatch(runner, /Default\\User Data|Google\\Chrome\\User Data/,
