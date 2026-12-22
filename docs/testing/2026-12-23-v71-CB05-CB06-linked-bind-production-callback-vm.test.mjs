@@ -28,7 +28,7 @@ const boxOnly = JSON.stringify({'fixture-agent':{owned:true,pct:80,m:0,w:1}});
 function setup({raw=full,failKeys=[],blocked={},pickerError=null,readError=null,pendingClose=true}={}) {
   const events=[]; let handler, finishClose; const handle={
     getFile:async()=>{events.push(['getFile']);if(readError==='getFile')throw Error('getFile failed');return {text:async()=>{events.push(['text']);if(readError==='text')throw Error('text failed');return raw;}};},
-    createWritable:async()=>({write:async()=>events.push(['write']),close:async()=>{events.push(['close-start']);if(pendingClose)await new Promise(resolve=>{finishClose=resolve;});events.push(['close-done']);},abort:async()=>events.push(['abort'])})
+    createWritable:async()=>{events.push(['createWritable']);return {write:async()=>events.push(['write']),close:async()=>{events.push(['close-start']);if(pendingClose)await new Promise(resolve=>{finishClose=resolve;});events.push(['close-done']);},abort:async()=>events.push(['abort'])};}
   };
   const ctx={console,JSON,Object,Array,Set,Error,String,Number,Math,Promise,
     document:{getElementById(id){if(id==='btn-bind-local-save')return {addEventListener:(n,fn)=>{if(n==='click')handler=fn;}};return null;}},
