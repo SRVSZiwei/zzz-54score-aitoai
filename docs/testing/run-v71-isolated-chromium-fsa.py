@@ -212,8 +212,13 @@ put('storage',storageOK,'可用','不可用');
                         valid_json = isinstance(parsed, dict)
                         has_box = isinstance(parsed.get("box"), dict) if valid_json else False
                         has_miyabi = bool(parsed.get("box", {}).get("miyabi")) if has_box else False
+                        exact_synthetic_box = list(parsed.get("box", {}).keys()) == ["miyabi"] if has_box else False
+                        notes_empty = parsed.get("notes") == {}
+                        portraits_empty = parsed.get("portraits") == {}
+                        top_level_keys_allowed = set(parsed).issubset({"version", "savedAt", "lang", "box", "notes", "portraits", "prefs"})
                     except Exception:
                         valid_json, has_box, has_miyabi = False, False, False
+                        exact_synthetic_box, notes_empty, portraits_empty, top_level_keys_allowed = False, False, False, False
                     observations.append({
                         "observed_at_taipei": now_taipei(),
                         "sha256": current_sha,
@@ -222,6 +227,10 @@ put('storage',storageOK,'可用','不可用');
                         "valid_json_object": valid_json,
                         "has_box_object": has_box,
                         "has_synthetic_miyabi_record": has_miyabi,
+                        "box_keys_exactly_synthetic_miyabi": exact_synthetic_box,
+                        "notes_empty": notes_empty,
+                        "portraits_empty": portraits_empty,
+                        "top_level_keys_allowed": top_level_keys_allowed,
                     })
                     print(f"觀測到 fixture SHA 變更：{current_sha}（{stat.st_size} bytes）")
                     last_sha = current_sha
@@ -251,8 +260,13 @@ put('storage',storageOK,'可用','不可用');
         final_valid = isinstance(final_obj, dict)
         final_has_box = isinstance(final_obj.get("box"), dict) if final_valid else False
         final_has_miyabi = bool(final_obj.get("box", {}).get("miyabi")) if final_has_box else False
+        final_exact_synthetic_box = list(final_obj.get("box", {}).keys()) == ["miyabi"] if final_has_box else False
+        final_notes_empty = final_obj.get("notes") == {}
+        final_portraits_empty = final_obj.get("portraits") == {}
+        final_top_level_keys_allowed = set(final_obj).issubset({"version", "savedAt", "lang", "box", "notes", "portraits", "prefs"})
     except Exception:
         final_valid, final_has_box, final_has_miyabi = False, False, False
+        final_exact_synthetic_box, final_notes_empty, final_portraits_empty, final_top_level_keys_allowed = False, False, False, False
 
     report = {
         "recorded_at_taipei": now_taipei(),
@@ -270,6 +284,10 @@ put('storage',storageOK,'可用','不可用');
         "fixture_final_valid_json_object": final_valid,
         "fixture_final_has_box_object": final_has_box,
         "fixture_final_has_synthetic_miyabi_record": final_has_miyabi,
+        "fixture_final_box_keys_exactly_synthetic_miyabi": final_exact_synthetic_box,
+        "fixture_final_notes_empty": final_notes_empty,
+        "fixture_final_portraits_empty": final_portraits_empty,
+        "fixture_final_top_level_keys_allowed": final_top_level_keys_allowed,
         "observed_changes": observations,
         "interpretation": "Metadata only. A changed, parseable fixture is evidence of a browser write; it is not power-loss durability or full product acceptance.",
         "workspace_retained_for_manual_review": True,
