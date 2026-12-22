@@ -68,7 +68,7 @@ CR-04 若沒有變更，不可直接判定產品 bug：先保留 runner metadata
 - fixture 初始／觀測到的 SHA-256、bytes、JSON parse 布林值、mtime；
 - 操作步驟 ID、操作者回報的 UI 結果；
 - 最終 runner observation JSON；另記錄 Box key 集合是否恰為合成 `miyabi`、notes／portraits 是否為空物件、頂層 keys 是否屬產品允許集合（僅布林值，不輸出資料內容或 key 清單）。
-- runner 產生的 `manual-observation.md`，記錄瀏覽器前檢與人工操作結果；不得貼入玩家資料或完整 JSON。
+- runner 產生的 `manual-observation.md`，記錄瀏覽器前檢與人工操作結果；`audit-observation.json` 以 `manual_observation_file` 欄位指向同一份人工紀錄；不得貼入玩家資料或完整 JSON。
 
 禁止記錄：玩家 JSON 內容、角色清單、notes、portraits、日常瀏覽器 profile、個人檔案路徑以外的敏感資訊、帳號登入狀態。
 
