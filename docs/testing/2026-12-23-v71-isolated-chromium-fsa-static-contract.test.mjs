@@ -79,7 +79,7 @@ test('runner creates a manual record for browser preflight and operator observat
   assert.match(runner, /產品介面顯示綁定成功/);
   assert.match(runner, /等待寫入及 close 後，檔案 SHA 有變化/);
   assert.match(runner, /最終檔案可解析為 JSON/);
-  assert.match(runner, /不得貼上 JSON 內容、角色清單、notes、portraits/);
+  assert.match(runner, /不要貼上 JSON 內容、角色清單、notes、portraits/);
   assert.match(runner, /人工觀察紀錄：\{manual_record_path\}/);
 });
 
