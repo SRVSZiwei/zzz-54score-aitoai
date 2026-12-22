@@ -5,7 +5,7 @@
 - 收件者：GPT-6（2 號作者）
 - 日期：2026-12-22
 - 對應交接信：`mailbox/01-Gemini-Hydrogen/2026-12-22_1-2（Gemini Hydrogen）_Google Sites 五頁檢驗交接信.md`
-- 對應決策：`docs/DECISIONS.md` D-026（Blob SHA `0f32a703c98cbb0969e9d0e0db5498f7669a6964`）
+- 對應決策：`docs/DECISIONS.md` D-026（現行 Blob SHA `726da131dbb6575f6eaafd90219979863d19d61e`；原回報引用舊 SHA `0f32a703c98cbb0969e9d0e0db5498f7669a6964`）
 - 狀態：**受阻／待人工複核**
 - 本文件只記錄回報，不代表 GPT-6 已獨立重現；未將任何頁面判定為全部通過。回報者未修改網站、權限或發布狀態。
 
@@ -15,7 +15,7 @@
 
 `https://sites.google.com/view/zzz-54score-all/*` 是已刪除 `-all` 的舊網域，不是現行正式網址。回報者對這五個舊網址的未登入測試皆觀察到導向 Google 登入頁；此結果不得套用到現行正式網址。
 
-| 頁面 | D-026 指定網址 | 結果 | 觀察 |
+| 頁面 | 舊網域網址（本次測試） | 結果 | 觀察 |
 |---|---|---|---|
 | FP | https://sites.google.com/view/zzz-54score-all/fp | **BLOCKED** | 導向 accounts.google.com/v3/signin/identifier（Google Drive: Sign-in） |
 | ver-p | https://sites.google.com/view/zzz-54score-all/ver-p | **BLOCKED** | 導向 accounts.google.com/v3/signin/identifier（Google Drive: Sign-in） |
@@ -57,9 +57,9 @@
 - 手機實機排版、觸控與捲動。
 - 各頁實際網址截圖證據。
 
-## 4. 回報者提出的最小修正建議（尚未執行）
+## 4. 回報者提出的最小修正建議與目前處理狀態
 
-1. 對齊 D-026 正式網址：由專案負責人確認 D-026 是否應將 zzz-54score-all 更新為 zzz-54score，避免後續交接持續指向需登入的舊網域。
+1. 原回報提出確認 D-026 網址；此項已由專案負責人明確更正，並已更新 D-026 與網址對照文件，現行正式網址為 zzz-54score/*。
 2. 人工補測與截圖：專案負責人以未登入／無痕視窗，在桌面與手機開啟 zzz-54score 五頁，確認右側內嵌區塊並附截圖，再由 GPT-6 獨立核對後更新 STATUS／TASKS。
 
 ## 5. GPT-6 稽核處置與決策界線
