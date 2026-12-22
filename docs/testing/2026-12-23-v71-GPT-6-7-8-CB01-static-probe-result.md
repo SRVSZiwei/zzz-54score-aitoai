@@ -79,7 +79,15 @@ node --test docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs
 - P04：invalid JSON，確認目的地 write／sync 均未呼叫。
 - P05：render 階段 throw，確認 memory rollback 且沒有 Browser write。
 
-**執行狀態：** harness 已寫入 Repository 並完成原始碼回讀；本輪尚未在完整 checkout 執行 Node test。故 5 項均為 NOT RUN，不能宣稱 PASS。此 VM 仍使用 synthetic dependencies，不代表真實瀏覽器或 Native／Linked API。
+**執行狀態：** harness 已寫入 Repository 並完成回讀。另以本地 Node.js v22 建立最小合成 HTML fixture，測試 harness 的 callback 擷取／vm 注入／5 個 assertion 流程，結果 5 PASS／0 FAIL。測試過程先抓到一項 harness 自身斷言錯誤：產品 outer catch 使用 `classList.remove('hidden')` 顯示錯誤，而不是 `add`；已修正後 fixture 5/5 PASS。
+
+**嚴格界線：** 上述 5/5 是合成 fixture 的 harness self-test，不是從完整產品 HTML 執行的 production callback 結果。Repository 正式 harness 仍須在完整 checkout 執行下列命令，才可確認擷取及實際 callback assertions：
+
+```bash
+node --test docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs
+```
+
+Node VM 使用 synthetic dependencies，仍不代表真實 Chromium／localStorage／pywebview／File System Access API 或 Windows／WebView2 實機。
 
 ## 8. 正式決策邊界與後續
 
