@@ -69,6 +69,20 @@ test('runner creates isolated temporary workspace and a dedicated Chromium profi
     'runner must not target a normal browser profile');
 });
 
+test('runner creates a manual record for browser preflight and operator observations', () => {
+  assert.match(runner, /manual_record_path = root \/ "manual-observation\.md"/);
+  assert.match(runner, /Secure context：/);
+  assert.match(runner, /showSaveFilePicker：/);
+  assert.match(runner, /showOpenFilePicker：/);
+  assert.match(runner, /第一次開啟檔案選擇器後取消/);
+  assert.match(runner, /取消後檔案 SHA 未變/);
+  assert.match(runner, /產品介面顯示綁定成功/);
+  assert.match(runner, /等待寫入及 close 後，檔案 SHA 有變化/);
+  assert.match(runner, /最終檔案可解析為 JSON/);
+  assert.match(runner, /不得貼上 JSON 內容、角色清單、notes、portraits/);
+  assert.match(runner, /人工觀察紀錄：\{manual_record_path\}/);
+});
+
 test('runner observation output is metadata-only and does not serialize fixture payload', () => {
   assert.match(runner, /"fixture_initial_sha256"/);
   assert.match(runner, /"fixture_final_sha256"/);
