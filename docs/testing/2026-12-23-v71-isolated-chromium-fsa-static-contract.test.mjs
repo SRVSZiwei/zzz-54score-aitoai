@@ -10,7 +10,7 @@ const product = fs.readFileSync(productPath, 'utf8');
 const runner = fs.readFileSync(runnerPath, 'utf8');
 
 test('runner is pinned to the exact audited product HTML blob', () => {
-  const match = product.match(/EXPECTED_PRODUCT_BLOB_SHA1\s*=\s*"([0-9a-f]{40})"/);
+  const match = runner.match(/EXPECTED_PRODUCT_BLOB_SHA1\s*=\s*"([0-9a-f]{40})"/);
   assert.ok(match, 'runner must pin a Git blob SHA-1');
   assert.equal(match[1], 'd9d9f0b2b5c823fb6245699c5b11b8407ae82dee');
 });
@@ -50,7 +50,7 @@ test('real linked-bind callback validates and stages before activating the handl
 test('linked write awaits createWritable, write and close', () => {
   const start = product.indexOf('function queueLinkedFileWrite(');
   assert.notEqual(start, -1);
-  const end = product.indexOf('\n    function flushPendingSaves()', start);
+  const end = product.indexOf('\n    async function flushPendingSaves()', start);
   assert.notEqual(end, -1);
   const writer = product.slice(start, end);
   assert.match(writer, /await targetHandle\.createWritable\(\)/);
