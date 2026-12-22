@@ -73,6 +73,10 @@ test('runner observation output is metadata-only and does not serialize fixture 
   assert.match(runner, /"fixture_initial_sha256"/);
   assert.match(runner, /"fixture_final_sha256"/);
   assert.match(runner, /"fixture_final_valid_json_object"/);
+  assert.match(runner, /"fixture_final_box_keys_exactly_synthetic_miyabi"/);
+  assert.match(runner, /"fixture_final_notes_empty"/);
+  assert.match(runner, /"fixture_final_portraits_empty"/);
+  assert.match(runner, /"fixture_final_top_level_keys_allowed"/);
   assert.match(runner, /"observed_changes"/);
   assert.doesNotMatch(runner, /"fixture_payload"\s*:/);
   assert.doesNotMatch(runner, /"player_data"\s*:/);
