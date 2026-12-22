@@ -167,6 +167,52 @@ put('storage',storageOK,'可用','不可用');
         [str(browser_exe), "--version"], capture_output=True, text=True, timeout=15
     )
     browser_version = (version_result.stdout or version_result.stderr).strip()[:300]
+
+    manual_record_path = root / "manual-observation.md"
+    manual_record = f"""# 隔離 Chromium 實機觀察紀錄
+
+- 記錄時間（台灣時間）：{now_taipei()}
+- 作業系統：{platform.platform()}
+- 瀏覽器：{browser_version or browser_exe.name}
+- 產品 Git Blob SHA-1：{actual_blob}
+- 產品複本 SHA-256：{product_sha256}
+- 合成測試檔案：{FIXTURE_NAME}
+
+## 瀏覽器前檢結果
+
+請照隔離瀏覽器前檢頁面實際顯示勾選，不要推測。
+
+- Secure context： [ ] true  [ ] false  [ ] 未能確認
+- showSaveFilePicker： [ ] 可用  [ ] 不可用  [ ] 未能確認
+- showOpenFilePicker： [ ] 可用  [ ] 不可用  [ ] 未能確認
+- 隔離 profile localStorage： [ ] 可用  [ ] 不可用  [ ] 未能確認
+
+## 操作觀察
+
+- 開啟前檢頁： [ ] 正常  [ ] 異常
+- 開啟產品頁： [ ] 正常  [ ] 異常
+- 第一次開啟檔案選擇器後取消： [ ] 已取消  [ ] 無法操作
+- 取消後檔案 SHA 未變、介面未顯示已綁定： [ ] 確認  [ ] 不符合  [ ] 未觀察
+- 再次開啟檔案選擇器，只選取上述合成測試檔案： [ ] 已選取  [ ] 未選取
+- 產品介面顯示綁定成功： [ ] 是  [ ] 否  [ ] 未觀察
+- 等待寫入及 close 後，檔案 SHA 有變化： [ ] 是  [ ] 否  [ ] 未觀察
+- 最終檔案可解析為 JSON： [ ] 是  [ ] 否  [ ] 未觀察
+- 關閉產品頁後，測試檔案仍可讀： [ ] 是  [ ] 否  [ ] 未觀察
+
+## 異常與補充
+
+只描述畫面結果、錯誤類型及操作是否完成。不要貼上 JSON 內容、角色清單、notes、portraits 或任何玩家資料。
+
+- 異常描述：
+- 是否保留瀏覽器畫面／錯誤訊息證據：
+- 其他說明：
+
+## 填寫界線
+
+這是人工觀察紀錄，不會自動把任何測試判定為通過。若前檢不符合、選錯檔案或無法確認操作結果，請停止並如實記錄；不得改用日常玩家存檔重試。
+"""
+    manual_record_path.write_text(manual_record, encoding="utf-8")
+
     url = f"http://127.0.0.1:{port}/"
     command = [
         str(browser_exe),
@@ -188,6 +234,7 @@ put('storage',storageOK,'可用','不可用');
     print(f"產品複本 SHA-256：{product_sha256}")
     print(f"測試網址：{url}")
     print(f"合成 fixture：{FIXTURE_NAME}")
+    print(f"人工觀察紀錄：{manual_record_path}")
     print(f"暫存工作目錄：{root}")
     print("")
     print("操作：先確認 preflight 的 Secure context=true、showSaveFilePicker=可用。")
