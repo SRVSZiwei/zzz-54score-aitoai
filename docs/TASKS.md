@@ -424,3 +424,12 @@
 - [ ] GPT-6：在既有角色 score variant 模型層分離 rawPct／displayPct，執行 104.9／105.0／105.1／110 邊界回歸，保持 FIX8 唯讀。
 - [ ] GPT-6：在同一主程式解決 v71 Box 寫入、重新開啟、JSON roundtrip、v70→v71 遷移與失敗回退；不以小型 0.4.x 實驗原型代替完整產品。
 - [ ] GPT-6：最後從同一 canonical source 產出網站／離線 HTML／BAT／EXE 來源，建立 manifest／SHA；R3 在補齊指定 HTML及 Windows 驗收前只維持診斷線。
+
+
+## 2026-12-22｜Google Sites 正式網址更正與人工複核
+
+- [x] 專案負責人更正正式 Google Sites 網站識別字：移除 `-all`；D-026 現行正式網址改以 `zzz-54score/*` 五頁為準，舊 `zzz-54score-all/*` 僅保留歷史追溯。
+- [x] GPT-6：將 Gemini Hydrogen 五頁回報存檔並更正分類；舊網域五頁 BLOCKED 不套用至現行網址。
+- [x] GPT-6：記錄現行五頁外層免登入開啟 PASS；iframe 全白仍待人工複核，不升格為整頁 PASS。
+- [ ] 專案負責人：以一般桌面瀏覽器及手機實機複核現行 `zzz-54score/*` 五頁 iframe，記錄每頁實際顯示、互動、網址、裝置／瀏覽器與截圖證據。
+- [ ] GPT-6：收到人工複核證據後，獨立核對並更新 STATUS；不修改 Google Sites 發布內容或權限，除非另有明確授權。
