@@ -97,3 +97,21 @@ Node VM 使用 synthetic dependencies，仍不代表真實 Chromium／localStora
 2. 再建 production callback harness，精確載入原始 handler 並替換 closure dependencies；不得以 mock model 代替原始 callback。
 3. 注入 Browser Box setItem 失敗，觀察記憶體、modal、toast、Native／Linked 的實際呼叫順序。
 4. 依 WP-15／16／18／24 已核定政策，再評估最小產品修復；未核定前不改正式產品行為。
+
+
+## 9. GPT-6 7-8 續作：CB-01 目的地故障矩陣擴充
+
+- 重新接手時 Repository 已前進至 branch HEAD `03fe082288761a45a0858b475c5ad2e494e5f865`；其中已存在 7-9 建立的 Production Callback VM Harness。本輪沒有覆蓋該成果。
+- 擴充既有檔案 `docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`，新增 P06–P08：
+  - P06：完整 payload 含 box／notes／portraits／prefs／lang，驗證五個 Browser localStorage keys 都按預期嘗試寫入。
+  - P07：分別注入 BOX、NOTES、PORTRAITS、PREFS、LANG 五個目的地的 setItem 失敗；逐項確認 warning、後續寫入、desktop sync 呼叫及成功 toast 仍會出現。
+  - P08：prefs apply 階段失敗，確認記憶體 rollback 且尚未進入 Browser 寫入／desktop sync。
+- 新版測試檔 Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`。
+- 本地隔離重現環境：Node.js v22.16.0；產品 HTML 檔案只包含從目前產品 SHA `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee` 讀出的實際匯入 callback 範圍，不是完整產品 HTML checkout。
+- 對該 callback excerpt fixture 執行 P01–P08，總計 8 個 top-level cases、13 個 assertions：13 PASS／0 FAIL。
+- Fixture SHA-256：`fcc09f1082ba4d9dd3ae9e32d5f3a305877635db37913962256ece471e8097cb`。
+- 測試輸出 SHA-256：`0e447e8b4d67cc1e857a7896afc4aade649e54906d2028790ad2cbe794ec4587`。
+- **界線：** 這是實際 production callback 摘錄的 Node VM 隔離執行，不是完整 Repository checkout 執行，也不是真實 Chromium localStorage、pywebview、File System Access API 或 Windows／WebView2。正式 Repository harness 仍須在完整 checkout 執行：
+  `node --test docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`
+- 靜態／隔離 VM 結論更具體：五種 Browser destination 任一 setItem throw 都不會阻止 callback 繼續嘗試後續目的地，也不會阻止成功 toast；prefs apply throw 則仍會走記憶體 rollback。這些是現行程式行為的觀察，不是建議政策。
+- 未修改產品 HTML、Builder、BAT、EXE、v70 FIX8、main、Google Sites、玩家資料或正式存檔格式；未 merge／deploy／publish。
