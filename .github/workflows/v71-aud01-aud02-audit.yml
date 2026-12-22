@@ -168,6 +168,7 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/cb01-production-callback-vm.log
           exit 0
+      # CB-05/CB-06 now models the async writer chain through close completion.
       - name: Run CB-05 and CB-06 production Linked bind callback VM harness
         id: cb05_cb06_production_callback
         shell: bash
