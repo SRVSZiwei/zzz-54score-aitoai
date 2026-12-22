@@ -93,3 +93,52 @@ test('MAP-15 existing VM harnesses explicitly limit their claims to synthetic ru
  assert.ok(files.flush.includes('synthetic storage only'));
  assert.ok(files.linked.includes('mocked createWritable/write/close/abort promises'));
 });
+
+
+test('MAP-16 production HTML has not yet integrated the V3 per-attempt result model',()=>{
+ assert.ok(!html.includes('createAttempt('));
+ assert.ok(!html.includes('finalizeAttempt('));
+ assert.ok(!html.includes('DESTINATION_RESULT'));
+});
+
+test('MAP-17 Native writes still expose only legacy last-ok state, not per-attempt destination identity',()=>{
+ const start=html.indexOf('function syncDesktopDiskSave() {');
+ const end=html.indexOf('function queueLinkedFileWrite',start);
+ const sync=html.slice(start,end);
+ assert.ok(sync.includes('nativeApi.write_save(payloadStr)'));
+ assert.ok(sync.includes('desktopDiskSaveLastOk = true;'));
+ assert.ok(!sync.includes('attemptId'));
+ assert.ok(!sync.includes('destinationResults'));
+});
+
+test('MAP-18 flush snapshot shortcut can return true without a persistence destination attempt',()=>{
+ const start=html.indexOf('async function flushPendingSaves() {');
+ const flush=html.slice(start,html.indexOf('window.__ZZZ54_FLUSH_SAVES',start));
+ assert.ok(flush.includes('if (typeof isViewingSharedSnapshot !== \'undefined\' && isViewingSharedSnapshot) return true;'));
+ assert.ok(!flush.includes('destinationResults'));
+});
+
+test('MAP-19 pagehide invokes flush without awaiting its completion',()=>{
+ const start=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;');
+ const pagehide=html.slice(start,start+260);
+ assert.ok(pagehide.includes("window.addEventListener('pagehide'"));
+ assert.ok(pagehide.includes('flushPendingSaves().catch(() => {})'));
+ assert.ok(!pagehide.includes('await flushPendingSaves'));
+});
+
+test('MAP-20 Linked durable success is recorded only after close resolves',()=>{
+ const start=html.indexOf('function queueLinkedFileWrite(targetHandle, payloadStr) {');
+ const end=html.indexOf('async function flushPendingSaves()',start);
+ const queue=html.slice(start,end);
+ assert.ok(queue.indexOf('await writable.close()')>queue.indexOf('await writable.write(payloadStr)'));
+ assert.ok(queue.indexOf('linkedFileSaveLastOk = true;')>queue.indexOf('await writable.close()'));
+});
+
+test('MAP-21 Native/Linked boolean flush has no current-attempt identifier or internal deadline',()=>{
+ const start=html.indexOf('async function flushPendingSaves() {');
+ const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
+ const flush=html.slice(start,end);
+ assert.ok(flush.includes('return desktopDiskSaveLastOk && linkedFileSaveLastOk'));
+ assert.ok(!flush.includes('attemptId'));
+ assert.ok(!flush.includes('Promise.race'));
+});
