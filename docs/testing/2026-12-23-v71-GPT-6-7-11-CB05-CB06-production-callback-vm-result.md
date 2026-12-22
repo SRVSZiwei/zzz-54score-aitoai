@@ -18,7 +18,7 @@
 
 - Run ID：`51120644959`
 - URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51120644959
-- Job ID：`157865958422`（需以回讀 job API 為最終準據）
+- Job ID：`157865032477`
 - Checkout commit：`c8e599e4b0882b153b2ccfe2875814e9f145a73d`
 - Environment：GitHub-hosted Ubuntu；Node `v22.24.0`、Python `3.12.16`
 - CB-05／CB-06 harness：12 tests PASS／0 FAIL。
