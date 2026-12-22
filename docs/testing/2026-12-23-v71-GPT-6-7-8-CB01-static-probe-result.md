@@ -54,7 +54,7 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 
 ## 6. 變更範圍
 
-- 新增 CB-01 靜態探針與本結果文件。
+- 新增 CB-01 靜態探針、Production Callback VM Harness 與本結果文件。
 - 產品 HTML、Builder、BAT、EXE、v70 FIX8、main、Google Sites、玩家資料及正式存檔格式均未修改。
 - 未 merge、deploy 或 publish。
 - 回退方式：以本分支後續 commit revert 本輪新增／修改文件即可；沒有產品程式變更需要回退。
@@ -64,6 +64,8 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 新增測試檔：
 
 `docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`
+
+- Blob SHA：`9f13823876e9674fa9c1b0b288fcd36c5a9b1a53`
 
 執行方式（從 Repository root）：
 
