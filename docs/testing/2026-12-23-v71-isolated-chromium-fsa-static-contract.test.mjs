@@ -96,3 +96,13 @@ test('runner observation output is metadata-only and does not serialize fixture 
   assert.doesNotMatch(runner, /"fixture_payload"\s*:/);
   assert.doesNotMatch(runner, /"player_data"\s*:/);
 });
+
+test('Windows launcher preserves runner failure status instead of printing a success message', () => {
+  const launcherPath = path.join(root, 'docs/testing/run-v71-isolated-chromium-fsa.bat');
+  const launcher = fs.readFileSync(launcherPath, 'utf8');
+  assert.match(launcher, /set "RUN_RESULT=%ERRORLEVEL%"/);
+  assert.match(launcher, /if not "%RUN_RESULT%"=="0"/);
+  assert.match(launcher, /exit \/b %RUN_RESULT%/);
+  assert.match(launcher, /exit \/b 0/);
+  assert.ok(launcher.indexOf('隔離 Chromium 測試準備器失敗') < launcher.indexOf('隔離 Chromium 測試準備器已成功結束'));
+});
