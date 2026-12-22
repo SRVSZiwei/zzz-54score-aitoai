@@ -432,3 +432,43 @@
 - 後續只追加可追溯來源；不得覆寫歷史快照來掩蓋數字變動。
 - 若新對話推翻舊決策，保留舊決策及其時間範圍，新增 superseded／replaced 關係，不刪除歷史。
 - 每個工作包的狀態只可使用：未開始／靜態確認／規格完成／程式已修改／隔離測試通過／實機測試通過／負責人核准／已發布。不可用模糊的「完成」涵蓋多種層級。
+
+
+## 13. CB-01 JSON import production callback VM evidence supplement（2026-12-23；R）
+
+> 本節為追加證據，不回寫或覆蓋第 1～12 節的歷史快照。測試通過代表測試程序成功執行並符合其斷言；其中的 expected failure observations 仍是現行產品缺陷證據，不代表缺陷已修復。
+
+### 13.1 可追溯來源
+
+- 正式測試檔：`docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`，Blob SHA `1ff21aebfc48d380f122a2636edd11115f75325f`。
+- 測試結果補記：`mailbox/02-GPT-6/2026-12-23_GPT-6_7-9_CB01-CI-結果補記.md`，Blob SHA `0df9d7e4d28f9f107492a3423c1e5a20d505f90f`。
+- Workflow：`.github/workflows/v71-aud01-aud02-audit.yml`，目前回讀 Blob SHA `ac430049f6e586691d0701cf03d36fbd333b2b90`。
+- CI commit：`f68b38f3d3d6015c450190ed6d878c7442ea17e5`。
+- GitHub Actions Run #85：`51111915023`；Job `157834215384`；結論 `success`。
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51111915023
+- Artifact ID：`17570490220`；SHA-256 `121bd9bd2a348a67999a18e812c6aa4fdc7888554c40d5d4e9e9b7ed5bb46747`；Artifact 尚未過期，GitHub 回傳 digest 與補記相符。
+- 執行環境：GitHub-hosted Ubuntu、Node v22.24.0、Python 3.12.16。
+- 被測產品來源：唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`，Blob SHA `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
+
+### 13.2 測試涵蓋與判定
+
+- CB-01 Harness 從完整 checkout 讀取上述產品 HTML，擷取 `btn-io-confirm` 原始 JSON import callback，於 Node VM 中使用 synthetic DOM／storage／Native／Linked dependencies 執行。
+- 8 個 top-level cases、13 tests PASS、0 FAIL；P07 對 Browser Box／notes／portraits／prefs／lang 五個目的地分別注入寫入失敗。
+- 觀察涵蓋正常匯入、Browser Box QuotaExceededError、pending sync、invalid JSON、render failure rollback，以及多個 Browser storage key 寫入故障。
+- 測試觀察到：Browser destination write failure 時，現行 callback 仍可能繼續 Native sync，並關閉匯入視窗／顯示匯入成功。這是缺陷仍存在的證據，不是修復結果。
+- 同一 workflow 內其他測試有刻意記錄的 expected failure observations；workflow success 僅代表各測試程序與最後 exit-code gate 成功，不能宣稱 AUD-01／AUD-02、Empty Box、Native hydrate、Linked bind 或 save/flush 缺陷已全部修復。
+
+### 13.3 對缺陷總表的增補判定
+
+- **F-223／WP-16：** 增加「完整產品 JSON import callback 已於 Node VM 隔離環境重現 Browser destination write failure 後仍回報匯入成功」的證據。狀態仍為程式缺陷未修復；不能因 13/13 PASS 改標為已修復。
+- **WP-15：** CB-01 不是完整 schema parity 驗收，不改變 WP-15 未結案及負責人核定事項。
+- **F-231／WP-24：** 本次 CB-01 只觀察匯入 callback 對 Native sync 的後續排程，不代表 close flush、目的地結果契約或正常關閉屏障已通過。
+- **政策限制：** WP-15／WP-16／WP-18／WP-24 相關未核定政策維持原狀；本次測試不得推導未知欄位拒絕／保留策略、空 Box 清空確認、來源權威、partial failure rollback 或 close gate。
+- **驗收界線：** Node VM synthetic dependencies 已測；真實 Chromium localStorage quota／SecurityError、Native pywebview、File System Access API、Windows／WebView2 與實體磁碟仍未驗證。
+- **產品保護：** 本次證據補記沒有修改產品 HTML、Builder、BAT、EXE、正式存檔格式或玩家資料；沒有 merge、deploy、publish、改 main 或 Google Sites。
+
+### 13.4 後續工作
+
+1. 將 CB-01 的 Browser destination failure 結果與 UI 成功提示分離追蹤；不可只把測試標成 PASS 就關閉 F-223。
+2. 待負責人核定 WP-15／WP-16／WP-18／WP-24 政策後，才提出產品 callback 修正；核定前只允許不改變正式保存政策的稽核與隔離測試。
+3. 真實瀏覽器故障注入仍須獨立執行，不能由 Node VM 或 GitHub-hosted CI 代替。
