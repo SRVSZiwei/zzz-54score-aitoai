@@ -1,0 +1,59 @@
+# v71 CB-01｜GPT-6 7-8 靜態檢查探針與結果
+
+- 日期：2026-12-23（台灣時間 UTC+8）
+- Repository：SRVSZiwei/zzz-54score-aitoai
+- Branch：audit/w0-rupture-delta-continuation-2026-12-21
+- 產品主程式：`shared/app/ZZZ54Score_v70_Source.html`
+- 產品 Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`
+- 原始碼取證範圍：第 7745–7865 行，JSON 匯入按鈕 `btn-io-confirm` 的 click handler。
+- 本文件只記錄靜態行為及探針設計，不代表產品修復。
+
+## 1. 已確認的原始碼流程
+
+1. 先 JSON.parse、root object 檢查、full payload／notes／portraits／prefs／Box 驗證。
+2. 建立記憶體 rollback snapshot；套用階段若 throw，還原 userBox、notes、portraits、語言、storage read-blocked flags、字體狀態及 state。
+3. 套用成功後，Browser Box 使用 `localStorage.setItem(STORAGE_KEY, ...)`；catch 只呼叫 `warnStorageWriteFailure()`，不把例外重新拋出，也沒有將該目的地標記為 failed。
+4. notes／portraits／prefs／lang 的 Browser 寫入亦各自 catch warning。
+5. 在 storage read-blocked flags 全部 false 時呼叫 `syncDesktopDiskSave()`；這不是 Browser Box 寫入成功證明。
+6. 接著直接關閉匯入 modal 並呼叫「匯入成功」toast；成功提示沒有以 Browser／Native／Linked 的逐目的地持久化結果為 gate。
+
+## 2. 本輪新增測試檔
+
+`docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs`
+
+執行方式（從 Repository root）：
+
+```bash
+node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app/ZZZ54Score_v70_Source.html
+```
+
+探針會從實際 checkout 的產品 HTML 定位 handler，檢查 callback 結構及關鍵呼叫順序。10 個檢查項目涵蓋 handler 定位、parse gate、rollback、Browser Box write catch、各 Browser section write、desktop sync 順序、modal／toast、目的地結果 gate 與 outer catch。
+
+## 3. 本輪執行結果與證據界線
+
+- 本地 Node.js v22.16.0 對依據 GitHub 原始碼摘錄建立的 handler excerpt fixture 執行相同 10 個靜態斷言：10 PASS／0 FAIL。
+- **重要限制：** 這次本地 10/10 是 excerpt fixture 的靜態 probe，不是完整產品 HTML checkout 的執行結果；也不是 production callback runtime。新增到 Repository 的正式 probe 尚待在完整 checkout 上執行上述命令。
+- 沒有執行瀏覽器 DOM callback、localStorage 故障注入、Native／Linked API、Windows／WebView2。
+- 沒有觸發或確認 GitHub Actions CI。
+- 靜態結論：CB-01 的「Browser write catch 吞掉錯誤後，匯入成功 toast 仍可能出現」根因仍成立；本輪只增加可重現的 source-static 探針，未修產品。
+
+## 4. 正式決策邊界
+
+- WP-15 未核定 schema／未知欄位政策。
+- WP-16 空 Box 清空及二次確認政策未核定。
+- WP-18 來源權威與目的地 partial-failure 行為未核定。
+- 因此本輪不決定失敗後 rollback、停止其他目的地、允許 partial success 或改變保存格式；只確認失敗必須可觀察，不能冒充目的地成功。
+
+## 5. 變更範圍
+
+- 新增 CB-01 靜態探針與本結果文件。
+- 產品 HTML、Builder、BAT、EXE、v70 FIX8、main、Google Sites、玩家資料及正式存檔格式均未修改。
+- 未 merge、deploy 或 publish。
+- 回退方式：以本分支後續 commit revert 本輪新增／修改文件即可；沒有產品程式變更需要回退。
+
+## 6. 下一步
+
+1. 在完整 checkout 以本文命令執行 probe，記錄實際 product file SHA 與 10 項結果。
+2. 再建 production callback harness，精確載入原始 handler 並替換 closure dependencies；不得以 mock model 代替原始 callback。
+3. 注入 Browser Box setItem 失敗，觀察記憶體、modal、toast、Native／Linked 的實際呼叫順序。
+4. 依 WP-15／16／18／24 已核定政策，再評估最小產品修復；未核定前不改正式產品行為。
