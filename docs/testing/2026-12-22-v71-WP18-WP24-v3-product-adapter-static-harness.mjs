@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const html=fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html','utf8');
+const read=p=>fs.readFileSync(p,'utf8');
+const files={
+  json:read('docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs'),
+  bind:read('docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs'),
+  hydrate:read('docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs'),
+  flush:read('docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs'),
+  linked:read('docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs')
+};
+const has=(source,...needles)=>needles.every(n=>source.includes(n));
+
+test('MAP-01 product source contains the JSON import callback anchor',()=>{
+ assert.ok(html.includes("document.getElementById('btn-io-confirm')?.addEventListener('click', () => {"));
+ assert.ok(files.json.includes("btn-io-confirm"));
+});
+test('MAP-02 JSON import separates in-memory apply from Browser writes',()=>{
+ assert.ok(has(html,'isBootstrapping = true;','userBox = cleaned;','localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox))'));
+ assert.ok(files.json.includes('browser-write-warning'));
+});
+test('MAP-03 JSON import Browser writes are independent keys and caught individually',()=>{
+ assert.ok(has(html,'localStorage.setItem(STORAGE_KEY','localStorage.setItem(NOTES_KEY','localStorage.setItem(PORTRAITS_KEY','localStorage.setItem(PREFS_KEY','localStorage.setItem(LANG_KEY'));
+ assert.ok(files.json.includes('Expected all Browser recovery writes to fail'));
+});
+test('MAP-04 JSON import sync schedule and success toast are distinct later events',()=>{
+ assert.ok(has(html,'syncDesktopDiskSave();',"匯入成功（共載入"));
+ assert.ok(files.json.includes('nativeSyncAttempts'));
+});
+test('MAP-05 Linked bind has separate picker/read/restore/handle activation anchors',()=>{
+ assert.ok(has(html,'window.showSaveFilePicker','handle.getFile()','linkedFileHandle = handle;','已讀取並綁定本機自動存檔'));
+ assert.ok(files.bind.includes('linkedActive'));
+});
+test('MAP-06 Linked bind calls saveStorage after handle activation and has guard behavior',()=>{
+ assert.ok(has(html,'linkedFileHandle = handle;','saveStorage();','if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked)'));
+ assert.ok(files.bind.includes('queuedTimers'));
+});
+test('MAP-07 Native hydrate read is a source read with explicit timeout',()=>{
+ assert.ok(has(html,'const hydrateFromPywebview = async () => {','window.pywebview.api.load_save()','Native save read timed out'));
+ assert.ok(files.hydrate.includes('HYDRATE_DONE'));
+});
+test('MAP-08 Native hydrate applies before Browser recovery writes and catches each write',()=>{
+ const apply=html.indexOf('nativeSaveReadOk = true;',html.indexOf('const hydrateFromPywebview = async () => {'));
+ const boxWrite=html.indexOf('localStorage.setItem(STORAGE_KEY',apply);
+ assert.ok(apply>=0&&boxWrite>apply);
+ assert.ok(files.hydrate.includes('structuredDestinationResult'));
+});
+test('MAP-09 HYDRATE_DONE read status is separate from destination result',()=>{
+ assert.ok(has(html,"'HYDRATE_DONE'","'ok=' + String(nativeSaveReadOk)"));
+ assert.ok(!files.hydrate.includes("stage:'DESTINATION_RESULT'"));
+});
+test('MAP-10 Native and Linked durable write APIs are distinct',()=>{
+ assert.ok(has(html,'nativeApi.write_save(payloadStr)','targetHandle.createWritable()','await writable.write(payloadStr)','await writable.close()'));
+ assert.ok(files.linked.includes("failurePoint==='close'"));
+});
+test('MAP-11 Linked abort is cleanup after write/close failure, not success',()=>{
+ const q=html.indexOf('function queueLinkedFileWrite(targetHandle, payloadStr) {');
+ const abort=html.indexOf('await writable.abort()',q);
+ const success=html.indexOf('linkedFileSaveLastOk = true;',q);
+ assert.ok(q>=0&&abort>q&&success>abort);
+ assert.ok(files.linked.includes('expectedAbort'));
+});
+test('MAP-12 flush waits Native/Linked chains but does not write Browser localStorage',()=>{
+ const start=html.indexOf('async function flushPendingSaves() {');
+ const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
+ const flush=html.slice(start,end);
+ assert.ok(has(flush,'await desktopDiskSaveChain','await linkedFileSaveChain','return desktopDiskSaveLastOk && linkedFileSaveLastOk'));
+ assert.ok(!flush.includes('localStorage.setItem'));
+ assert.ok(files.flush.includes('browser-only-write-failure'));
+});
+test('MAP-13 flush resets legacy last-ok flags before scheduling and has no internal deadline',()=>{
+ const start=html.indexOf('async function flushPendingSaves() {');
+ const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
+ const flush=html.slice(start,end);
+ assert.ok(has(flush,'desktopDiskSaveLastOk = true;','linkedFileSaveLastOk = true;'));
+ assert.ok(!flush.includes('Promise.race'));
+ assert.ok(files.flush.includes('native-write-pending'));
+});
+test('MAP-14 saveStorage and syncDesktopDiskSave corruption guards return before persistence scheduling',()=>{
+ const a=html.indexOf('function saveStorage() {'),b=html.indexOf('function syncDesktopDiskSave() {',a);
+ const save=html.slice(a,b);
+ const c=html.indexOf('function syncDesktopDiskSave() {'),d=html.indexOf('function queueLinkedFileWrite',c);
+ const sync=html.slice(c,d);
+ assert.ok(save.indexOf('if (boxStorageReadBlocked')<save.indexOf('localStorage.setItem'));
+ assert.ok(sync.indexOf('if (boxStorageReadBlocked')<sync.indexOf('nativeApi.write_save'));
+});
+test('MAP-15 existing VM harnesses explicitly limit their claims to synthetic runtime',()=>{
+ assert.ok(files.json.includes('Node VM only'));
+ assert.ok(files.bind.includes('mocked File System Access APIs only'));
+ assert.ok(files.hydrate.includes('not a browser/Windows test'));
+ assert.ok(files.flush.includes('synthetic storage only'));
+ assert.ok(files.linked.includes('mocked createWritable/write/close/abort promises'));
+});
