@@ -94,3 +94,15 @@ test('P-14 invalid destination kind and implicit write callback are rejected',()
  assert.throws(()=>seed([{id:'x',kind:'unknown',write:async()=>true}]),/allowlisted/);
  assert.throws(()=>seed([{id:'native:write',kind:'native'}]),/callback required/);
 });
+
+test('P-15 concurrent execution of the same attempt is rejected',async()=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve;});
+ const a=seed([{id:'native:write',kind:'native',write:()=>gate}]);
+ const first=executeSaveAttempt(a,{timeoutMs:100,now:()=> '2026-12-22T00:00:01.000Z'});
+ await new Promise(resolve=>setImmediate(resolve));
+ await assert.rejects(()=>executeSaveAttempt(a),/running/);
+ release(true);
+ await first;
+ assert.equal(a.summary,'all_applicable_succeeded');
+});
