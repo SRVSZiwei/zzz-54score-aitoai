@@ -41,7 +41,7 @@
 
 已把 prototype test 加入既有 workflow，並將其測試輸出納入 artifact log。Workflow 更新已回讀確認。
 
-但本輪 GitHub API 寫入後，沒有觀察到對應新 commit 的 Actions run；目前不能聲稱 GitHub Actions 已通過。15/15 是本機 Node 22.16.0 實際執行結果，不是 GitHub CI 結果。
+但本輪 GitHub API 寫入後，沒有觀察到對應新 commit 的 Actions run；目前不能聲稱 GitHub Actions 已通過。17/17 是本機 Node 22.16.0 實際執行結果，不是 GitHub CI 結果。
 
 ## 4. 安全與限制
 
