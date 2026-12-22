@@ -64,6 +64,8 @@ test('P-09 deadline becomes unknown and blocks close',async()=>{
  assert.equal(a.finalized,false);
  assert.equal(a.finishedAt,null);
  assert.equal(a.executionSettled,true);
+ assert.equal(typeof a.settledAt,'string');
+ assert.ok(Number.isFinite(Date.parse(a.settledAt)));
  assert.equal(mayCloseAfterSave(a),false);
 });
 
