@@ -242,18 +242,18 @@
 
 ## D-026｜Google Sites 網址對照與網站檢驗交接給 1-2
 
-- 日期：2026-12-14
-- 狀態：**已決定**
-- 專案負責人於 2026-12-14 直接提供並確認目前 Google Sites 五個正式頁面網址：
-  - FP：<https://sites.google.com/view/zzz-54score-all/fp>
-  - ver-p：<https://sites.google.com/view/zzz-54score-all/ver-p>
-  - v70.15：<https://sites.google.com/view/zzz-54score-all/v70-15>
-  - v63：<https://sites.google.com/view/zzz-54score-all/v63>
-  - v1：<https://sites.google.com/view/zzz-54score-all/v1>
-- 上述網址以專案負責人提供為來源；網址確認不等於 GPT-6 已實際檢查頁面內容、訪客權限、桌面／手機、iframe 嵌入內容或發布 SHA。各項檢驗仍需個別證據。
+- 日期：2026-12-14；網址更正依專案負責人後續明確指示更新（2026-12-22 登錄）。
+- 狀態：**已決定；以下列出的現行正式網址取代舊網域對照**。
+- 專案負責人已明確更正：Google Sites 網站識別字中的 `-all` 已刪除。現行五個正式頁面網址如下，後續交接、檢驗、狀態文件及版本連結均以此為準：
+  - FP：<https://sites.google.com/view/zzz-54score/fp>
+  - ver-p：<https://sites.google.com/view/zzz-54score/ver-p>
+  - v70.15：<https://sites.google.com/view/zzz-54score/v70-15>
+  - v63：<https://sites.google.com/view/zzz-54score/v63>
+  - v1：<https://sites.google.com/view/zzz-54score/v1>
+- 歷史註記：2026-12-14 初始登錄曾使用 `zzz-54score-all`；該網域不得再當作現行正式網址。保留歷史紀錄是為了追溯舊資料，不代表現行網址仍含 `-all`。
+- 上述現行網址由專案負責人更正確認；網址確認不等於 GPT-6 已實際檢查頁面內容、訪客權限、桌面／手機、iframe 嵌入內容或發布 SHA。各項檢驗仍需個別證據。
 - **凡 GPT-6 需要進行 Google Sites 線上網站檢驗，必須先寄交接信給 1-2（Gemini Hydrogen），並在目前對話告知專案負責人。**
 - 交接信新增於 `mailbox/01-Gemini-Hydrogen/`，檔名採 `YYYY-MM-DD_收件對象_主旨.md`。內容至少包括目標網址、測試環境／裝置、測試項目、通過標準、回傳證據及未測項目界線。
 - 交接信投遞後，GPT-6 必須告知專案負責人已發出、提供信件連結與測試摘要；不得靜默委派。
 - 1-2 回覆後，GPT-6 負責獨立核對結果並更新 STATUS／TASKS；不得將未執行或未回報項目標示通過。
-- 純文件／程式靜態檢查不自動要求發信。本次只記錄網址與交接規則，未執行線上網站檢驗，也未向 1-2 發出測試請求。
-- 完整網址對照與操作細節見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
+- 純文件／程式靜態檢查不自動要求發信。完整網址對照與操作細節見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
