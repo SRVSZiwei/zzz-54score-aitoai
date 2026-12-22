@@ -23,7 +23,7 @@ for (let i = open; i < source.length; i++) {
   const c = source[i];
   if (quote) {
     if (escaped) escaped = false;
-    else if (c === '\\\\') escaped = true;
+    else if (c === '\\') escaped = true;
     else if (c === quote) quote = null;
     continue;
   }
