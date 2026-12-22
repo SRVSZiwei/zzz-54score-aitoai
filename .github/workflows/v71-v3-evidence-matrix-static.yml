@@ -1,0 +1,41 @@
+name: v71 V3 Evidence Matrix Static Checks
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/w0-rupture-delta-continuation-2026-12-21
+    paths:
+      - 'docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs'
+      - 'docs/testing/2026-12-21-v71-linked-bind-runtime-harness.mjs'
+      - 'docs/testing/2026-12-21-v71-native-hydrate-runtime-harness.mjs'
+      - 'docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs'
+      - 'docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs'
+      - 'docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness-v2.mjs'
+      - 'docs/testing/2026-12-22-v71-WP18-WP24-result-contract-model-harness-v3.mjs'
+      - 'docs/testing/2026-12-22-v71-WP18-WP24-v3-evidence-matrix.md'
+      - 'docs/testing/2026-12-22-v71-WP18-WP24-v3-evidence-matrix-static-harness.mjs'
+      - '.github/workflows/v71-v3-evidence-matrix-static.yml'
+permissions:
+  contents: read
+jobs:
+  evidence-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run evidence matrix static checks
+        run: node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-evidence-matrix-static-harness.mjs
+      - name: Save evidence matrix test log
+        if: always()
+        run: |
+          node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-evidence-matrix-static-harness.mjs > v3-evidence-matrix-static.log 2>&1 || true
+          cat v3-evidence-matrix-static.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v71-v3-evidence-matrix-static-log
+          path: v3-evidence-matrix-static.log
+          if-no-files-found: error
+          retention-days: 30
