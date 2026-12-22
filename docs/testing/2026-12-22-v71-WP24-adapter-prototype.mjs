@@ -19,7 +19,7 @@ export function createSaveAttempt({attemptId,operation,destinations,startedAt=ne
     if(disposition==='write'&&typeof item.write!=='function') throw new TypeError('write callback required');
     map.set(item.id,{id:item.id,kind:item.kind,status:'not_attempted',attempted:false,completed:false,errorCode:null,disposition,write:item.write??null});
   }
-  return {attemptId,operation,startedAt,finishedAt:null,finalized:false,running:false,executionSettled:false,destinations:map,summary:null};
+  return {attemptId,operation,startedAt,finishedAt:null,settledAt:null,finalized:false,running:false,executionSettled:false,destinations:map,summary:null};
 }
 
 function move(d,status,errorCode=null) {
