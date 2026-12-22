@@ -169,6 +169,7 @@ jobs:
           cat audit-results/cb01-production-callback-vm.log
           exit 0
       # CB-05/CB-06 now models the async writer chain through close completion.
+      # Writer-stage event instrumentation is asserted in the VM harness.
       - name: Run CB-05 and CB-06 production Linked bind callback VM harness
         id: cb05_cb06_production_callback
         shell: bash
