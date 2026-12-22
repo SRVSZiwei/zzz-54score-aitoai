@@ -324,6 +324,7 @@ put('storage',storageOK,'可用','不可用');
         "product_git_blob_sha1": actual_blob,
         "product_copy_sha256": product_sha256,
         "fixture_name": FIXTURE_NAME,
+        "manual_observation_file": manual_record_path.name,
         "fixture_initial_sha256": initial_sha,
         "fixture_final_sha256": final_sha,
         "fixture_final_bytes": fixture_path.stat().st_size,
