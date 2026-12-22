@@ -33,7 +33,8 @@
 5. 瀏覽器先開啟 preflight 頁，顯示 user agent、`isSecureContext`、`showSaveFilePicker`、`showOpenFilePicker` 與 localStorage 基本可用性，再由操作者開啟複製的產品 HTML。
 6. 操作者在產品內點擊「綁定本機自動存檔」，只選取工作目錄中的 `zzz54score-chromium-fixture.json`。不得選擇任何其他檔案。
 7. runner 僅監看 fixture 的 SHA-256、位元組長度、JSON parse 結果與 mtime；不記錄或輸出 payload 內容。
-8. 測試結束關閉隔離瀏覽器並按 Ctrl+C，runner 寫出 metadata-only `audit-observation.json`。暫存目錄保留供檢查，需由操作者自行刪除。
+8. runner 同時建立 `manual-observation.md`，供操作者記錄前檢結果、取消選檔、綁定提示、檔案變化與關閉後檢查；此紀錄不自動判定通過。
+9. 測試結束關閉隔離瀏覽器並按 Ctrl+C，runner 寫出 metadata-only `audit-observation.json`。暫存目錄保留供檢查，需由操作者自行刪除。
 
 ## 3. 執行前安全檢查
 
@@ -67,6 +68,7 @@ CR-04 若沒有變更，不可直接判定產品 bug：先保留 runner metadata
 - fixture 初始／觀測到的 SHA-256、bytes、JSON parse 布林值、mtime；
 - 操作步驟 ID、操作者回報的 UI 結果；
 - 最終 runner observation JSON；另記錄 Box key 集合是否恰為合成 `miyabi`、notes／portraits 是否為空物件、頂層 keys 是否屬產品允許集合（僅布林值，不輸出資料內容或 key 清單）。
+- runner 產生的 `manual-observation.md`，記錄瀏覽器前檢與人工操作結果；不得貼入玩家資料或完整 JSON。
 
 禁止記錄：玩家 JSON 內容、角色清單、notes、portraits、日常瀏覽器 profile、個人檔案路徑以外的敏感資訊、帳號登入狀態。
 
