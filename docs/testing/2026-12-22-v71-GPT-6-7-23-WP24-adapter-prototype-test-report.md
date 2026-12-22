@@ -33,7 +33,7 @@
 
 執行環境：Node.js `v22.16.0`，容器本機隔離目錄；未連接玩家資料或正式產品。
 
-結果：**15 tests passed，0 failed**。
+結果：**17 tests passed，0 failed**。
 
 測試項目 P-01～P-17 涵蓋 attempt identity、目的地獨立結果、queued/pending、partial failure、blocked preservation、not applicable、零目的地、false 回傳、timeout/unknown、無自動重試、close gate、finalized 保護、例外隔離、非法目的地拒絕、並行執行防護，以及 V3 unknown／blocked summary 一致性。
 
