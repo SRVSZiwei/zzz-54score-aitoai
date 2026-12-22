@@ -80,11 +80,16 @@ export async function executeSaveAttempt(attempt,{timeoutMs=5000,now=()=>new Dat
   });
   try { await Promise.all(work); }
   finally { attempt.running=false; }
-  attempt.finishedAt=now();
-  if(!Number.isFinite(Date.parse(attempt.finishedAt))||Date.parse(attempt.finishedAt)<Date.parse(attempt.startedAt))
-    throw new TypeError('invalid finishedAt');
+  attempt.executionSettled=true;
+  attempt.settledAt=now();
+  if(!Number.isFinite(Date.parse(attempt.settledAt))||Date.parse(attempt.settledAt)<Date.parse(attempt.startedAt))
+    throw new TypeError('invalid settledAt');
   attempt.summary=summarizeAttempt(attempt);
-  attempt.finalized=true;
+  const hasUnknown=[...attempt.destinations.values()].some(d=>d.status==='unknown');
+  if(!hasUnknown) {
+    attempt.finishedAt=attempt.settledAt;
+    attempt.finalized=true;
+  }
   for(const d of attempt.destinations.values()) delete d.write;
   return attempt;
 }
