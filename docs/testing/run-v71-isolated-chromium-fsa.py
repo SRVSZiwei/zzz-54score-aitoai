@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Prepare an isolated Chromium profile and synthetic fixture for v71 FSA testing.
+
+No third-party packages are required. This script does not read player files.
+The operator must manually select ONLY the generated fixture in the app picker.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from datetime import datetime, timezone, timedelta
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+EXPECTED_PRODUCT_BLOB_SHA1 = "d9d9f0b2b5c823fb6245699c5b11b8407ae82dee"
+FIXTURE_NAME = "zzz54score-chromium-fixture.json"
+
+
+def now_taipei() -> str:
+    return datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def git_blob_sha1(path: Path) -> str:
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def find_chromium() -> Path | None:
+    candidates: list[Path] = []
+    if os.name == "nt":
+        roots = [
+            Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")),
+            Path(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")),
+            Path(os.environ.get("LOCALAPPDATA", "")),
+        ]
+        relative = [
+            Path("Google/Chrome/Application/chrome.exe"),
+            Path("Microsoft/Edge/Application/msedge.exe"),
+            Path("Chromium/Application/chrome.exe"),
+        ]
+        candidates.extend(root / item for root in roots for item in relative)
+    elif sys.platform == "darwin":
+        candidates.extend([
+            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+            Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
+        ])
+    else:
+        for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
+            found = shutil.which(name)
+            if found:
+                candidates.append(Path(found))
+    for name in ("chrome", "chromium", "chromium-browser", "msedge"):
+        found = shutil.which(name)
+        if found:
+            candidates.append(Path(found))
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate.resolve()
+    return None
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, _format: str, *_args: object) -> None:
+        return
+
+
+def main() -> int:
+    repo_root = Path(__file__).resolve().parents[2]
+    product = repo_root / "shared" / "app" / "ZZZ54Score_v70_Source.html"
+    if not product.is_file():
+        print("ERROR: 找不到唯一產品主程式；請從 repository checkout 執行。")
+        return 2
+
+    actual_blob = git_blob_sha1(product)
+    if actual_blob != EXPECTED_PRODUCT_BLOB_SHA1:
+        print("ERROR: 產品 HTML Git Blob SHA 與本測試規格基線不同。")
+        print(f"expected={EXPECTED_PRODUCT_BLOB_SHA1}")
+        print(f"actual={actual_blob}")
+        print("停止測試；請先重新核對 branch 與正式決策。")
+        return 3
+
+    browser_exe = find_chromium()
+    if browser_exe is None:
+        print("ERROR: 找不到 Chrome／Chromium／Edge 執行檔。未啟動任何瀏覽器。")
+        return 4
+
+    root = Path(tempfile.mkdtemp(prefix="zzz54score-v71-chromium-fsa-"))
+    web_root = root / "www"
+    profile = root / "isolated-browser-profile"
+    web_root.mkdir()
+    profile.mkdir()
+    app_copy = web_root / "app.html"
+    shutil.copy2(product, app_copy)
+
+    fixture = {
+        "version": "v70",
+        "savedAt": "2026-12-23T00:00:00.000Z",
+        "lang": "zh-TW",
+        "box": {"miyabi": {"owned": True, "pct": 80, "m": 0, "w": 1}},
+        "notes": {},
+        "portraits": {},
+        "prefs": {},
+    }
+    fixture_path = web_root / FIXTURE_NAME
+    fixture_path.write_text(json.dumps(fixture, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    initial_sha = sha256_file(fixture_path)
+    product_sha256 = sha256_file(app_copy)
+
+    preflight = """<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZZZ 54 Score｜隔離 Chromium 測試前檢</title>
+<style>body{font:16px system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.6}
+h1{font-size:1.35rem}li{margin:.5em 0}.ok{color:#087443}.bad{color:#b42318}
+code{overflow-wrap:anywhere}a{display:inline-block;margin:18px 0;padding:12px 16px;border:1px solid;border-radius:8px}
+small{color:#666}</style>
+<h1>ZZZ 54 Score｜隔離 Chromium 測試前檢</h1>
+<p>此頁只檢查瀏覽器能力，不會讀取玩家檔案。</p>
+<ul>
+<li>瀏覽器：<code id="ua"></code></li>
+<li>Secure context：<strong id="secure"></strong></li>
+<li>showSaveFilePicker：<strong id="save"></strong></li>
+<li>showOpenFilePicker：<strong id="open"></strong></li>
+<li>隔離 profile localStorage：<strong id="storage"></strong></li>
+</ul>
+<p>只有 Secure context 與 showSaveFilePicker 都顯示 true／可用，才可繼續。</p>
+<a href="/app.html" id="launch">開啟本次隔離的 v71 產品 HTML</a>
+<p><small>測試時只選取 runner 建立的 zzz54score-chromium-fixture.json。</small></p>
+<script>
+document.getElementById('ua').textContent=navigator.userAgent;
+const put=(id,ok,yes,no)=>{const e=document.getElementById(id);e.textContent=ok?yes:no;e.className=ok?'ok':'bad';};
+put('secure',window.isSecureContext,'true','false');
+put('save',typeof window.showSaveFilePicker==='function','可用','不可用');
+put('open',typeof window.showOpenFilePicker==='function','可用','不可用');
+let storageOK=false;try{const k='zzz54score-fsa-preflight';localStorage.setItem(k,'1');localStorage.removeItem(k);storageOK=true;}catch(e){}
+put('storage',storageOK,'可用','不可用');
+</script></html>"""
+    (web_root / "index.html").write_text(preflight, encoding="utf-8")
+
+    class QuietServer(ThreadingHTTPServer):
+        daemon_threads = True
+
+    server = QuietServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(web_root)))
+    port = server.server_address[1]
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+
+    version_result = subprocess.run(
+        [str(browser_exe), "--version"], capture_output=True, text=True, timeout=15
+    )
+    browser_version = (version_result.stdout or version_result.stderr).strip()[:300]
+    url = f"http://127.0.0.1:{port}/"
+    command = [
+        str(browser_exe),
+        f"--user-data-dir={profile}",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-sync",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--new-window",
+        url,
+    ]
+    browser = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    print("隔離 Chromium 測試環境已建立。")
+    print(f"瀏覽器：{browser_version or browser_exe.name}")
+    print(f"產品 Git Blob SHA-1：{actual_blob}")
+    print(f"產品複本 SHA-256：{product_sha256}")
+    print(f"測試網址：{url}")
+    print(f"合成 fixture：{FIXTURE_NAME}")
+    print(f"暫存工作目錄：{root}")
+    print("")
+    print("操作：先確認 preflight 的 Secure context=true、showSaveFilePicker=可用。")
+    print("再開啟產品頁，點擊「綁定本機自動存檔」，只選取上述合成 fixture。")
+    print("先可取消一次 picker（CR-02），再重新點擊並選取 fixture（CR-03/04）。")
+    print("完成後關閉隔離瀏覽器，再回到此視窗按 Ctrl+C 產生 metadata-only 證據。")
+    print("任何情況都不可選取日常玩家存檔。")
+    print("")
+
+    observations: list[dict[str, object]] = []
+    last_sha = initial_sha
+    stable_count = 0
+    try:
+        while True:
+            time.sleep(1)
+            try:
+                current_sha = sha256_file(fixture_path)
+                stat = fixture_path.stat()
+                if current_sha != last_sha:
+                    try:
+                        parsed = json.loads(fixture_path.read_text(encoding="utf-8"))
+                        valid_json = isinstance(parsed, dict)
+                        has_box = isinstance(parsed.get("box"), dict) if valid_json else False
+                        has_miyabi = bool(parsed.get("box", {}).get("miyabi")) if has_box else False
+                    except Exception:
+                        valid_json, has_box, has_miyabi = False, False, False
+                    observations.append({
+                        "observed_at_taipei": now_taipei(),
+                        "sha256": current_sha,
+                        "bytes": stat.st_size,
+                        "mtime": stat.st_mtime,
+                        "valid_json_object": valid_json,
+                        "has_box_object": has_box,
+                        "has_synthetic_miyabi_record": has_miyabi,
+                    })
+                    print(f"觀測到 fixture SHA 變更：{current_sha}（{stat.st_size} bytes）")
+                    last_sha = current_sha
+                    stable_count = 0
+                else:
+                    stable_count += 1
+            except (FileNotFoundError, PermissionError, OSError):
+                continue
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.shutdown()
+        server.server_close()
+        try:
+            if browser.poll() is None:
+                browser.terminate()
+                try:
+                    browser.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    browser.kill()
+        except Exception:
+            pass
+
+    final_sha = sha256_file(fixture_path)
+    try:
+        final_obj = json.loads(fixture_path.read_text(encoding="utf-8"))
+        final_valid = isinstance(final_obj, dict)
+        final_has_box = isinstance(final_obj.get("box"), dict) if final_valid else False
+        final_has_miyabi = bool(final_obj.get("box", {}).get("miyabi")) if final_has_box else False
+    except Exception:
+        final_valid, final_has_box, final_has_miyabi = False, False, False
+
+    report = {
+        "recorded_at_taipei": now_taipei(),
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "browser_executable_name": browser_exe.name,
+        "browser_version": browser_version,
+        "product_git_blob_sha1": actual_blob,
+        "product_copy_sha256": product_sha256,
+        "fixture_name": FIXTURE_NAME,
+        "fixture_initial_sha256": initial_sha,
+        "fixture_final_sha256": final_sha,
+        "fixture_final_bytes": fixture_path.stat().st_size,
+        "fixture_changed": final_sha != initial_sha,
+        "fixture_final_valid_json_object": final_valid,
+        "fixture_final_has_box_object": final_has_box,
+        "fixture_final_has_synthetic_miyabi_record": final_has_miyabi,
+        "observed_changes": observations,
+        "interpretation": "Metadata only. A changed, parseable fixture is evidence of a browser write; it is not power-loss durability or full product acceptance.",
+        "workspace_retained_for_manual_review": True,
+    }
+    report_path = root / "audit-observation.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("")
+    print(f"觀測報告：{report_path}")
+    print(f"Fixture changed：{report['fixture_changed']}")
+    print(f"Final JSON valid：{final_valid}")
+    print("此報告不會自動標記測試 PASS；請依測試規格逐項人工核對。")
+    print("隔離暫存目錄已保留；確認證據備份後再自行刪除。")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
