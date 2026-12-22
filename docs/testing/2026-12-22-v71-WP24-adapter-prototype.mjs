@@ -19,7 +19,7 @@ export function createSaveAttempt({attemptId,operation,destinations,startedAt=ne
     if(disposition==='write'&&typeof item.write!=='function') throw new TypeError('write callback required');
     map.set(item.id,{id:item.id,kind:item.kind,status:'not_attempted',attempted:false,completed:false,errorCode:null,disposition,write:item.write??null});
   }
-  return {attemptId,operation,startedAt,finishedAt:null,finalized:false,running:false,destinations:map,summary:null};
+  return {attemptId,operation,startedAt,finishedAt:null,finalized:false,running:false,executionSettled:false,destinations:map,summary:null};
 }
 
 function move(d,status,errorCode=null) {
@@ -40,12 +40,13 @@ export function summarizeAttempt(attempt,{noWriteRequired=false}={}) {
   const ds=[...attempt.destinations.values()];
   if(ds.length===0) return noWriteRequired?'readonly_no_write_required':'no_destination';
   if(ds.some(d=>d.status==='queued'||d.status==='pending')) return 'pending';
-  if(ds.some(d=>d.status==='unknown')) return 'unknown';
+  if(ds.some(d=>d.status==='unknown')) return ds.some(d=>['succeeded','failed','blocked_preserved'].includes(d.status))?'partial_failure':'unknown';
   if(ds.some(d=>d.status==='not_attempted')) return 'incomplete';
   const applicable=ds.filter(d=>d.status!=='not_applicable');
   if(applicable.length===0) return noWriteRequired?'readonly_no_write_required':'no_destination';
   const ok=applicable.filter(d=>d.status==='succeeded').length;
   const bad=applicable.filter(d=>d.status==='failed'||d.status==='blocked_preserved').length;
+  if(applicable.every(d=>d.status==='blocked_preserved')) return 'blocked_preserved';
   if(ok&&bad) return 'partial_failure';
   if(ok===applicable.length) return 'all_applicable_succeeded';
   if(bad===applicable.length) return 'failed';
@@ -54,6 +55,7 @@ export function summarizeAttempt(attempt,{noWriteRequired=false}={}) {
 
 export async function executeSaveAttempt(attempt,{timeoutMs=5000,now=()=>new Date().toISOString()}={}) {
   if(attempt.finalized) throw new Error('attempt already finalized');
+  if(attempt.executionSettled) throw new Error('attempt already settled; no automatic retry');
   if(attempt.running) throw new Error('attempt already running');
   if(!Number.isFinite(timeoutMs)||timeoutMs<=0) throw new TypeError('timeoutMs must be positive');
   attempt.running=true;
