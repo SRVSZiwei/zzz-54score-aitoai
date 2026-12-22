@@ -33,6 +33,7 @@ jobs:
         if: always()
         run: |
           node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs > v3-product-adapter-static.log 2>&1 || true
+          node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs >> v3-product-adapter-static.log 2>&1 || true
           cat v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()
