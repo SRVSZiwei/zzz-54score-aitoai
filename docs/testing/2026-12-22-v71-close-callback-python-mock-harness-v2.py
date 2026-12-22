@@ -143,5 +143,82 @@ class CloseFlushCallbackTests(unittest.TestCase):
         self.assertGreaterEqual(time.monotonic() - started, 0.09)
 
 
+    def test_late_callback_from_first_call_does_not_complete_second_call(self):
+        window = DeferredWindow()
+        results = []
+        first = threading.Thread(target=lambda: results.append(flush_window_saves_before_close(window, 0.1)))
+        first.start(); first.join(1.0)
+        self.assertEqual(results, [False])
+        second = threading.Thread(target=lambda: results.append(flush_window_saves_before_close(window, 0.5)))
+        second.start()
+        deadline = time.monotonic() + 1.0
+        while len(window.callbacks) < 2 and time.monotonic() < deadline: time.sleep(0.001)
+        self.assertEqual(len(window.callbacks), 2)
+        window.complete(0, True)
+        time.sleep(0.02)
+        self.assertTrue(second.is_alive())
+        window.complete(1, True); second.join(1.0)
+        self.assertEqual(results, [False, True])
+
+    def test_loaded_transition_false_to_true_only_affects_later_close(self):
+        window = DeferredWindow()
+        closing = ClosingModel(False, window)
+        self.assertTrue(closing.on_closing())
+        self.assertEqual(window.calls, 0)
+        closing.diag_state["loaded"] = True
+        results = []
+        worker = threading.Thread(target=lambda: results.append(closing.on_closing()))
+        worker.start()
+        deadline = time.monotonic() + 1.0
+        while not window.callbacks and time.monotonic() < deadline: time.sleep(0.001)
+        self.assertEqual(window.calls, 1)
+        window.complete(0, True); worker.join(1.0)
+        self.assertEqual(results, [True])
+
+    def test_loaded_state_change_does_not_cancel_inflight_flush(self):
+        window = DeferredWindow()
+        closing = ClosingModel(True, window)
+        results = []
+        worker = threading.Thread(target=lambda: results.append(closing.on_closing()))
+        worker.start()
+        deadline = time.monotonic() + 1.0
+        while not window.callbacks and time.monotonic() < deadline: time.sleep(0.001)
+        closing.diag_state["loaded"] = False
+        window.complete(0, False); worker.join(1.0)
+        self.assertEqual(results, [False])
+
+    def test_two_close_attempts_can_finish_in_reverse_order(self):
+        window = DeferredWindow()
+        results = {}
+        def invoke(label): results[label] = flush_window_saves_before_close(window, 0.5)
+        first = threading.Thread(target=invoke, args=("first",))
+        second = threading.Thread(target=invoke, args=("second",))
+        first.start()
+        deadline = time.monotonic() + 1.0
+        while len(window.callbacks) < 1 and time.monotonic() < deadline: time.sleep(0.001)
+        second.start()
+        deadline = time.monotonic() + 1.0
+        while len(window.callbacks) < 2 and time.monotonic() < deadline: time.sleep(0.001)
+        window.complete(1, True); second.join(1.0)
+        self.assertEqual(results.get("second"), True)
+        self.assertTrue(first.is_alive())
+        window.complete(0, False); first.join(1.0)
+        self.assertEqual(results, {"second": True, "first": False})
+
+    def test_first_close_late_callback_cannot_satisfy_second_close(self):
+        window = DeferredWindow()
+        closing = ClosingModel(True, window)
+        self.assertFalse(closing.on_closing())
+        results = []
+        second = threading.Thread(target=lambda: results.append(closing.on_closing()))
+        second.start()
+        deadline = time.monotonic() + 1.0
+        while len(window.callbacks) < 2 and time.monotonic() < deadline: time.sleep(0.001)
+        window.complete(0, True)
+        time.sleep(0.02)
+        self.assertTrue(second.is_alive())
+        window.complete(1, True); second.join(1.0)
+        self.assertEqual(results, [True])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
