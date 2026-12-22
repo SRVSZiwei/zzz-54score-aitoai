@@ -106,3 +106,20 @@ test('P-15 concurrent execution of the same attempt is rejected',async()=>{
  await first;
  assert.equal(a.summary,'all_applicable_succeeded');
 });
+
+test('P-16 all blocked destinations retain the blocked-preserved summary',async()=>{
+ const a=seed([{id:'browser:box',kind:'browser',disposition:'blocked_preserved'}]);
+ await finish(a);
+ assert.equal(a.summary,'blocked_preserved');
+ assert.equal(mayCloseAfterSave(a),false);
+});
+test('P-17 unknown plus a successful destination is partial failure but remains unfinalized',async()=>{
+ const a=seed([
+  {id:'native:write',kind:'native',write:()=>new Promise(resolve=>setTimeout(()=>resolve(true),40))},
+  {id:'browser:box',kind:'browser',write:async()=>true}
+ ]);
+ await executeSaveAttempt(a,{timeoutMs:5,now:()=> '2026-12-22T00:00:01.000Z'});
+ assert.equal(a.summary,'partial_failure');
+ assert.equal(a.finalized,false);
+ assert.equal(mayCloseAfterSave(a),false);
+});
