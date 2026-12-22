@@ -31,8 +31,8 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 
 ## 3. 本輪執行結果與證據界線
 
-- 本地 Node.js v22.16.0 對依據 GitHub 原始碼摘錄建立的 handler excerpt fixture 執行相同 10 個靜態斷言：10 PASS／0 FAIL。
-- **重要限制：** 這次本地 10/10 是 excerpt fixture 的靜態 probe，不是完整產品 HTML checkout 的執行結果；也不是 production callback runtime。新增到 Repository 的正式 probe 尚待在完整 checkout 上執行上述命令。
+- 本地 Node.js v22.16.0 對依據 GitHub 原始碼摘錄建立的 handler excerpt fixture 執行 12 個靜態斷言：12 PASS／0 FAIL。
+- **重要限制：** 這次本地 12/12 是 excerpt fixture 的靜態 probe，不是完整產品 HTML checkout 的執行結果；也不是 production callback runtime。新增到 Repository 的正式 probe 尚待在完整 checkout 上執行上述命令。
 - 沒有執行瀏覽器 DOM callback、localStorage 故障注入、Native／Linked API、Windows／WebView2。
 - 沒有觸發或確認 GitHub Actions CI。
 - 靜態結論：CB-01 的「Browser write catch 吞掉錯誤後，匯入成功 toast 仍可能出現」根因仍成立；本輪只增加可重現的 source-static 探針，未修產品。
@@ -61,7 +61,7 @@ node docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs shared/app
 
 ## 7. 下一步
 
-1. 在完整 checkout 以本文命令執行 probe，記錄實際 product file SHA 與 10 項結果。
+1. 在完整 checkout 以本文命令執行 probe，記錄實際 product file SHA 與 12 項結果。
 2. 再建 production callback harness，精確載入原始 handler 並替換 closure dependencies；不得以 mock model 代替原始 callback。
 3. 注入 Browser Box setItem 失敗，觀察記憶體、modal、toast、Native／Linked 的實際呼叫順序。
 4. 依 WP-15／16／18／24 已核定政策，再評估最小產品修復；未核定前不改正式產品行為。
