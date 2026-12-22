@@ -52,3 +52,12 @@
 WP-15／WP-16／WP-18／WP-21／WP-24 相關正式政策仍未全部核定。不得自動合併來源、跨來源覆寫、改變存檔格式或實作未核准的空 Box 清除政策。
 
 本輪未修改產品 HTML、Builder、BAT、EXE、v70 FIX8、main、Google Sites、玩家資料或正式存檔格式；未 merge、deploy、publish。
+
+
+## 6. 後續 Node runtime 重現（同一對話續作）
+
+- Node.js v22.16.0 隔離環境中執行 P-01～P-17 的重建測試鏡像，結果 17/17 pass、0 fail。
+- 本機 prototype module 的 Git blob SHA 與 Repository Blob SHA 完全相同：`27a8423ec716270205cec9a9dfaddcdf5ae7bb83`。
+- 但本機重建 test mirror 的 hash 未與 Repository test file Blob SHA `0e6abe3f317c64a8b3010ceae276b21837d60b98` 相同；所以這是「精確 prototype 模組 + 重建測試鏡像」的 runtime 重現，不能稱為 Repository 原始 test file byte-identical 執行。
+- 詳見 `docs/testing/2026-12-22-v71-GPT-6-7-24-WP24-local-runtime-reproduction.md`。
+- 沒有新的 GitHub Actions run；Windows／WebView2／Native bridge／真實檔案系統仍未測。
