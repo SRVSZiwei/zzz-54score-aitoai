@@ -21,6 +21,7 @@ on:
       - docs/testing/2026-12-23-v71-CB05-CB06-linked-bind-production-callback-vm.test.mjs
       - docs/testing/run-v71-isolated-chromium-fsa.py
       - docs/testing/run-v71-isolated-chromium-fsa.bat
+      - docs/testing/2026-12-23-v71-isolated-chromium-fsa-static-contract.test.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +44,8 @@ jobs:
           node-version: '22'
       - name: Validate isolated Chromium FSA runner syntax
         run: python -m py_compile docs/testing/run-v71-isolated-chromium-fsa.py
+      - name: Validate isolated Chromium FSA runner and production contract
+        run: node --test docs/testing/2026-12-23-v71-isolated-chromium-fsa-static-contract.test.mjs
       - name: Record environment
         run: |
           mkdir -p audit-results
