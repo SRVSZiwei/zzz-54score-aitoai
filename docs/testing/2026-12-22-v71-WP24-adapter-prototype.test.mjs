@@ -60,7 +60,11 @@ test('P-09 deadline becomes unknown and blocks close',async()=>{
  await executeSaveAttempt(a,{timeoutMs:5,now:()=> '2026-12-22T00:00:01.000Z'});
  assert.equal(a.destinations.get('linked:file').status,'unknown');
  assert.equal(a.destinations.get('linked:file').errorCode,'timeout');
- assert.equal(a.summary,'unknown'); assert.equal(mayCloseAfterSave(a),false);
+ assert.equal(a.summary,'unknown');
+ assert.equal(a.finalized,false);
+ assert.equal(a.finishedAt,null);
+ assert.equal(a.executionSettled,true);
+ assert.equal(mayCloseAfterSave(a),false);
 });
 
 test('P-10 timeout does not automatically retry a write',async()=>{
@@ -69,6 +73,7 @@ test('P-10 timeout does not automatically retry a write',async()=>{
  await executeSaveAttempt(a,{timeoutMs:2,now:()=> '2026-12-22T00:00:01.000Z'});
  await new Promise(resolve=>setTimeout(resolve,40));
  assert.equal(calls,1); assert.equal(a.destinations.get('native:write').status,'unknown');
+ await assert.rejects(()=>executeSaveAttempt(a),/settled/);
 });
 
 test('P-11 success is terminal and close gate opens only for all-success',async()=>{
