@@ -6,9 +6,9 @@
 - Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
 - 本輪開始 HEAD：`045d4ec54b0180a699219fedd6d7c68427f01bac`
 - 原型模組：`docs/testing/2026-12-22-v71-WP24-adapter-prototype.mjs`
-- 原型模組 Blob SHA：`93a11cee1d085baa9df1604f2a995700c05541dc`
+- 原型模組 Blob SHA：`30679b7fc60561a6aaa7a5f28f361120823dd9c5`
 - 測試檔：`docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs`
-- 測試檔 Blob SHA：`e65cb5bb8d3ea76ce9297e2108943b98a16a38ff`
+- 測試檔 Blob SHA：`738ce8a479f4e13009882064e7bfc280fd6e0bd4`
 - CI workflow：`.github/workflows/v71-v3-product-adapter-static.yml`
 - Workflow Blob SHA：`eb5d0b4704b0cdf775b66f14fbbd8e5fcf82694b`
 
@@ -22,7 +22,7 @@
 - queued、pending、succeeded、failed、blocked_preserved、not_applicable、unknown 狀態。
 - 部分成功不會被彙總成全部成功。
 - 沒有目的地不會自動算成功；只有明確傳入 readonly no-write 才可判定唯讀成功。
-- deadline 到期標記 unknown，阻止 close gate。
+- deadline 到期標記 unknown，阻止 close gate；與 V3 contract 一致，unknown 保持未 finalized，只有 settledAt，不填 finishedAt。
 - 不自動重試逾時寫入。
 - 同一 attempt 不允許重複或並行執行。
 - 所有適用目的地成功後才允許 close gate。
@@ -35,7 +35,7 @@
 
 結果：**15 tests passed，0 failed**。
 
-測試項目 P-01～P-15 涵蓋 attempt identity、目的地獨立結果、queued/pending、partial failure、blocked preservation、not applicable、零目的地、false 回傳、timeout/unknown、無自動重試、close gate、finalized 保護、例外隔離、非法目的地拒絕及並行執行防護。
+測試項目 P-01～P-17 涵蓋 attempt identity、目的地獨立結果、queued/pending、partial failure、blocked preservation、not applicable、零目的地、false 回傳、timeout/unknown、無自動重試、close gate、finalized 保護、例外隔離、非法目的地拒絕、並行執行防護，以及 V3 unknown／blocked summary 一致性。
 
 ## 3. CI 狀態
 
