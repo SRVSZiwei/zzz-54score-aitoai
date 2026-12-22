@@ -148,7 +148,7 @@ test('CB01-P04 invalid JSON exits before any destination write or desktop sync',
   h.click();
   assert.equal(h.events.filter(e => e[0] === 'setItem').length, 0);
   assert.equal(h.events.filter(e => e[0] === 'sync').length, 0);
-  assert.ok(h.events.some(e => e[0] === 'error-add'));
+  assert.ok(h.events.some(e => e[0] === 'error-remove'));
 });
 
 test('CB01-P05 apply/render failure rolls memory back and performs no Browser writes', () => {
