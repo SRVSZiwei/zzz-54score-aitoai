@@ -472,3 +472,47 @@
 1. 將 CB-01 的 Browser destination failure 結果與 UI 成功提示分離追蹤；不可只把測試標成 PASS 就關閉 F-223。
 2. 待負責人核定 WP-15／WP-16／WP-18／WP-24 政策後，才提出產品 callback 修正；核定前只允許不改變正式保存政策的稽核與隔離測試。
 3. 真實瀏覽器故障注入仍須獨立執行，不能由 Node VM 或 GitHub-hosted CI 代替。
+
+
+## 14. CB-01 import save-chain and toast visibility follow-up（2026-12-23）
+
+> 本節追加實際產品函式的靜態追查，不覆寫第 1～13 節。它不構成產品修改或政策核准。
+
+### 14.1 證據來源
+
+- 唯一產品 HTML：`shared/app/ZZZ54Score_v70_Source.html`，Blob SHA `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
+- JSON import callback marker：`btn-io-confirm` click callback。
+- CB-01 production callback VM harness：`docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`，Blob SHA `1ff21aebfc48d380f122a2636edd11115f75325f`。
+- CB-01 static probe：`docs/testing/2026-12-23-v71-CB01-import-handler-static-probe.mjs`，Blob SHA `f30f500fb7235e9dc625d3d5f5a026643ce1ad21`。
+- 本輪追查報告：`docs/testing/2026-12-23-v71-CB01-import-save-chain-and-toast-follow-up.md`，Commit `c8568afa6ac5007a55ede8cd809081b6b7a376eb`。
+- P0 執行計畫 Blob SHA `512c14ac30b269d8c9a7275bf04455189a0c54eb`。
+- 負責人核定請求 Blob SHA `00b7a83754b64e944ae7248a6b89a57cc5ea1975`。
+- WP-18／WP-24 結果契約提案 Blob SHA `c2da4eb0969d55d927ef17eea8e0ae138fd86229`。
+
+### 14.2 新增靜態確認
+
+1. Import callback 對 Browser Box／notes／portraits／prefs／lang 的 setItem 失敗只呼叫 `warnStorageWriteFailure()`，沒有逐目的地結果物件或本次操作失敗旗標。
+2. Browser write failure 不會設定 read-blocked flags，因此後續 `syncDesktopDiskSave()` guard 不會只因本次 quota／SecurityError 而停止 Native／Linked 排程。
+3. `warnStorageWriteFailure()` 只顯示 Browser storage warning，不回傳失敗結果，也不停止後續目的地。
+4. `showShareToast()` 使用單一 `#share-toast`，每次直接覆寫 `textContent`；import callback 先顯示 Browser write warning，最後再顯示 import success，後者會覆蓋前者。此為實際程式呼叫順序的靜態確認，未經真人視覺／瀏覽器實機測試。
+5. 真實 `syncDesktopDiskSave()` 不回傳 Promise／結果。Native write 只在 pywebview API 存在時串入 chain；Linked write 延後 250ms timer，之後才執行 createWritable／write／close。兩條 chain 的 catch 會顯示 warning 並吞掉錯誤，不將結果回傳給 import callback。
+6. Import callback 不呼叫 `flushPendingSaves()`，不等待 Native chain 或 Linked debounce；先關閉 modal，再顯示匯入成功。
+7. 現有 CB-01 VM harness 擷取真實 import callback，但把 `syncDesktopDiskSave` 和 `showShareToast` 換成 synthetic stub。P03 的 pending Promise 是 stub 回傳，不是真實 `syncDesktopDiskSave()` 的回傳（該函式沒有 return Promise）；events array 也不模擬單一 toast DOM 覆寫。故既有 P03 不可解讀為真實 Native／Linked pending integration test。
+8. 13/13 PASS 仍是預期斷言通過，當中包含已知缺陷行為；不是產品修復通過。
+
+### 14.3 缺陷與工作包狀態
+
+- **F-223／WP-16：** 維持未修復。新增證據為 Browser write warning 被後續 import success toast 覆寫，且 import operation 沒有接收逐目的地寫入結果。
+- **WP-18：** Browser／Native／Linked 的部分失敗處理、來源權威與衝突政策仍待負責人核定；本次未決定 rollback／continue／retry。
+- **WP-24：** import callback 未等待 Native／Linked 結果，也未使用 flush；不推定正常關閉政策。
+- **WP-15／P0 §9.6：** schemaVersion、未知角色 ID／欄位處理仍待核定。
+- **WP-16 Empty Box：** 合法空 Box 是否可清空非空 Box、需何種確認仍待核定。
+- Owner decision request 的 D15／D16／D18／WP-24 項目仍是待核定；DECISIONS 未找到相應核准紀錄。GO、沉默或 CI 綠燈不構成核准。
+
+### 14.4 後續稽核方向
+
+- 使用 DOM-faithful synthetic fixture 分別執行實際 warning／toast 函式，驗證單一 toast 覆寫。
+- 將真實 `syncDesktopDiskSave()`、`queueLinkedFileWrite()`、`flushPendingSaves()` 獨立擷取至隔離 VM；清楚區分實際擷取函式與 synthetic dependencies。
+- 測試 Native API absent／resolve／reject／pending，Linked handle absent／delayed close／write reject／abort reject；不得再以 stub pending Promise 宣稱真實保存鏈已驗收。
+- 在負責人核定前，不修改產品 HTML、Builder、存檔 schema、玩家資料、來源權威、partial-failure rollback 或 close gate。
+- 真實 Chromium／Windows／WebView2／File System Access API／實體磁碟仍未驗證；Google Sites 線上檢驗依 D-026 先交接 1-2 並通知負責人。
