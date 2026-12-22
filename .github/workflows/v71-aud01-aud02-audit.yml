@@ -18,6 +18,7 @@ on:
       - docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
       - docs/testing/v71-audit-run-trigger.txt
       - docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs
+      - docs/testing/2026-12-23-v71-CB05-CB06-linked-bind-production-callback-vm.test.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -167,6 +168,16 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           cat audit-results/cb01-production-callback-vm.log
           exit 0
+      - name: Run CB-05 and CB-06 production Linked bind callback VM harness
+        id: cb05_cb06_production_callback
+        shell: bash
+        run: |
+          set +e
+          node --test docs/testing/2026-12-23-v71-CB05-CB06-linked-bind-production-callback-vm.test.mjs > audit-results/cb05-cb06-linked-bind-production-callback-vm.log 2>&1
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat audit-results/cb05-cb06-linked-bind-production-callback-vm.log
+          exit 0
       - name: Upload raw audit evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -190,6 +201,7 @@ jobs:
           JSON_IMPORT_RUNTIME: ${{ steps.json_import_runtime.outputs.exit_code }}
           RESULT_CONTRACT_MODEL: ${{ steps.result_contract_model.outputs.exit_code }}
           CB01_PRODUCTION_CALLBACK: ${{ steps.cb01_production_callback.outputs.exit_code }}
+          CB05_CB06_PRODUCTION_CALLBACK: ${{ steps.cb05_cb06_production_callback.outputs.exit_code }}
         run: |
           echo "AUD-01/AUD-02 probes exit: $PROBES"
           echo "Python suite exit: $PYTHON_SUITE"
@@ -203,4 +215,5 @@ jobs:
           echo "JSON import runtime harness exit: $JSON_IMPORT_RUNTIME"
           echo "Result contract model harness exit: $RESULT_CONTRACT_MODEL"
           echo "CB-01 production callback harness exit: $CB01_PRODUCTION_CALLBACK"
-          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0" && test "$JSON_IMPORT_RUNTIME" = "0" && test "$RESULT_CONTRACT_MODEL" = "0" && test "$CB01_PRODUCTION_CALLBACK" = "0"
+          echo "CB-05/CB-06 production Linked bind callback harness exit: $CB05_CB06_PRODUCTION_CALLBACK"
+          test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0" && test "$JSON_IMPORT_RUNTIME" = "0" && test "$RESULT_CONTRACT_MODEL" = "0" && test "$CB01_PRODUCTION_CALLBACK" = "0" && test "$CB05_CB06_PRODUCTION_CALLBACK" = "0"
