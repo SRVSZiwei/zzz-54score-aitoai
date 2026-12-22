@@ -41,7 +41,7 @@ const bodyStart = source.indexOf('{', arrow);
 const bodyEnd = findBalancedEnd(source, bodyStart);
 const callbackExpression = source.slice(arrow, bodyEnd);
 
-function makeHarness({ failBoxWrite = false, pendingSync = false, raw = '{"fixture-agent":{"owned":true}}' } = {}) {
+function makeHarness({ failBoxWrite = false, failKeys = [], failPrefsApply = false, pendingSync = false, raw = '{"fixture-agent":{"owned":true}}' } = {}) {
   const events = [];
   const nodes = {
     'io-modal-text': { value: raw },
@@ -58,7 +58,7 @@ function makeHarness({ failBoxWrite = false, pendingSync = false, raw = '{"fixtu
     localStorage: {
       setItem(key, value) {
         events.push(['setItem', key, value]);
-        if (key === 'BOX' && failBoxWrite) {
+        if ((key === 'BOX' && failBoxWrite) || failKeys.includes(key)) {
           const e = new Error('synthetic quota exceeded');
           e.name = 'QuotaExceededError';
           throw e;
@@ -89,7 +89,8 @@ function makeHarness({ failBoxWrite = false, pendingSync = false, raw = '{"fixtu
     sanitizeBoxData: x => x,
     sanitizeNotesData: x => x,
     sanitizePortraitsData: x => x,
-    applyPrefsSnapshot: () => true,
+    applyPrefsSnapshot: () => !failPrefsApply,
+    buildFullDesktopPayload: () => ({ prefs: { fixture: true } }),
     applyLanguage: () => events.push(['applyLanguage']),
     renderBoxView: () => events.push(['renderBoxView']),
     renderTeamView: () => events.push(['renderTeamView']),
@@ -159,4 +160,48 @@ test('CB01-P05 apply/render failure rolls memory back and performs no Browser wr
   assert.equal(h.context.userBox['old-agent']?.owned, true);
   assert.equal(h.context.userBox['fixture-agent'], undefined);
   assert.equal(h.events.filter(e => e[0] === 'sync').length, 0);
+});
+
+
+const fullPayload = JSON.stringify({
+  box: { 'fixture-agent': { owned: true } },
+  notes: { 'fixture-agent': 'fixture note' },
+  portraits: { 'fixture-agent': 'fixture portrait' },
+  prefs: { fixture: true },
+  lang: 'zh-TW'
+});
+const browserKeys = ['BOX', 'NOTES', 'PORTRAITS', 'PREFS', 'LANG'];
+
+test('CB01-P06 full player payload attempts every supplied Browser section write', () => {
+  const h = makeHarness({ raw: fullPayload });
+  h.click();
+  const attempted = h.events.filter(e => e[0] === 'setItem').map(e => e[1]);
+  assert.deepEqual(attempted, browserKeys);
+  assert.ok(h.events.some(e => e[0] === 'sync'));
+  assert.ok(h.events.some(e => e[0] === 'toast' && String(e[1]).includes('匯入成功')));
+});
+
+test('CB01-P07 each Browser destination failure is warned but does not suppress later writes or success toast', async (t) => {
+  for (const failedKey of browserKeys) {
+    await t.test(failedKey, () => {
+      const h = makeHarness({ raw: fullPayload, failKeys: [failedKey] });
+      h.click();
+      const attempted = h.events.filter(e => e[0] === 'setItem').map(e => e[1]);
+      assert.deepEqual(attempted, browserKeys);
+      assert.ok(h.events.some(e => e[0] === 'warning'), failedKey + ' failure should warn');
+      assert.ok(h.events.some(e => e[0] === 'sync'), failedKey + ' failure does not suppress sync');
+      assert.ok(h.events.some(e => e[0] === 'toast' && String(e[1]).includes('匯入成功')),
+        failedKey + ' failure is still followed by import success');
+    });
+  }
+});
+
+test('CB01-P08 preference apply failure rolls memory back before any destination write', () => {
+  const h = makeHarness({ raw: fullPayload, failPrefsApply: true });
+  h.click();
+  assert.equal(h.events.filter(e => e[0] === 'setItem').length, 0);
+  assert.equal(h.context.userBox['old-agent']?.owned, true);
+  assert.equal(h.context.userBox['fixture-agent'], undefined);
+  assert.equal(h.events.filter(e => e[0] === 'sync').length, 0);
+  assert.ok(h.events.some(e => e[0] === 'error-remove'));
 });
