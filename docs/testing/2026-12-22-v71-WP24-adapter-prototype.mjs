@@ -3,7 +3,6 @@
  * No product imports, browser storage, native bridge, or filesystem access.
  * Every destination write is supplied by the caller as an injected function.
  */
-const TERMINAL = new Set(['succeeded','failed','blocked_preserved','not_applicable','unknown']);
 const ERROR_CODES = new Set(['write_failed','timeout','cancelled','unknown_error']);
 
 export function createSaveAttempt({attemptId,operation,destinations,startedAt=new Date().toISOString()}) {
@@ -20,7 +19,7 @@ export function createSaveAttempt({attemptId,operation,destinations,startedAt=ne
     if(disposition==='write'&&typeof item.write!=='function') throw new TypeError('write callback required');
     map.set(item.id,{id:item.id,kind:item.kind,status:'not_attempted',attempted:false,completed:false,errorCode:null,disposition,write:item.write??null});
   }
-  return {attemptId,operation,startedAt,finishedAt:null,finalized:false,destinations:map,summary:null};
+  return {attemptId,operation,startedAt,finishedAt:null,finalized:false,running:false,destinations:map,summary:null};
 }
 
 function move(d,status,errorCode=null) {
@@ -55,7 +54,9 @@ export function summarizeAttempt(attempt,{noWriteRequired=false}={}) {
 
 export async function executeSaveAttempt(attempt,{timeoutMs=5000,now=()=>new Date().toISOString()}={}) {
   if(attempt.finalized) throw new Error('attempt already finalized');
+  if(attempt.running) throw new Error('attempt already running');
   if(!Number.isFinite(timeoutMs)||timeoutMs<=0) throw new TypeError('timeoutMs must be positive');
+  attempt.running=true;
   const work=[...attempt.destinations.values()].map(async d=>{
     if(d.disposition==='blocked_preserved') { move(d,'blocked_preserved'); return; }
     if(d.disposition==='not_applicable') { move(d,'not_applicable'); return; }
@@ -75,7 +76,8 @@ export async function executeSaveAttempt(attempt,{timeoutMs=5000,now=()=>new Dat
       if(timer) clearTimeout(timer);
     }
   });
-  await Promise.all(work);
+  try { await Promise.all(work); }
+  finally { attempt.running=false; }
   attempt.finishedAt=now();
   if(!Number.isFinite(Date.parse(attempt.finishedAt))||Date.parse(attempt.finishedAt)<Date.parse(attempt.startedAt))
     throw new TypeError('invalid finishedAt');
