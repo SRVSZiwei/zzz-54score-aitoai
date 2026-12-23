@@ -226,7 +226,20 @@ put('storage',storageOK,'可用','不可用');
         "--new-window",
         url,
     ]
-    browser = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        browser = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as exc:
+        server.shutdown()
+        server.server_close()
+        diagnostic = root / "launcher-error.txt"
+        diagnostic.write_text(
+            f"瀏覽器啟動失敗\\n執行檔：{browser_exe}\\n錯誤類型：{type(exc).__name__}\\n錯誤內容：{exc}\\n",
+            encoding="utf-8",
+        )
+        print("ERROR：已找到瀏覽器，但無法啟動隔離視窗。")
+        print(f"瀏覽器執行檔：{browser_exe}")
+        print(f"錯誤紀錄：{diagnostic}")
+        raise RuntimeError(f"Chromium 啟動失敗：{type(exc).__name__}: {exc}") from exc
 
     print("隔離 Chromium 測試環境已建立。")
     print(f"瀏覽器：{browser_version or browser_exe.name}")
@@ -352,4 +365,19 @@ put('storage',storageOK,'可用','不可用');
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        exit_code = main()
+    except Exception as exc:
+        import traceback
+        print("")
+        print("隔離 Chromium 測試工具發生未預期錯誤；本次測試未判定通過。")
+        print(f"錯誤類型：{type(exc).__name__}")
+        print(f"錯誤內容：{exc}")
+        traceback.print_exc()
+        if sys.stdin is not None and sys.stdin.isatty():
+            try:
+                input("請先記下錯誤訊息，再按 Enter 關閉此視窗...")
+            except EOFError:
+                pass
+        raise SystemExit(1)
+    raise SystemExit(exit_code)
