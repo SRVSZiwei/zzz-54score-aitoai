@@ -179,7 +179,7 @@ small{color:#666}</style>
 <li>隔離 profile localStorage：<strong id="storage"></strong></li>
 </ul>
 <p>只有 Secure context 與 showSaveFilePicker 都顯示 true／可用，才可繼續。</p>
-<a href="/app.html" id="launch">開啟本次隔離的 v71 產品 HTML</a>
+<a href="/app.html" id="launch">開啟本次隔離的 v70 產品主程式（v71 保存功能測試）</a>
 <p><small>測試時只選取 runner 建立的 zzz54score-chromium-fixture.json。</small></p>
 <script>
 document.getElementById('ua').textContent=navigator.userAgent;
