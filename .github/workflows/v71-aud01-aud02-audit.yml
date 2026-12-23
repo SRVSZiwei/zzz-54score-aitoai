@@ -177,7 +177,7 @@ jobs:
           cat audit-results/cb01-production-callback-vm.log
           exit 0
       # CB-05/CB-06 callback harness plus exact production save-chain integration are both required.
-      # Writer-stage event instrumentation is asserted in the VM harness.
+      # Integration assertions execute the production callback, scheduler, queue and flush functions.
       - name: Run CB-05 and CB-06 production Linked bind callback VM harness
         id: cb05_cb06_production_callback
         shell: bash
