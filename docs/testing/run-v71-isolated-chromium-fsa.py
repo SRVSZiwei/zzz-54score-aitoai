@@ -105,6 +105,20 @@ def launch_browser(
         raise RuntimeError(f"Chromium 啟動失敗：{type(exc).__name__}: {exc}") from exc
 
 
+def pause_for_direct_python_failure(exit_code: int) -> None:
+    if (
+        exit_code == 0
+        or os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")
+        or sys.stdin is None
+        or not sys.stdin.isatty()
+    ):
+        return
+    try:
+        input("測試工具未正常啟動；請先記下畫面錯誤，再按 Enter 關閉...")
+    except EOFError:
+        pass
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
     product = repo_root / "shared" / "app" / "ZZZ54Score_v70_Source.html"
@@ -384,14 +398,8 @@ if __name__ == "__main__":
         print(f"錯誤類型：{type(exc).__name__}")
         print(f"錯誤內容：{exc}")
         traceback.print_exc()
-        if (
-            not os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")
-            and sys.stdin is not None
-            and sys.stdin.isatty()
-        ):
-            try:
-                input("請先記下錯誤訊息，再按 Enter 關閉此視窗...")
-            except EOFError:
-                pass
+        pause_for_direct_python_failure(1)
         raise SystemExit(1)
+    if exit_code != 0:
+        pause_for_direct_python_failure(exit_code)
     raise SystemExit(exit_code)
