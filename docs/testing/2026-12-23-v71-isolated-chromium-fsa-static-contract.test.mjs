@@ -114,3 +114,12 @@ test('Windows launcher rejects Python versions older than 3.10 before running th
   assert.match(launcher, /Python 3\.10 或更新版本/);
   assert.match(launcher, /:python_version_error/);
 });
+
+
+test('runner keeps unexpected launch errors visible when started by double-click', () => {
+  assert.match(runner, /try:\\n        browser = subprocess\\.Popen\\(command/);
+  assert.match(runner, /launcher-error\\.txt/);
+  assert.match(runner, /隔離 Chromium 測試工具發生未預期錯誤/);
+  assert.match(runner, /input\\("請先記下錯誤訊息/);
+  assert.match(runner, /raise SystemExit\\(1\\)/);
+});
