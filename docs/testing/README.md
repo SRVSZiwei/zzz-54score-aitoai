@@ -44,3 +44,14 @@
 - [v71 玩家資料保存鏈待辦](../TASKS.md)：查看已完成證據工作與尚待實機／負責人核定事項。
 - [正式決策紀錄](../DECISIONS.md)：測試結果不可取代負責人正式核定。
 - [整體專案現況](../STATUS.md)：網站、桌面工具與 v71 稽核工作線分開判讀。
+
+## CB05／CB06 目前 26 個整合案例涵蓋範圍
+
+- 綁定提示與首次 Linked writer close 的先後順序；包含一般既有 JSON 與空白 JSON 初始化。
+- Browser read-blocked、Browser localStorage 寫入失敗，以及單一 toast 覆蓋前一則目的地警告。
+- Linked `createWritable`、`write`、`close` 失敗及 abort 行為。
+- 空白初始化遭拒、JSON 格式錯誤、picker 取消，以及替換既有綁定時保留舊目標。
+- Preferences 還原失敗、語言套用失敗、替換檔讀取失敗時回滾玩家資料並保留舊綁定。
+- Linked 寫入重試後恢復成功狀態，以及 close pending 時 `lastOk` 旗標不代表 in-flight 狀態。
+
+案例總數：26。完整逐案名稱與實際 assertion 以測試程式為準；此矩陣不表示已覆蓋真實瀏覽器、Windows／WebView2、Native 目的地實機或實體磁碟耐久性。
