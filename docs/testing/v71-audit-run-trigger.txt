@@ -31,3 +31,5 @@ GPT-6 7-11 continuation requested as 7-5GO: rerun existing AUD-01/AUD-02 suite i
 GPT-6 7-11 integration harness escape-parser correction rerun: 2026-12-24; audit branch only; synthetic fixtures only; no product modifications.
 
 GPT-6 7-12 first-save matrix extension: CB05-06 blank JSON initialization and CB05-07 blank initialization first-write failure; 2026-12-24; synthetic fixtures only; no product modifications.
+
+GPT-6 7-12 blank JSON first-save failure expansion: CB05-08 createWritable failure and CB05-09 close failure; synthetic fixtures only; 2026-12-24.
