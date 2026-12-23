@@ -104,7 +104,9 @@ test('Windows launcher preserves runner failure status instead of printing a suc
   assert.match(launcher, /if not "%RUN_RESULT%"=="0"/);
   assert.match(launcher, /exit \/b %RUN_RESULT%/);
   assert.match(launcher, /exit \/b 0/);
-  assert.ok(launcher.indexOf('隔離 Chromium 測試準備器失敗') < launcher.indexOf('隔離 Chromium 測試準備器已成功結束'));
+  assert.ok(launcher.includes('ZZZ54SCORE_LAUNCHED_BY_BAT=1'));
+  assert.ok(launcher.indexOf('隔離 Chromium 測試準備器失敗') < launcher.indexOf('測試工具已結束'));
+  assert.ok(launcher.includes('這不代表 CR-01～CR-05 通過。'));
 });
 
 test('Windows launcher rejects Python versions older than 3.10 before running the runner', () => {
