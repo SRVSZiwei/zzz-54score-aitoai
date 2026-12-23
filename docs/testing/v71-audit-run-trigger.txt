@@ -55,3 +55,5 @@ GPT-6 7-12 pending-save state semantics: CB06-20 verifies flush stays pending wh
 GPT-6 7-12 Browser/Linked partial destination outcome: CB06-21 Browser localStorage failure warning is replaced by later bind toast while Linked JSON write can still succeed; synthetic single-toast/handle fixture; 2026-12-24.
 
 GPT-6 7-12 simultaneous destination failure toast order: CB06-22 Browser and Linked writes both fail; latest Linked warning replaces bind toast while earlier Browser warning remains only in event history; synthetic fixtures only; 2026-12-24.
+
+GPT-6 7-12 simultaneous destination test fixture correction: separate Browser storage failure from Linked writer failure so CB06-22 injects both independently; preserves Run #147 failure history; synthetic fixtures only; 2026-12-24.
