@@ -109,3 +109,50 @@ Run #114：
 - 未修改 main；未 merge、deploy、publish 或更新 Google Sites。
 - 沒有宣稱本輪實機測試或完成 20 分鐘計時。
 - WP-15／WP-16／WP-18／WP-24 及 Empty Box 政策仍依原核定狀態，不因本報告視為已核准。
+
+
+## 8. 7-12 後續：首次保存結果矩陣擴充（2026-12-24）
+
+### 8.1 新增測試案例
+
+既有整合 harness `docs/testing/2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs` 已擴充，保留真實產品 callback／saveStorage／savePrefs／syncDesktopDiskSave／queueLinkedFileWrite／flushPendingSaves 函式擷取，新增 5 個案例：
+
+- CB05-03：不由測試額外呼叫 flush；直接執行產品 callback 排入的 debounce timer，證明 callback 先顯示綁定提示，之後才執行首次 writer close。
+- CB05-04：保留缺少 prefs 區塊的匯入 fixture，讓 prefs read-blocked guard 不會被匯入資料清除；檢查 guard 擋下首次寫入時 callback 仍顯示綁定提示。
+- CB06-03：真實產品 Linked writer 的 createWritable 失敗。
+- CB06-04：真實產品 Linked writer 的 write 失敗及 abort。
+- CB06-05：真實產品 Linked writer 的 close 失敗及 abort。
+
+測試不接觸玩家資料；File System Access、Storage、DOM 與 timer 均為 synthetic。
+
+### 8.2 Run #115 首次執行結果（失敗，已定位為測試 fixture 問題）
+
+- Run ID：`51409089666`
+- Run number：115
+- 執行 commit：`805e543162d829869140757df4c34f843030997d`
+- Job ID：`158848187866`
+- 結果：FAIL
+- Artifact ID：`17693448462`
+- Artifact SHA-256：`bc1f9ac5562e4194e48135769a436228a8ba21cef02755cb7beca2c5dd8c4360`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51409089666
+
+該次整合 harness 為 9 tests：8 PASS、1 FAIL。唯一失敗是 CB05-04 的測試 fixture：雖然 setup 已設定 `prefsStorageReadBlocked=true`，但測試 JSON 仍包含 `prefs` 區塊，產品 callback 會依既有邏輯解除該區塊的 read-blocked 狀態，故測試沒有真正進入預期 guard。這是測試資料設計錯誤，不是產品行為失敗，也不能當成 guard 已被產品繞過的證據。
+
+### 8.3 已提交的 fixture 修正與驗證狀態
+
+- Commit `39e82f8a7b3e53ea887468fe2fd1152846410f92`：setup 新增 `raw` fixture 參數，並讓 CB05-04 使用不含 prefs 區塊的 JSON。
+- Commit `3dd367ab56881e8fc7cfbe2d7418edfdeda431fd`：修正 setup 的 getFile().text()，確實讀取 `raw` fixture。
+- 最新測試 Blob SHA：`b50450828439eab8855e6d18e9976854778e164f`。
+- Workflow 文件註記 Commit：`dcc2732ad3e7f212838027725b96847989ebc2a7`。
+- Workflow Blob SHA：`39b20a5a61d4c9cbaca3a1b5240f33d781f86c0b`。
+- 上述修正後版本尚未取得新的 GitHub Actions Run 證據；不可將 9/9 寫成 PASS。Run #115 仍是舊 fixture 版本的 FAIL。
+- 目前不能以該次失敗否定產品 guard；也不能在沒有重跑證據前宣稱 fixture 修正已通過。
+
+### 8.4 本輪結束 Repository 狀態
+
+- main：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- Compare：diverged，ahead 873／behind 2。
+- 產品 HTML Blob SHA 仍為 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
+- 測試 harness Blob SHA：`b50450828439eab8855e6d18e9976854778e164f`。
+- Workflow Blob SHA：`39b20a5a61d4c9cbaca3a1b5240f33d781f86c0b`。
+- 本輪仍未修改產品 HTML、Builder、BAT、EXE、v70 FIX8、存檔格式、玩家資料、main 或 Google Sites；沒有 merge／deploy／publish。
