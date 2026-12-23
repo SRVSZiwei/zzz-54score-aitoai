@@ -220,3 +220,19 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51423583698
 - Artifact ZIP 已下載；本機重新計算 SHA-256 與 GitHub digest 完全一致；已讀取其中 `result-contract-model.log`、`save-flush-runtime.log`、`combined-destination-runtime.log`、`json-import-runtime.log`、`linked-bind-runtime.log`、`native-hydrate-runtime.log` 等原始 log。
 - 重要界線：整個 workflow SUCCESS 不等於已知缺陷修復。Artifact 仍明確記錄 save/flush 5 個 expected failure observations、combined destination failure、JSON import success-after-Browser-write-failure、Linked bind partial failure、Native hydrate Browser recovery write failure，以及 Empty Box 2 個 expected failures。這些失敗觀察保留為現況證據，未被 23/23 模型測試 PASS 抵銷。
+
+## 18. Chromium launcher Python 版本檢查修正與兩次 CI 驗證
+
+發現 runner 使用 `Path | None` 型別語法，最低需求為 Python 3.10；原 BAT 只檢查「有沒有 Python 3」，未先檢查版本，舊版 Python 可能在啟動後才因語法錯誤中止。
+
+已修正：
+- `docs/testing/run-v71-isolated-chromium-fsa.bat` 增加 Python 3.10+ 版本檢查；低於 3.10 會明確停止，不會啟動 runner。
+- BAT Blob SHA：`ea9dad48df3fe05d792529edcefcbf47463b8848`。
+- `docs/testing/2026-12-23-v71-isolated-chromium-fsa-static-contract.test.mjs` 新增版本檢查斷言；Blob SHA：`66d9e70db4aec73de3671715e491a6200374917a`。
+
+CI：
+- Run #151：ID `51423847149`，commit `7862700bd98c04fdf6a82f5fd3e3bc193461ce0c`，SUCCESS；Artifact ID `17699673821`；SHA-256 `94aabfeb2310fabce4a21a68afcaec5983968cefc277077c469988467bc77983`。
+- Run #152：ID `51423864599`，commit `b351bb128797c212d4153c71d1e3cdeeb4360970`，SUCCESS；Artifact ID `17701436505`；SHA-256 `ee8d4f4356520c50cf1213cef1e63e7831bffcd519759a1162d1f266075f178f`。
+- Run #152 Artifact 已下載並重新計算 SHA-256，與 GitHub digest 一致；其中 result-contract-model.log 再次確認 23/23 PASS。
+- Run #151／#152 的 runner syntax、isolated Chromium static contract、完整 audit workflow 與最後 exit-code gate 均成功。
+- 這仍是靜態／CI 驗證；未在負責人 Windows 電腦實際執行 BAT，未完成 CR-01 至 CR-05 真實瀏覽器測試。
