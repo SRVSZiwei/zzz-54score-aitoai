@@ -83,3 +83,12 @@
 - Run ID `51427749923`，commit `ba631f90a27b44dbc2ba920b9e305d23603fca6a`：**SUCCESS**。
 - Python syntax：PASS；啟動正常／失敗單元測試：2/2 PASS；Node 靜態契約：11/11 PASS。
 - CI 連結：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427749923
+
+
+### 啟動器最後一輪改善
+
+- BAT 啟動 runner 時設定 `ZZZ54SCORE_LAUNCHED_BY_BAT=1`；Python 只有在直接雙擊 PY、且命令視窗可互動時才自行等待 Enter。透過 BAT 啟動時交由 BAT 統一暫停，避免錯誤時連續要求按兩次 Enter。
+- BAT 結束訊息改為「測試工具已結束」，並明確提醒這不代表 CR-01～CR-05 通過，避免把工具正常結束誤認為產品驗收通過。
+- 新增靜態斷言檢查 BAT 環境標記、錯誤／結束訊息及 direct-PY pause guard。
+- Run ID `51427960028`，commit `f59a67ca307b0cb1f4ca8edb6fa93adc20f3f823`：**SUCCESS**；Python syntax PASS、啟動正常／失敗單元測試 2/2 PASS、Node 靜態契約 11/11 PASS。
+- CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427960028
