@@ -91,3 +91,20 @@
 2. 成功後將 exact callback／scheduler／queue／flush 的整合證據與 7-11 原有 12/12 結果分開記錄，不合併測試分母。
 3. 再依既有 7-12／7-13／7-14 隔離 runner 規格，等待操作者本機使用新 profile 與合成 fixture 執行真實 Chromium 測試。
 4. 不因 VM／CI 通過而標示真實瀏覽器或 Windows／WebView2 驗收完成。
+
+
+---
+
+## 7-12 後續狀態更正（2026-12-24）
+
+7-11 原文中「尚未取得修正後 CI 結果」是當時紀錄。後續 Run #114 已完成，故追加更正，不刪除原始歷史：
+
+- GitHub Actions Run #114：`51406645439`，commit `549cd74c6a17052476fa8c502b8e21b8df5a8576`，SUCCESS。
+- exact production save-chain integration：4/4 PASS。
+- CB-05／CB-06 production Linked bind callback VM：12/12 PASS。
+- CB-01 production import callback VM：13/13 PASS。
+- Artifact ID：`17693283154`；SHA-256：`434a4f7a30133c86a60f72d19a4e7c5284378277b72daada3f44ac3097536efb`；已下載並讀取關鍵原始 log。
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51406645439
+- 7-12 完整回讀報告：`docs/testing/2026-12-24-v71-GPT-6-7-12-CB05-CB06-save-chain-CI-artifact-verification.md`
+
+此成功僅限 GitHub Actions Ubuntu／Node VM 與合成 fixture。CB-01 Browser 目的地寫入失敗後仍繼續同步／顯示匯入成功的既有風險，仍在測試中被重現，沒有修復。真實 Chromium／Edge、Windows／WebView2、實體磁碟與玩家資料均未實測。
