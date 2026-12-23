@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={}}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>JSON.stringify({
@@ -160,7 +160,7 @@ test('CB05-03 product bind callback itself reports binding before its own deboun
 });
 
 test('CB05-04 read-blocked guard prevents first save but bind callback still emits bound-success toast',async()=>{
-  const h=setup({blocked:{prefs:true},pendingClose:false});
+  const h=setup({blocked:{prefs:true},pendingClose:false,raw:JSON.stringify({box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}}})});
   await h.click();
   assert.equal(h.ctx.linkedFileHandle,h.handle,'selected handle is retained as linked target');
   assert.ok(h.events.some(x=>x.includes('暫停自動寫入')),'guard warning is shown');
