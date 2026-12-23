@@ -25,6 +25,12 @@ export function transition(attempt,id,status,detail={}) {
   if(detail.event) dest.events.push(detail.event);
   return dest;
 }
+export function setMemoryOutcome(attempt,status) {
+  const allowed={not_attempted:['applied','rolled_back','failed'],applied:['rolled_back']};
+  if(!(allowed[attempt.memory]??[]).includes(status)) throw new Error(`invalid memory transition ${attempt.memory} -> ${status}`);
+  attempt.memory=status;
+  return attempt.memory;
+}
 export function summarize(attempt,{readonlyNoWriteRequired=false}={}) {
   const all=[...attempt.destinations.values()];
   const applicable=all.filter(d=>d.status!=='not_applicable');
@@ -64,3 +70,32 @@ test('G01 not_applicable is not success; no applicable destination is no_destina
 test('G02 readonly is explicit, not inferred from absent handles',()=>{const a=createAttempt('G02','save_flush',[]);assert.equal(summarize(a),'no_destination');assert.equal(summarize(a,{readonlyNoWriteRequired:true}),'readonly_no_write_required');});
 test('G03 applicable not_attempted destination is incomplete',()=>{const a=createAttempt('G03','save_flush',[{id:'native:write',kind:'native'}]);assert.equal(summarize(a),'incomplete');});
 test('G04 invalid terminal transition is rejected',()=>{const a=createAttempt('G04','save_flush',[{id:'native:write',kind:'native'}]);mark(a,'native:write','succeeded');assert.throws(()=>mark(a,'native:write','failed'),/invalid transition/);});
+
+test('M01 memory applied remains distinct when one Browser destination fails',()=>{
+  const a=createAttempt('M01','json_import',[{id:'browser:box',kind:'browser'},{id:'browser:prefs',kind:'browser'}]);
+  setMemoryOutcome(a,'applied');
+  mark(a,'browser:box','failed');mark(a,'browser:prefs','succeeded');
+  assert.equal(a.memory,'applied');
+  assert.equal(summarize(a),'partial_failure');
+});
+test('M02 memory rollback does not imply any destination was saved',()=>{
+  const a=createAttempt('M02','json_import',[{id:'browser:box',kind:'browser'},{id:'linked:write',kind:'linked'}]);
+  setMemoryOutcome(a,'rolled_back');
+  assert.equal(a.memory,'rolled_back');
+  assert.equal([...a.destinations.values()].every(d=>d.status==='not_attempted'),true);
+  assert.equal(summarize(a),'incomplete');
+});
+test('M03 memory apply failure is separate from destination attempt results',()=>{
+  const a=createAttempt('M03','json_import',[{id:'browser:box',kind:'browser'}]);
+  setMemoryOutcome(a,'failed');
+  assert.equal(a.memory,'failed');
+  assert.equal(a.destinations.get('browser:box').status,'not_attempted');
+  assert.equal(summarize(a),'incomplete');
+});
+test('M04 memory terminal outcome cannot be silently overwritten',()=>{
+  const a=createAttempt('M04','json_import',[{id:'browser:box',kind:'browser'}]);
+  setMemoryOutcome(a,'applied');
+  assert.throws(()=>setMemoryOutcome(a,'failed'),/invalid memory transition/);
+  setMemoryOutcome(a,'rolled_back');
+  assert.throws(()=>setMemoryOutcome(a,'applied'),/invalid memory transition/);
+});
