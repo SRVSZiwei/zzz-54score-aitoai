@@ -144,3 +144,13 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
   5. pending + succeeded → pending。
 - 結果：5 個局部斷言 PASS。
 - 限制：這是對分類規則的局部執行檢查，不是對 GitHub 上整份 PoC 檔案執行 node --test，也不是 CI 或產品整合測試；PoC 仍未接入 workflow。
+
+## 11. CB-01 既有 callback harness 的逐 key 覆蓋確認
+
+另回讀 `docs/testing/2026-12-23-v71-CB01-production-callback-vm.test.mjs`，Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`。
+
+- CB01-P02 已確認 Browser Box QuotaExceededError 後仍繼續 desktop sync 並顯示匯入成功。
+- CB01-P06 確認完整 payload 會嘗試每個 supplied Browser section。
+- CB01-P07 對 BOX／NOTES／PORTRAITS／PREFS／LANG 各自注入寫入失敗，並斷言後續寫入／sync／成功 toast 仍會發生。
+- 這些案例 PASS 的意義是「測試成功重現目前行為」，不是「部分失敗處理正確」。
+- 因此下一個實質缺口不是再做一套逐 key 故障注入，而是讓正式產品 callback 收集每個 setItem 的 outcome，並在政策核定後依 outcome 決定 UI 成功／部分成功／失敗狀態。
