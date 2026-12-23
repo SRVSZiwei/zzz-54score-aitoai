@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 
 const html=fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html','utf8');
-const productSha=crypto.createHash('sha1').update(html).digest('hex');
+const productSha=crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+Buffer.byteLength(html)+'\0'),Buffer.from(html)])).digest('hex');
 function extractFunction(marker, expression=marker) {
   const start=html.indexOf(marker);
   if(start<0) throw new Error('Missing production marker: '+marker);
