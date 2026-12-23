@@ -24,7 +24,8 @@
 
 新增測試：
 - `docs/testing/2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs`
-- 最終 Blob SHA：`0363ac92f18cef8654e800c0a12a716e85843f21`
+- 初版 Blob SHA：`0363ac92f18cef8654e800c0a12a716e85843f21`
+- 本輪再次修正 escape-parser 的單一反斜線判斷，並移除重複斷言；最新 Blob SHA：`1b9e71c694b07b591426e56a1edda958cdc56a75`
 
 測試設計：
 - 從唯一產品 HTML 抽取原始 Linked bind callback。
@@ -39,7 +40,8 @@
 
 更新：
 - `.github/workflows/v71-aud01-aud02-audit.yml`
-- 最終 Blob SHA：`add3de5f1e3c69c392af85f1b7361be1c0e3210c`
+- 初版 Blob SHA：`add3de5f1e3c69c392af85f1b7361be1c0e3210c`
+- 本輪補充 workflow 說明並嘗試觸發重新執行；最新 Blob SHA：`81e2a2777dff19b45b6e9109e8a68997109e696a`
 
 新增 path filter、獨立測試步驟、raw log artifact 與 final exit-code gate。此 workflow 仍只在 audit branch 執行，不部署產品。
 
@@ -52,7 +54,9 @@
   - `e0b776d027ebe7e4c8f63c153ccff83b5970c4c1`：改用 Git blob SHA 算法。
   - `1e46735c1b55c2f61ea8c1bc39baa2df56758926`：修正 VM source join separator。
   - `0c5fea4b5374c9658cf33cf0ce55bbb1dbfe8808`、`4c7e7e69f3719fe36660e62950be3b088b1b2d56`：更新 workflow 註解，明確標示 callback harness 與 exact production save-chain integration 皆為必要測試。
-- 上述修正後，尚未取得新的成功 Actions run；不可把修正後測試標記為 PASS。
+- 本輪再次發現並修正 escape-parser 的反斜線比對錯誤，最新測試已回讀確認。
+- 為避免只靠 test-file path filter 未觸發，另更新 workflow trigger marker 與 workflow 本身；但 GitHub run 查詢仍未回傳對應 push run，commit status 也沒有 checks。
+- 因此，最新測試程式尚未取得 CI 執行結果；不可標記 PASS。
 
 ## 5. 本輪結論
 
@@ -66,10 +70,10 @@
 **靜態／程式編輯**
 - 新測試與 workflow 已寫入 Repository。
 - GitHub 已回讀確認最新 test Blob SHA 與 workflow Blob SHA。
-- 尚未取得修正後 CI 成功結果。
+- 尚未取得最新修正後 CI 成功結果；本輪 commit 的 workflow run 查詢為空，combined status 無 checks。
 
 **尚未驗證**
-- 修正後整合測試是否全部通過（需新的 Actions run）。
+- 最新整合測試是否全部通過（需取得實際 Actions run；目前尚無 run/checks）。
 - 真實 Chromium／Edge File System Access API、原生 picker、permission、quota／SecurityError。
 - Windows／WebView2 close-flush、實體磁碟 durability。
 - 玩家正式存檔的任何讀寫。
