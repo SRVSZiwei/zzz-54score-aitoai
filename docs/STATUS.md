@@ -856,3 +856,16 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 現行五頁 iframe 在回報者桌面瀏覽器代理環境全白，內部渲染與互動待人工複核；手機實機未測、無截圖檔。五頁整體不得標示 PASS。
 - 證據文件：`docs/testing/2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md`。此為外部回報（R），GPT-6 未獨立重現。
 - 本輪只校正網址權威及證據分類；未修改 Google Sites、網站權限、發布狀態、產品 HTML、Builder、BAT、EXE、v70 FIX8 或玩家存檔，未 merge／deploy。
+
+## 2026-12-24｜v71 玩家資料保存鏈與文件整理補充（不取代網站狀態盤點）
+
+> 本節只補充 v71 工具保存鏈工作線；不改寫本文件前述網站／Google Sites 歷史實測，也不代表 v71 已發布。
+
+- 最新接續稽核：`docs/testing/2026-12-24-v71-GPT-6-7-12-bind-first-save-completion-boundary-audit.md`。
+- 最新整合測試：`docs/testing/2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs`，26 個 Node VM／synthetic test cases。
+- Run #149：GitHub Actions SUCCESS，整合保存鏈測試 26／26 PASS；這只證明該 commit 在合成環境的測試結果，不是 Chrome／Edge、Windows／WebView2 或實體磁碟驗收。
+- 已確認待修風險：綁定提示早於首次 Linked writer close；保存進行中 `linkedFileSaveLastOk` 仍可能暫時為 true；單一 toast 可能覆蓋先前 Browser／Linked 目的地警告。
+- WP-18／WP-24 及尚待負責人核定的資料來源權威、失敗回滾與 close／flush 政策仍未核定；不得自行改正式保存流程或存檔格式。
+- 下一步實機驗收仍需操作者本機執行隔離 Chromium／Edge、secure context、原生 picker、權限、實際 write／close、Windows／WebView2 與實體磁碟重新開啟。
+- 專案文件導覽新增：[測試與稽核資料索引](testing/README.md)。GPT-6 作者備份入口：[mailbox/02-GPT-6/README.md](../mailbox/02-GPT-6/README.md)。
+- 本次整理只增加導覽及歸檔規則；不刪除或移動歷史檔案，不修改產品 HTML、v70 FIX8、玩家資料、main 或 Google Sites。
