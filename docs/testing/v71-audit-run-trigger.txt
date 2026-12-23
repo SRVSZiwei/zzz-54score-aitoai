@@ -51,3 +51,5 @@ GPT-6 7-12 read-failure continuity: CB05-18 selected replacement JSON read failu
 GPT-6 7-12 Linked retry recovery: CB06-19 first write failure then subsequent successful write/close must restore saved state and clear warning flag; synthetic handles only; 2026-12-24.
 
 GPT-6 7-12 pending-save state semantics: CB06-20 verifies flush stays pending while Linked close is pending, but linkedFileSaveLastOk remains true until close failure resolves; synthetic timing only; 2026-12-24.
+
+GPT-6 7-12 Browser/Linked partial destination outcome: CB06-21 Browser localStorage failure warning is replaced by later bind toast while Linked JSON write can still succeed; synthetic single-toast/handle fixture; 2026-12-24.
