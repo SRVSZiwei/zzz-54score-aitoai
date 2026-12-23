@@ -36,7 +36,7 @@
 
 1. 在解壓縮後的資料夾中，找到 `docs\testing\run-v71-isolated-chromium-fsa.bat`。
 2. **正常操作請雙擊 BAT**，由它統一檢查 Python 版本並保留結果畫面。
-   - 若誤點 PY，更新後的 runner 遇到未預期錯誤會顯示錯誤類型與內容，並在可互動的命令視窗等待按 Enter；但正式測試仍請使用 BAT。
+   - 若誤點 PY，更新後的 runner 遇到未預期例外或啟動失敗代碼，會顯示錯誤並在可互動的命令視窗等待按 Enter；但正式測試仍請使用 BAT。
 3. 等待系統自動開啟新的瀏覽器視窗。這個視窗使用新建的隔離 profile，不是平常的 Chrome／Edge 使用者資料。
 4. 先看「隔離 Chromium 測試前檢」頁面：
    - Secure context 必須顯示 `true`。
