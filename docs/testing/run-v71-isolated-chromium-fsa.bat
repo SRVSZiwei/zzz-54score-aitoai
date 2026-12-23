@@ -3,13 +3,17 @@ setlocal
 cd /d "%~dp0..\.."
 where py >nul 2>nul
 if %errorlevel%==0 (
+  py -3 -c "import sys; raise SystemExit(sys.version_info < (3, 10))"
+  if errorlevel 1 goto python_version_error
   py -3 docs\testing\run-v71-isolated-chromium-fsa.py
 ) else (
   where python >nul 2>nul
   if %errorlevel%==0 (
+    python -c "import sys; raise SystemExit(sys.version_info < (3, 10))"
+    if errorlevel 1 goto python_version_error
     python docs\testing\run-v71-isolated-chromium-fsa.py
   ) else (
-    echo 找不到 Python 3。請先安裝 Python 3，並勾選 Add Python to PATH。
+    echo 找不到 Python 3.10 或更新版本。請先安裝 Python 3.10+，並勾選 Add Python to PATH。
     pause
     exit /b 2
   )
@@ -25,3 +29,9 @@ echo.
 echo 隔離 Chromium 測試準備器已成功結束。請保留畫面中的觀測報告路徑。
 pause
 exit /b 0
+
+:python_version_error
+echo.
+echo Python 版本太舊。此測試工具需要 Python 3.10 或更新版本。
+pause
+exit /b 2
