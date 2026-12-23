@@ -537,3 +537,33 @@ Run #145 Artifact 已下載解壓：
 - ZIP 15 個檔案。
 - 原始整合 TAP：25 tests／25 pass／0 fail；CB06-21 為 ok 25。
 - 14 個 workflow exit-code gate 均為 0。
+
+
+## 23. Run #149：Browser 與 Linked 同時失敗時的 toast 先後順序
+
+- Run ID：`51412835268`
+- Run number：149
+- 執行 commit：`546bd5d3805888f7a94dea1d87409370a26041f4`
+- Job ID：`158861207799`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17695069225`
+- Artifact 大小：11,938 bytes
+- Artifact SHA-256：`6fa47badccebbec384cf434241643d67ef9ee9e2a378bc0d2545548c6e37ea5a`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51412835268
+
+Exact production save-chain integration：26 tests／26 PASS／0 FAIL／exit code 0。
+
+CB06-22 第一次 CI（Run #147）曾失敗：測試 fixture 只注入 Browser storage failure，沒有注入 Linked writer failure，因此預期 Linked fail 的斷言不成立。保留 Run #147 失敗歷史；修正 fixture，將 Browser failure 與 Linked failure 分開注入後，Run #149 通過。這是測試 fixture 錯誤，不是產品行為新缺陷。
+
+Run #149 驗證：
+- Browser localStorage 失敗先顯示 Browser 警告。
+- bind callback 後續提示取代前一個警告。
+- Linked writer 再失敗時，Linked failure toast 又取代 bind toast。
+- 單一 toast 最終只保留最後一則訊息；較早的 Browser 失敗只留在事件歷史。
+- 兩個目的地都失敗時，不能只靠最後一則 toast 呈現完整逐目的地結果。
+
+Run #149 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`6fa47badccebbec384cf434241643d67ef9ee9e2a378bc0d2545548c6e37ea5a`。
+- ZIP 15 個檔案。
+- 整合 TAP 26 tests／26 pass／0 fail；CB06-22 為 ok 26。
+- 14 個 workflow exit-code gate 均為 0。
