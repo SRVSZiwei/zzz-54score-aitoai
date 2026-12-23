@@ -61,7 +61,7 @@
 ## 7-13 隔離 Chromium 實機操作單
 
 - [7-13 隔離 Chromium 實機測試操作單](7-13_隔離Chromium實機測試操作單.md)：只使用 runner 產生的合成 fixture；雙擊 BAT，回傳人工觀察與 metadata-only JSON。Python 3.10+；尚未實機執行。
-- [Chromium runner 啟動錯誤可見性修正](2026-12-24-v71-chromium-runner-launch-error-visibility-fix.md)：修正雙擊 PY 遇到未捕捉例外時視窗立即消失、BAT 重複暫停及工具結束訊息易被誤認為驗收通過等問題；CI 語法、單元及靜態檢查已通過，Windows 實機仍待確認。
+- [Chromium runner 啟動錯誤可見性修正](2026-12-24-v71-chromium-runner-launch-error-visibility-fix.md)：修正雙擊 PY 遇到例外或非零結束代碼時視窗立即消失、BAT 重複暫停及工具結束訊息易被誤認為驗收通過等問題；Windows 實機仍待確認。
 - [Chromium 啟動失敗單元測試](test-v71-chromium-launch-failure.py)：模擬瀏覽器程序啟動失敗，確認錯誤紀錄可讀且 localhost server 會關閉；CI 2/2 PASS（Run 51427749923）。
 
 ## 7-12 實機操作單與負責人核定單
