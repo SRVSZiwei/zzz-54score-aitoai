@@ -869,3 +869,5 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 下一步實機驗收仍需操作者本機執行隔離 Chromium／Edge、secure context、原生 picker、權限、實際 write／close、Windows／WebView2 與實體磁碟重新開啟。
 - 專案文件導覽新增：[測試與稽核資料索引](testing/README.md)。GPT-6 作者備份入口：[mailbox/02-GPT-6/README.md](../mailbox/02-GPT-6/README.md)。
 - 本次整理只增加導覽及歸檔規則；不刪除或移動歷史檔案，不修改產品 HTML、v70 FIX8、玩家資料、main 或 Google Sites。
+
+- 已建立待執行／待核定文件：Chrome／Edge 實際保存操作單（`docs/testing/7-12_Chrome_Edge_實際保存測試操作單.md`）、Windows／WebView2 實體磁碟操作單（`docs/testing/7-12_Windows_WebView2_實體磁碟保存測試操作單.md`）、WP-18 負責人核定單（`docs/decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md`）、WP-24 負責人核定單（`docs/decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md`）。這些是操作／核定文件，尚無實機通過或政策核定結果。
