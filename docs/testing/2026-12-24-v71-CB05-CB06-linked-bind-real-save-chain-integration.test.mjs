@@ -39,7 +39,7 @@ const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, pa
 const flush=extractFunction('async function flushPendingSaves() {');
 
 function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false,getFileError=null}={}){
-  const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
+  const events=[]; let clickHandler, releaseClose, timerId=0, lastToast=null, storageWarned=false; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>{if(getFileError)throw getFileError;return raw ?? JSON.stringify({
       version:'v70',lang:'zh-TW',
@@ -80,15 +80,15 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
     applyPrefsSnapshot:()=>prefsApplyResult,buildFullDesktopPayload:()=>({version:'v70',box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},notes:{},portraits:{},prefs:{fixture:true}}),
     applyLanguage:()=>{events.push('language');if(applyLanguageError)throw Error('synthetic language apply failure');},renderBoxView:()=>events.push('render-box'),renderTeamView:()=>events.push('render-team'),
     applyUiFontScale:()=>{},selectAgent:()=>{},switchView:()=>{},
-    warnStorageWriteFailure:()=>events.push('browser-warning'),
-    showShareToast:m=>events.push('toast:'+String(m)),openDesktopModal:()=>events.push('open-modal'),
+    warnStorageWriteFailure:()=>{if(!storageWarned){storageWarned=true;lastToast='Browser storage is full or blocked. Export JSON to back up your data.';events.push('toast:'+lastToast);}},
+    showShareToast:m=>{lastToast=String(m);events.push('toast:'+lastToast)},openDesktopModal:()=>events.push('open-modal'),
     setTimeout:fn=>{const id=++timerId;timers.set(id,fn);return id;},
     clearTimeout:id=>{timers.delete(id);}
   };
   vm.createContext(ctx);
   vm.runInContext([savePrefs,saveStorage,syncSave,queueWrite,flush].join(';\n'),ctx);
   vm.runInContext("document.getElementById('btn-bind-local-save')?.addEventListener('click', "+callback+");",ctx);
-  return {ctx,events,handle,timers,click:()=>clickHandler(),release:()=>releaseClose?.()};
+  return {ctx,events,handle,timers,lastToast:()=>lastToast,click:()=>clickHandler(),release:()=>releaseClose?.()};
 }
 async function waitFor(predicate){
   for(let i=0;i<30;i++){if(predicate())return;await new Promise(r=>setTimeout(r,0));}
@@ -403,4 +403,18 @@ test('CB06-20 pending close is not represented by the Linked last-ok boolean',as
   const result=await flushPromise;
   assert.equal(result,false,'flush reports failure after close rejects');
   assert.equal(h.ctx.linkedFileSaveLastOk,false,'failure flag changes only after close failure is observed');
+});
+
+
+test('CB06-21 bind toast replaces Browser storage warning while Linked file write may still succeed',async()=>{
+  const h=setup({failure:'browser',pendingClose:false});
+  await h.click();
+  const warningAt=h.events.findIndex(x=>x.includes('Browser storage is full or blocked'));
+  const boundAt=h.events.indexOf('toast:已讀取並綁定本機自動存檔！');
+  assert.ok(warningAt>=0,'Browser localStorage failure warning is emitted');
+  assert.ok(boundAt>warningAt,'bind toast is emitted after the Browser storage warning');
+  assert.equal(h.lastToast(),'已讀取並綁定本機自動存檔！','later bind toast replaces the earlier Browser warning in the single-toast surface');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.equal(h.ctx.linkedFileSaveLastOk,true,'Linked JSON destination can still complete despite Browser storage failure');
 });
