@@ -198,3 +198,16 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 目前模型 harness 的 `createAttempt()` 只有初始化 `memory: 'not_attempted'`；`transition()` 與既有 R01–R15／G01–G04 測試沒有實際轉換或驗證 memory 狀態。因此目前「目的地結果模型」測試不等於整份操作結果模型已完整。
 
 下一步若繼續擴充，應只在測試模型層補 memory 狀態轉換與交叉組合案例（例如 memory applied + Browser failed、memory rolled_back + all destinations not_attempted），不改產品 rollback 行為、不更改 WP-18／WP-24 政策，也不寫入玩家 payload。
+
+## 16. 記憶體套用狀態模型補強（測試層）
+
+已擴充既有結果模型 harness：
+- 檔案：`docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness.mjs`
+- 修改 Commit：`ab86da397c3528292112005d6c589953455743da`
+- 新 Blob SHA：`fd2da3d4c49dd1e3ac9f5acb1683ee8d027ad33e`
+- 新增 `setMemoryOutcome()`，只允許 not_attempted → applied／rolled_back／failed，以及 applied → rolled_back；不觸碰產品記憶體或玩家資料。
+- 新增 M01–M04：memory applied + Browser partial failure、memory rolled_back + destinations not_attempted、memory failed + destinations not_attempted、禁止覆寫 terminal memory outcome。
+- 本機 Node 對等規則的 4 個局部斷言 PASS；未在本輪執行整份 Repository harness。
+- 查詢此 commit 的 GitHub Actions push run 未取得新 run；不得宣稱 CI PASS。Workflow path filter 有包含此 harness，但 GitHub 透過 API 建立內容的提交未觀察到自動觸發，後續需確認觸發機制或由有權限者手動 dispatch。
+
+這項補強只定義可觀察狀態，不決定 memory rollback 何時發生，也不修改產品行為。
