@@ -73,3 +73,13 @@
 - Node 靜態契約：11/11 PASS，包含「v71 測試分支／v70 產品畫面」辨識斷言。
 - CI 連結：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427491454
 - 其後僅追加操作單與報告文件索引／說明，未改 runner、測試程式或產品 HTML。
+
+
+### 7-14 最後補強：正常／失敗雙路徑測試
+
+- `test-v71-chromium-launch-failure.py` 現在同時測試：
+  - 啟動成功：回傳 process handle，不提前關閉本機 server。
+  - 啟動失敗：寫出多行診斷檔、輸出錯誤路徑，並關閉本機 server。
+- Run ID `51427749923`，commit `ba631f90a27b44dbc2ba920b9e305d23603fca6a`：**SUCCESS**。
+- Python syntax：PASS；啟動正常／失敗單元測試：2/2 PASS；Node 靜態契約：11/11 PASS。
+- CI 連結：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427749923
