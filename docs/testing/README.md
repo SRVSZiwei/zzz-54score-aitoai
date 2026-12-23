@@ -4,13 +4,15 @@
 
 ## 目前接續入口（2026-12-24）
 
-1. [7-12 首次綁定與首次保存完成界線稽核](2026-12-24-v71-GPT-6-7-12-bind-first-save-completion-boundary-audit.md)：本輪主要分析報告。
+1. [7-13 結果模型與保存鏈交叉稽核](2026-12-24-v71-GPT-6-7-13-result-contract-and-flush-cross-audit.md)：本輪新增 memory outcome 測試、flush boolean 缺口、Browser／Native／Linked 寫入點與 CI 證據。
+2. [7-13 隔離 Chromium 實機測試操作單](7-13_隔離Chromium實機測試操作單.md)：負責人 Windows 電腦的實際操作步驟；尚待 CR-01 至 CR-05 實機執行。
+3. [7-12 首次綁定與首次保存完成界線稽核](2026-12-24-v71-GPT-6-7-12-bind-first-save-completion-boundary-audit.md)：本輪主要分析報告。
 2. [7-12 CB05／CB06 CI Artifact 回讀](2026-12-24-v71-GPT-6-7-12-CB05-CB06-save-chain-CI-artifact-verification.md)：早期 CI 證據回讀；後續新增案例請以主要稽核報告所列 Run 為準。
 3. [CB05／CB06 保存鏈整合測試](2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs)：目前整合測試程式；使用 Node VM、synthetic DOM／Storage／File System handle，不是實機測試。
-4. [7-11 保存鏈整合補強](2026-12-24-v71-GPT-6-7-11-CB05-CB06-real-save-chain-integration-followup.md)：前一輪的程式與測試脈絡。
-5. [隔離 Chromium FSA 測試規格](2026-12-23-v71-isolated-chromium-file-system-access-test-spec.md)：實際瀏覽器測試準備與限制。
-6. [隔離 Chromium 人工觀察結果](2026-12-23-v71-GPT-6-7-14-isolated-chromium-manual-observation-result.md)：Runner／人工觀察紀錄；須區分 CI 靜態檢查與操作者實機完成狀態。
-7. [Google Sites 五頁 Gemini 檢驗報告](2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md)：舊網址與代理環境限制，不能當成現行五頁已完整實機驗收。
+5. [7-11 保存鏈整合補強](2026-12-24-v71-GPT-6-7-11-CB05-CB06-real-save-chain-integration-followup.md)：前一輪的程式與測試脈絡。
+6. [隔離 Chromium FSA 測試規格](2026-12-23-v71-isolated-chromium-file-system-access-test-spec.md)：實際瀏覽器測試準備與限制。
+7. [隔離 Chromium 人工觀察結果](2026-12-23-v71-GPT-6-7-14-isolated-chromium-manual-observation-result.md)：Runner／人工觀察紀錄；須區分 CI 靜態檢查與操作者實機完成狀態。
+8. [Google Sites 五頁 Gemini 檢驗報告](2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md)：舊網址與代理環境限制，不能當成現行五頁已完整實機驗收。
 
 ## 依主題查找
 
@@ -55,6 +57,10 @@
 - Linked 寫入重試後恢復成功狀態，以及 close pending 時 `lastOk` 旗標不代表 in-flight 狀態。
 
 案例總數：26。完整逐案名稱與實際 assertion 以測試程式為準；此矩陣不表示已覆蓋真實瀏覽器、Windows／WebView2、Native 目的地實機或實體磁碟耐久性。
+
+## 7-13 隔離 Chromium 實機操作單
+
+- [7-13 隔離 Chromium 實機測試操作單](7-13_隔離Chromium實機測試操作單.md)：只使用 runner 產生的合成 fixture；雙擊 BAT，回傳人工觀察與 metadata-only JSON。Python 3.10+；尚未實機執行。
 
 ## 7-12 實機操作單與負責人核定單
 
