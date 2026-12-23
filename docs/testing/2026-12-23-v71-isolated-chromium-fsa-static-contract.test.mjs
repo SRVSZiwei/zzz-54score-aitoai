@@ -106,3 +106,11 @@ test('Windows launcher preserves runner failure status instead of printing a suc
   assert.match(launcher, /exit \/b 0/);
   assert.ok(launcher.indexOf('隔離 Chromium 測試準備器失敗') < launcher.indexOf('隔離 Chromium 測試準備器已成功結束'));
 });
+
+test('Windows launcher rejects Python versions older than 3.10 before running the runner', () => {
+  const launcherPath = path.join(root, 'docs/testing/run-v71-isolated-chromium-fsa.bat');
+  const launcher = fs.readFileSync(launcherPath, 'utf8');
+  assert.match(launcher, /sys\.version_info < \(3, 10\)/);
+  assert.match(launcher, /Python 3\.10 或更新版本/);
+  assert.match(launcher, /:python_version_error/);
+});
