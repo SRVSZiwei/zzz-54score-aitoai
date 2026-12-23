@@ -1,0 +1,41 @@
+# 測試與稽核資料索引
+
+> 本目錄保留各輪稽核原始報告、測試程式、執行結果與歷史證據。此索引只增加導覽，不代表任何舊測試已重新執行，也不改變正式決策。
+
+## 目前接續入口（2026-12-24）
+
+1. [7-12 首次綁定與首次保存完成界線稽核](2026-12-24-v71-GPT-6-7-12-bind-first-save-completion-boundary-audit.md)：本輪主要分析報告。
+2. [7-12 CB05／CB06 CI Artifact 回讀](2026-12-24-v71-GPT-6-7-12-CB05-CB06-save-chain-CI-artifact-verification.md)：早期 CI 證據回讀；後續新增案例請以主要稽核報告所列 Run 為準。
+3. [CB05／CB06 保存鏈整合測試](2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs)：目前整合測試程式；使用 Node VM、synthetic DOM／Storage／File System handle，不是實機測試。
+4. [7-11 保存鏈整合補強](2026-12-24-v71-GPT-6-7-11-CB05-CB06-real-save-chain-integration-followup.md)：前一輪的程式與測試脈絡。
+5. [隔離 Chromium FSA 測試規格](2026-12-23-v71-isolated-chromium-file-system-access-test-spec.md)：實際瀏覽器測試準備與限制。
+6. [隔離 Chromium 人工觀察結果](2026-12-23-v71-GPT-6-7-14-isolated-chromium-manual-observation-result.md)：Runner／人工觀察紀錄；須區分 CI 靜態檢查與操作者實機完成狀態。
+7. [Google Sites 五頁 Gemini 檢驗報告](2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md)：舊網址與代理環境限制，不能當成現行五頁已完整實機驗收。
+
+## 依主題查找
+
+| 主題 | 主要檔案／範圍 | 說明 |
+|---|---|---|
+| 角色數值、詞條、評分公式 | `2026-12-18-v71-*.md` | 角色門檻、基準面板、詞條配置與公式稽核；多數為靜態分析，須看各報告的證據界線。 |
+| 玩家資料保存與匯入 | `2026-12-18-v71-save-*`、`2026-12-19-v71-*` | JSON 匯入、Native／Linked／Browser 儲存來源、schema、遷移、回滾及競態。 |
+| WP-15／WP-18／WP-24 | `2026-12-19-v71-wp15-*`、`2026-12-21-v71-WP18-WP24-*`、`2026-12-22-v71-WP18-WP24-*` | Schema parity、來源權威、flush／close 與結果模型；未核定政策不可自行視為正式決定。 |
+| 7-2 至 7-7 深層稽核 | `2026-12-21-v71-7-*`、`2026-12-21-v71-GPT-6-7-4-*` | AUD01／AUD02、保存入口及多目的地故障矩陣。 |
+| 7-8 至 7-14 callback／Chromium | `2026-12-22-v71-GPT-6-7-*`、`2026-12-23-v71-GPT-6-7-*` | Callback VM、隔離 Chromium runner、人工觀察與限制。 |
+| 7-11／7-12 保存鏈 | `2026-12-24-v71-*` | 真實產品 callback／排程函式擷取後，以合成環境測試；不能替代真實 Chrome／Edge／Windows／磁碟驗收。 |
+
+## 測試證據閱讀規則
+
+- **靜態檢查**：讀取程式碼、欄位、呼叫順序；不代表執行成功。
+- **Node VM／synthetic test**：執行擷取的產品函式，但 DOM、Storage、File System handle、timer 等由測試替身提供。
+- **CI PASS**：只代表該次 commit 的 workflow 與測試通過；先核對 run head SHA、測試檔 SHA、Artifact digest。
+- **瀏覽器實機**：需記錄瀏覽器版本、secure context、picker、權限、實際讀寫與 close。
+- **桌面／磁碟實機**：需另外記錄 Windows／WebView2、實體檔案寫入、關閉、重開後可讀。
+- 不可把任何前一層證據寫成後一層已驗收。
+
+## 保存與整理原則
+
+1. 不刪除、不覆寫歷史報告、失敗 Run、Artifact 回讀或原始交接紀錄。
+2. 新增報告時更新本索引；只增加導覽，不搬動檔案，避免破壞既有連結。
+3. 同一輪的開始備份、結束備份、補充備份均保留；若內容重複，於索引標示用途，不自行刪除。
+4. 正式決策以 `docs/DECISIONS.md` 為準；測試報告不能取代負責人核定。
+5. 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；v70 FIX8 唯讀。
