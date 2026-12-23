@@ -96,7 +96,7 @@ def launch_browser(
         server.server_close()
         diagnostic = root / "launcher-error.txt"
         diagnostic.write_text(
-            f"瀏覽器啟動失敗\\n執行檔：{browser_exe}\\n錯誤類型：{type(exc).__name__}\\n錯誤內容：{exc}\\n",
+            f"瀏覽器啟動失敗\n執行檔：{browser_exe}\n錯誤類型：{type(exc).__name__}\n錯誤內容：{exc}\n",
             encoding="utf-8",
         )
         print("ERROR：已找到瀏覽器，但無法啟動隔離視窗。")
