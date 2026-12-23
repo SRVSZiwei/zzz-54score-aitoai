@@ -126,7 +126,8 @@ test('runner keeps unexpected launch errors visible when started by double-click
   assert.ok(runner.includes('input("測試工具未正常啟動'));
   assert.ok(runner.includes('def pause_for_direct_python_failure(exit_code: int)'));
   assert.ok(runner.includes('pause_for_direct_python_failure(exit_code)'));
-  assert.ok(runner.includes('not os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")'));
+  assert.ok(runner.includes('or os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")'));
+  assert.ok(runner.includes('exit_code == 0'));
   assert.ok(runner.includes('raise SystemExit(1)'));
 });
 
