@@ -47,3 +47,5 @@ GPT-6 7-12 replacement target and restore rollback: CB05-15 declining blank repl
 GPT-6 7-12 restore rollback expansion: CB05-17 language apply failure rolls staged Box/notes/portraits/language back and preserves prior linked handle; synthetic fixture only; 2026-12-24.
 
 GPT-6 7-12 read-failure continuity: CB05-18 selected replacement JSON read failure preserves prior linked target and current player Box; synthetic fixture only; 2026-12-24.
+
+GPT-6 7-12 Linked retry recovery: CB06-19 first write failure then subsequent successful write/close must restore saved state and clear warning flag; synthetic handles only; 2026-12-24.
