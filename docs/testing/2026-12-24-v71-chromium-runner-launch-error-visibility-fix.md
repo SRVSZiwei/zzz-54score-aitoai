@@ -138,3 +138,7 @@
 - 同一 commit 的完整 AUD-01／AUD-02 保存鏈工作流程 Run ID `51428605493`：SUCCESS，所有 47 個 workflow steps 完成。
 - CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428605583
 - 完整稽核：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428605493
+
+
+- 最終版本標籤更新後的 AUD Artifact ID `17702834556`，大小 12,076 bytes，GitHub digest：`sha256:53adbf6633c41ae69b05acf8c81b1e05bd7f2d44d80a7a8c73a35d9d926540e7`。
+- 已下載最終 Artifact 並重新計算 SHA-256，結果與 GitHub digest 完全一致；ZIP 內含 15 份日誌。
