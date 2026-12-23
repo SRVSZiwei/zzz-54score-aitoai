@@ -410,3 +410,30 @@ Run #135 Artifact 已下載解壓：
 - 這是 Node VM synthetic state／handle 測試，不是實際玩家資料、OS picker 或磁碟驗收。
 
 Run #133（19/19）與 Run #135（20/20）分別保留；Run #135 包含 CB05-15／16。沒有修改產品 HTML 或保存政策。
+
+
+## 18. Run #139：讀檔失敗與兩種還原失敗均保留玩家資料
+
+- Run ID：`51411692570`
+- Run number：139
+- 執行 commit：`153d6b3322f3e4b0ed9c1752498f82bc7f36334a`
+- Job ID：`158857233869`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17694798914`
+- Artifact 大小：11,734 bytes
+- Artifact SHA-256：`3e4d9054be61a0da4d73767b2e6d577e2cc7fa04486462bb237c5abff21352cb`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51411692570
+
+Exact production save-chain integration：22 tests／22 PASS／0 FAIL／exit code 0。
+
+新增案例：
+- CB05-17：語言套用失敗時，回滾已暫存的 Box／notes／portraits／語言狀態，保留原 linked handle，不建立新 writer。
+- CB05-18：新選取的 JSON 檔讀取失敗時，保留原 linked handle 與目前 Box，不排入保存，顯示綁定失敗提示。
+
+Run #139 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`3e4d9054be61a0da4d73767b2e6d577e2cc7fa04486462bb237c5abff21352cb`。
+- ZIP 15 個檔案。
+- 原始整合 TAP：22 tests／22 pass／0 fail；CB05-15 至 CB05-18 為 ok 19 至 ok 22。
+- 仍為 Node VM synthetic state／File API 測試，非實際瀏覽器或玩家檔案驗收。
+
+Run #135（20/20）與 Run #139（22/22）分別保留。未修改產品 HTML、存檔格式或保存政策。
