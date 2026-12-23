@@ -203,3 +203,19 @@ test('CB06-05 real production Linked close failure aborts and is not counted as 
   assert.equal(h.ctx.linkedFileSaveLastOk,false);
   assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
 });
+
+
+test('CB05-06 blank JSON initialization reports bound before its first Linked writer close',async()=>{
+  const h=setup({raw:'',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已綁定本機自動存檔，往後修改即時寫入！');
+  assert.ok(boundAt>=0,'blank-file initialization bind toast is emitted');
+  assert.equal(h.events.includes('createWritable'),false,'first writer is still debounced');
+  assert.equal(h.timers.size,1,'blank-file initialization schedules one Linked write');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.ok(h.events.includes('write'));
+  assert.ok(h.events.includes('close-done'));
+  assert.equal(h.ctx.linkedFileSaveLastOk,true);
+  assert.ok(h.events.indexOf('close-done')>boundAt,'first close follows the blank-file bind toast');
+});
