@@ -276,3 +276,14 @@ Run #124 對應測試 Blob SHA：`6977449268106846e2bda4c2880d7cd2b0b2a0f6`。
 - `cb01-production-callback-vm.log` 另記錄 13 tests／13 pass／0 fail。
 - 其他 workflow harness 的 exit code 已在 Run #124 job log 中逐項列出，14 個 gate 均為 0。
 - 這是對已上傳 CI Artifact 的下載後獨立 digest／內容核對；仍不擴張成真實瀏覽器或實體磁碟驗收。
+
+
+### 12.2 Run #124 四份 TAP log 的總數複核
+
+從已解壓的 Artifact 逐份讀取 TAP summary：
+- CB-01 production callback VM：13／13 PASS。
+- CB-05／CB-06 production bind callback VM：12／12 PASS。
+- CB-05／CB-06 exact production save-chain integration：13／13 PASS。
+- WP18／WP24 result-contract model：19／19 PASS。
+
+四份 TAP log 合計 57 tests、57 PASS、0 FAIL。這個 57 是上述四份有 TAP summary 的 Node 測試套件加總，不代表整個 workflow 只有 57 個檢查；AUD probes、Python suites 與其他 runtime harness 另以 exit-code gate 記錄，均為 0。
