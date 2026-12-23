@@ -101,3 +101,30 @@
 - 新增單元測試，驗證直接 PY 的非零結束會暫停、BAT 模式與成功結束不會額外暫停。
 - Node 靜態測試同步檢查此 helper 與呼叫點。
 - 本段最新 CI 正在執行；完成前不記為 PASS。
+
+
+## 7-14 最新驗證結果（2026-12-24）
+
+### 隔離 Chromium runner 工具檢查
+
+- Run ID `51428351174`，commit `80d3c3768a5489d6031b5f9d7234e995fd474527`：**SUCCESS**。
+- Python syntax：PASS。
+- launcher 單元測試：3/3 PASS（Popen 正常啟動、Popen 啟動失敗、直接雙擊 PY 的非零結束代碼暫停規則）。
+- Node 靜態契約：11/11 PASS。
+- CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428351174
+
+### 完整保存鏈稽核
+
+- Run ID `51428351157`，同一 commit：**SUCCESS**。
+- 所有 workflow steps 均完成，包括 AUD-01／AUD-02、Empty Box、Native hydrate、Linked bind／write-close、save／flush、combined destinations、JSON import、result-contract model、production callback VM harness。
+- AUD-01／AUD-02 Python probes：30 tests，20 個標記為 expected failure；整體測試程序回報 OK。這些 expected failures 是被刻意保留的產品缺陷證據，不是修復通過。
+- Linked write-close abort harness：6/6 PASS。
+- Result-contract model：23/23 PASS。
+- 其他 runtime harness 仍保留預期缺陷觀察：Empty Box 2、Native hydrate 2、Linked bind 4、save／flush 5、combined destinations 2、JSON import 2。不得因 workflow SUCCESS 而宣稱這些產品問題已修復。
+- Artifact ID `17703520568`，ZIP 大小 12,095 bytes，GitHub digest：`sha256:f58bbc8d369b78b6d18a15bc358d048cd58cc093c9ba6c3236804bfe060e068f`。
+- 已下載 Artifact 並用 SHA-256 重新計算，結果與 GitHub digest 完全一致；已檢視其中測試日誌。
+- CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428351157
+
+### 驗收界線
+
+上述均為 CI／自動化 harness 證據，不是 Windows 電腦上的實際雙擊測試，也不是 Chrome／Edge FSA 真實 picker／讀寫／close 的實機驗收。CR-01～CR-05 仍待操作者回傳證據。
