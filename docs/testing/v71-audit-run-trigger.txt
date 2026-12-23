@@ -27,3 +27,5 @@ GPT-6 7-4 Browser write outcome accounting correction: harness Blob 7b62aaa5d6e8
 GPT-6 7-4 JSON import per-destination Browser recovery runtime case added: docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs; workflow includes its run and exit gate.
 
 GPT-6 7-11 continuation requested as 7-5GO: rerun existing AUD-01/AUD-02 suite including save-flush runtime harness; audit branch only; no product modifications.
+
+GPT-6 7-11 integration harness escape-parser correction rerun: 2026-12-24; audit branch only; synthetic fixtures only; no product modifications.
