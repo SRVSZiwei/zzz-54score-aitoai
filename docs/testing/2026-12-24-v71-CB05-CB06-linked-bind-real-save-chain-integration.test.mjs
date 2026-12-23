@@ -133,7 +133,7 @@ test('CB06 close failure is not counted as a successful Linked save',async()=>{
   assert.ok(h.events.includes('close-start'));
   assert.ok(h.events.includes('abort'));
   assert.equal(h.ctx.linkedFileSaveLastOk,false);
-  assert.equal(h.ctx.linkedFileSaveLastOk,true,false);
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
 });
 
 test('harness extracts exact production functions and records the audited product identity',()=>{
