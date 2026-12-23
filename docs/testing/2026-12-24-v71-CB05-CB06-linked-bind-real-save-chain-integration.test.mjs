@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>raw ?? JSON.stringify({
@@ -64,7 +64,7 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
     currentLang:'zh-TW',AGENTS:{'fixture-agent':{}},
     userBox:{old:{owned:true}},userNotes:{},userPortraits:{},
     state:{agent:'fixture-agent',variantIdx:0,view:'box',raterW0ByVariant:{}},
-    linkedFileHandle:null,fileSaveTimer:null,
+    linkedFileHandle:existingLinkedHandle,fileSaveTimer:null,
     desktopDiskSaveChain:Promise.resolve(),linkedFileSaveChain:Promise.resolve(),
     desktopDiskSaveLastOk:true,linkedFileSaveLastOk:true,
     desktopDiskSaveWarned:false,linkedFileSaveWarned:false,
@@ -290,4 +290,24 @@ test('CB05-12 picker cancellation leaves no linked target and performs no write'
   assert.equal(h.timers.size,0,'no save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'no file writer is created');
   assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no Browser storage writes occur');
+});
+
+
+test('CB05-13 malformed replacement JSON preserves the previously linked save target',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({raw:'{broken',existingLinkedHandle:previous,pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'failed replacement does not detach the previous target');
+  assert.equal(h.timers.size,0,'no replacement save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'neither old nor new target is written');
+  assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')));
+});
+
+test('CB05-14 picker cancellation preserves the previously linked save target',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({existingLinkedHandle:previous,pickerError:Object.assign(new Error('user cancelled'),{name:'AbortError'}),pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'picker cancellation leaves prior binding intact');
+  assert.equal(h.timers.size,0,'no save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'no write starts after cancellation');
 });
