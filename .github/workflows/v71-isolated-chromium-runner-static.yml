@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python syntax
-        run: python -m py_compile docs/testing/run-v71-isolated-chromium-fsa.py
+        run: python -m py_compile docs/testing/run-v71-isolated-chromium-fsa.py docs/testing/test-v71-chromium-launch-failure.py
+      - name: Launcher failure behavior
+        run: python -m unittest docs.testing.test-v71-chromium-launch-failure -v
       - name: Runner static contract
         run: node --test docs/testing/2026-12-23-v71-isolated-chromium-fsa-static-contract.test.mjs
