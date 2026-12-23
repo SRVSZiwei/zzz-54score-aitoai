@@ -124,6 +124,8 @@ test('runner keeps unexpected launch errors visible when started by double-click
   assert.ok(runner.includes('launcher-error.txt'));
   assert.ok(runner.includes('隔離 Chromium 測試工具發生未預期錯誤'));
   assert.ok(runner.includes('input("請先記下錯誤訊息'));
+  assert.ok(runner.includes('def pause_for_direct_python_failure(exit_code: int)'));
+  assert.ok(runner.includes('pause_for_direct_python_failure(exit_code)'));
   assert.ok(runner.includes('not os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")'));
   assert.ok(runner.includes('raise SystemExit(1)'));
 });
