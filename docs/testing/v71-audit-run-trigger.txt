@@ -43,3 +43,5 @@ GPT-6 7-12 data-retention assertions: CB05-10/11/13 explicitly assert current in
 GPT-6 7-12 blank replacement continuity: CB05-15 declining initialization of a replacement blank JSON preserves the previously linked target and current Box; synthetic fixtures only; 2026-12-24.
 
 GPT-6 7-12 replacement target and restore rollback: CB05-15 declining blank replacement preserves previous target; CB05-16 failed prefs restore rolls back current Box/notes/portraits/language and does not bind replacement; synthetic fixtures only; 2026-12-24.
+
+GPT-6 7-12 restore rollback expansion: CB05-17 language apply failure rolls staged Box/notes/portraits/language back and preserves prior linked handle; synthetic fixture only; 2026-12-24.
