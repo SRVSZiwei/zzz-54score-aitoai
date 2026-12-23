@@ -26,3 +26,20 @@
 ```
 
 注意：本倉庫是公開倉庫，禁止放入密碼、API 金鑰、私人玩家資料、未經同意公開的回饋原文或其他敏感資訊。
+
+## 目前工作入口（2026-12-24）
+
+- [7-12 最新接續備份：Linked bind 首次保存完成界線](2026-12-24_GPT-6_7-12_接續保存鏈稽核_結束備份.md)
+- [白話待辦清單與已知問題](2026-12-24_GPT-6_ZZZ54Score_白話待辦清單與已知問題.md)
+- [7-12 主要稽核報告](../../docs/testing/2026-12-24-v71-GPT-6-7-12-bind-first-save-completion-boundary-audit.md)
+- [7-12 保存鏈 CI 證據回讀](../../docs/testing/2026-12-24-v71-GPT-6-7-12-CB05-CB06-save-chain-CI-artifact-verification.md)
+- [CB05／CB06 整合測試程式](../../docs/testing/2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs)
+- [全部測試與稽核文件索引](../../docs/testing/README.md)
+
+## 歸檔與整理規則
+
+- 本資料夾保留每輪開始備份、結束備份、補充備份與交接文件；歷史紀錄不因建立索引而刪除或合併。
+- 同一日期、同一輪若有多份文件，以連結與用途說明導覽，不擅自判定重複後刪除。
+- 測試程式、正式稽核報告放在 `docs/testing/`；本資料夾以作者工作備份、交接訊息及白話說明為主。
+- 任何新結論須附來源檔案、Commit／Run／Artifact（若適用），並說明靜態、合成測試、CI 或實機層級。
+- 不把測試 PASS 寫成產品修復；不把 Repository commit 寫成 Google Sites 已發布。
