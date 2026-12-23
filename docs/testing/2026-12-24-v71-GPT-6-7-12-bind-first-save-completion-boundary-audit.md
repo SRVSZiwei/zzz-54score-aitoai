@@ -381,3 +381,32 @@ Exact production save-chain integration：19 tests／19 PASS／0 FAIL／exit cod
 新增 CB05-15：已有舊 JSON 綁定時，使用者選取新的空白 JSON 但拒絕初始化，必須保留舊 linked handle、目前 Box，不排入新 writer。
 
 這項補強與 CB05-13／14 合併確認三種失敗切換情境：格式錯誤、picker 取消、拒絕空白檔初始化，都不得破壞既有綁定目標。此為 synthetic picker／handle 測試，並非實際作業系統操作。
+
+
+## 17. Run #135：Preferences 還原失敗時完整回滾並保留舊綁定
+
+- Run ID：`51411399959`
+- Run number：135
+- 執行 commit：`1fbb309399f3b5fb8ba322e6a243a0341030084c`
+- Job ID：`158856214529`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17694754230`
+- Artifact 大小：11,660 bytes
+- Artifact SHA-256：`9a78e7dbdb8f7f3b6b22fb53af332fd37892164abe671831e3dba24eb00db911`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51411399959
+
+Exact production save-chain integration：20 tests／20 PASS／0 FAIL／exit code 0。
+
+新增 CB05-16：模擬 Preferences restore 回傳失敗，確認：
+- 原 linked handle 保留。
+- 原本 Box、notes、portraits 與語言狀態回滾。
+- 不排入保存 timer，不建立新 writer。
+- 顯示 JSON 綁定失敗提示。
+
+Run #135 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`9a78e7dbdb8f7f3b6b22fb53af332fd37892164abe671831e3dba24eb00db911`。
+- ZIP 15 個檔案。
+- 整合 TAP log：20 tests／20 pass／0 fail；CB05-15、CB05-16 分別為 ok 19／20。
+- 這是 Node VM synthetic state／handle 測試，不是實際玩家資料、OS picker 或磁碟驗收。
+
+Run #133（19/19）與 Run #135（20/20）分別保留；Run #135 包含 CB05-15／16。沒有修改產品 HTML 或保存政策。
