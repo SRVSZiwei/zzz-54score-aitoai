@@ -133,3 +133,14 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - 本輪只有 PoC 與稽核文件 commit；PoC 未接入 workflow，未宣稱 CI PASS。
 - 未執行真實 Chrome／Edge picker、FSA permission、Windows／WebView2 或實體磁碟 durability。
 - 未接觸玩家正式存檔；未 merge、deploy、publish 或修改 Google Sites。
+
+## 10. 修正後分類規則的局部執行檢查
+
+- 使用 Node.js 對修正後的 summary 分類規則執行 5 個獨立斷言：
+  1. succeeded + not_attempted → incomplete。
+  2. succeeded + failed → partial_failure。
+  3. 所有適用目的地 succeeded → all_applicable_succeeded。
+  4. 全部未嘗試且另一項 not_applicable → not_attempted。
+  5. pending + succeeded → pending。
+- 結果：5 個局部斷言 PASS。
+- 限制：這是對分類規則的局部執行檢查，不是對 GitHub 上整份 PoC 檔案執行 node --test，也不是 CI 或產品整合測試；PoC 仍未接入 workflow。
