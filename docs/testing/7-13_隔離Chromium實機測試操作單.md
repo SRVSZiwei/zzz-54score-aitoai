@@ -25,7 +25,7 @@
 3. 將 ZIP 解壓縮到一般資料夾；不要直接在 ZIP 預覽畫面中執行。
 4. 確認資料夾內存在：
    `docs\testing\run-v71-isolated-chromium-fsa.bat`
-5. 確認電腦已安裝 Python 3，以及 Chrome、Edge 或 Chromium 其中一種。
+5. 確認電腦已安裝 **Python 3.10 或更新版本**，以及 Chrome、Edge 或 Chromium 其中一種。
 6. 不必安裝套件、不必修改程式、不必開啟日常瀏覽器 profile。
 
 如果找不到 BAT、Python 或瀏覽器，請停止並回報畫面錯誤；不要自行修改 PY、BAT 或產品 HTML。
