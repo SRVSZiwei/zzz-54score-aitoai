@@ -577,7 +577,7 @@ Run #149 Artifact 已下載解壓：
 - 整理後 HEAD：`caf8c85891168d18dfd822f624144ac4e935e1b0`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
 - Compare：diverged；ahead 943／behind 2。沒有 merge。
-- 唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee)，未修改。
+- 唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`，未修改。
 - 整合測試 harness Blob SHA：`e339c468e06ab527cb9e9ad74677ca27888551ab`，26 個 test case。
 - Workflow Blob SHA：`1696c7f640a416387a15073e1e3bb4a1b38791cd`。
 - 本報告整理前 Blob SHA：`f82166615f2b8e6d7aa05d3d0dabdbe35178d726`。
