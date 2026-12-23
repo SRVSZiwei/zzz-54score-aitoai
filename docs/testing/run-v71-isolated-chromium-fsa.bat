@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0..\.."
+set "ZZZ54SCORE_LAUNCHED_BY_BAT=1"
 where py >nul 2>nul
 if %errorlevel%==0 (
   py -3 -c "import sys; raise SystemExit(sys.version_info < (3, 10))"
@@ -26,7 +27,7 @@ if not "%RUN_RESULT%"=="0" (
   exit /b %RUN_RESULT%
 )
 echo.
-echo 隔離 Chromium 測試準備器已成功結束。請保留畫面中的觀測報告路徑。
+echo 測試工具已結束。請核對觀測報告與人工紀錄；這不代表 CR-01～CR-05 通過。
 pause
 exit /b 0
 
