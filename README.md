@@ -4,8 +4,9 @@
 
 ## 目前狀態
 
-- **版本狀態：目前沒有可宣稱為完整穩定版的工具版本。** v70.15 已確認不完整，保存在 [`shared/releases/incomplete/v70.15/`](shared/releases/incomplete/v70.15/)；v63 仍在 [`mailbox/00-Shared/未整理/`](mailbox/00-Shared/未整理/) 作為舊版本留存，不代表推薦或正式備援。
-- 版本索引：[`site/versions/index.html`](site/versions/index.html)；最新 Google Sites 嵌入片段待專案負責人手動重新發布。
+- **版本槽位依 D-025 正式決策：** v63 為「最新正式」及「最穩定且完整」；v70.15 為「最新半成」，且必須標示不完整；v1 為「最初」；「正在趕工中」由負責人指定為 TRUE。v63 原始檔目前仍位於 `mailbox/00-Shared/未整理/`，這只是尚未決定檔案歸屬，不代表品質或正式性有問題；未獲明確授權前不得搬移。詳見 [D-025](docs/DECISIONS.md)。
+- v71 是持續中的工程／稽核工作線，尚未完成完整驗收或發布；唯一產品主程式為 `shared/app/ZZZ54Score_v70_Source.html`。
+- 版本索引：[`site/versions/index.html`](site/versions/index.html)。Google Sites 的實際發布／嵌入狀態須依 D-026 及最新驗收證據判定；Repository 更新不代表網站已上線。
 
 - 網站首頁草稿：[`site/index.html`](site/index.html)
 - 共用評分工具 HTML：[`shared/app/ZZZ54Score_v70_Source.html`](shared/app/ZZZ54Score_v70_Source.html)
@@ -23,7 +24,7 @@
 | `site/` | A．網站 | 首頁、網站頁面、版本資訊、資料整理頁、公會網站內容與網站資源 |
 | `desktop/` | B．桌面工具 | Python Builder、BAT 建置檔、桌寵／Windows 整合文件、桌面版發行資訊 |
 | `shared/` | C．共用核心 | 共用評分 HTML、共用資料規格，以及網站與桌面共用的版本快照 |
-| `docs/` | 專案文件 | 需求、決策、路線圖、任務、工作流程、倉庫結構 |
+| `docs/` | 專案文件 | 需求、決策、路線圖、任務、工作流程、倉庫結構、[測試與稽核索引](docs/testing/README.md) |
 | `mailbox/` | 協作信箱 | Gemini Hydrogen、GPT-6、Claude Sonnet 5.5 的共用／個別訊息 |
 | `archive/` | 歷史留存 | 無實際內容的舊佔位檔與不再作為現行入口的資料 |
 
@@ -42,6 +43,7 @@
 - [v71 程式線整合計畫](docs/V71_INTEGRATION_PLAN.md)
 - [v71 HTML 程式差異初步報告](docs/V71_CODE_DIFF_REPORT.md)
 - [文件索引](docs/README.md)
+- [測試與稽核資料索引](docs/testing/README.md)
 - [專案簡介](docs/PROJECT_BRIEF.md)
 - [開發路線圖](docs/ROADMAP.md)
 - [決策紀錄](docs/DECISIONS.md)
