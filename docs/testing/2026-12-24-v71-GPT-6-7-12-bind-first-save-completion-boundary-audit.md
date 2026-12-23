@@ -192,3 +192,47 @@ CB05-03 至 CB06-05 新增案例全部 PASS。特別確認：
 - Workflow Blob SHA：`1696c7f640a416387a15073e1e3bb4a1b38791cd`。
 - 此新增案例是在 Run #116（9/9 PASS）之後加入；尚未取得包含 CB05-06 的新 CI run，因此不能把新案例算入 9/9，也不能宣稱此案例已 PASS。
 - 此為額外路徑覆蓋，不修改產品程式。
+
+
+## 11. Run #122：完整 AUD-01／AUD-02 CI 與 11 項保存鏈矩陣通過
+
+- Run ID：`51409953102`
+- Run number：122
+- 執行 commit：`bbeb4f1e859c068a5d98bf4ef63d3b3d6a4246a5`
+- Job ID：`158851215657`
+- Job：SUCCESS；所有 workflow steps 完成，最後 exit-code gate SUCCESS。
+- Artifact ID：`17695900515`
+- Artifact 名稱：`v71-aud01-aud02-audit-bbeb4f1e859c068a5d98bf4ef63d3b3d6a4246a5`
+- Artifact 大小：11,317 bytes
+- Artifact SHA-256：`eb59d122f21b3b98aa9c92dd6f68d895d56ebf4a4038eb4e5d21fee7afc61beb`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51409953102
+
+本次 exact production save-chain integration harness：
+- 11 tests
+- 11 PASS
+- 0 FAIL
+- Exit code 0
+
+新增兩項均已由 Run #122 實際執行並通過：
+- CB05-06：空白 JSON 初始化先顯示「已綁定」提示，首次 Linked writer 在 debounce 後才 write／close。
+- CB05-07：空白 JSON 初始化首次 write 失敗時，仍先顯示「已綁定」提示；後續 write failure 使 save state 為 false、執行 abort，並顯示更新失敗警告。
+
+Run #122 也執行 workflow 中所有既有稽核工作，log exit-code gate 全數為 0：
+- AUD-01／AUD-02 probes
+- Empty Box runtime
+- Native hydrate Browser-write failure
+- Linked bind corruption-state
+- Linked write／close／abort
+- Save／flush destination-result
+- Combined Browser／Native／Linked destination fault matrix
+- JSON import Browser destination
+- WP18／WP24 result-contract model
+- Python production save guards
+- Node HTML save guards
+- CB-01 production import callback VM
+- CB-05／CB-06 production bind callback VM
+- CB-05／CB-06 exact production save-chain integration
+
+這些是 GitHub Actions Ubuntu runner 上的 Python／Node 自動化與 synthetic VM／API 測試；不是操作者本機 Chrome／Edge 原生 picker、Windows／WebView2、實體磁碟 durability 或玩家存檔實機驗收。Workflow 顯示的 actions Node 20 deprecated warning 是環境相容性警告；本次所有 steps 與最終 gate 均 SUCCESS。
+
+Run #122 URL 與 artifact digest 是本輪新增證據；不覆寫 Run #115 的失敗或 Run #116 的 9/9 PASS 歷史。
