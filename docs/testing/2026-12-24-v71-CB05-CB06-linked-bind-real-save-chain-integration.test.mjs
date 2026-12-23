@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true}={}){
+function setup({failure='none',pendingClose=true,blocked={}}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>JSON.stringify({
@@ -68,7 +68,7 @@ function setup({failure='none',pendingClose=true}={}){
     desktopDiskSaveChain:Promise.resolve(),linkedFileSaveChain:Promise.resolve(),
     desktopDiskSaveLastOk:true,linkedFileSaveLastOk:true,
     desktopDiskSaveWarned:false,linkedFileSaveWarned:false,
-    boxStorageReadBlocked:false,notesStorageReadBlocked:false,portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
+    boxStorageReadBlocked:!!blocked.box,notesStorageReadBlocked:!!blocked.notes,portraitsStorageReadBlocked:!!blocked.portraits,prefsStorageReadBlocked:!!blocked.prefs,
     boxStorageRecoveryWarned:false,storageBlockedWarned:false,isBootstrapping:false,isViewingSharedSnapshot:false,
     uiFontScale:1,miniFontScale:1.15,
     isValidDesktopPayload:x=>!!x&&typeof x==='object'&&!Array.isArray(x),
@@ -140,4 +140,66 @@ test('harness extracts exact production functions and records the audited produc
   assert.ok(syncSave.includes('queueLinkedFileWrite'));
   assert.ok(queueWrite.includes('await writable.close()'));
   assert.ok(flush.includes('await linkedFileSaveChain'));
+});
+
+
+test('CB05-03 product bind callback itself reports binding before its own debounced first save completes',async()=>{
+  const h=setup({pendingClose:false});
+  await h.click();
+  const boundAt=h.events.findIndex(x=>x==='toast:已讀取並綁定本機自動存檔！');
+  assert.ok(boundAt>=0,'binding toast is emitted');
+  assert.equal(h.events.includes('createWritable'),false,'no writer starts before the product debounce fires');
+  assert.equal(h.timers.size,1,'product callback leaves one debounced save timer');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.ok(h.events.includes('createWritable'));
+  assert.ok(h.events.includes('write'));
+  assert.ok(h.events.includes('close-done'));
+  assert.equal(h.ctx.linkedFileSaveLastOk,true);
+  assert.ok(h.events.indexOf('close-done')>boundAt,'first durable close happens after the bind toast');
+});
+
+test('CB05-04 read-blocked guard prevents first save but bind callback still emits bound-success toast',async()=>{
+  const h=setup({blocked:{prefs:true},pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,h.handle,'selected handle is retained as linked target');
+  assert.ok(h.events.some(x=>x.includes('暫停自動寫入')),'guard warning is shown');
+  assert.ok(h.events.includes('toast:已讀取並綁定本機自動存檔！'),'callback still emits bound-success toast');
+  assert.equal(h.timers.size,0,'saveStorage returns before Linked debounce is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'no first Linked write occurred');
+});
+
+test('CB06-03 real production Linked createWritable failure is followed by bound toast and failed-save warning',async()=>{
+  const h=setup({failure:'create',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已讀取並綁定本機自動存檔！');
+  assert.ok(boundAt>=0);
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
+  assert.ok(h.events.some(x=>x.includes('綁定的 JSON 檔案無法更新')));
+  assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
+});
+
+test('CB06-04 real production Linked write failure aborts and leaves bound toast already visible',async()=>{
+  const h=setup({failure:'write',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已讀取並綁定本機自動存檔！');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.ok(h.events.includes('abort'));
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
+  assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
+});
+
+test('CB06-05 real production Linked close failure aborts and is not counted as saved',async()=>{
+  const h=setup({failure:'close',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已讀取並綁定本機自動存檔！');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.ok(h.events.includes('close-start'));
+  assert.ok(h.events.includes('abort'));
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
+  assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
 });
