@@ -155,6 +155,7 @@ h1{font-size:1.35rem}li{margin:.5em 0}.ok{color:#087443}.bad{color:#b42318}
 code{overflow-wrap:anywhere}a{display:inline-block;margin:18px 0;padding:12px 16px;border:1px solid;border-radius:8px}
 small{color:#666}</style>
 <h1>ZZZ 54 Score｜隔離 Chromium 測試前檢</h1>
+<p><strong>版本辨識：</strong>本次是 v71 保存功能測試；開啟的產品主程式仍是 ZZZ 3.4（v70）。v71 是測試工作分支，不代表產品畫面已升版。</p>
 <p>此頁只檢查瀏覽器能力，不會讀取玩家檔案。</p>
 <ul>
 <li>瀏覽器：<code id="ua"></code></li>
