@@ -567,3 +567,34 @@ Run #149 Artifact 已下載解壓：
 - ZIP 15 個檔案。
 - 整合 TAP 26 tests／26 pass／0 fail；CB06-22 為 ok 26。
 - 14 個 workflow exit-code gate 均為 0。
+
+
+## 24. 03:10 前專案文件整理與最新基線回讀（2026-12-24）
+
+### Repository 最新回讀（本次整理後）
+
+- Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
+- 整理後 HEAD：`caf8c85891168d18dfd822f624144ac4e935e1b0`
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- Compare：diverged；ahead 943／behind 2。沒有 merge。
+- 唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee)，未修改。
+- 整合測試 harness Blob SHA：`e339c468e06ab527cb9e9ad74677ca27888551ab`，26 個 test case。
+- Workflow Blob SHA：`1696c7f640a416387a15073e1e3bb4a1b38791cd`。
+- 本報告整理前 Blob SHA：`f82166615f2b8e6d7aa05d3d0dabdbe35178d726`。
+
+### 文件整理內容
+
+1. 新增 `docs/testing/README.md`，按主題導覽角色數值／詞條、玩家資料保存、WP-15／WP-18／WP-24、7-2 至 7-14、7-11／7-12 保存鏈測試。
+2. 索引明確區分靜態檢查、Node VM 合成測試、CI、瀏覽器實機、桌面／實體磁碟驗收。
+3. 更新 `docs/README.md`，增加測試／稽核索引入口。
+4. 更新 `mailbox/02-GPT-6/README.md`，增加 7-12、白話待辦、主要報告、CI 回讀、整合測試及測試總索引連結。
+5. 明確訂出歷史開始／結束／補充備份不刪除、不擅自合併；測試程式與稽核報告放 `docs/testing/`，作者工作備份與交接留在 mailbox。
+
+### 整理範圍與限制
+
+- 這次只增加索引、導覽和歸檔規則；沒有移動、刪除或覆寫任何歷史稽核／備份。
+- 沒有修改 `docs/DECISIONS.md`、正式政策、產品 HTML、存檔格式、Builder、BAT、EXE、玩家資料或 v70 FIX8。
+- 沒有改 main、merge、deploy、發布或修改 Google Sites。
+- 最新 26/26 PASS 仍是 Node VM／synthetic environment 測試；不代表真實瀏覽器、Windows／WebView2 或實體磁碟驗收。
+- 本節只補充最新回讀基線；本報告前文各節的歷史基線是各節當時的快照，不追溯改寫。
+
