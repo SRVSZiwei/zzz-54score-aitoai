@@ -110,3 +110,26 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - 不擅自選定 WP-18／WP-24 尚未明確的來源權威、rollback、deadline／cancel、Empty Box 或 P0 §9.6 unknown-field policy。
 - 不 merge main、不部署、不發布 Google Sites。
 - v70 FIX8 維持唯讀。
+
+## 8. 寫入呼叫點補充核對（產品原始碼唯讀）
+
+本輪另讀取產品 L4700–4790、L7820–7870、L8020–8110、L9000–9080：
+
+| 路徑 | Browser 寫入行為 | 後續 UI／同步行為 | 結果是否逐項回傳 |
+|---|---|---|---|
+| saveNotes | NOTES setItem 失敗只警告 | 仍呼叫 syncDesktopDiskSave | 否 |
+| savePortraits | PORTRAITS setItem 失敗只警告；超過長度門檻時只提示 | 仍呼叫 syncDesktopDiskSave | 否 |
+| saveStorage | BOX setItem 失敗只警告；接著呼叫 savePrefs | savePrefs 寫 PREFS 後呼叫 syncDesktopDiskSave | 否 |
+| JSON import | BOX／NOTES／PORTRAITS／PREFS／LANG 分別 setItem；catch 後繼續 | 最後仍可能 syncDesktopDiskSave，並顯示匯入成功 | 否 |
+| Linked bind | import 後先嘗試 Browser recovery writes，再設定 linkedFileHandle、呼叫 saveStorage | 緊接著顯示「已讀取並綁定」 | 否；callback 不 await 首次 Linked close |
+| Native hydrate | 依資料區塊逐項刷新健康的 Browser cache；catch 後繼續 | Native read/apply 成功旗標與 Browser cache 寫入結果分離不足 | 否 |
+
+這表示結果模型不能只包住 `flushPendingSaves()`：匯入／hydrate 的 Browser recovery writes 發生在各自 callback 內，且目前失敗會被 catch 後吞掉；若要如實顯示 Browser／Native／Linked 結果，必須在這些原始呼叫點取得每個 key 的 write outcome。此處是靜態程式碼觀察，尚未修改產品，也未推定部分失敗後應 rollback 或停止其他目的地。
+
+## 9. 本輪結束時的保護與驗收界線
+
+- 唯一產品 HTML Blob SHA 仍為 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`；本輪沒有產品 diff。
+- v70 FIX8 唯讀；Builder／BAT／EXE 未修改。
+- 本輪只有 PoC 與稽核文件 commit；PoC 未接入 workflow，未宣稱 CI PASS。
+- 未執行真實 Chrome／Edge picker、FSA permission、Windows／WebView2 或實體磁碟 durability。
+- 未接觸玩家正式存檔；未 merge、deploy、publish 或修改 Google Sites。
