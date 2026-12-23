@@ -180,3 +180,13 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51409953102
 
 兩次都是歷史 CI 證據，不是本輪 HEAD 的新執行；Run #96 的 static runner PASS 不等於真實 Chromium picker／FSA 實機 PASS，Run #122 的 save-chain PASS 也不代表目前已修復已知 expected-failure observations。
+
+## 14. flush boolean 的語意缺口
+
+再核對 `flushPendingSaves()` 的回傳型態：目前只回傳 boolean。它至少把下列不同情況壓成同一個 `true`：
+- shared snapshot 模式下直接 return true（實際上不需要寫入）；
+- 只有 Browser localStorage 可用且 Browser 寫入已在其他同步函式完成；
+- 沒有 Native／Linked 目的地，但旗標仍維持 true；
+- Native／Linked 實際寫入鏈成功。
+
+既有模型 G02 已有 `readonly_no_write_required`，但產品端目前沒有對應的結構化結果回執。未來若要讓 UI 如實區分「不需要寫入」與「保存完成」，不能只沿用 boolean。這是結果契約的靜態差異，不代表本輪已修改或核准產品提示方式。
