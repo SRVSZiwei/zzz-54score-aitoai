@@ -621,3 +621,9 @@ Run #149 Artifact 已下載解壓：
 
 - `docs/testing/README.md` 已補入 CB05／CB06 26 個案例的主題覆蓋摘要：綁定提示與首次 close、Browser write／read-blocked、Linked create／write／close failure、空白初始化、取消／錯誤 JSON、替換既有綁定、Preferences／語言回滾、重試恢復、pending flag 與 toast 覆蓋。
 - 索引明確提醒：26 個案例不是實際瀏覽器、Windows／WebView2、Native 目的地實機或實體磁碟耐久性驗收。
+
+## 28. 舊專案說明中的正式決策／網址衝突校正
+
+- `docs/REPOSITORY_STRUCTURE.md` 曾保留 v63「不視為正式備援或推薦版」的舊判斷；已依 D-025 更正為 v63 最新正式及最穩定且完整，原始檔仍不搬移。
+- `docs/PROJECT_CONTEXT.md` 的舊 `zzz-54score-all/*` 網址曾出現在現行狀態摘要；已改標為歷史網址，並附上 D-026 現行 `zzz-54score/*` 五頁網址。
+- 歷史文件仍保留原始內容脈絡；只更正會被誤認為現行指示的摘要行，不刪除舊決策或原始歷史。
