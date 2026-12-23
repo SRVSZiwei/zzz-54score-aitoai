@@ -362,3 +362,22 @@ Run #131 Artifact 已下載並解壓獨立核對：
 - 這些斷言在 Node VM synthetic fixture 中驗證現有記憶體 Box／handle 不被 callback 改動；不代表真實玩家資料或實體檔案實測。
 
 本輪仍未修改產品 HTML、正式存檔格式、保存政策、v70 FIX8、main 或 Google Sites。
+
+
+## 16. Run #133：拒絕空白替換檔時保留原綁定目標
+
+- Run ID：`51411310993`
+- Run number：133
+- 執行 commit：`e9e9fab1546789f8a1dc4bab32e0c3a8f685893d`
+- Job ID：`158855911716`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17695429697`
+- Artifact 大小：11,615 bytes
+- Artifact SHA-256：`4dfa466306432a908d14828f08fe49931e0a8b75b71314284a38c3cb5dfbd10c`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51411310993
+
+Exact production save-chain integration：19 tests／19 PASS／0 FAIL／exit code 0。
+
+新增 CB05-15：已有舊 JSON 綁定時，使用者選取新的空白 JSON 但拒絕初始化，必須保留舊 linked handle、目前 Box，不排入新 writer。
+
+這項補強與 CB05-13／14 合併確認三種失敗切換情境：格式錯誤、picker 取消、拒絕空白檔初始化，都不得破壞既有綁定目標。此為 synthetic picker／handle 測試，並非實際作業系統操作。
