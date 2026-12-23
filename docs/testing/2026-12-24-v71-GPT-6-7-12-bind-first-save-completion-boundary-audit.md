@@ -236,3 +236,33 @@ Run #122 也執行 workflow 中所有既有稽核工作，log exit-code gate 全
 這些是 GitHub Actions Ubuntu runner 上的 Python／Node 自動化與 synthetic VM／API 測試；不是操作者本機 Chrome／Edge 原生 picker、Windows／WebView2、實體磁碟 durability 或玩家存檔實機驗收。Workflow 顯示的 actions Node 20 deprecated warning 是環境相容性警告；本次所有 steps 與最終 gate 均 SUCCESS。
 
 Run #122 URL 與 artifact digest 是本輪新增證據；不覆寫 Run #115 的失敗或 Run #116 的 9/9 PASS 歷史。
+
+
+## 12. Run #124：空白 JSON 首次保存完整成功／失敗矩陣通過
+
+- Run ID：`51410189800`
+- Run number：124
+- 執行 commit：`765f8381c5b00785157bf345efac5470ce8ccbeb`
+- Job ID：`158852041472`
+- Job：SUCCESS；所有 steps 完成，最終 exit-code gate SUCCESS。
+- Artifact ID：`17693544984`
+- Artifact 名稱：`v71-aud01-aud02-audit-765f8381c5b00785157bf345efac5470ce8ccbeb`
+- Artifact 大小：11,374 bytes
+- Artifact SHA-256：`9c2d6277bf9cca8f46ba2f219f5134cc4fa9127a9eedc2fb0d6fd24c471f0b7a`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51410189800
+
+Exact production save-chain integration：
+- 13 tests
+- 13 PASS
+- 0 FAIL
+- Exit code 0
+
+新增空白 JSON 初始化案例：
+- CB05-06：首次 writer 正常 write／close，綁定提示先於首次 close。
+- CB05-07：首次 write 失敗，保存狀態 false、abort，錯誤警告後出現。
+- CB05-08：首次 createWritable 失敗，保存狀態 false，未出現 close-done，錯誤警告後出現。
+- CB05-09：首次 close 失敗，保存狀態 false、abort，錯誤警告後出現。
+
+Run #124 的 workflow 全套 AUD-01／AUD-02 及既有保存鏈測試全部完成，14 個 exit-code gate 均為 0。此為 GitHub Actions Ubuntu／Node／Python 自動化與 synthetic DOM／Storage／FileSystem API；不是 Chrome／Edge 真實 picker、權限、Windows／WebView2、實體磁碟 durability 或玩家資料實機驗收。Run #115、#116、#122、#124 的歷史結果全部保留。
+
+Run #124 對應測試 Blob SHA：`6977449268106846e2bda4c2880d7cd2b0b2a0f6`。
