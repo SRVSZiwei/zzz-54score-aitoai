@@ -456,3 +456,26 @@ Run #135（20/20）與 Run #139（22/22）分別保留。未修改產品 HTML、
 另外，`saveStorage()` 的 read-blocked guard 可在不排入 Linked writer 的情況下直接 return；CB05-04 已用測試證明 callback 仍會顯示綁定提示。Browser localStorage 寫入 catch 也不回傳逐目的地失敗結果給 callback。
 
 **結論：** 首次保存完成回報仍是待修復的產品行為問題。Run #116／122／124／127／129／131／133／135／139 的 CI 通過，只驗證目前行為與測試契約，不會把此缺陷變成已修復。正式修改仍受 WP-18／WP-24 與負責人決策限制；本輪不改 callback、toast、保存鏈或存檔格式。
+
+
+## 20. Run #141：Linked 保存失敗後可恢復成功狀態
+
+- Run ID：`51411903219`
+- Run number：141
+- 執行 commit：`38acf39e6913ae849777603a4a3be637607d2e0d`
+- Job ID：`158857962624`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17696452291`
+- Artifact 大小：11,781 bytes
+- Artifact SHA-256：`a4a90e01c85e7a3ca802b256452591cabbc7d5b5b28072209755d0b8dd24d4a1`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51411903219
+
+Exact production save-chain integration：23 tests／23 PASS／0 FAIL／exit code 0。
+
+新增 CB06-19：先讓第一次 Linked write 失敗，確認 `linkedFileSaveLastOk=false` 與 warning flag；再使用同一個 linked target 模擬後續 write／close 成功，確認 saved flag 回到 true 且 warning flag 清除。這證明目前 queue 在一次失敗後仍可接續處理下一次成功寫入；不代表自動重試或真實磁碟成功。
+
+Run #141 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`a4a90e01c85e7a3ca802b256452591cabbc7d5b5b28072209755d0b8dd24d4a1`。
+- ZIP 15 個檔案。
+- 原始整合 TAP：23 tests／23 pass／0 fail；CB06-19 為 ok 23。
+- 全 workflow 14 個 exit-code gate 均為 0。
