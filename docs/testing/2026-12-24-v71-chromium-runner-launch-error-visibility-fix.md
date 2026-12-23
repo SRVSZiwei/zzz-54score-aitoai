@@ -47,3 +47,19 @@
 - Node 靜態測試：**FAIL**。失敗原因是我新增的斷言把 JavaScript 正規表示式跳脫寫得過多，Node 在載入測試檔時即報 `SyntaxError: Invalid regular expression`，不是 runner Python 語法錯誤。
 - 已於 commit `3446e8c06f14086f44a49db75d3703123f4781b3` 將該斷言改為字串包含檢查，避免不必要的 regex 跳脫。
 - 截至本補記時，修正後 commit 尚未取得新的對應 workflow run；因此 Node 靜態測試**仍未確認通過**。不得把第一次 CI 的 FAIL 當成 PASS，也不得把修正後尚未重跑的測試寫成已通過。
+
+
+## 7-14 追加驗證與操作辨識
+
+- 將瀏覽器啟動流程抽成 `launch_browser()`，讓啟動失敗處理可獨立測試。
+- 新增 `docs/testing/test-v71-chromium-launch-failure.py`：以模擬 `Popen` 失敗驗證錯誤紀錄內容、錯誤訊息輸出，以及 localhost server 關閉。
+- GitHub Actions 加入 Python 單元測試步驟。
+- Run ID `51427354498`，commit `871b0cbe3f3f473bf8125430e1fc4aab8bc5f975`：Python 語法檢查 PASS、啟動失敗單元測試 1/1 PASS、Node 靜態契約 10/10 PASS；整體 SUCCESS。
+- 操作前檢頁增加明確版本辨識：本次用途為 v71 保存功能測試，產品主程式仍是 ZZZ 3.4（v70）。這是測試工具上的提示，沒有更改產品 HTML。
+- 上述版本辨識及其靜態斷言已提交，最新對應 CI 尚待完成；不可提前宣稱該最新 commit 的 workflow 通過。
+
+## 本輪未完成事項
+
+- Windows 實機雙擊 BAT／PY 的錯誤畫面保留，尚未由負責人電腦驗證。
+- Chrome／Edge 真實 FSA picker、合成 fixture 讀寫、close 後重讀，仍待實機操作單回傳證據。
+- 不代表產品保存缺陷已修復；不代表 CR-01～CR-05 通過。
