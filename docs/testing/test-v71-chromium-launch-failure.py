@@ -26,6 +26,19 @@ class FakeServer:
 
 
 class LaunchBrowserFailureTests(unittest.TestCase):
+    def test_successful_popen_returns_process_without_closing_server(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            server = FakeServer()
+            sentinel = object()
+            with patch.object(MODULE.subprocess, "Popen", return_value=sentinel) as popen:
+                result = MODULE.launch_browser(["fake-chrome", "--new-window"], root, server, Path("fake-chrome"))
+            self.assertIs(result, sentinel)
+            popen.assert_called_once()
+            self.assertFalse(server.shutdown_called)
+            self.assertFalse(server.close_called)
+            self.assertFalse((root / "launcher-error.txt").exists())
+
     def test_failed_popen_writes_diagnostic_and_closes_local_server(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
