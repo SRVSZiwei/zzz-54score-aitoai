@@ -156,3 +156,28 @@ Run #114：
 - 測試 harness Blob SHA：`b50450828439eab8855e6d18e9976854778e164f`。
 - Workflow Blob SHA：`39b20a5a61d4c9cbaca3a1b5240f33d781f86c0b`。
 - 本輪仍未修改產品 HTML、Builder、BAT、EXE、v70 FIX8、存檔格式、玩家資料、main 或 Google Sites；沒有 merge／deploy／publish。
+
+
+## 9. Run #116 修正後 CI 驗證（成功）
+
+- Run ID：`51409234097`
+- Run number：116
+- 執行 commit：`3dd367ab56881e8fc7cfbe2d7418edfdeda431fd`
+- Job ID：`158848699582`
+- Job 結果：SUCCESS
+- Artifact ID：`17695626733`
+- Artifact SHA-256：`961aa169eb5990a8f184774d8622378b279f731c1177179192d21991521cb8ec`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51409234097
+
+修正後 exact production save-chain integration harness：
+- 9 tests
+- 9 PASS
+- 0 FAIL
+- Exit code 0
+
+CB05-03 至 CB06-05 新增案例全部 PASS。特別確認：
+1. 產品 callback 自己只排入 debounce timer；綁定提示先出現，測試直接觸發產品 timer 後，首次 writer 才 create／write／close。
+2. 缺少 prefs 區塊的 fixture 確實讓 prefs read-blocked guard 生效；沒有首次 Linked writer，但 callback 仍顯示綁定成功提示。
+3. createWritable、write、close 三種 writer failure 均被產品 queue 記錄為失敗；write／close 失敗會嘗試 abort；錯誤提示在原本綁定提示之後出現。
+
+這些 PASS 是 Node VM＋synthetic DOM／Storage／File System handle 對真實產品函式的自動化測試，不是實際瀏覽器、作業系統 picker、權限、實體磁碟 durability 或玩家存檔測試。Run #115 的失敗屬於舊 fixture 版本；Run #116 使用修正後 fixture 並通過，兩次結果都保留，不覆寫歷史。
