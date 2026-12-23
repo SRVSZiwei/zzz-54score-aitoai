@@ -37,3 +37,5 @@ GPT-6 7-12 blank JSON first-save failure expansion: CB05-08 createWritable failu
 GPT-6 7-12 linked-save safety expansion: CB05-10 empty JSON initialization declined, CB05-11 malformed JSON rejection, CB05-12 File System Access picker cancellation; synthetic fixtures only; 2026-12-24.
 
 GPT-6 7-12 linked-target continuity expansion: CB05-13 malformed replacement JSON preserves previous linked target; CB05-14 picker cancellation preserves previous linked target; synthetic fixtures only; 2026-12-24.
+
+GPT-6 7-12 data-retention assertions: CB05-10/11/13 explicitly assert current in-memory Box remains unchanged on initialization decline or malformed replacement; synthetic fixtures only; 2026-12-24.
