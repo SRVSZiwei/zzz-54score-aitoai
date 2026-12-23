@@ -57,8 +57,8 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
   const ctx={
     console,JSON,Object,Array,Set,Error,String,Number,Math,Promise,
     document:{getElementById:id=>id==='btn-bind-local-save'?{addEventListener:(name,fn)=>{if(name==='click')clickHandler=fn;}}:{value:'localappdata'}},
-    window:{showSaveFilePicker:async()=>{events.push('picker');return handle;},addEventListener:()=>{}},
-    localizeText:x=>x,confirm:()=>true,
+    window:{showSaveFilePicker:async()=>{events.push('picker');if(pickerError)throw pickerError;return handle;},addEventListener:()=>{}},
+    localizeText:x=>x,confirm:message=>{events.push('confirm:'+String(message));return confirmAnswer;},
     localStorage:{setItem:key=>{events.push('browser:'+key);if(failure==='browser')throw Error('synthetic storage failure');}},
     STORAGE_KEY:'BOX',NOTES_KEY:'NOTES',PORTRAITS_KEY:'PORTRAITS',PREFS_KEY:'PREFS',LANG_KEY:'LANG',
     currentLang:'zh-TW',AGENTS:{'fixture-agent':{}},
