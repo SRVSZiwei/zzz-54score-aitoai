@@ -37,3 +37,13 @@
 - Python 語法／Windows 雙擊實測：尚未驗證。
 - Chrome／Edge FSA picker、讀取、寫入與 close：尚未驗證。
 - 本修正只讓失敗原因可見，不等於修復未知的瀏覽器啟動根因，也不等於 CR-01 至 CR-05 通過。
+
+
+## CI 追蹤補記
+
+- 新增靜態 workflow：`.github/workflows/v71-isolated-chromium-runner-static.yml`。
+- Run ID `51426788884`，測試 commit `5dcc4a3cf2faf67a61778bec2fab0911eac24dfc`。
+- Python 3.12 語法檢查：**PASS**。
+- Node 靜態測試：**FAIL**。失敗原因是我新增的斷言把 JavaScript 正規表示式跳脫寫得過多，Node 在載入測試檔時即報 `SyntaxError: Invalid regular expression`，不是 runner Python 語法錯誤。
+- 已於 commit `3446e8c06f14086f44a49db75d3703123f4781b3` 將該斷言改為字串包含檢查，避免不必要的 regex 跳脫。
+- 截至本補記時，修正後 commit 尚未取得新的對應 workflow run；因此 Node 靜態測試**仍未確認通過**。不得把第一次 CI 的 FAIL 當成 PASS，也不得把修正後尚未重跑的測試寫成已通過。
