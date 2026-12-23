@@ -135,3 +135,8 @@ test('runner keeps unexpected launch errors visible when started by double-click
 test('preflight explicitly distinguishes the v71 test branch from the v70 product UI', () => {
   assert.ok(runner.includes('本次是 v71 保存功能測試；開啟的產品主程式仍是 ZZZ 3.4（v70）'));
 });
+
+
+test('preflight launch link names the actual v70 product HTML', () => {
+  assert.ok(runner.includes('開啟本次隔離的 v70 產品主程式（v71 保存功能測試）'));
+});
