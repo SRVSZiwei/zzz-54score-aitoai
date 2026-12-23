@@ -314,3 +314,14 @@ test('CB05-14 picker cancellation preserves the previously linked save target',a
   assert.equal(h.timers.size,0,'no save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'no write starts after cancellation');
 });
+
+
+test('CB05-15 declining blank replacement preserves the previously linked save target',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({raw:'',confirmAnswer:false,existingLinkedHandle:previous,pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'declining blank initialization preserves prior target');
+  assert.equal(h.ctx.userBox.old.owned,true,'current player Box remains untouched');
+  assert.equal(h.timers.size,0,'no replacement save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'no writer is created');
+});
