@@ -49,3 +49,5 @@ GPT-6 7-12 restore rollback expansion: CB05-17 language apply failure rolls stag
 GPT-6 7-12 read-failure continuity: CB05-18 selected replacement JSON read failure preserves prior linked target and current player Box; synthetic fixture only; 2026-12-24.
 
 GPT-6 7-12 Linked retry recovery: CB06-19 first write failure then subsequent successful write/close must restore saved state and clear warning flag; synthetic handles only; 2026-12-24.
+
+GPT-6 7-12 pending-save state semantics: CB06-20 verifies flush stays pending while Linked close is pending, but linkedFileSaveLastOk remains true until close failure resolves; synthetic timing only; 2026-12-24.
