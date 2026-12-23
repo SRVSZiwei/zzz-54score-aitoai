@@ -437,3 +437,22 @@ Run #139 Artifact 已下載解壓：
 - 仍為 Node VM synthetic state／File API 測試，非實際瀏覽器或玩家檔案驗收。
 
 Run #135（20/20）與 Run #139（22/22）分別保留。未修改產品 HTML、存檔格式或保存政策。
+
+
+## 19. 產品保存函式邊界再核對（唯讀）
+
+產品 HTML Blob SHA 仍為 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。重新閱讀目前原始函式後，保存結果責任如下：
+
+| 函式 | 實際行為 | 是否把完成結果回傳給 bind callback |
+|---|---|---|
+| `saveStorage()` | 先檢查 Box／notes／portraits／prefs read-blocked；若阻擋則 toast 後 return。否則寫 Browser Box，失敗只警告，接著呼叫 `savePrefs()` | 否 |
+| `savePrefs()` | prefs blocked 時 return；否則寫 Browser Prefs，失敗只警告，再呼叫 `syncDesktopDiskSave()` | 否 |
+| `syncDesktopDiskSave()` | Native 寫入串入 `desktopDiskSaveChain`；Linked 寫入另設 250ms debounce timer，稍後呼叫 queue | 否 |
+| `queueLinkedFileWrite()` | await createWritable／write／close；成功設定 `linkedFileSaveLastOk=true`，失敗 abort、設定 false 並警告 | 不回傳結果給 callback；結果保存在 chain／旗標 |
+| `flushPendingSaves()` | 觸發／清除 pending timer，await Native 與 Linked chains，回傳兩個旗標的 AND | 有結果，但 bind callback 沒有呼叫 |
+
+因此兩種 bind callback（非空 JSON restore 與空白 JSON initialization）都在首次 Linked close 前顯示綁定提示並開啟視窗。這個提示能證明 callback 已設定目標／完成讀取或初始化流程，不足以證明首次寫入完成。
+
+另外，`saveStorage()` 的 read-blocked guard 可在不排入 Linked writer 的情況下直接 return；CB05-04 已用測試證明 callback 仍會顯示綁定提示。Browser localStorage 寫入 catch 也不回傳逐目的地失敗結果給 callback。
+
+**結論：** 首次保存完成回報仍是待修復的產品行為問題。Run #116／122／124／127／129／131／133／135／139 的 CI 通過，只驗證目前行為與測試契約，不會把此缺陷變成已修復。正式修改仍受 WP-18／WP-24 與負責人決策限制；本輪不改 callback、toast、保存鏈或存檔格式。
