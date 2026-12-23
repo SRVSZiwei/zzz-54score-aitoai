@@ -627,3 +627,5 @@ Run #149 Artifact 已下載解壓：
 - `docs/REPOSITORY_STRUCTURE.md` 曾保留 v63「不視為正式備援或推薦版」的舊判斷；已依 D-025 更正為 v63 最新正式及最穩定且完整，原始檔仍不搬移。
 - `docs/PROJECT_CONTEXT.md` 的舊 `zzz-54score-all/*` 網址曾出現在現行狀態摘要；已改標為歷史網址，並附上 D-026 現行 `zzz-54score/*` 五頁網址。
 - 歷史文件仍保留原始內容脈絡；只更正會被誤認為現行指示的摘要行，不刪除舊決策或原始歷史。
+
+- 另將 `docs/PROJECT_CONTEXT.md` 內 2026-12-14 的舊 `zzz-54score-all/*` 網址表明確標為歷史、由 D-026 取代；同時將當時 v63／v1 URL 未核實狀態標為歷史狀態，避免讀者誤用舊網址。
