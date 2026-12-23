@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 
+// Exploratory PoC only. The authoritative WP-18/WP-24 result model is
+// docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness.mjs.
+// This file is intentionally not wired into CI; it records a minimal model check.
+
 const TERMINAL = new Set(['succeeded', 'failed', 'blocked_preserved', 'unknown', 'not_attempted', 'not_applicable']);
 const ACTIVE = new Set(['queued', 'pending', 'writing']);
 
@@ -34,8 +38,11 @@ export function createAttempt({ attemptId, destinations }) {
       let overall = 'pending';
       if (!applicable.length) overall = 'no_destination';
       else if (active || !allDone) overall = 'pending';
+      else if (applicable.some(v => v.status === 'not_attempted')) {
+        overall = applicable.every(v => v.status === 'not_attempted') ? 'not_attempted' : 'incomplete';
+      }
       else if (success && bad) overall = 'partial_failure';
-      else if (success) overall = 'all_applicable_succeeded';
+      else if (success && applicable.every(v => v.status === 'succeeded')) overall = 'all_applicable_succeeded';
       else if (bad) overall = 'failed';
       else if (applicable.every(v => v.status === 'not_attempted')) overall = 'not_attempted';
       return { attemptId, destinations: results, overall };
@@ -97,10 +104,16 @@ export function createAttempt({ attemptId, destinations }) {
   assert.equal(first.snapshot().overall, 'all_applicable_succeeded');
   assert.equal(second.snapshot().overall, 'failed');
 }
+// A successful destination cannot hide another applicable destination that was never attempted.
+{
+  const a = createAttempt({ attemptId: 'a9', destinations: ['browser.box', 'linked'] });
+  a.mark('browser.box', 'succeeded');
+  assert.equal(a.snapshot().overall, 'incomplete');
+}
 // An unknown outcome is never treated as success.
 {
   const a = createAttempt({ attemptId: 'a8', destinations: ['linked'] });
   a.mark('linked', 'unknown', 'synthetic outcome unavailable');
   assert.equal(a.snapshot().overall, 'failed');
 }
-console.log('PASS: 8 synthetic result-collector checks (R01, R03, R05, R09, R11, R13, R15 + unknown outcome)');
+console.log('PASS: 9 synthetic result-collector checks; mixed succeeded/not_attempted must remain incomplete');
