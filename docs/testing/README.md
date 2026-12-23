@@ -55,3 +55,13 @@
 - Linked 寫入重試後恢復成功狀態，以及 close pending 時 `lastOk` 旗標不代表 in-flight 狀態。
 
 案例總數：26。完整逐案名稱與實際 assertion 以測試程式為準；此矩陣不表示已覆蓋真實瀏覽器、Windows／WebView2、Native 目的地實機或實體磁碟耐久性。
+
+## 7-12 實機操作單與負責人核定單
+
+以下文件已建立，**均待實際執行或負責人核定**，不是通過證明：
+
+- [Chrome／Edge 實際保存測試操作單](7-12_Chrome_Edge_實際保存測試操作單.md)：原生 picker、取消、權限、write／close、磁碟內容及重新讀取。
+- [Windows／WebView2 實體磁碟保存測試操作單](7-12_Windows_WebView2_實體磁碟保存測試操作單.md)：Native／Linked 寫入、正常關閉、重開及磁碟持久性。
+- [WP-18 存檔來源權威與衝突處理核定單](../decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md)：決定 Browser／Linked／Native 哪一份為準，以及衝突時如何處理。
+- [WP-24 保存完成與關閉等待核定單](../decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md)：決定何時可顯示成功、關閉前是否等待、部分成功如何呈現。
+
