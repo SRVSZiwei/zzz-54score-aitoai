@@ -25,8 +25,25 @@ class FakeServer:
         self.close_called = True
 
 
+class FakeTTY:
+    def isatty(self):
+        return True
+
+
 class LaunchBrowserFailureTests(unittest.TestCase):
-    """Exercise both normal launch and simulated launch failure paths."""
+    """Exercise normal launch, launch failure, and direct-Python error visibility."""
+
+    def test_nonzero_direct_python_exit_waits_but_bat_and_success_do_not(self):
+        with patch.object(MODULE.sys, "stdin", FakeTTY()):
+            with patch("builtins.input") as input_fn:
+                MODULE.pause_for_direct_python_failure(4)
+                input_fn.assert_called_once()
+                input_fn.reset_mock()
+                with patch.dict(MODULE.os.environ, {"ZZZ54SCORE_LAUNCHED_BY_BAT": "1"}):
+                    MODULE.pause_for_direct_python_failure(4)
+                input_fn.assert_not_called()
+                MODULE.pause_for_direct_python_failure(0)
+                input_fn.assert_not_called()
     def test_successful_popen_returns_process_without_closing_server(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
