@@ -444,3 +444,22 @@
 - [ ] **驗收範圍**：全角色與全部 variant 的資料覆蓋、4／6 號位欄位辨識、顯示與實際採用值一致、缺值不猜測、桌面／手機介面回歸。先完成唯讀盤點與規格，再提出唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` 的修改方案；不得修改 v70 FIX8。
 - 分類：**新增功能／資料完整性待辦**，不是已確認的既有 F 編號 BUG。F-208／F-209／F-210 是相關歷史依據，但其既有驗算不等於已完成主詞條顯示或全角色面板來源驗收。
 - 狀態：未開始；本次只登錄待辦，沒有修改產品 HTML、Builder、BAT、EXE、玩家資料或 Google Sites。
+
+## 2026-12-24｜v71 玩家資料保存鏈：首次綁定與多目的地結果（7-12 接續）
+
+### 已完成的證據工作（不等於產品修復）
+- [x] 追查既有 JSON 綁定與空白 JSON 初始化 callback，確認提示可能早於首次 Linked writer 的 write／close。
+- [x] 以真實產品 callback／save scheduler／Linked writer／flush 函式建立 Node VM 合成測試；Run #149 整合測試 26／26 PASS。測試不包含真實瀏覽器、原生 picker 或實體磁碟。
+- [x] 確認保存進行中 `linkedFileSaveLastOk` 可能暫時仍為 true；應以 await 後的 flush 最終結果判斷，不可將該旗標當成 in-flight 狀態。
+- [x] 確認 Browser localStorage 警告可能被後續 bind toast 覆蓋；Browser 與 Linked 同時失敗時，單一 toast 只保留最後一則訊息。
+- [x] 完成測試／稽核索引與 GPT-6 mailbox 導覽，保留全部歷史開始／結束／補充備份。
+
+### 尚待完成／阻擋事項
+- [ ] 由操作者在 Chrome／Edge secure context 實測原生 picker、取消、權限、實際 write／close 與重新讀取。
+- [ ] 在 Windows／WebView2 實測 Native／Linked 保存、關閉流程及實體磁碟 durability；不得用 Node VM PASS 代替。
+- [ ] 由負責人核定 WP-18 的 Native／Linked／Browser 來源權威與衝突處理政策。
+- [ ] 由負責人核定 WP-24 的完整 flush／close gate、失敗結果與回滾政策。
+- [ ] 待政策核定後，提出唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` 的最小可回退修正：首次保存完成前不得宣稱保存成功；逐目的地結果須可辨識且不被單一 toast 靜默覆蓋。
+- [ ] 對 JSON 匯入、既有綁定、空白初始化、Browser write failure、Linked create／write／close failure、Native failure 與多目的地混合成功／失敗執行完整回歸。
+
+**狀態界線：** 本節已完成項目只代表程式追查、合成測試與文件歸檔完成。產品 HTML 未修改，正式保存政策未核定，實機驗收未完成；不得將本節勾選項解讀為 v71 已修復或已發布。
