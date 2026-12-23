@@ -83,6 +83,28 @@ class QuietHandler(SimpleHTTPRequestHandler):
         return
 
 
+def launch_browser(
+    command: list[str],
+    root: Path,
+    server: ThreadingHTTPServer,
+    browser_exe: Path,
+) -> subprocess.Popen:
+    try:
+        return subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as exc:
+        server.shutdown()
+        server.server_close()
+        diagnostic = root / "launcher-error.txt"
+        diagnostic.write_text(
+            f"瀏覽器啟動失敗\\n執行檔：{browser_exe}\\n錯誤類型：{type(exc).__name__}\\n錯誤內容：{exc}\\n",
+            encoding="utf-8",
+        )
+        print("ERROR：已找到瀏覽器，但無法啟動隔離視窗。")
+        print(f"瀏覽器執行檔：{browser_exe}")
+        print(f"錯誤紀錄：{diagnostic}")
+        raise RuntimeError(f"Chromium 啟動失敗：{type(exc).__name__}: {exc}") from exc
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
     product = repo_root / "shared" / "app" / "ZZZ54Score_v70_Source.html"
@@ -226,20 +248,7 @@ put('storage',storageOK,'可用','不可用');
         "--new-window",
         url,
     ]
-    try:
-        browser = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except Exception as exc:
-        server.shutdown()
-        server.server_close()
-        diagnostic = root / "launcher-error.txt"
-        diagnostic.write_text(
-            f"瀏覽器啟動失敗\\n執行檔：{browser_exe}\\n錯誤類型：{type(exc).__name__}\\n錯誤內容：{exc}\\n",
-            encoding="utf-8",
-        )
-        print("ERROR：已找到瀏覽器，但無法啟動隔離視窗。")
-        print(f"瀏覽器執行檔：{browser_exe}")
-        print(f"錯誤紀錄：{diagnostic}")
-        raise RuntimeError(f"Chromium 啟動失敗：{type(exc).__name__}: {exc}") from exc
+    browser = launch_browser(command, root, server, browser_exe)
 
     print("隔離 Chromium 測試環境已建立。")
     print(f"瀏覽器：{browser_version or browser_exe.name}")
