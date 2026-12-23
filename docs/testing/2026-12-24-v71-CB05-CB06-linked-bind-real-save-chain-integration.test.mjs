@@ -266,6 +266,7 @@ test('CB05-10 blank JSON initialization declined by user never becomes a linked 
   await h.click();
   assert.ok(h.events.some(x=>x.startsWith('confirm:')),'explicit initialization confirmation was requested');
   assert.equal(h.ctx.linkedFileHandle,null,'declined empty file is not retained as linked target');
+  assert.equal(h.ctx.userBox.old.owned,true,'current player Box remains untouched');
   assert.equal(h.timers.size,0,'no first-save timer is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'no writer is created');
   assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no browser storage writes occur');
@@ -276,6 +277,7 @@ test('CB05-11 malformed existing JSON is rejected before linking or writing',asy
   const h=setup({raw:'{not-json',pendingClose:false});
   await h.click();
   assert.equal(h.ctx.linkedFileHandle,null,'malformed source is not retained as linked target');
+  assert.equal(h.ctx.userBox.old.owned,true,'malformed JSON does not replace current player Box');
   assert.equal(h.timers.size,0,'no Linked save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'malformed source is never overwritten');
   assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no Browser recovery copy is written');
@@ -298,6 +300,7 @@ test('CB05-13 malformed replacement JSON preserves the previously linked save ta
   const h=setup({raw:'{broken',existingLinkedHandle:previous,pendingClose:false});
   await h.click();
   assert.equal(h.ctx.linkedFileHandle,previous,'failed replacement does not detach the previous target');
+  assert.equal(h.ctx.userBox.old.owned,true,'failed replacement does not overwrite current player Box');
   assert.equal(h.timers.size,0,'no replacement save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'neither old nor new target is written');
   assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')));
