@@ -607,3 +607,12 @@ Run #149 Artifact 已下載解壓：
 - `mailbox/02-GPT-6/README.md` 補列 2026-12-22、12-23、12-24 三份 7-12 備份的用途與日期；同編號不同日期不互相覆蓋。
 - 最新已知整理前基線：HEAD `de385adbc160e571366418aa6004168b63a495ee`；main `8f1a43d76c5a8be6b35e49719de00e7ff359b645`；ahead 949／behind 2；diverged。
 - 本次所有變更仍限於文件／索引／任務紀錄；產品 HTML SHA 維持 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`，未修改。
+
+## 26. 最後一輪文件一致性與連結檢查
+
+- 根目錄 README、docs README、docs STATUS、docs TASKS、docs/testing README、GPT-6 mailbox README、7-12 稽核報告及結束備份均已回讀。
+- 對上述 8 份文件執行相對 Markdown 連結檢查：0 個失效相對連結；行內反引號配對檢查（排除 fenced code）無未配對項。
+- 核對 Run #143／#145／#149 各自執行 commit 的整合測試檔案 Blob SHA 與測試數：Run #143 `c83424677028f78168af0b4098090b8595f3a90b`（24 tests）；Run #145 `16de98f8c76a20e52c50f6e02a4a21ea70f70b06`（25 tests）；Run #149 `e339c468e06ab527cb9e9ad74677ca27888551ab`（26 tests）。三者均由對應 commit 直接回讀，確認沒有把後續測試版本錯配至較早 Run。
+- Run #149 之後，整合測試檔未再變更；目前 26 test cases 的 Blob SHA 仍為 `e339c468e06ab527cb9e9ad74677ca27888551ab`。
+- 根目錄 README 與 STATUS 中 v63 版本槽位描述已依 D-025 校正；不搬移 v63 原始檔，不更動 D-025。
+- 本輪文件整理未執行刪檔或歷史搬遷；所有修改均為索引、說明、任務與狀態補記。
