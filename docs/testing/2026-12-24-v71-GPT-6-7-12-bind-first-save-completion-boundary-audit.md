@@ -266,3 +266,13 @@ Exact production save-chain integration：
 Run #124 的 workflow 全套 AUD-01／AUD-02 及既有保存鏈測試全部完成，14 個 exit-code gate 均為 0。此為 GitHub Actions Ubuntu／Node／Python 自動化與 synthetic DOM／Storage／FileSystem API；不是 Chrome／Edge 真實 picker、權限、Windows／WebView2、實體磁碟 durability 或玩家資料實機驗收。Run #115、#116、#122、#124 的歷史結果全部保留。
 
 Run #124 對應測試 Blob SHA：`6977449268106846e2bda4c2880d7cd2b0b2a0f6`。
+
+
+### 12.1 Run #124 artifact ZIP 下載後獨立核對
+
+- Artifact 已下載到本次執行環境並解壓檢查；ZIP SHA-256 實算為 `9c2d6277bf9cca8f46ba2f219f5134cc4fa9127a9eedc2fb0d6fd24c471f0b7a`，與 GitHub Artifact metadata digest 完全一致。
+- ZIP 內共 15 個檔案，包括 14 份測試／環境紀錄及 1 組整合測試 log。
+- `cb05-cb06-real-save-chain-integration.log` 原始 TAP log 明確記錄 CB05-06、CB05-07、CB05-08、CB05-09 分別為 ok 10 至 ok 13，總計 13 tests／13 pass／0 fail。
+- `cb01-production-callback-vm.log` 另記錄 13 tests／13 pass／0 fail。
+- 其他 workflow harness 的 exit code 已在 Run #124 job log 中逐項列出，14 個 gate 均為 0。
+- 這是對已上傳 CI Artifact 的下載後獨立 digest／內容核對；仍不擴張成真實瀏覽器或實體磁碟驗收。
