@@ -336,3 +336,29 @@ Run #129 Artifact 已下載並解壓獨立核對：
 - CB05-10 至 CB05-14 均在原始 TAP log 中列為 ok 14 至 ok 18。
 
 仍然只是 CI Ubuntu／Node VM／synthetic File System Access handle 測試。保留舊綁定目標的結果不是實際使用者 OS picker／磁碟切換實測；沒有修改產品 HTML 或保存政策。
+
+
+## 15. Run #131：玩家目前資料不被取消／錯誤綁定覆寫的斷言通過
+
+- Run ID：`51411118084`
+- Run number：131
+- 執行 commit：`23bbc9e9e3acb8a5e7b3c5e493503fc328ce5b4d`
+- Job ID：`158855245756`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17696067421`
+- Artifact 大小：11,575 bytes
+- Artifact SHA-256：`38eb9e28bb2571be65a393187ba3611386b98a12921d1994803fc958b93ed245`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51411118084
+
+Exact production save-chain integration：18 tests／18 PASS／0 FAIL／exit code 0。新增的資料保護斷言確認：
+- 拒絕空白 JSON 初始化時，現有記憶體 Box 不變。
+- malformed JSON 不得取代現有記憶體 Box。
+- malformed replacement JSON 不得覆寫現有記憶體 Box，且原 linked handle 保留。
+
+Run #131 Artifact 已下載並解壓獨立核對：
+- ZIP SHA-256 實算與 GitHub metadata 完全一致：`38eb9e28bb2571be65a393187ba3611386b98a12921d1994803fc958b93ed245`。
+- ZIP 15 個檔案。
+- 整合測試原始 TAP：18 tests／18 pass／0 fail；CB05-13／14 為 ok 17／18。
+- 這些斷言在 Node VM synthetic fixture 中驗證現有記憶體 Box／handle 不被 callback 改動；不代表真實玩家資料或實體檔案實測。
+
+本輪仍未修改產品 HTML、正式存檔格式、保存政策、v70 FIX8、main 或 Google Sites。
