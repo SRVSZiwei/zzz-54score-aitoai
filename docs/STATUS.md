@@ -69,7 +69,7 @@
 ### C．共用評分工具
 
 - v70.15 已由專案負責人確認不完整，原 HTML 保留並移至 `shared/releases/incomplete/v70.15/`（HTML Blob SHA 不變：`9f40b138b9bafe8986edc6a2883aba28865593c1`）。不得將其宣稱為完整穩定版。
-- `shared/releases/stable/` 目前不應列出任何未完成驗收的版本；此時尚無可宣稱為完整穩定發布的網頁工具版本。
+- `shared/releases/stable/` 目前沒有放置 v63 原始檔；但依 D-025，版本中心槽位已正式指定 v63 為最新正式及最穩定且完整。兩者是「版本槽位指定」與「實體檔案歸檔位置」不同層次，不得因資料夾目前為空而推翻 D-025，也不得未經授權搬移 v63。
 - v63 HTML 仍在 `mailbox/00-Shared/未整理/`。依 D-025，專案負責人已指定 v63 為最新正式及最穩定且完整版本；該暫存位置只因當時不確定歸檔資料夾、先提供 GPT-6 檢視，不代表版本品質或狀態。
 - 最新先行版快照：`shared/releases/previews/v70x-early-1-4/`；卡芙卡解除前瞻標記測試副本：`shared/releases/diagnostics/v70x-early-1-4-recovery-test/`。
 - 共用來源 HTML：`shared/app/ZZZ54Score_v70_Source.html`。v71 桌面整合是獨立工作線，尚非已發布正式版本。
