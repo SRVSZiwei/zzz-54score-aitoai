@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>raw ?? JSON.stringify({
@@ -78,7 +78,7 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
     isValidBoxData:x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>k==='fixture-agent'),
     sanitizeBoxData:x=>x,sanitizeNotesData:x=>x,sanitizePortraitsData:x=>x,
     applyPrefsSnapshot:()=>prefsApplyResult,buildFullDesktopPayload:()=>({version:'v70',box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},notes:{},portraits:{},prefs:{fixture:true}}),
-    applyLanguage:()=>events.push('language'),renderBoxView:()=>events.push('render-box'),renderTeamView:()=>events.push('render-team'),
+    applyLanguage:()=>{events.push('language');if(applyLanguageError)throw Error('synthetic language apply failure');},renderBoxView:()=>events.push('render-box'),renderTeamView:()=>events.push('render-team'),
     applyUiFontScale:()=>{},selectAgent:()=>{},switchView:()=>{},
     warnStorageWriteFailure:()=>events.push('browser-warning'),
     showShareToast:m=>events.push('toast:'+String(m)),openDesktopModal:()=>events.push('open-modal'),
@@ -339,4 +339,19 @@ test('CB05-16 failed preferences restore rolls back current player data and neve
   assert.equal(h.timers.size,0,'failed restore does not schedule save');
   assert.equal(h.events.includes('createWritable'),false,'failed restore does not write replacement file');
   assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'restore failure is reported');
+});
+
+
+test('CB05-17 language apply failure rolls back staged player data and retains previous link',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({existingLinkedHandle:previous,applyLanguageError:true,pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'failed language apply never replaces previous target');
+  assert.equal(h.ctx.userBox.old.owned,true,'Box is restored after apply failure');
+  assert.equal(Object.keys(h.ctx.userNotes).length,0,'notes are restored after apply failure');
+  assert.equal(Object.keys(h.ctx.userPortraits).length,0,'portraits are restored after apply failure');
+  assert.equal(h.ctx.currentLang,'zh-TW','language is restored after apply failure');
+  assert.equal(h.timers.size,0,'no save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'replacement file is never written');
+  assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'failure is reported');
 });
