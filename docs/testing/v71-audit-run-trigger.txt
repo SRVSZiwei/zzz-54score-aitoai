@@ -41,3 +41,5 @@ GPT-6 7-12 linked-target continuity expansion: CB05-13 malformed replacement JSO
 GPT-6 7-12 data-retention assertions: CB05-10/11/13 explicitly assert current in-memory Box remains unchanged on initialization decline or malformed replacement; synthetic fixtures only; 2026-12-24.
 
 GPT-6 7-12 blank replacement continuity: CB05-15 declining initialization of a replacement blank JSON preserves the previously linked target and current Box; synthetic fixtures only; 2026-12-24.
+
+GPT-6 7-12 replacement target and restore rollback: CB05-15 declining blank replacement preserves previous target; CB05-16 failed prefs restore rolls back current Box/notes/portraits/language and does not bind replacement; synthetic fixtures only; 2026-12-24.
