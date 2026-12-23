@@ -177,7 +177,7 @@ jobs:
           cat audit-results/cb01-production-callback-vm.log
           exit 0
       # CB-05/CB-06 callback harness plus exact production save-chain integration are both required.
-      # Integration assertions execute the production callback, scheduler, queue and flush functions.
+      # Integration assertions execute exact production callback, scheduler, queue and flush; harness escape parsing was corrected in GPT-6 7-11 follow-up.
       - name: Run CB-05 and CB-06 production Linked bind callback VM harness
         id: cb05_cb06_production_callback
         shell: bash
