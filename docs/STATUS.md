@@ -865,9 +865,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 最新整合測試：`docs/testing/2026-12-24-v71-CB05-CB06-linked-bind-real-save-chain-integration.test.mjs`，26 個 Node VM／synthetic test cases。
 - Run #149：GitHub Actions SUCCESS，整合保存鏈測試 26／26 PASS；這只證明該 commit 在合成環境的測試結果，不是 Chrome／Edge、Windows／WebView2 或實體磁碟驗收。
 - 已確認待修風險：綁定提示早於首次 Linked writer close；保存進行中 `linkedFileSaveLastOk` 仍可能暫時為 true；單一 toast 可能覆蓋先前 Browser／Linked 目的地警告。
-- WP-18／WP-24 及尚待負責人核定的資料來源權威、失敗回滾與 close／flush 政策仍未核定；不得自行改正式保存流程或存檔格式。
+- WP-18 已收到 A1／B1／C2 選項；WP-24 已收到 A2／B3／C3／D1 選項。核定結果勾選、核定人與日期仍空白；WP-24 的 B3「警告後是否允許直接離開」也未回答。兩份政策尚未形成完整正式授權；不得自行改正式保存流程或存檔格式。
 - 下一步實機驗收仍需操作者本機執行隔離 Chromium／Edge、secure context、原生 picker、權限、實際 write／close、Windows／WebView2 與實體磁碟重新開啟。
 - 專案文件導覽新增：[測試與稽核資料索引](testing/README.md)。GPT-6 作者備份入口：[mailbox/02-GPT-6/README.md](../mailbox/02-GPT-6/README.md)。
 - 本次整理只增加導覽及歸檔規則；不刪除或移動歷史檔案，不修改產品 HTML、v70 FIX8、玩家資料、main 或 Google Sites。
 
 - 已建立待執行／待核定文件：Chrome／Edge 實際保存操作單（`docs/testing/7-12_Chrome_Edge_實際保存測試操作單.md`）、Windows／WebView2 實體磁碟操作單（`docs/testing/7-12_Windows_WebView2_實體磁碟保存測試操作單.md`）、WP-18 負責人核定單（`docs/decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md`）、WP-24 負責人核定單（`docs/decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md`）。這些是操作／核定文件，尚無實機通過或政策核定結果。
+
+- 2026-12-24 收到 WP-18／WP-24 選項填答並寫回核定單與 `docs/DECISIONS.md`；目前僅記錄選項，未填造核定人／日期，尚未修改產品保存流程。
