@@ -233,3 +233,29 @@ test('CB05-07 blank JSON initialization still reports bound when its first Linke
   assert.ok(h.events.includes('abort'),'failed write aborts writer');
   assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt,'save failure warning follows bound toast');
 });
+
+
+test('CB05-08 blank JSON initialization first createWritable failure is not reported as a completed save',async()=>{
+  const h=setup({raw:'',failure:'create',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已綁定本機自動存檔，往後修改即時寫入！');
+  assert.ok(boundAt>=0);
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
+  assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
+  assert.equal(h.events.includes('close-done'),false);
+});
+
+test('CB05-09 blank JSON initialization first close failure is not counted as saved',async()=>{
+  const h=setup({raw:'',failure:'close',pendingClose:false});
+  await h.click();
+  const boundAt=h.events.indexOf('toast:已綁定本機自動存檔，往後修改即時寫入！');
+  assert.ok(boundAt>=0);
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.equal(h.ctx.linkedFileSaveLastOk,false);
+  assert.ok(h.events.includes('close-start'));
+  assert.ok(h.events.includes('abort'));
+  assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
+});
