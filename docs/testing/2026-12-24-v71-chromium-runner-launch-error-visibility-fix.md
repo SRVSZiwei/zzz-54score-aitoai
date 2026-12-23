@@ -142,3 +142,10 @@
 
 - 最終版本標籤更新後的 AUD Artifact ID `17702834556`，大小 12,076 bytes，GitHub digest：`sha256:53adbf6633c41ae69b05acf8c81b1e05bd7f2d44d80a7a8c73a35d9d926540e7`。
 - 已下載最終 Artifact 並重新計算 SHA-256，結果與 GitHub digest 完全一致；ZIP 內含 15 份日誌。
+
+
+### 變更範圍核對
+
+- 從 7-14 開始 HEAD `c26069defb91a14fadee8c4251a24875271c9141` 比較至本輪最後稽核 commit `8b281303b2993cde9e726b8582ab0edd0bfb58ed`，共 41 commits、9 個檔案有變更。
+- 變更只涉及隔離 Chromium runner／BAT／測試、操作單、測試文件索引與本輪 mailbox 備份。
+- Compare 檔案清單沒有 `shared/app/`、產品主程式或 WP-18／WP-24 決策單；產品 HTML Blob SHA 保持 `d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
