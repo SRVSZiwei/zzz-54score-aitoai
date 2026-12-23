@@ -38,8 +38,8 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false,getFileError=null}={}){
-  const events=[]; let clickHandler, releaseClose, timerId=0, lastToast=null, storageWarned=false; const timers=new Map();
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false,getFileError=null,linkedFailure=null}={}){
+  const events=[]; let clickHandler, releaseClose, timerId=0, lastToast=null, storageWarned=false; const linkedMode=linkedFailure || failure; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>{if(getFileError)throw getFileError;return raw ?? JSON.stringify({
       version:'v70',lang:'zh-TW',
@@ -48,9 +48,9 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
       portraits:{'fixture-agent':'synthetic-portrait'},
       prefs:{fixture:true}
     })}}),
-    createWritable:async()=>{events.push('createWritable');if(failure==='create')throw Error('synthetic create failure');return {
-      write:async()=>{events.push('write');if(failure==='write')throw Error('synthetic write failure');},
-      close:async()=>{events.push('close-start');if(pendingClose)await new Promise(resolve=>{releaseClose=resolve;});if(failure==='close')throw Error('synthetic close failure');events.push('close-done');},
+    createWritable:async()=>{events.push('createWritable');if(linkedMode==='create')throw Error('synthetic create failure');return {
+      write:async()=>{events.push('write');if(linkedMode==='write')throw Error('synthetic write failure');},
+      close:async()=>{events.push('close-start');if(pendingClose)await new Promise(resolve=>{releaseClose=resolve;});if(linkedMode==='close')throw Error('synthetic close failure');events.push('close-done');},
       abort:async()=>{events.push('abort');}
     };}
   };
@@ -421,7 +421,7 @@ test('CB06-21 bind toast replaces Browser storage warning while Linked file writ
 
 
 test('CB06-22 Browser and Linked destination failures surface only the latest toast message',async()=>{
-  const h=setup({failure:'browser',pendingClose:false});
+  const h=setup({failure:'browser',linkedFailure:'write',pendingClose:false});
   await h.click();
   assert.ok(h.events.some(x=>x.includes('Browser storage is full or blocked')));
   assert.equal(h.lastToast(),'已讀取並綁定本機自動存檔！','bind toast replaces Browser warning before Linked write starts');
