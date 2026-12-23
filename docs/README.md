@@ -27,6 +27,9 @@
 - [測試者報名與資格驗證規格 v0.2（草案）](TESTER_REGISTRATION_SPEC.md)
 - [冒險者公會二階實作挑戰規格 v0.1（D-019；僅公會志願協作招募）](INTERVIEW_CHALLENGE_SPEC.md)
 
+## 測試與稽核
+- [測試／稽核資料索引](testing/README.md)：依主題導覽歷史報告、測試程式、CI 證據與實機驗收界線。
+
 ## Repository 管理
 - [目錄架構、分類原則與搬遷對照](REPOSITORY_STRUCTURE.md)
 
