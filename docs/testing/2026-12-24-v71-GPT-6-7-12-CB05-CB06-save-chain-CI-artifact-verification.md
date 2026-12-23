@@ -90,3 +90,23 @@ CB-01-P02 同樣重現 Browser Box QuotaExceededError 被捕捉後，callback �
 1. 將 Run #114 的 CI 證據連結回既有 7-11 報告與缺陷追蹤，避免把已取得的結果繼續標為「CI 尚未取得」。
 2. 針對 CB-01 Browser destination failure 後仍顯示成功的問題，沿用既有 owner decision 與 WP-18／WP-24 政策界線，先補精確失敗結果模型測試；未核定政策前不修改產品存檔行為。
 3. 依既有隔離 Chromium runner 規格，安排操作者本機真實瀏覽器測試；不可用本次 CI 結果替代。
+
+
+## 9. 7-12 深入回讀後的重要界線補充
+
+本輪再次讀取 Run #114 的完整 job log 與 Artifact ZIP 內三份原始 TAP log，發現需要把「整合測試通過」的涵義說得更精確：
+
+1. 新增 exact save-chain integration 的第一個案例，執行順序是：呼叫實際 bind callback → callback 排入 debounce save → 測試程式另外直接呼叫 `flushPendingSaves()` → 等待 Linked close。
+2. 原始測試斷言 callback 本身只排程 debounced write，呼叫 callback 後 `createWritable` 尚未發生；flush 是由測試額外呼叫，不是 bind callback 自己呼叫。
+3. 因此 4/4 PASS 證明「產品的 save scheduler／Linked queue／flush 函式在合成環境中可以串接，且 flush 會等待 close」，**不證明玩家按下綁定按鈕後，產品 callback 自動等待首次保存完成**。
+4. 原始 CB05／CB06 12/12 TAP log 中，CB05-02 明確記錄「success toast occurs while synthetic Linked close is still pending」。此處 toast 文案是「已讀取並綁定本機自動存檔！」，它確認檔案已讀取／綁定，不應被誤述成「檔案內容已完成 durable save」。
+5. 真正需要的下一層測試，是釐清產品 UI 對「已綁定」與「首次自動保存完成」的訊息是否清楚區分，並測試後續使用者資料變更是否在適當時點保存；在沒有產品需求核定前，不擅自把 bind callback 改成同步等待或更改 toast 文案。
+
+原始證據：
+- Run #114 job log：`Run 51406645439 / Job 158839708806`
+- Artifact：`17693283154`
+- `cb05-cb06-real-save-chain-integration.log`：4/4 PASS
+- `cb05-cb06-linked-bind-production-callback-vm.log`：12/12 PASS，其中 CB05-02 驗證 toast 出現時 close 仍 pending
+- `cb01-production-callback-vm.log`：13/13 PASS，其中 CB01-P02／P03／P07 重現匯入 Browser 寫入失敗仍繼續同步／成功提示，以及 callback 不等待 pending Native／Linked sync 的問題。
+
+這是對測試涵義的補充，不是新產品 BUG 的最終定義，也沒有修改產品。
