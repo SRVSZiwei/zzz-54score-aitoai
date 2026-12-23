@@ -181,3 +181,14 @@ CB05-03 至 CB06-05 新增案例全部 PASS。特別確認：
 3. createWritable、write、close 三種 writer failure 均被產品 queue 記錄為失敗；write／close 失敗會嘗試 abort；錯誤提示在原本綁定提示之後出現。
 
 這些 PASS 是 Node VM＋synthetic DOM／Storage／File System handle 對真實產品函式的自動化測試，不是實際瀏覽器、作業系統 picker、權限、實體磁碟 durability 或玩家存檔測試。Run #115 的失敗屬於舊 fixture 版本；Run #116 使用修正後 fixture 並通過，兩次結果都保留，不覆寫歷史。
+
+
+## 10. 空白 JSON 初始化入口補充測試（待 CI）
+
+另新增 CB05-06，獨立覆蓋空白 JSON 初始化路徑：
+- 選取空白檔並確認初始化後，產品 callback 直接設定 `linkedFileHandle`、呼叫 `syncDesktopDiskSave()` 並顯示「已綁定本機自動存檔，往後修改即時寫入！」。
+- 新測試檢查首次 writer 尚未開始時 toast 已出現；直接執行產品排入的 debounce timer 後，再確認 write／close 完成。
+- 測試 Blob SHA：`2ee9f709f24a326e3971691bb5100bfea3c0b02e`。
+- Workflow Blob SHA：`1696c7f640a416387a15073e1e3bb4a1b38791cd`。
+- 此新增案例是在 Run #116（9/9 PASS）之後加入；尚未取得包含 CB05-06 的新 CI run，因此不能把新案例算入 9/9，也不能宣稱此案例已 PASS。
+- 此為額外路徑覆蓋，不修改產品程式。
