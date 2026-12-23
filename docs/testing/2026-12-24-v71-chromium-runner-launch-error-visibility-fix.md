@@ -128,3 +128,13 @@
 ### 驗收界線
 
 上述均為 CI／自動化 harness 證據，不是 Windows 電腦上的實際雙擊測試，也不是 Chrome／Edge FSA 真實 picker／讀寫／close 的實機驗收。CR-01～CR-05 仍待操作者回傳證據。
+
+
+### 最終版本辨識文字驗證
+
+- 測試頁按鈕文字已從容易誤解的「v71 產品 HTML」改為「v70 產品主程式（v71 保存功能測試）」；不再讓操作人員誤以為產品本體已升到 v71。
+- Node 靜態測試新增按鈕文字斷言。
+- Run ID `51428605583`，commit `cf885cd085001d2caefe70ec813433b99e566660`：Python syntax PASS、launcher 單元測試 3/3 PASS、Node 靜態契約 12/12 PASS；SUCCESS。
+- 同一 commit 的完整 AUD-01／AUD-02 保存鏈工作流程 Run ID `51428605493`：SUCCESS，所有 47 個 workflow steps 完成。
+- CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428605583
+- 完整稽核：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51428605493
