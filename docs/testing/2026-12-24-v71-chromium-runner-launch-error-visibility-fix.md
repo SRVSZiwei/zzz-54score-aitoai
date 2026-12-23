@@ -92,3 +92,12 @@
 - 新增靜態斷言檢查 BAT 環境標記、錯誤／結束訊息及 direct-PY pause guard。
 - Run ID `51427960028`，commit `f59a67ca307b0cb1f4ca8edb6fa93adc20f3f823`：**SUCCESS**；Python syntax PASS、啟動正常／失敗單元測試 2/2 PASS、Node 靜態契約 11/11 PASS。
 - CI：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427960028
+
+
+### 直接雙擊 PY 的提前結束代碼補強（7-14）
+
+- 重新檢查發現：先前只在「未預期例外」時等待 Enter；若 `main()` 正常回傳錯誤代碼（例如找不到瀏覽器、產品 SHA 不符），直接雙擊 PY 仍可能立即關閉視窗。
+- 新增 `pause_for_direct_python_failure()`：直接雙擊 PY 遇到非零結束代碼時會保留錯誤畫面；由 BAT 啟動時則交由 BAT 統一暫停，不會要求連按兩次。
+- 新增單元測試，驗證直接 PY 的非零結束會暫停、BAT 模式與成功結束不會額外暫停。
+- Node 靜態測試同步檢查此 helper 與呼叫點。
+- 本段最新 CI 正在執行；完成前不記為 PASS。
