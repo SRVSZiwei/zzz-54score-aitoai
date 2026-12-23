@@ -163,3 +163,20 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - 明確列出操作者、操作位置、BAT 檔名、下載分支 ZIP 的位置、雙擊方式、前檢停止條件、CR-02 至 CR-05 操作、回傳檔案及禁止事項。
 - 不要求負責人修改程式或手動執行 PY；只需雙擊 BAT，並回傳兩份 metadata／人工觀察紀錄。
 - 此操作單是待執行交接，不代表已經有人在 Windows 上執行或通過。
+
+## 13. 既有 GitHub Actions 證據再次回讀（不是本輪新跑）
+
+### 隔離 Chromium runner 靜態契約
+- Run #96：ID `51128912746`，執行 commit `a89521f973cf3553a6ae2dd8c48fc900dd3d00b8`，SUCCESS。
+- `Validate isolated Chromium FSA runner syntax`：SUCCESS。
+- `Validate isolated Chromium FSA runner and production contract`：SUCCESS。
+- Artifact ID：`17575244973`；SHA-256：`978a076e6139f838c67245ea9f6cec1d830926b93c4044ab18034a5c0542b975`。
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51128912746
+
+### 保存鏈整合與目的地結果模型
+- Run #122：ID `51409953102`，執行 commit `bbeb4f1e859c068a5d98bf4ef63d3b3d6a4246a5`，SUCCESS。
+- Save/flush、combined Browser／Native／Linked、WP-18／WP-24 result model、CB-01、CB-05／CB-06 callback、exact production save-chain integration 等步驟均 SUCCESS。
+- Artifact ID：`17695900515`；SHA-256：`eb59d122f21b3b98aa9c92dd6f68d895d56ebf4a4038eb4e5d21fee7afc61beb`。
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51409953102
+
+兩次都是歷史 CI 證據，不是本輪 HEAD 的新執行；Run #96 的 static runner PASS 不等於真實 Chromium picker／FSA 實機 PASS，Run #122 的 save-chain PASS 也不代表目前已修復已知 expected-failure observations。
