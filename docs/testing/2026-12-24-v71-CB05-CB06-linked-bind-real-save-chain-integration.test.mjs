@@ -38,16 +38,16 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true,applyLanguageError=false,getFileError=null}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
-    getFile:async()=>({text:async()=>raw ?? JSON.stringify({
+    getFile:async()=>({text:async()=>{if(getFileError)throw getFileError;return raw ?? JSON.stringify({
       version:'v70',lang:'zh-TW',
       box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},
       notes:{'fixture-agent':'synthetic-note'},
       portraits:{'fixture-agent':'synthetic-portrait'},
       prefs:{fixture:true}
-    })}),
+    })}}),
     createWritable:async()=>{events.push('createWritable');if(failure==='create')throw Error('synthetic create failure');return {
       write:async()=>{events.push('write');if(failure==='write')throw Error('synthetic write failure');},
       close:async()=>{events.push('close-start');if(pendingClose)await new Promise(resolve=>{releaseClose=resolve;});if(failure==='close')throw Error('synthetic close failure');events.push('close-done');},
@@ -354,4 +354,16 @@ test('CB05-17 language apply failure rolls back staged player data and retains p
   assert.equal(h.timers.size,0,'no save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'replacement file is never written');
   assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'failure is reported');
+});
+
+
+test('CB05-18 selected replacement file read failure preserves prior linked target and player data',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({existingLinkedHandle:previous,getFileError:new Error('synthetic file read failure'),pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'read failure never replaces the previous linked target');
+  assert.equal(h.ctx.userBox.old.owned,true,'read failure leaves current player Box untouched');
+  assert.equal(h.timers.size,0,'read failure schedules no save');
+  assert.equal(h.events.includes('createWritable'),false,'unreadable replacement is never overwritten');
+  assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'read failure is reported');
 });
