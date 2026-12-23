@@ -367,3 +367,24 @@ test('CB05-18 selected replacement file read failure preserves prior linked targ
   assert.equal(h.events.includes('createWritable'),false,'unreadable replacement is never overwritten');
   assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'read failure is reported');
 });
+
+
+test('CB06-19 a successful subsequent Linked write clears the previous failure state',async()=>{
+  const h=setup({failure:'write',pendingClose:false});
+  h.ctx.linkedFileHandle=h.handle;
+  vm.runInContext("queueLinkedFileWrite(linkedFileHandle, 'first-failing-payload')",h.ctx);
+  await vm.runInContext('linkedFileSaveChain',h.ctx);
+  assert.equal(h.ctx.linkedFileSaveLastOk,false,'first write failure is retained');
+  assert.equal(h.ctx.linkedFileSaveWarned,true,'failure warning state is set');
+  h.handle.createWritable=async()=>({
+    write:async()=>{h.events.push('retry-write');},
+    close:async()=>{h.events.push('retry-close');},
+    abort:async()=>{h.events.push('retry-abort');}
+  });
+  vm.runInContext("queueLinkedFileWrite(linkedFileHandle, 'second-successful-payload')",h.ctx);
+  await vm.runInContext('linkedFileSaveChain',h.ctx);
+  assert.equal(h.ctx.linkedFileSaveLastOk,true,'subsequent successful close restores saved state');
+  assert.equal(h.ctx.linkedFileSaveWarned,false,'successful retry clears warning deduplication state');
+  assert.ok(h.events.includes('retry-write'));
+  assert.ok(h.events.includes('retry-close'));
+});
