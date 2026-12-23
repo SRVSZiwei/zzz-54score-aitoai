@@ -14,7 +14,7 @@
 > - 依 D-025，v63 已由專案負責人指定為最新正式及最穩定且完整版本；v70.15 為最新半成但仍是不完整留存快照；v1 為最初版本；「正在趕工中」由負責人指定 TRUE，顯示 v71 整合與驗收中。v71 尚未通過完整驗收。
 > - v71 的 v70 FIX8 受保護基準已從 ChatGPT 檔案庫找回並核對：735,315 bytes，SHA-256 26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a。正本尚未 byte-exact 歸檔至 Repository；不得用其他 v70 HTML 代替。
 > - 3 號作者 Claude Sonnet 5.5 本輪暫停；其既有審查仍可引用，但不算本輪新驗收。
-> - Google Sites 正式頁網址由專案負責人提供：FP https://sites.google.com/view/zzz-54score-all/fp；ver-p https://sites.google.com/view/zzz-54score-all/ver-p；v70.15 https://sites.google.com/view/zzz-54score-all/v70-15；v63 https://sites.google.com/view/zzz-54score-all/v63；v1 https://sites.google.com/view/zzz-54score-all/v1。
+> - **歷史網址紀錄（已被 D-026 更正取代）：** 2026-12-14 曾記錄 `zzz-54score-all/*`；2026-12-22 專案負責人更正識別字已移除 `-all`。現行正式網址為 FP `https://sites.google.com/view/zzz-54score/fp`、ver-p `https://sites.google.com/view/zzz-54score/ver-p`、v70.15 `https://sites.google.com/view/zzz-54score/v70-15`、v63 `https://sites.google.com/view/zzz-54score/v63`、v1 `https://sites.google.com/view/zzz-54score/v1`。舊網址只保留歷史追溯，不可用於新交接或檢驗。
 > - 若 GPT-6 需要檢驗線上 Google Sites，依 D-026 先寄信給 1-2（Gemini Hydrogen），再於目前對話告知專案負責人並附交接信連結。未檢驗前不宣稱網站通過。
 > - D-023 正式發版／回退流程仍為提案，待專案負責人確認。
 
