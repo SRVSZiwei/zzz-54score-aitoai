@@ -509,3 +509,31 @@ Run #143 Artifact 已下載解壓：
 - 14 個 workflow exit-code gate 均為 0。
 
 本項為 Node VM synthetic pending Promise／handle 測試，不是實際 UI、瀏覽器或磁碟驗收；本輪未修改產品旗標、UI 或保存流程。
+
+
+## 22. Run #145：Browser 儲存警告被綁定提示覆蓋的情境通過
+
+- Run ID：`51412407517`
+- Run number：145
+- 執行 commit：`f309e4134e620d46cd2e39fe9a76aa8487788c56`
+- Job ID：`158859704282`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17696807320`
+- Artifact 大小：11,901 bytes
+- Artifact SHA-256：`ad12ece2c1af882ca8cb2a0bdc744c4773591a36f9290de456f2de7c41560638`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51412407517
+
+Exact production save-chain integration：25 tests／25 PASS／0 FAIL／exit code 0。
+
+新增 CB06-21：
+- 模擬 Browser localStorage 寫入失敗，產品先呼叫警告。
+- bind callback 隨後顯示「已讀取並綁定本機自動存檔！」，在單一 toast 顯示面上取代前面的 Browser 儲存警告。
+- Linked JSON writer 後續仍可成功 close，`linkedFileSaveLastOk=true`。
+
+**解讀：** 這不是「所有保存都失敗」；是 Browser destination 失敗、Linked destination 仍可能成功，但單一 toast 只留下後來的綁定提示，玩家不一定能同時看見 Browser 警告。逐目的地結果尚未整合成持續可見的狀態。此為 synthetic toast／storage／handle 測試，未修改 UI 或保存流程。
+
+Run #145 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`ad12ece2c1af882ca8cb2a0bdc744c4773591a36f9290de456f2de7c41560638`。
+- ZIP 15 個檔案。
+- 原始整合 TAP：25 tests／25 pass／0 fail；CB06-21 為 ok 25。
+- 14 個 workflow exit-code gate 均為 0。
