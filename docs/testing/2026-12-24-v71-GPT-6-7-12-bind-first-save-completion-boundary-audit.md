@@ -479,3 +479,33 @@ Run #141 Artifact 已下載解壓：
 - ZIP 15 個檔案。
 - 原始整合 TAP：23 tests／23 pass／0 fail；CB06-19 為 ok 23。
 - 全 workflow 14 個 exit-code gate 均為 0。
+
+
+## 21. Run #143：Pending close 期間的保存旗標語意確認
+
+- Run ID：`51412120189`
+- Run number：143
+- 執行 commit：`e235606d459211b3a3dfd073481747fb6e9af4bf`
+- Job ID：`158858711321`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17696911400`
+- Artifact 大小：11,820 bytes
+- Artifact SHA-256：`41f398fcfa031df863f93d96f210090921a5c97f20d7d2ea5c7b246c71716a94`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51412120189
+
+Exact production save-chain integration：24 tests／24 PASS／0 FAIL／exit code 0。
+
+新增 CB06-20：模擬 Linked writer 的 close 尚未完成且最終失敗：
+- `flushPendingSaves()` Promise 在 close pending 時仍未 settle，這部分正確等待完成。
+- 但 `linkedFileSaveLastOk` 在 close pending 期間仍為 true；直到 close 失敗被 catch 後才變 false。
+- flush 最後回傳 false，旗標也變 false。
+
+**解讀：** `linkedFileSaveLastOk` 是上次完成結果／目前初始化值，不是「目前沒有保存進行中」的可靠指示器。呼叫端若只在 await flush 後讀取結果，可取得最終狀態；若在 pending 期間直接讀旗標，可能把尚未完成的寫入看成成功。這是旗標語意／UI 狀態的待處理風險，不等於 flush Promise 本身未等待。
+
+Run #143 Artifact 已下載解壓：
+- ZIP SHA-256 實算與 GitHub metadata 一致：`41f398fcfa031df863f93d96f210090921a5c97f20d7d2ea5c7b246c71716a94`。
+- ZIP 15 個檔案。
+- 原始整合 TAP：24 tests／24 pass／0 fail；CB06-19／20 為 ok 23／24。
+- 14 個 workflow exit-code gate 均為 0。
+
+本項為 Node VM synthetic pending Promise／handle 測試，不是實際 UI、瀏覽器或磁碟驗收；本輪未修改產品旗標、UI 或保存流程。
