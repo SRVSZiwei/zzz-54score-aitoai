@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>raw ?? JSON.stringify({
@@ -258,4 +258,36 @@ test('CB05-09 blank JSON initialization first close failure is not counted as sa
   assert.ok(h.events.includes('close-start'));
   assert.ok(h.events.includes('abort'));
   assert.ok(h.events.findIndex(x=>x.includes('綁定的 JSON 檔案無法更新'))>boundAt);
+});
+
+
+test('CB05-10 blank JSON initialization declined by user never becomes a linked write target',async()=>{
+  const h=setup({raw:'',confirmAnswer:false,pendingClose:false});
+  await h.click();
+  assert.ok(h.events.some(x=>x.startsWith('confirm:')),'explicit initialization confirmation was requested');
+  assert.equal(h.ctx.linkedFileHandle,null,'declined empty file is not retained as linked target');
+  assert.equal(h.timers.size,0,'no first-save timer is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'no writer is created');
+  assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no browser storage writes occur');
+  assert.equal(h.events.some(x=>x.startsWith('toast:')),false,'no bound-success toast is emitted');
+});
+
+test('CB05-11 malformed existing JSON is rejected before linking or writing',async()=>{
+  const h=setup({raw:'{not-json',pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,null,'malformed source is not retained as linked target');
+  assert.equal(h.timers.size,0,'no Linked save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'malformed source is never overwritten');
+  assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no Browser recovery copy is written');
+  assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'failure is reported');
+});
+
+test('CB05-12 picker cancellation leaves no linked target and performs no write',async()=>{
+  const h=setup({pickerError:Object.assign(new Error('user cancelled'),{name:'AbortError'}),pendingClose:false});
+  await h.click();
+  assert.ok(h.events.includes('picker'));
+  assert.equal(h.ctx.linkedFileHandle,null,'cancelled picker does not set linked target');
+  assert.equal(h.timers.size,0,'no save is scheduled');
+  assert.equal(h.events.includes('createWritable'),false,'no file writer is created');
+  assert.equal(h.events.some(x=>x.startsWith('browser:')),false,'no Browser storage writes occur');
 });
