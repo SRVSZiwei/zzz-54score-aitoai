@@ -388,3 +388,19 @@ test('CB06-19 a successful subsequent Linked write clears the previous failure s
   assert.ok(h.events.includes('retry-write'));
   assert.ok(h.events.includes('retry-close'));
 });
+
+
+test('CB06-20 pending close is not represented by the Linked last-ok boolean',async()=>{
+  const h=setup({failure:'close',pendingClose:true});
+  await h.click();
+  const flushPromise=vm.runInContext('flushPendingSaves()',h.ctx);
+  await waitFor(()=>h.events.includes('close-start'));
+  assert.equal(h.ctx.linkedFileSaveLastOk,true,'last-ok flag remains true while the new close is still pending');
+  let settled=false;flushPromise.then(()=>{settled=true;});
+  await new Promise(r=>setTimeout(r,0));
+  assert.equal(settled,false,'flush promise correctly remains pending until close resolves');
+  h.release();
+  const result=await flushPromise;
+  assert.equal(result,false,'flush reports failure after close rejects');
+  assert.equal(h.ctx.linkedFileSaveLastOk,false,'failure flag changes only after close failure is observed');
+});
