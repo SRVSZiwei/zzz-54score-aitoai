@@ -63,3 +63,13 @@
 - Windows 實機雙擊 BAT／PY 的錯誤畫面保留，尚未由負責人電腦驗證。
 - Chrome／Edge 真實 FSA picker、合成 fixture 讀寫、close 後重讀，仍待實機操作單回傳證據。
 - 不代表產品保存缺陷已修復；不代表 CR-01～CR-05 通過。
+
+
+### 最終 CI 補記
+
+- Run ID `51427491454`，commit `01aeb0deeb374d1fcc9971989d68ac788fadef42`：**SUCCESS**。
+- Python syntax：PASS。
+- Chromium 啟動失敗單元測試：1/1 PASS。
+- Node 靜態契約：11/11 PASS，包含「v71 測試分支／v70 產品畫面」辨識斷言。
+- CI 連結：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51427491454
+- 其後僅追加操作單與報告文件索引／說明，未改 runner、測試程式或產品 HTML。
