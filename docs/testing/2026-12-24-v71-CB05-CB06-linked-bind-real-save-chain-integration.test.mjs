@@ -418,3 +418,16 @@ test('CB06-21 bind toast replaces Browser storage warning while Linked file writ
   await h.ctx.linkedFileSaveChain;
   assert.equal(h.ctx.linkedFileSaveLastOk,true,'Linked JSON destination can still complete despite Browser storage failure');
 });
+
+
+test('CB06-22 Browser and Linked destination failures surface only the latest toast message',async()=>{
+  const h=setup({failure:'browser',pendingClose:false});
+  await h.click();
+  assert.ok(h.events.some(x=>x.includes('Browser storage is full or blocked')));
+  assert.equal(h.lastToast(),'已讀取並綁定本機自動存檔！','bind toast replaces Browser warning before Linked write starts');
+  for(const fn of [...h.timers.values()])fn();
+  await h.ctx.linkedFileSaveChain;
+  assert.equal(h.ctx.linkedFileSaveLastOk,false,'Linked destination also fails');
+  assert.ok(h.lastToast().includes('綁定的 JSON 檔案無法更新'),'later Linked failure replaces the bind toast');
+  assert.ok(h.events.some(x=>x.includes('Browser storage is full or blocked')),'Browser failure remains only in prior event history');
+});
