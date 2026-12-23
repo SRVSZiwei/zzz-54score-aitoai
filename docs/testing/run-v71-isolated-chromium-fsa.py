@@ -384,7 +384,11 @@ if __name__ == "__main__":
         print(f"錯誤類型：{type(exc).__name__}")
         print(f"錯誤內容：{exc}")
         traceback.print_exc()
-        if sys.stdin is not None and sys.stdin.isatty():
+        if (
+            not os.environ.get("ZZZ54SCORE_LAUNCHED_BY_BAT")
+            and sys.stdin is not None
+            and sys.stdin.isatty()
+        ):
             try:
                 input("請先記下錯誤訊息，再按 Enter 關閉此視窗...")
             except EOFError:
