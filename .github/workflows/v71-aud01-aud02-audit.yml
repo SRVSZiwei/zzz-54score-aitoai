@@ -241,3 +241,5 @@ jobs:
           test "$PROBES" = "0" && test "$PYTHON_SUITE" = "0" && test "$NODE_SUITE" = "0" && test "$EMPTY_BOX_RUNTIME" = "0" && test "$NATIVE_HYDRATE_RUNTIME" = "0" && test "$LINKED_BIND_RUNTIME" = "0" && test "$LINKED_WRITE_RUNTIME" = "0" && test "$SAVE_FLUSH_RUNTIME" = "0" && test "$COMBINED_DESTINATION_RUNTIME" = "0" && test "$JSON_IMPORT_RUNTIME" = "0" && test "$RESULT_CONTRACT_MODEL" = "0" && test "$CB01_PRODUCTION_CALLBACK" = "0" && test "$CB05_CB06_PRODUCTION_CALLBACK" = "0" && test "$CB05_CB06_REAL_SAVE_CHAIN" = "0"
 
 # CB-05/CB-06 follow-up matrix: direct product debounce firing, blocked guard, and first Linked writer create/write/close outcomes.
+
+# CB05-06 additionally exercises the blank-JSON initialization branch before first Linked save completion.
