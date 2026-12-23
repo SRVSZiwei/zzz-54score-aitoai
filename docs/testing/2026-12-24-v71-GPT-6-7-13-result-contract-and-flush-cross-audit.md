@@ -190,3 +190,11 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - Native／Linked 實際寫入鏈成功。
 
 既有模型 G02 已有 `readonly_no_write_required`，但產品端目前沒有對應的結構化結果回執。未來若要讓 UI 如實區分「不需要寫入」與「保存完成」，不能只沿用 boolean。這是結果契約的靜態差異，不代表本輪已修改或核准產品提示方式。
+
+## 15. 對照結果契約提案後，模型仍有一個覆蓋缺口
+
+回讀 `docs/planning/2026-12-21-v71-WP18-WP24-per-destination-result-contract-proposal.md` 的 §3–§5 後確認：提案除了 destination status，還明確列出 memory 狀態 `not_attempted／applied／rolled_back／failed`，並要求 memory apply 與各目的地持久化結果分開記錄。
+
+目前模型 harness 的 `createAttempt()` 只有初始化 `memory: 'not_attempted'`；`transition()` 與既有 R01–R15／G01–G04 測試沒有實際轉換或驗證 memory 狀態。因此目前「目的地結果模型」測試不等於整份操作結果模型已完整。
+
+下一步若繼續擴充，應只在測試模型層補 memory 狀態轉換與交叉組合案例（例如 memory applied + Browser failed、memory rolled_back + all destinations not_attempted），不改產品 rollback 行為、不更改 WP-18／WP-24 政策，也不寫入玩家 payload。
