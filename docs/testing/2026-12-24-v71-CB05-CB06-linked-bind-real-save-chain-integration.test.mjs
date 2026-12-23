@@ -38,7 +38,7 @@ const syncSave=extractFunction('function syncDesktopDiskSave() {');
 const queueWrite=extractFunction('function queueLinkedFileWrite(targetHandle, payloadStr) {');
 const flush=extractFunction('async function flushPendingSaves() {');
 
-function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null}={}){
+function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnswer=true,pickerError=null,existingLinkedHandle=null,prefsApplyResult=true}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
     getFile:async()=>({text:async()=>raw ?? JSON.stringify({
@@ -77,7 +77,7 @@ function setup({failure='none',pendingClose=true,blocked={},raw=null,confirmAnsw
     isValidPrefsData:x=>!!x&&typeof x==='object'&&!Array.isArray(x),
     isValidBoxData:x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>k==='fixture-agent'),
     sanitizeBoxData:x=>x,sanitizeNotesData:x=>x,sanitizePortraitsData:x=>x,
-    applyPrefsSnapshot:()=>true,buildFullDesktopPayload:()=>({version:'v70',box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},notes:{},portraits:{},prefs:{fixture:true}}),
+    applyPrefsSnapshot:()=>prefsApplyResult,buildFullDesktopPayload:()=>({version:'v70',box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},notes:{},portraits:{},prefs:{fixture:true}}),
     applyLanguage:()=>events.push('language'),renderBoxView:()=>events.push('render-box'),renderTeamView:()=>events.push('render-team'),
     applyUiFontScale:()=>{},selectAgent:()=>{},switchView:()=>{},
     warnStorageWriteFailure:()=>events.push('browser-warning'),
@@ -324,4 +324,19 @@ test('CB05-15 declining blank replacement preserves the previously linked save t
   assert.equal(h.ctx.userBox.old.owned,true,'current player Box remains untouched');
   assert.equal(h.timers.size,0,'no replacement save is scheduled');
   assert.equal(h.events.includes('createWritable'),false,'no writer is created');
+});
+
+
+test('CB05-16 failed preferences restore rolls back current player data and never links replacement',async()=>{
+  const previous={name:'previous-valid-target'};
+  const h=setup({existingLinkedHandle:previous,prefsApplyResult:false,pendingClose:false});
+  await h.click();
+  assert.equal(h.ctx.linkedFileHandle,previous,'failed restore keeps previous linked target');
+  assert.equal(h.ctx.userBox.old.owned,true,'failed restore rolls current player Box back');
+  assert.equal(h.ctx.userNotes && Object.keys(h.ctx.userNotes).length,0,'failed restore rolls notes back');
+  assert.equal(h.ctx.userPortraits && Object.keys(h.ctx.userPortraits).length,0,'failed restore rolls portraits back');
+  assert.equal(h.ctx.currentLang,'zh-TW','failed restore rolls language back');
+  assert.equal(h.timers.size,0,'failed restore does not schedule save');
+  assert.equal(h.events.includes('createWritable'),false,'failed restore does not write replacement file');
+  assert.ok(h.events.some(x=>x.includes('JSON 綁定失敗，原有存檔未更動')),'restore failure is reported');
 });
