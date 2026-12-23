@@ -21,7 +21,7 @@ function extractFunction(marker, expression=marker) {
     const c=html[i];
     if(quote){
       if(escaped) escaped=false;
-      else if(c==='\\\\') escaped=true;
+      else if(c==='\\') escaped=true;
       else if(c===quote) quote=null;
       continue;
     }
@@ -132,7 +132,6 @@ test('CB06 close failure is not counted as a successful Linked save',async()=>{
   await vm.runInContext('linkedFileSaveChain',h.ctx);
   assert.ok(h.events.includes('close-start'));
   assert.ok(h.events.includes('abort'));
-  assert.equal(h.ctx.linkedFileSaveLastOk,false);
   assert.equal(h.ctx.linkedFileSaveLastOk,false);
 });
 
