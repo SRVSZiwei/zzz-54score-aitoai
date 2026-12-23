@@ -124,3 +124,8 @@ test('runner keeps unexpected launch errors visible when started by double-click
   assert.ok(runner.includes('input("請先記下錯誤訊息'));
   assert.ok(runner.includes('raise SystemExit(1)'));
 });
+
+
+test('preflight explicitly distinguishes the v71 test branch from the v70 product UI', () => {
+  assert.ok(runner.includes('本次是 v71 保存功能測試；開啟的產品主程式仍是 ZZZ 3.4（v70）'));
+});
