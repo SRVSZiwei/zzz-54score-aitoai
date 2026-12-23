@@ -154,3 +154,12 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - CB01-P07 對 BOX／NOTES／PORTRAITS／PREFS／LANG 各自注入寫入失敗，並斷言後續寫入／sync／成功 toast 仍會發生。
 - 這些案例 PASS 的意義是「測試成功重現目前行為」，不是「部分失敗處理正確」。
 - 因此下一個實質缺口不是再做一套逐 key 故障注入，而是讓正式產品 callback 收集每個 setItem 的 outcome，並在政策核定後依 outcome 決定 UI 成功／部分成功／失敗狀態。
+
+## 12. 下一個實機步驟已整理成負責人可直接照做的操作單
+
+新增：`docs/testing/7-13_隔離Chromium實機測試操作單.md`
+- Blob SHA：`0b15d26b865c5481b81c224eb04f4be9e4d1d6fd`
+- Commit：`5e317fd58b6d8d394f16edc91ca4f9717772847b`
+- 明確列出操作者、操作位置、BAT 檔名、下載分支 ZIP 的位置、雙擊方式、前檢停止條件、CR-02 至 CR-05 操作、回傳檔案及禁止事項。
+- 不要求負責人修改程式或手動執行 PY；只需雙擊 BAT，並回傳兩份 metadata／人工觀察紀錄。
+- 此操作單是待執行交接，不代表已經有人在 Windows 上執行或通過。
