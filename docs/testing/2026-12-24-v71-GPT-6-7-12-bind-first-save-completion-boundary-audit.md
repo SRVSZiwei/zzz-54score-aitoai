@@ -309,3 +309,30 @@ Exact production save-chain integration：16 tests／16 PASS／0 FAIL／exit cod
 - CB05-12：使用者取消原生 picker（AbortError）；不得設定 linked handle、排入保存或寫入 Browser storage。
 
 這三項是 Node VM 對真實產品 callback／保存函式的 synthetic 測試，並非實際 OS picker 操作。Run #127 成功不代表新加入的 CB05-13／14 已測；該兩項另在後續 Run #129 等待驗證。
+
+
+## 14. Run #129：保留舊綁定目標的失敗切換案例通過
+
+- Run ID：`51410911781`
+- Run number：129
+- 執行 commit：`fff099fcc06b9dd8e7f782cf6c4a90f63360c121`
+- Job ID：`158854523331`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17694328667`
+- Artifact 大小：11,576 bytes
+- Artifact SHA-256：`83537fdea5005ca93e366efdf15498af4fc4b94c3e961b8b2aa6b459b1eec3a3`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51410911781
+
+Exact production save-chain integration：18 tests／18 PASS／0 FAIL／exit code 0。
+
+新增 CB05-13／CB05-14：
+- CB05-13：已有舊 JSON 綁定時，嘗試切換至格式錯誤的新 JSON；失敗後原本 linked handle 必須保留，不得安排新保存或寫入。
+- CB05-14：已有舊 JSON 綁定時，取消新檔案 picker；原本 linked handle 必須保留，不得安排新保存。
+
+Run #129 Artifact 已下載並解壓獨立核對：
+- ZIP SHA-256 實算：`83537fdea5005ca93e366efdf15498af4fc4b94c3e961b8b2aa6b459b1eec3a3`，與 GitHub metadata digest 一致。
+- ZIP 內 15 個檔案。
+- 四份 TAP suites：CB-01 13/13、CB-05／06 callback 12/12、exact save-chain integration 18/18、WP18／WP24 result-contract model 19/19；合計 62 tests／62 PASS／0 FAIL。
+- CB05-10 至 CB05-14 均在原始 TAP log 中列為 ok 14 至 ok 18。
+
+仍然只是 CI Ubuntu／Node VM／synthetic File System Access handle 測試。保留舊綁定目標的結果不是實際使用者 OS picker／磁碟切換實測；沒有修改產品 HTML 或保存政策。
