@@ -26,6 +26,7 @@ class FakeServer:
 
 
 class LaunchBrowserFailureTests(unittest.TestCase):
+    """Exercise both normal launch and simulated launch failure paths."""
     def test_successful_popen_returns_process_without_closing_server(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
