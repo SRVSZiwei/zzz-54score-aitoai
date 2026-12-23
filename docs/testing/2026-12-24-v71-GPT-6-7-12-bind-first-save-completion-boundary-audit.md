@@ -616,3 +616,8 @@ Run #149 Artifact 已下載解壓：
 - Run #149 之後，整合測試檔未再變更；目前 26 test cases 的 Blob SHA 仍為 `e339c468e06ab527cb9e9ad74677ca27888551ab`。
 - 根目錄 README 與 STATUS 中 v63 版本槽位描述已依 D-025 校正；不搬移 v63 原始檔，不更動 D-025。
 - 本輪文件整理未執行刪檔或歷史搬遷；所有修改均為索引、說明、任務與狀態補記。
+
+## 27. 測試索引補充
+
+- `docs/testing/README.md` 已補入 CB05／CB06 26 個案例的主題覆蓋摘要：綁定提示與首次 close、Browser write／read-blocked、Linked create／write／close failure、空白初始化、取消／錯誤 JSON、替換既有綁定、Preferences／語言回滾、重試恢復、pending flag 與 toast 覆蓋。
+- 索引明確提醒：26 個案例不是實際瀏覽器、Windows／WebView2、Native 目的地實機或實體磁碟耐久性驗收。
