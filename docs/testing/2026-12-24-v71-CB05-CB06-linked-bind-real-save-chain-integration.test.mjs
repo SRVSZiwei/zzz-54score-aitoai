@@ -86,7 +86,7 @@ function setup({failure='none',pendingClose=true}={}){
     clearTimeout:id=>{timers.delete(id);}
   };
   vm.createContext(ctx);
-  vm.runInContext([savePrefs,saveStorage,syncSave,queueWrite,flush].join(';\\n'),ctx);
+  vm.runInContext([savePrefs,saveStorage,syncSave,queueWrite,flush].join(';\n'),ctx);
   vm.runInContext("document.getElementById('btn-bind-local-save')?.addEventListener('click', "+callback+");",ctx);
   return {ctx,events,handle,timers,click:()=>clickHandler(),release:()=>releaseClose?.()};
 }
