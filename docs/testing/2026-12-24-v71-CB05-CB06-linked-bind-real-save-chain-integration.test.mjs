@@ -41,7 +41,7 @@ const flush=extractFunction('async function flushPendingSaves() {');
 function setup({failure='none',pendingClose=true,blocked={},raw=null}={}){
   const events=[]; let clickHandler, releaseClose, timerId=0; const timers=new Map();
   const handle={
-    getFile:async()=>({text:async()=>JSON.stringify({
+    getFile:async()=>({text:async()=>raw ?? JSON.stringify({
       version:'v70',lang:'zh-TW',
       box:{'fixture-agent':{owned:true,pct:80,m:0,w:1}},
       notes:{'fixture-agent':'synthetic-note'},
