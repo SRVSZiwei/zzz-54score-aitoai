@@ -211,3 +211,12 @@ Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
 - 查詢此 commit 的 GitHub Actions push run 未取得新 run；不得宣稱 CI PASS。Workflow path filter 有包含此 harness，但 GitHub 透過 API 建立內容的提交未觀察到自動觸發，後續需確認觸發機制或由有權限者手動 dispatch。
 
 這項補強只定義可觀察狀態，不決定 memory rollback 何時發生，也不修改產品行為。
+
+## 17. 本輪新增 memory 模型後的 CI 原始 Artifact 已回讀
+
+- Run #150：ID `51423583698`，執行 commit `ab86da397c3528292112005d6c589953455743da`，SUCCESS。
+- 正式結果模型 harness：**23/23 PASS、0 FAIL**；Artifact 內 `result-contract-model.log` 已逐項回讀，確認 M01–M04 均執行成功。
+- Artifact ID：`17700926901`；大小 12,091 bytes；SHA-256：`13acaeed7dac8d71970d3a0aaefae60afd47781b351b9246069f398cfd08673d`。
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51423583698
+- Artifact ZIP 已下載；本機重新計算 SHA-256 與 GitHub digest 完全一致；已讀取其中 `result-contract-model.log`、`save-flush-runtime.log`、`combined-destination-runtime.log`、`json-import-runtime.log`、`linked-bind-runtime.log`、`native-hydrate-runtime.log` 等原始 log。
+- 重要界線：整個 workflow SUCCESS 不等於已知缺陷修復。Artifact 仍明確記錄 save/flush 5 個 expected failure observations、combined destination failure、JSON import success-after-Browser-write-failure、Linked bind partial failure、Native hydrate Browser recovery write failure，以及 Empty Box 2 個 expected failures。這些失敗觀察保留為現況證據，未被 23/23 模型測試 PASS 抵銷。
