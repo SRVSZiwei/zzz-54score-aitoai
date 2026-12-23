@@ -287,3 +287,25 @@ Run #124 對應測試 Blob SHA：`6977449268106846e2bda4c2880d7cd2b0b2a0f6`。
 - WP18／WP24 result-contract model：19／19 PASS。
 
 四份 TAP log 合計 57 tests、57 PASS、0 FAIL。這個 57 是上述四份有 TAP summary 的 Node 測試套件加總，不代表整個 workflow 只有 57 個檢查；AUD probes、Python suites 與其他 runtime harness 另以 exit-code gate 記錄，均為 0。
+
+
+## 13. Run #127：空白初始化取消、格式錯誤及 Picker 取消防護測試
+
+- Run ID：`51410817614`
+- Run number：127
+- 執行 commit：`8f3ef284e7f1b90f1fe12f365749915031bfd4ae`
+- Job ID：`158854197818`
+- Job：SUCCESS；14 個 workflow exit-code gate 均為 0。
+- Artifact ID：`17694043790`
+- Artifact 大小：11,508 bytes
+- Artifact SHA-256：`d221828348f3d8d9f57651dc3e3300f2837459cb4625c48936012e03a57db002`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/51410817614
+
+Exact production save-chain integration：16 tests／16 PASS／0 FAIL／exit code 0。
+
+新增 CB05-10 至 CB05-12：
+- CB05-10：使用者拒絕初始化空白 JSON；不得設定 linked handle、排入 writer、寫 Browser storage 或顯示綁定成功提示。
+- CB05-11：既有 JSON 格式錯誤；不得綁定、排入保存或寫 Browser recovery copy，並顯示「JSON 綁定失敗，原有存檔未更動」。
+- CB05-12：使用者取消原生 picker（AbortError）；不得設定 linked handle、排入保存或寫入 Browser storage。
+
+這三項是 Node VM 對真實產品 callback／保存函式的 synthetic 測試，並非實際 OS picker 操作。Run #127 成功不代表新加入的 CB05-13／14 已測；該兩項另在後續 Run #129 等待驗證。
