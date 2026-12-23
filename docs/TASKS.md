@@ -457,8 +457,8 @@
 ### 尚待完成／阻擋事項
 - [ ] 由操作者在 Chrome／Edge secure context 實測原生 picker、取消、權限、實際 write／close 與重新讀取。操作單：[Chrome／Edge 實際保存測試操作單](testing/7-12_Chrome_Edge_實際保存測試操作單.md)。
 - [ ] 在 Windows／WebView2 實測 Native／Linked 保存、關閉流程及實體磁碟 durability；不得用 Node VM PASS 代替。操作單：[Windows／WebView2 實體磁碟保存測試操作單](testing/7-12_Windows_WebView2_實體磁碟保存測試操作單.md)。
-- [ ] 由負責人核定 WP-18 的 Native／Linked／Browser 來源權威與衝突處理政策。核定單：[WP-18 負責人核定單](decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md)。
-- [ ] 由負責人核定 WP-24 的完整 flush／close gate、失敗結果與回滾政策。核定單：[WP-24 負責人核定單](decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md)。
+- [x] 已收到 WP-18 選項填答 A1／B1／C2，並記入核定單；正式核定結果、核定人／日期及主要來源讀取失敗時的保護細節仍待補。核定單：[WP-18 負責人核定單](decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md)。
+- [ ] WP-24 已收到選項填答 A2／B3／C3／D1；仍待正式核定結果、核定人／日期，以及 B3 警告後是否允許直接離開的明確答案。核定單：[WP-24 負責人核定單](decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md)。
 - [ ] 待政策核定後，提出唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` 的最小可回退修正：首次保存完成前不得宣稱保存成功；逐目的地結果須可辨識且不被單一 toast 靜默覆蓋。
 - [ ] 對 JSON 匯入、既有綁定、空白初始化、Browser write failure、Linked create／write／close failure、Native failure 與多目的地混合成功／失敗執行完整回歸。
 
