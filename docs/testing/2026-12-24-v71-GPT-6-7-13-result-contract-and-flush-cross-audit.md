@@ -1,0 +1,112 @@
+# 2026-12-24｜GPT-6 7-13 接續稽核：結果收集器原型與正式保存鏈交叉核對
+
+## 1. 本輪範圍與保護界線
+
+- 工作範圍：接續 7-13，檢查新建 save-attempt result collector PoC 是否對應既有 WP-18／WP-24 正式結果模型及產品保存流程。
+- 僅檢查 Repository 文件、唯一產品 HTML、Node VM 合成測試與 workflow。
+- 未修改產品 HTML、Builder、BAT、EXE、v70 FIX8、存檔 schema、玩家資料或 Google Sites。
+- 不把 Node VM／合成 API 結果當作 Chrome／Edge／Windows／WebView2 實機驗收。
+- 不新增正式 WP／F 編號，不把 PoC 建議升格成產品政策。
+
+## 2. Repository 基線
+
+- Repository：`SRVSZiwei/zzz-54score-aitoai`
+- Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
+- 本輪開始 HEAD：`28e97b681553b921b78ff2ca118af50bf7c7f1f4`
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- Compare：diverged，ahead 987／behind 2（本輪開始核對）。
+- 唯一產品 HTML（工作分支）：`shared/app/ZZZ54Score_v70_Source.html`
+  - Blob SHA：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`
+  - 長度：754,853 字元。
+- 同一路徑在 main 的 Blob SHA：`1923bfe9ea6e1d892a9ec2630f064ed207fd97db`，長度 702,795 字元。
+- 工作分支與 main 的產品 HTML 並非同一版本；不得以 main 的舊檔覆蓋工作分支，也不得直接 merge。
+- main 落後的兩個提交均只變更 `docs/testing/2026-12-18-v71-mindscape-stage-message-gating-audit.md`（一筆加入、一筆 revert）；沒有發現這兩個提交直接修改唯一產品 HTML。仍維持未 merge。
+- 本輪未修改產品 HTML；工作分支產品 Blob SHA 維持不變。
+
+## 3. 新建 PoC 的交叉核對結果
+
+檔案：`docs/testing/2026-12-24-v71-save-attempt-result-collector-poc.mjs`
+
+- 初始 Blob SHA：`1b3dc1e920b28ebcc00ed986c5323ac21a9b0376`
+- 修正 Commit：`534055a09a472a2fab5c1f6961fbe75562e1c09b`
+- 修正後 Blob SHA：`ca4d0a2fb5703b4e67064786e195b417827c2213`
+
+本輪檢查發現 PoC 原先有一個狀態彙總缺口：若一個目的地 succeeded、另一個適用目的地仍 not_attempted，原邏輯會把整體結果判成 all_applicable_succeeded。這會把未執行的保存目的地錯誤算成成功。
+
+已修正：
+- 只要仍有適用目的地 not_attempted，且不是全部都 not_attempted，整體結果回報 incomplete。
+- 只有所有適用目的地均 succeeded，才允許 all_applicable_succeeded。
+- 增加「一個目的地成功、另一個仍未嘗試」的合成斷言。
+- 明確註記此檔是探索性 PoC，並非正式結果模型，也未接入 CI。
+
+## 4. 已存在的權威模型與測試，不應重複計算
+
+Repository 已有正式度較高的 WP-18／WP-24 結果模型測試：
+- `docs/testing/2026-12-21-v71-WP18-WP24-result-contract-model-harness.mjs`
+- Blob SHA：`ba1b28f45ee2289229326ae19a90c1f06c8aba40`
+- 使用 Node `node:test`，已有 R01–R15 及 G01–G04。
+- 已涵蓋 Browser key 分項結果、跨目的地部分失敗、queued／pending 不算成功、blocked_preserved、attempt 隔離、not_applicable、readonly_no_write_required、not_attempted 導致 incomplete、非法狀態轉移拒絕。
+- 其中 G03 已直接斷言適用目的地 not_attempted 時，整體狀態為 incomplete。
+
+因此本輪 PoC 的價值只在暴露並修正其自身的分類缺口；不得把它算成新增一套正式模型，也不得與既有 20 個模型案例重複計算。
+
+## 5. 產品真實保存流程的既有證據
+
+產品來源：`shared/app/ZZZ54Score_v70_Source.html`，本輪只讀。
+
+已讀取原始函式：
+- `syncDesktopDiskSave()`
+- `queueLinkedFileWrite()`
+- `flushPendingSaves()`
+- `savePrefs()`
+- `saveStorage()`
+
+重點：
+1. `saveStorage()` 的 Browser Box `localStorage.setItem` 失敗只呼叫警告；沒有把失敗結果回傳給呼叫者，之後仍呼叫 `savePrefs()`。
+2. `savePrefs()` 的 Prefs 寫入失敗也只警告；之後仍呼叫 `syncDesktopDiskSave()`。
+3. `syncDesktopDiskSave()` 對 Linked writer 使用 250ms debounce，沒有把首次寫入結果直接回傳給 bind callback。
+4. `queueLinkedFileWrite()` 會 await createWritable／write／close；失敗時嘗試 abort 並把 `linkedFileSaveLastOk` 設為 false。
+5. `flushPendingSaves()` 在非 blocked 路徑先重設部分結果旗標，再同步／等待 Native 與 Linked chain；blocked 路徑會清除 timer，但現有結果旗標是否屬於本次 attempt，必須獨立判定，不能把舊成功值當成本次成功。
+
+既有生產函式合成測試：
+- `docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs`
+- Blob SHA：`1caedef2a322f5a0146dfdbe25b8ee6a0022d2d2`
+- 它以 Node VM／合成 Storage、Native Promise、Linked handle 觀察下列已知問題：
+  1. Browser setItem 失敗仍可能讓 flush 回傳 true。
+  2. blocked-after-previous-success 情境可能沿用先前成功旗標。
+  3. 只有 Browser storage 時，flush true 無法表達 Native／Linked 是否成功。
+  4. 沒有可用目的地時，flush 仍可能回傳 true。
+  5. Native Promise 永久 pending 時，flush 沒有 deadline。
+- 該 harness 將這些記錄為 expected failure observations；這不是修復，也不是實機驗收。
+- 這些既有證據比新 PoC 更接近產品實際函式，本輪不重複建立同類測試。
+
+## 6. CI 接線狀態
+
+- Workflow：`.github/workflows/v71-aud01-aud02-audit.yml`
+- Blob SHA：`1696c7f640a416387a15073e1e3bb4a1b38791cd`
+- Workflow 已執行正式結果模型 harness、save/flush runtime harness、combined destination fault harness、CB-01 callback、CB-05／CB-06 callback 與 exact save-chain integration harness。
+- 新建 PoC 不在 workflow path filter，也未納入 workflow step；本輪沒有宣稱 PoC 已由 GitHub Actions 驗證。
+- 本輪沒有新增 CI run 證據。
+
+## 7. 判定與下一步
+
+### 已完成
+- 回讀 7-13 歷史交接與 7-12 接續報告。
+- 重新核對 branch／main／compare／產品 SHA。
+- 確認 main 落後兩個提交是同一份文件的加入與 revert，不應因此覆蓋工作分支。
+- 找出 PoC 對「成功＋未嘗試」的錯誤總結，已修正並提交。
+- 找到 Repository 已有更完整的權威結果模型與正式保存鏈合成測試，避免重複造輪子。
+
+### 尚未完成
+1. 將正式結果模型逐一映射到產品實際 Browser／Native／Linked 寫入回執，特別是 Browser key 的 setItem 結果。
+2. 將每次 flush 建立獨立 attempt identity，確保 blocked／not_attempted 不沿用上一次成功狀態；目前只存在模型／測試證據，產品未修。
+3. 定義 Browser-only、無目的地、Native pending deadline 的可觀察狀態；close gate／deadline 仍受 WP-24 正式政策約束。
+4. 依核定政策才能決定部分成功後是否繼續其他目的地、如何提示、是否 rollback。
+5. 真實 Chromium／Edge FSA、Windows／WebView2 與實體磁碟 durability 仍需操作者實機測試。
+
+### 禁止越界
+- 不修改產品 HTML／Builder／BAT／EXE。
+- 不更改存檔 schema 或玩家資料。
+- 不擅自選定 WP-18／WP-24 尚未明確的來源權威、rollback、deadline／cancel、Empty Box 或 P0 §9.6 unknown-field policy。
+- 不 merge main、不部署、不發布 Google Sites。
+- v70 FIX8 維持唯讀。
