@@ -117,7 +117,8 @@ test('Windows launcher rejects Python versions older than 3.10 before running th
 
 
 test('runner keeps unexpected launch errors visible when started by double-click', () => {
-  assert.ok(runner.includes('browser = subprocess.Popen(command'));
+  assert.ok(runner.includes('def launch_browser('));
+  assert.ok(runner.includes('browser = launch_browser(command, root, server, browser_exe)'));
   assert.ok(runner.includes('launcher-error.txt'));
   assert.ok(runner.includes('隔離 Chromium 測試工具發生未預期錯誤'));
   assert.ok(runner.includes('input("請先記下錯誤訊息'));
