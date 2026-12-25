@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.5",
+  "product_version": "v71.6",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,20 +15,20 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "d59b5f0e05258038e20e03cae1475d45c1913557",
-    "sha256": "7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490",
-    "bytes": 906063,
+    "git_blob_sha": "1812801f55cc59b89c6394212969a7e7ff9cd666",
+    "sha256": "ff141215c2eabe1411aa8e1efaf030bef1d4d2bb8e5de9ff7dfe6fb7c007337d",
+    "bytes": 906098,
     "version_marker_count": 6,
-    "source_commit": "3bb3f91b08bf29c4d82573d36765d23e9df85fc2",
-    "verification_commit": "466c49d483338a3177eee65aa66d97564fc84ed9",
-    "verification_status": "GitHub Actions Run 51827515172 SUCCESS; v71.5 source identity (Blob d59b5f0e05258038e20e03cae1475d45c1913557, SHA-256 7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490, 906063 bytes, 6 markers); 13 independent Node suites 129/129 PASS; W0 182 assertions / 248 production score calls PASS"
+    "source_commit": "500f58b85fd8eb722684c7f7ce30de0a7c032cc4",
+    "verification_commit": null,
+    "verification_status": "pending GitHub Actions verification for v71.6 source identity and regression suites"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490",
+    "artifact_sha256": "ff141215c2eabe1411aa8e1efaf030bef1d4d2bb8e5de9ff7dfe6fb7c007337d",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity verified by GitHub Actions Run 51819181156; no EXE or derived site artifact produced"
   },
@@ -38,8 +38,8 @@
     "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
   },
   "rollback": {
-    "previous_candidate_blob_sha": "08f9342ee215d6fce0153ee4c65e9c46c6115150",
-    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.5_來源狀態登錄修正前完整產品備份.html",
+    "previous_candidate_blob_sha": "d59b5f0e05258038e20e03cae1475d45c1913557",
+    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.6_Roxy來源狀態登錄修正前完整產品備份.html",
     "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
     "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
   },
