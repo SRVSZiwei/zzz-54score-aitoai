@@ -16,19 +16,19 @@
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
     "git_blob_sha": "08f9342ee215d6fce0153ee4c65e9c46c6115150",
-    "sha256": "1255e1c319a315a0dbf97a2fd3e3fba74c8145087d4e401b66e9785be090464f",
+    "sha256": "c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b",
     "bytes": 905981,
     "version_marker_count": 6,
     "source_commit": "007b477b05dbbf5f00ca1fa8a2cac36882b1312e",
     "verification_commit": null,
-    "verification_status": "pending GitHub Actions verification for v71.4 conditional Armorer buff-state notes"
+    "verification_status": "SHA-256 corrected to exact sha256sum output from GitHub Actions Run 51818894910; rerun pending"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "1255e1c319a315a0dbf97a2fd3e3fba74c8145087d4e401b66e9785be090464f",
+    "artifact_sha256": "c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
