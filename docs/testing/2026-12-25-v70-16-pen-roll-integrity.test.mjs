@@ -49,3 +49,9 @@ test('PEN-05 English and Japanese warning strings are available', () => {
   assert.match(run({ pen: 17, lang: 'en' }).res.notes[1], /whole-number multiple/);
   assert.match(run({ pen: 17, lang: 'ja' }).res.notes[1], /整数倍/);
 });
+
+test('PEN-06 production diagnostic severity recognizes the non-multiple warning', () => {
+  const matcher = html.match(/const hasWarn = res\.notes\.some\(n => \/([^/]+)\//);
+  assert.ok(matcher, 'production warning matcher must be locatable');
+  assert.match(matcher[1], /未符合/);
+});
