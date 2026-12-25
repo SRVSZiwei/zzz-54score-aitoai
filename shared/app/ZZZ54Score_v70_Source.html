@@ -8068,39 +8068,72 @@
         } finally {
           isBootstrapping = false;
         }
-        // Repair only sections actually supplied and validated by this import.
-        let browserImportWriteFailed = false;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
-        catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
-        if (hasNotes) {
-          try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
-          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
+        // Persist supplied sections as a rollback-capable Browser transaction before
+        // treating the import as committed in the current session.
+        const importWrites = [[STORAGE_KEY, JSON.stringify(userBox)]];
+        if (hasNotes) importWrites.push([NOTES_KEY, JSON.stringify(userNotes)]);
+        if (hasPortraits) importWrites.push([PORTRAITS_KEY, JSON.stringify(userPortraits)]);
+        if (hasPrefs) importWrites.push([PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)]);
+        if (hasFullBox && parsed.lang) importWrites.push([LANG_KEY, currentLang]);
+        const previousBrowserValues = new Map();
+        const attemptedBrowserKeys = [];
+        let browserRollbackFailed = false;
+        try {
+          // Read every previous value first. If snapshotting is unavailable, fail closed
+          // before the first write so existing player data is not partially overwritten.
+          for (const [key] of importWrites) previousBrowserValues.set(key, localStorage.getItem(key));
+          for (const [key, value] of importWrites) {
+            attemptedBrowserKeys.push(key);
+            localStorage.setItem(key, value);
+          }
+        } catch (browserImportError) {
+          for (const key of attemptedBrowserKeys.reverse()) {
+            try {
+              const previousValue = previousBrowserValues.get(key);
+              if (previousValue === null) localStorage.removeItem(key);
+              else localStorage.setItem(key, previousValue);
+            } catch (browserRollbackError) {
+              browserRollbackFailed = true;
+            }
+          }
+          // Restore the in-memory snapshot as well; never leave an import looking applied
+          // when its Browser persistence transaction did not commit.
+          userBox = rollback.userBox;
+          userNotes = rollback.userNotes;
+          userPortraits = rollback.userPortraits;
+          currentLang = rollback.currentLang;
+          boxStorageReadBlocked = rollback.boxStorageReadBlocked;
+          notesStorageReadBlocked = rollback.notesStorageReadBlocked;
+          portraitsStorageReadBlocked = rollback.portraitsStorageReadBlocked;
+          prefsStorageReadBlocked = rollback.prefsStorageReadBlocked;
+          boxStorageRecoveryWarned = rollback.boxStorageRecoveryWarned;
+          uiFontScale = rollback.uiFontScale;
+          miniFontScale = rollback.miniFontScale;
+          Object.assign(state, rollback.state);
+          browserStorageLastOk = false;
+          try {
+            applyLanguage();
+            applyUiFontScale();
+            selectAgent(state.agent, state.variantIdx, 'keep');
+            switchView(state.view);
+          } catch (restoreUiError) {}
+          if (browserRollbackFailed) {
+            throw new Error(currentLang === 'en'
+              ? 'Browser save failed and rollback was incomplete. Do not close this page; export any recoverable data immediately.'
+              : (currentLang === 'ja'
+                ? 'ブラウザー保存とロールバックの両方に失敗しました。このページを閉じず、復旧可能なデータを直ちにエクスポートしてください。'
+                : localizeText('瀏覽器存檔失敗，且部分回復也失敗。請勿關閉頁面，立即匯出目前可救回的資料。')));
+          }
+          throw new Error(currentLang === 'en'
+            ? 'Browser save failed. Previous saved data was restored and the import was cancelled.'
+            : (currentLang === 'ja'
+              ? 'ブラウザー保存に失敗しました。以前の保存データを復元し、インポートを取り消しました。'
+              : localizeText('瀏覽器存檔失敗；已回復原有存檔並取消本次匯入。')));
         }
-        if (hasPortraits) {
-          try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
-          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
-        }
-        if (hasPrefs) {
-          try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); }
-          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
-        }
-        if (hasFullBox && parsed.lang) {
-          try { localStorage.setItem(LANG_KEY, currentLang); }
-          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
-        }
-        browserStorageLastOk = !browserImportWriteFailed;
+        browserStorageLastOk = true;
         if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
             !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
           syncDesktopDiskSave();
-        }
-        if (browserImportWriteFailed) {
-          errEl.textContent = currentLang === 'en'
-            ? 'Import was applied to this session, but one or more browser save writes failed. Export a backup immediately and verify after reopening.'
-            : (currentLang === 'ja' ? 'このセッションには取り込みましたが、ブラウザー保存に失敗しました。直ちにバックアップをエクスポートし、再起動後に確認してください。'
-              : localizeText('匯入內容已套用至目前畫面，但部分瀏覽器存檔失敗。請立即匯出備份，並在重新開啟後確認資料。'));
-          errEl.classList.remove('hidden');
-          showShareToast(localizeText('匯入部分完成；瀏覽器存檔失敗，請立即匯出備份。'));
-          return;
         }
         document.getElementById('io-modal')?.classList.add('hidden');
         const _cnt = Object.values(cleaned).filter(x => x.owned).length; showShareToast(currentLang === 'en' ? `Imported ${_cnt} owned agents!` : (currentLang === 'ja' ? `${_cnt}名の所持キャラを取り込みました！` : localizeText(`匯入成功（共載入 ${_cnt} 位已擁有角色）`)));
