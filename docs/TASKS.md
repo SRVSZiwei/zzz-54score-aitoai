@@ -575,5 +575,5 @@
 - [x] GPT-6：交叉核對滿級核心猩紅銘刻 +30%、專武 +25%、荊棘玫瑰4件套 +16%，合計 +71%；score／提示 +43 修正為 +71。
 - [x] GPT-6：保留理論面板 max 130.5%，新增 over-cap 警示 129%；挽晝 +72 模型不受影響。
 - [x] GPT-6：建立修改前完整產品備份，版號推進至 v71.3。
-- [ ] GPT-6：執行新增 8 項克拉蕾邊界測試及完整 Product Adapter workflow，核對 manifest SHA-256。
+- [x] GPT-6：GitHub Actions Run 51818345598 SUCCESS；Claret 邊界 8／8、Sunbringer 8／8、manifest 6／6、六槽 solver 15／15，12 組獨立測試共 119／119 PASS；manifest SHA-256／Blob／bytes／版號標記與 CI 一致。
 - [ ] GPT-6：確認猩紅銘刻／指定攻擊狀態覆蓋率、其他武器與套裝變體。
