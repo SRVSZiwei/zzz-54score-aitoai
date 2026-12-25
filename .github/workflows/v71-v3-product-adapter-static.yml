@@ -51,7 +51,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run V3 product adapter mapping checks
+      - name: Validate 100-point v71 acceptance matrix
         run: node --test docs/testing/2026-12-26-v71-100-point-acceptance-matrix.test.mjs
       - name: Run V3 product adapter mapping checks
         run: node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs
