@@ -161,3 +161,14 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 新增 workflow 執行步驟「Validate 100-point v71 acceptance matrix」，並將矩陣及測試檔加入 push path filter。
 - 測試檔 commit：`d6c7769bee980ebb0d7cb2f497978a01f405c5c8`；workflow 命名修正 commit：`2623a8a4ff6d64e627b4cc25b0c4075f0341ef68`。
 - 自動化測試尚待最新 HEAD CI 執行結果；在結果出爐前不標示 PASS。
+
+
+### 100 點矩陣最新 HEAD CI 驗證結果
+
+- 候選 HEAD `f22d5774eb2082de1287bd2e00e15e0fc4d92a8a` 的 GitHub Actions Run `51846041318`（#155）SUCCESS，static-mapping job 55 個步驟全部完成。
+- 新增的「Validate 100-point v71 acceptance matrix」步驟成功，3 個 Node tests 通過：100 項連續且唯一編號、10 組各 10 項、每項都有明確證據／阻擋狀態。
+- 原有 V3 adapter、WP-24 prototype、v71.9 tier gating、Browser flush、JSON import rollback、Linked write/close/abort、empty Box、manifest、raw/display cap、preview exclusion、Sunbringer／Claret 邊界、HTML integrity、54-roll source、PEN、source inventory、marginal diagnostic、roll breakdown、six-slot solver、W0 regression 等 workflow steps 全數完成。
+- Run #155 為 Node 22／VM／靜態隔離 CI；沒有完成瀏覽器、手機、Windows／WebView2、遊戲內或 Google Sites 實機驗收。
+- Run #155 驗證的是產品 Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`，產品 SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`，911,687 bytes。矩陣的 37／100 是有 Repository／CI／有限來源證據的檢查點，不是產品功能完成率；63／100 仍阻擋。
+
+**結論：100 點追蹤機制與候選版靜態 CI 已通過；完整 v71 仍未達正式發版條件。**
