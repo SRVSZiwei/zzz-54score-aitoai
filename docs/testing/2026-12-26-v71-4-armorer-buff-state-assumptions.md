@@ -38,3 +38,12 @@ v71.2／v71.3 已修正兩名鋒御角色的 200% 二次銳暴封頂常數，但
 - v71.4 版號標記：6 處；僅工作分支，未 merge main、未部署 Google Sites、未產生離線包／BAT／EXE。
 
 **判定：** 已明示鋒御角色暴率加成的狀態條件；v71.4 仍為未稽核候選。
+
+
+## v71.4 簡體中文狀態提示回歸（2026-12-26）
+
+- 挽晝 +72% 與克拉蕾 +71% 條件增益提示，各新增一項簡體中文顯示路徑回歸；確認 `zh-CN` 經 `toZhCN`／`localizeText` 後才進入診斷區。
+- 首次 CI Run `51826235343` 失敗，原因是新測試的正規表示式跳脫及 UI 文字比對字串不精確；不是產品程式或計分公式失敗。已修正測試斷言。
+- GitHub Actions Run `51826544319` SUCCESS（commit `3f08c8f439b75b19ee1cfcfff0f8ed705db00a4c`）。13 個獨立 Node 測試套件共 129／129 PASS；挽晝 11／11、克拉蕾 11／11、完整 HTML 4／4、manifest 6／6、六槽 solver 15／15；W0 回歸 182 assertions／248 production score calls PASS。
+- 產品 HTML 未變更：Blob `08f9342ee215d6fce0153ee4c65e9c46c6115150`、SHA-256 `c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b`、905,981 bytes、6 個 v71.4 標記。此輪只增補測試，不改角色分數、公式、玩家資料或存檔。
+- CI 是程式層與靜態測試；仍未完成真實瀏覽器、Google Sites、手機、Windows／WebView2、遊戲內狀態覆蓋率驗收。

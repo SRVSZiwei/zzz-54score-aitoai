@@ -995,3 +995,10 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - GitHub Actions Run `51819376349` SUCCESS。
 - 再次確認挽晝 10／10、克拉蕾 10／10、完整 HTML 4／4、manifest 6／6、六槽 solver 15／15，13 組獨立 Node 測試共 127／127 PASS。
 - v71.4 仍是未稽核候選；本次成功只涵蓋 CI 靜態與隔離函式測試，不含瀏覽器、Sites、手機、WebView2、實際遊戲環境與磁碟耐久性驗收。
+
+
+## 2026-12-26｜v71.4 簡體中文狀態提示回歸
+
+- [x] 挽晝 +72%／克拉蕾 +71% 狀態假設提示新增 zh-CN 轉換與診斷區渲染回歸。
+- [x] GitHub Actions Run `51826544319` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
+- [ ] 真實瀏覽器／Sites／手機／Windows／WebView2 與遊戲內增益覆蓋率仍待驗收。

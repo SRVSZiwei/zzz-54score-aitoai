@@ -237,3 +237,10 @@
 - 缺少角色／變體分配資料時，四語不再顯示假 54 詞；改顯示尚未登錄，相關 Node 回歸已加入。
 - 六槽 solver／validator wrapper／witness UI 15／15 PASS（Run 51817210739）；14／14 強攻配置有 solver witness。
 - M1／M2 仍未通過完整驗收：60 角色來源、其餘角色六槽與套裝、挽晝邊界及實機測試仍缺。
+
+
+### v71.4 簡體中文狀態提示追加測試（2026-12-26）
+
+- [x] 挽晝／克拉蕾狀態假設提示 zh-CN 轉換路徑測試；GitHub Actions Run 51826544319 SUCCESS。
+- [x] 13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
+- [ ] 瀏覽器／Sites／手機／Windows 實機仍未驗收；不代表 v71 完整發布核准。
