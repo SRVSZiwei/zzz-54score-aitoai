@@ -1039,6 +1039,6 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] v71.8 唯一產品來源 shared/app/ZZZ54Score_v70_Source.html：Git Blob 2280c3573e30af4adc5aa544fb6b2af6a21eaef1；SHA-256 e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762；906,543 bytes；6 個版號標記。
 - [x] GitHub Actions Run 51829387282 SUCCESS：14 組 Node 測試 150／150 PASS；W0 回歸 182 項斷言／248 次計分呼叫 PASS。這是靜態／隔離函式證據，不是瀏覽器、手機、Windows 或遊戲內實機驗收。
 - [x] 新增正式命名的 docs/builds/v71.8-candidate-manifest.json，並將 manifest 測試與 CI 監看路徑改綁 v71.8 專屬檔案。
-- [ ] 新版 manifest 專屬測試需由本次文件更新後的 CI 再跑一次；完成前不把 manifest 更新本身標為 CI 通過。
+- [x] v71.8 專屬 manifest 路徑、source identity 與測試斷言經 Run 51831319493 重新驗證；14 組 Node 測試 151／151 PASS，W0 182 assertions／248 score calls PASS。Run 51831159559、51831240565 曾因測試斷言未同步而失敗，已修正並由本次成功 run 覆蓋。
 - [ ] 60 角色公式卡、45 個未有來源角色、Roxy 上限衝突、其餘角色 54 詞六槽／套裝合法性仍未完成；M1／M2 不得標記完成。
 - [ ] WP-15／WP-18／WP-24 正式核定、瀏覽器／Google Sites／手機／Windows WebView2／磁碟耐久性驗收仍未完成；未 merge main、未部署網站、未產生離線 HTML／BAT／EXE。
