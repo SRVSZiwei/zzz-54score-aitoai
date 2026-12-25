@@ -128,3 +128,15 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 8. M10：D-026 Gemini Hydrogen 1-2 交接未完成；Sites 未部署、未發布。
 
 **結論：最新 HEAD 已有對應 CI Run #146 SUCCESS；這解除「最新 HEAD 無 CI 證據」的工程阻擋，但不等於完整 v71 驗收或發布核准。**
+
+
+## 2026-12-26｜最新稽核文件提交 Run #147 與存檔缺口定位
+
+- 前一筆稽核文件提交 `01c58fae228df7d61c3afefd100b56dce323ae7a` 已由 GitHub Actions Run `51845388947`（#147）驗證，SUCCESS；static-mapping job 53 個步驟全部完成。
+- Run #147 與 Run #146 均驗證同一候選產品 Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`、SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`、911,687 bytes；產品內容未因稽核文件更新而改變。
+- 進一步逐段讀取 WP-18／WP-24 靜態 harness，確認目前產品仍未整合 V3 per-attempt destination result model：`createAttempt()`／`finalizeAttempt()`／`DESTINATION_RESULT` 尚不存在；Native write 仍以 `desktopDiskSaveLastOk` 舊旗標記錄，沒有 attemptId／destinationResults。
+- 同一 harness 明確鎖定其他待處理缺口：共享快照以唯讀捷徑回傳 true；pagehide 呼叫 flush 但不等待完成；Native／Linked flush 沒有 per-attempt identity 或 deadline。這些測試目前是「確認缺口仍存在」的防退化盤點，不可誤讀為 V3 adapter 已整合或所有存檔路徑已安全。
+- 上述缺口涉及 WP-24 關閉等待／多目的地成功語意，以及 WP-15／WP-18 正式存檔政策；未核定前不自行把 prototype 接入正式產品，以免改變玩家資料保存與關閉行為。
+- Run #147 仍只代表 Node／VM／靜態測試，不代表實際瀏覽器 pagehide、手機、Windows／WebView2 或真實磁碟耐久性。
+
+**結論：最新稽核文件提交已取得對應 CI；產品候選仍 v71.11，存檔多目的地 per-attempt 回報與關閉等待缺口明確保留為 M4 阻擋，不宣稱已修復。**
