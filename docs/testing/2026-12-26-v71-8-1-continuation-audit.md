@@ -39,3 +39,33 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 6. M10 依 D-026 先交接 1-2（Gemini Hydrogen）並通知專案負責人，未核准前不部署。
 
 **結論：本紀錄是稽核與阻擋登錄，不是 v71 完成證明或發布核准。**
+
+
+## 2026-12-26 後續接續稽核（Run #139 與 FIX8 原件回查）
+
+### 最新候選 HEAD CI
+
+- 最新 HEAD：`96fe41435b778a9d16cdfa2348eca8ab8f570f58`。
+- GitHub Actions Run `51842004577`（#139）已完成，結論 SUCCESS；static-mapping job 的 51 個步驟均完成。
+- 直接讀取 job log：產品 Git Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`、檔案大小 911,687 bytes；manifest SHA-256／Git Blob／byte length 測試通過。
+- 本次成功覆蓋 Browser save flush、JSON 匯入交易隔離案例、Linked file write／close／abort、空 Box guard、完整 HTML inline JavaScript 語法、54 詞來源與 roll breakdown、六槽 solver、W0 182 assertions／248 production score calls 等工作流程步驟。
+- 此 CI 仍是 GitHub Actions Node／VM／靜態隔離測試；不等於瀏覽器、手機、Windows／WebView2、Google Sites 或遊戲內實測。
+
+### v70 FIX8 原始位元組重新核對
+
+- 已在專案負責人的 ChatGPT Library 找回原始檔 `51_s_8_a_box_v70_FIX8.html`，Library 記錄大小 735,315 bytes。
+- 將 Library 原件 materialize 到本次工作容器後，直接對原始位元組執行 SHA-256：`26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`；大小 735,315 bytes，與 Baseline Lock 登錄完全一致。原件未修改。
+- 嘗試透過文字讀取介面重建上傳內容時，文字結果 UTF-8 長度為 735,306 bytes，與原件相差 9 bytes；因此**沒有**將重建文字冒充 byte-exact 原件上傳，也沒有建立偽造的 FIX8 歸檔。
+- GitHub 目錄 `shared/releases/legacy/v70-fix8/` 目前仍只有 README。要完成 M0 的 GitHub byte-exact 歸檔，仍需能直接將已核對的原始位元組上傳至 GitHub；目前可用的 GitHub 檔案更新介面只接受文字內容，故此子項暫時阻擋。
+
+### 已知穿透值非整數提示回歸
+
+- 歷史 v70.18 修正紀錄已明確定義：穿透值 17 ÷ 9 ≈ 1.89 次，非整數次；17.5 ÷ 9 ≈ 1.94 次，非整數次。
+- 該提示是警告，不取整、不改玩家輸入、不改分數；若總值包含角色／音擎／隊伍其他來源，須先拆分核對。
+- 最新候選 Run #139 的 54 詞來源／roll regression 步驟成功；這不代表已完成所有角色的穿透來源實機核對。
+
+### 本次未做
+
+- 未修改產品 HTML、評分公式、玩家存檔 schema 或 v70 FIX8。
+- 未合併 PR #17、未合併 main、未部署 Google Sites、未產生離線包／BAT／EXE。
+- WP-15／WP-18／WP-24 仍待正式核定；M1 全角色公式來源與 M2 全角色／套裝可達性仍未完成。
