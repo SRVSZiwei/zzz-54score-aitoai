@@ -16,7 +16,7 @@
 
 ## 測試
 新增 `docs/testing/2026-12-26-v71-marginal-diagnostic.test.mjs`，9 項 Node 測試：超過 105% raw 分數仍保留邊際差、單欄位隔離、不變更輸入、欄位上限、超上限、非有限值、例外隔離、UI 串接及 inline JS 語法。
-本報告建立時尚未執行 CI，待後續回報。
+GitHub Actions Run `51814187599`：邊際診斷 Node 回歸 9／9 PASS；兩個 inline JS block 語法檢查亦 PASS。尚未做瀏覽器／手機實機驗收。
 
 ## 回退
 修改前產品 Blob SHA：`a71eaa999b8e4bed875888ea03b5941f9cb8e9da`。

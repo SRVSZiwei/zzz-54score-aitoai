@@ -40,3 +40,11 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 - 明確標示這是 54 詞極限原始值（未套用開荒／小畢業倍率）、單欄位局部試算，不是全域最佳配裝。
 - 面板能分辨已達欄位上限、目前超出欄位上限及非有限模型值；不改使用者輸入、不寫入 Box。
 - 新增 9 項 Node 回歸測試，CI 待執行。
+
+
+## CI 驗證結果（2026-12-26）
+
+- GitHub Actions Run `51814187599`：V3 Product Adapter Static Mapping SUCCESS。
+- 候選來源 SHA-256、Git Blob SHA、byte length、版號標記與四語未稽核 badge 的 manifest tests：6／6 PASS。
+- 同次工作流程 raw score 8／8、preview count 5／5、54 詞回歸 6／6、角色覆蓋 6／6、邊際診斷 9／9 PASS；W0 actual/equivalent 182 項斷言 PASS、248 次計分呼叫。
+- 這些是 Node／靜態回歸證據，非瀏覽器、手機、Windows 或 Google Sites 實機驗收。

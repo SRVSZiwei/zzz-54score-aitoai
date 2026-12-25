@@ -498,3 +498,15 @@
 - [x] 分開記錄產品版號、遊戲資料標籤、54 詞計分基準標籤與存檔 schema 狀態；schemaVersion 未宣告，不虛構版號。
 - [ ] v70 FIX8 byte-exact 歸檔至 GitHub；目前仍以檔案庫正本為受保護參照。
 - [ ] 存檔 schema／legacy mapping 正式核定；離線 HTML／BAT／EXE 及 Google Sites 衍生產物建置／驗收。
+
+
+## 2026-12-26｜v71.0 邊際診斷與回歸紀錄
+
+- [x] 新增未封頂 rawPct 的局部邊際診斷 UI：每次只變更一欄下一格；上限、超上限、非有限值分別顯示；不寫回 Box。
+- [x] 邊際診斷 Node CI 9／9 PASS（Run 51814187599）。
+- [x] v71.0 source manifest 完成 SHA-256／Git Blob／byte length／四語 badge 驗證（manifest tests 6／6 PASS）。
+- [x] 60 角色覆蓋盤點測試 6／6 PASS：44 理論測定、16 未測定；資料來源狀態仍 60／60 未核實。
+- [ ] 建立完整 60 角色公式卡與官方／遊戲內資料來源；W0 114 組 fallback tier 仍需獨立核實。
+- [ ] 建立可重新推導的六槽／主副詞條／初始 roll／上限／套裝合法性驗證器。
+- [ ] 完成挽晝暴率邊界獨立公式審查及完整手機／桌面實機回歸。
+- [ ] WP-18／WP-24／P0 §9.6／Empty Box 政策核定及 Browser／Linked／Native、Windows／WebView2、EXE、桌寵、Google Sites 實機驗收。
