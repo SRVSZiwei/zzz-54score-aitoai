@@ -252,3 +252,11 @@
 - [x] 來源交叉核對報告已記錄 0.35 暴傷轉暴率與各角色條件增益；不代表全角色 M1 完成。
 - [x] Run 51827515172 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
 - [ ] 58 個角色來源與公式卡、全角色六槽／套裝、瀏覽器及 Windows 實機仍待驗收。
+
+
+### v71.6 Roxy 來源衝突追加（2026-12-26）
+
+- [x] Roxy 來源狀態標為 community_reference；10%／20% Laceration 上限衝突明確保留，未更改理論狀態或計分公式。
+- [x] 3／60 個角色有可追溯社群參考；57／60 仍 unverified。
+- [x] Run 51828209996 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
+- [ ] Roxy 3.4 上限、其餘角色公式與來源、全角色 M2、實機驗收仍待完成。

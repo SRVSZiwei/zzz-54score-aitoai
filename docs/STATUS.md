@@ -1012,3 +1012,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] v71.5 source Blob `d59b5f0e05258038e20e03cae1475d45c1913557`；SHA-256 `7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490`；906,063 bytes；6 個版本標記。
 - [ ] 其餘 58 個角色來源、完整公式卡、54 詞合法配裝、遊戲內狀態覆蓋率仍未完成；M1 不得標記完成。
 - [ ] 瀏覽器／Google Sites／手機／Windows／WebView2 實機驗收仍未完成；未 merge main、未部署網站。
+
+
+## 2026-12-26｜v71.6 Roxy 來源分類與衝突保留
+
+- [x] Roxy 新增 community_reference 來源分類；來源資料頁對 Laceration 上限存在 10%／20% 不一致，已另立衝突報告，不擅自選邊。
+- [x] Sunbringer、Claret、Roxy 共 3／60 個角色為 community_reference；其餘 57／60 維持 unverified。Roxy 理論測定仍未測定。
+- [x] GitHub Actions Run `51828209996` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
+- [x] v71.6 source Blob `1812801f55cc59b89c6394212969a7e7ff9cd666`；SHA-256 `ff141215c2eabe1411aa8e1efaf030bef1d4d2bb8e5de9ff7dfe6fb7c007337d`；906,098 bytes；6 個版本標記。
+- [ ] Roxy 3.4 當前 Laceration 上限仍待遊戲內或可信 3.4 release data 核實；其餘 57 名角色來源仍待核實，M1 未完成。

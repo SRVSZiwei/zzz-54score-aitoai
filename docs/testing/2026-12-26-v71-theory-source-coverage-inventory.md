@@ -35,3 +35,11 @@
 - 但 Prydwen 同一頁技能文字列出 0.2% Laceration 上限 10%，詳細說明卻列出上限 20%；Gachabase 可見的舊版 3.2／3.3 資料並非 3.4 當前 release snapshot，不能拿來消除此衝突。
 - 因已有可追溯社群來源，產品來源狀態登錄為 community_reference；公式上限仍標記待核實，沒有更動 Roxy 理論測定狀態、計分公式或 54 詞配置。
 - 因此目前 3／60 個角色為 community_reference，57／60 仍 unverified；M1 仍未完成。
+
+
+## 2026-12-26 v71.6 Roxy 來源分類
+
+- Roxy 新增 community_reference；Mobalytics 2026-12-18 與 Icy Veins 2026-12-01 提供可追溯指南。
+- Prydwen 頁面技能摘要與詳細說明對 Laceration 上限分別列 10%／20%；Gachabase 可見舊資料主要為 3.2／3.3，不能視為 3.4 當前 release 核定。
+- 本次只登錄來源類別，不更改 Roxy 理論測定狀態、公式或 54 詞配置；衝突待遊戲內核實。
+- 目前 3／60 community_reference，57／60 unverified；M1 未完成。
