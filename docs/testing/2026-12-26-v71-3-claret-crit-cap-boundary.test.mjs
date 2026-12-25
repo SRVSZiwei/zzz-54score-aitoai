@@ -24,7 +24,9 @@ assert.ok(methodStart>=0,'Claret score method exists');
 const methodOpen=claret.indexOf('{',methodStart);
 const methodEnd=matchingBrace(claret,methodOpen);
 const method=claret.slice(methodStart,methodEnd+1);
-const score=new Function('getCritThresholdStatusNote',`return ({${method}}).score;`)((rate,bonus,cap,label)=>`CR:${rate}+${bonus}/${cap}`);
+const noteStub=(rate,bonus,cap,label)=>`CR:${rate}+${bonus}/${cap}`;
+const buildScore=(lang='zh-TW')=>new Function('getCritThresholdStatusNote','currentLang',`return ({${method}}).score;`)(noteStub,lang);
+const score=buildScore();
 const panel=(cr)=>({def:2980,cr,cd:78.8,pen:27});
 
 test('Claret in-combat crit bonus is +71 for Crimson Inscription, signature and Thorned Rose 4pc',()=>{
@@ -67,4 +69,20 @@ test('shared crit-cap note explains over-cap does not directly reduce score',()=
  const i=html.indexOf('function getCritThresholdStatusNote');
  const block=html.slice(i,html.indexOf('\n    }',i));
  assert.match(block,/超額不增加轉化收益，也不會直接扣分/);
+});
+
+test('Claret result discloses conditional +30/+25/+16 buff assumptions',()=>{
+ const note=score(panel(129)).notes[1];
+ assert.match(note,/猩紅銘刻／指定攻擊狀態/);
+ assert.match(note,/\+30%/);
+ assert.match(note,/\+25%/);
+ assert.match(note,/\+16%/);
+});
+test('Claret conditional buff assumption is localized in English and Japanese',()=>{
+ const en=buildScore('en')(panel(129)).notes[1];
+ const ja=buildScore('ja')(panel(129)).notes[1];
+ assert.match(en,/active Crimson Inscription/);
+ assert.match(en,/team bonuses are excluded/);
+ assert.match(ja,/猩紅銘刻／対象攻撃/);
+ assert.match(ja,/味方追加バフは含みません/);
 });
