@@ -29,3 +29,9 @@
 - 14／14 強攻配置均找到 solver-generated witness；每槽 9 次、4 種相異副詞條、單槽單類 1–6 次；五類總數回加吻合。
 - 同次 CI：raw score 8／8、preview count 5／5、54 詞回歸 6／6、manifest 6／6、角色覆蓋 6／6、邊際診斷 9／9、分配算術 6／6 PASS；W0 182 assertions／248 production calls PASS。
 - Pagehide／Pywebview Close Flush Static Audit workflow 同次 SUCCESS；這是靜態稽核，不是 WebView2／Windows 實機驗收。
+
+
+## 六槽見證明細 UI（2026-12-26）
+
+- 可行結果新增可展開的六槽見證分配明細，逐槽列出暴率／暴傷／大攻／小攻／穿透值 roll 次數及共用主詞條假設。
+- 新增一項 UI 明細回歸測試，六槽 validator 測試由 8 項增至 9 項；CI 待執行。
