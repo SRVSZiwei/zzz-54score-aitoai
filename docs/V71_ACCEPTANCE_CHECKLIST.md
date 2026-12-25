@@ -331,3 +331,6 @@
 - [x] 新增／擴充 Node VM 隔離 runtime harness，覆蓋 Browser flush、匯入部分寫入、Linked write/close/abort。
 - [ ] 以上仍未完成 Browser localStorage 多鍵寫入的原子交易與失敗回滾；目前採明確警告，不宣稱資料交易完整。
 - [ ] Run 51835981220（#124）正在等待 checkout 步驟完成；Run 51835919735（#123）因舊 harness 邊界標記未同步而失敗，已修正 harness 並排入後續驗證。不可把 #123 當產品測試失敗或把 #124 當已通過。
+
+
+- 最終候選驗證：GitHub Actions Run `51836164127`（#128）SUCCESS，所有 25 個主要步驟與清理步驟均完成；包含 Browser flush、JSON import partial-write、Linked write/close/abort、空 Box 3/3、manifest SHA-256／Git Blob／bytes、54 詞回歸、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 182 assertions／248 production score calls。這仍是 Node VM／靜態隔離 CI，不是瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實機驗收。
