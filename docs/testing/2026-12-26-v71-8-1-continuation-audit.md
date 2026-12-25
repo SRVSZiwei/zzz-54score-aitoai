@@ -79,3 +79,13 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 已修正測試 harness 定位錨點為目前產品實際的 `const rawPct = res.rawPct;`，沒有修改產品 HTML 或計分邏輯。
 - Run `51843640921`（#142）對應 commit `5a72e8a30de15053112b1050bfcff90f4a5cfd65` SUCCESS；PEN warning regression step 成功，完整 workflow 53 個步驟均完成。
 - Run #142 仍是 Node／VM／靜態隔離驗證，不代表瀏覽器／手機／Windows／遊戲內實測。
+
+
+## 2026-12-26 負責人釐清：FIX8 的定位與 v71 主線
+
+- 專案負責人指出 v70 FIX8 是很早期版本，質疑本專案為何回頭尋找該正本。
+- 釐清：FIX8 僅屬歷史唯讀基準／來源保全用途，用於核對舊版封存與不可覆寫要求；**不是 v71 的產品基準、不是 v71 的開發起點，也不得以 FIX8 覆蓋目前產品主程式**。
+- v71 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；開發與驗收應以候選分支最新 HEAD、該 HTML、正式決策與對應 CI 為準。
+- FIX8 的 byte-exact Repository 歸檔不應阻塞可獨立進行的 v71 產品修正、測試與文件工作；列為歷史基準保全待辦，工具受限時跳過並記錄。
+- 本次重新確認 PR #17 為 Open／Draft、未合併；HEAD 對應產品 HTML Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`。GitHub Actions push Run #143（`51843693982`）SUCCESS。CI 是隔離測試，不代表實機驗收或 v71 正式完成。
+- 不因上述釐清而合併 main、部署 Google Sites、改動 v70 FIX8 或擅自發布。
