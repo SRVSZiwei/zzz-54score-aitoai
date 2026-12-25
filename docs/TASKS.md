@@ -632,5 +632,5 @@
 - [x] 產品版號 v71.8；唯一 HTML source Blob 2280c3573e30af4adc5aa544fb6b2af6a21eaef1；SHA-256 e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762；906,543 bytes。
 - [x] Run 51829387282 SUCCESS：14 組 Node 測試 150／150 PASS，W0 182 assertions／248 production score calls PASS。
 - [x] 建立 docs/builds/v71.8-candidate-manifest.json；manifest 測試與 workflow 改為使用 v71.8 專屬路徑。
-- [ ] 新 manifest 路徑與驗證 commit 的追加 CI 尚待本次文件更新後觸發完成。
+- [x] 新 manifest 路徑與驗證 commit 的追加 CI 已由 Run 51831319493 完成；14 組 Node 測試 151／151 PASS，W0 182 assertions／248 production score calls PASS。
 - [ ] M1／M2、存檔政策核定、實機驗收均未完成；不 merge、不部署、不宣稱完整穩定版。
