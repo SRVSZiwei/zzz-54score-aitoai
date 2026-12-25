@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const sourcePath='shared/app/ZZZ54Score_v70_Source.html';
 const source=fs.readFileSync(sourcePath);
-const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.1-candidate-manifest.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.0-candidate-manifest.json','utf8'));
 test('manifest SHA-256 matches the exact candidate source bytes',()=>{
  assert.equal(crypto.createHash('sha256').update(source).digest('hex'),manifest.canonical_source.sha256);
 });
