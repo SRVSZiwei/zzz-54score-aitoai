@@ -153,3 +153,11 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 100 點盤點中真正阻擋完整 v71 的工作仍包含 M1 60 角色公式卡、M2 全角色／套裝合法性、M4 WP-15／18／24 核定及 Native／Linked per-attempt 模型、M3／M7–M9 實機驗收與 M10 D-026 交接。
 
 **結論：完成 100 個驗收目標的逐項拆解與證據分類，沒有把待辦灌水成已完成；候選版仍不是正式 v71。**
+
+
+### 100 點矩陣自動化驗證追加
+
+- 新增 `docs/testing/2026-12-26-v71-100-point-acceptance-matrix.test.mjs`，以 Node test 驗證：恰有 100 個連續且唯一編號的檢查點、10 個工作分組各 10 點、每點均有明確 PASS／部分／BLOCKED 證據狀態。
+- 新增 workflow 執行步驟「Validate 100-point v71 acceptance matrix」，並將矩陣及測試檔加入 push path filter。
+- 測試檔 commit：`d6c7769bee980ebb0d7cb2f497978a01f405c5c8`；workflow 命名修正 commit：`2623a8a4ff6d64e627b4cc25b0c4075f0341ef68`。
+- 自動化測試尚待最新 HEAD CI 執行結果；在結果出爐前不標示 PASS。
