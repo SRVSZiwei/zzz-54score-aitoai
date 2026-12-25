@@ -44,6 +44,7 @@ async function runCase(failKeys) {
   return {failKeys,attempted,successful,failed:attempted.filter(k=>!successful.includes(k)),
     nativeSyncAttempts:events.filter(x=>x==='native-sync-attempt').length,
     successToast:events.some(x=>x.includes('匯入成功')),
+    partialWarning:elements['io-modal-error'].textContent.includes('部分瀏覽器存檔失敗'),
     errorText:elements['io-modal-error'].textContent,events};
 }
 const cases=[
@@ -54,10 +55,10 @@ const cases=[
 for(const c of cases)console.log('JSON_IMPORT_DESTINATION_CASE='+JSON.stringify(c));
 const partial=cases[1];
 if(!partial.failed.includes('box')||!partial.successful.includes('notes')||
-   !partial.successToast||partial.nativeSyncAttempts!==1)
+   partial.successToast||!partial.partialWarning||partial.nativeSyncAttempts!==1)
  throw new Error('Expected JSON import partial-write behavior was not observed');
 const allFail=cases[2];
-if(allFail.failed.length!==5||!allFail.successToast||allFail.nativeSyncAttempts!==1)
+if(allFail.failed.length!==5||allFail.successToast||!allFail.partialWarning||allFail.nativeSyncAttempts!==1)
  throw new Error('Expected all Browser recovery writes to fail while import still reports success and attempts Native sync');
-console.log('EXPECTED_FAILURE: JSON import reports success and attempts Native sync despite Browser recovery-copy failures.');
+console.log('PASS: JSON import no longer reports full success when Browser recovery-copy writes fail; warning is shown and Native sync is still attempted.');
 console.log('SUMMARY: 3 isolated runtime cases; 2 expected failure observations; 1 healthy control.');
