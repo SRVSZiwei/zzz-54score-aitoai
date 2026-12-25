@@ -69,3 +69,13 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 未修改產品 HTML、評分公式、玩家存檔 schema 或 v70 FIX8。
 - 未合併 PR #17、未合併 main、未部署 Google Sites、未產生離線包／BAT／EXE。
 - WP-15／WP-18／WP-24 仍待正式核定；M1 全角色公式來源與 M2 全角色／套裝可達性仍未完成。
+
+
+### 穿透值非整數提示納入 v71 CI（Run #141／#142）
+
+- 檢查 workflow 時發現，既有 `docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs` 有 7 項回歸測試，但先前未接入 v71 workflow。
+- 已將該測試檔加入 workflow 的 path filter 與執行步驟，確保 v71 每次相關更新都會驗證 17 ÷ 9 ≈ 1.89、17.5 ÷ 9 ≈ 1.94、整數倍、無 PEN 欄位、非 extreme 階段、英日語警告與 warning severity。
+- 首次執行 Run `51843553219`（#141）發現舊測試 harness 的結尾定位仍指向舊版 `res.pct` pipeline，與目前產品的 `res.rawPct` pipeline 不符；測試在定位階段失敗，並非產品 PEN 警告邏輯失敗。
+- 已修正測試 harness 定位錨點為目前產品實際的 `const rawPct = res.rawPct;`，沒有修改產品 HTML 或計分邏輯。
+- Run `51843640921`（#142）對應 commit `5a72e8a30de15053112b1050bfcff90f4a5cfd65` SUCCESS；PEN warning regression step 成功，完整 workflow 53 個步驟均完成。
+- Run #142 仍是 Node／VM／靜態隔離驗證，不代表瀏覽器／手機／Windows／遊戲內實測。
