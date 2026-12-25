@@ -28,8 +28,8 @@ test('manifest records the v71.10 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.sha256,'de794f4e9591de82dff2eca21170b8b09c1df2eb3c32046537bc01f2659c951c');
  assert.equal(manifest.canonical_source.bytes,909878);
  assert.equal(manifest.canonical_source.source_commit,'8e86c8ee0d29f5ec9300b0c5eb8ca0715b6c72f7');
- assert.equal(manifest.canonical_source.verification_commit,null);
- assert.match(manifest.canonical_source.verification_status,/Pending CI/);
+ assert.equal(manifest.canonical_source.verification_commit,'902b2b62cefd2b9fe06a4aad2f730a086f17c319');
+ assert.match(manifest.canonical_source.verification_status,/Run 51836102371 SUCCESS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
