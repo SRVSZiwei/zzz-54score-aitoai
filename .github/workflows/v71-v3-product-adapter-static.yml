@@ -18,6 +18,8 @@ on:
       - 'docs/testing/2026-12-26-v71-preview-category-count-exclusion.test.mjs'
       - 'docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs'
       - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
+      - 'docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs'
+      - 'docs/testing/2026-12-26-v71-theory-source-coverage-inventory.md'
       - 'docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs'
       - 'docs/builds/v71.0-candidate-manifest.json'
       - '.github/workflows/v71-v3-product-adapter-static.yml'
@@ -43,6 +45,8 @@ jobs:
         run: node --test docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs
       - name: Run v71 candidate source manifest integrity tests
         run: node --test docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
+      - name: Run v71 theory and source coverage inventory tests
+        run: node --test docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs
       - name: Run W0 actual-versus-equivalent production regression
         run: node --input-type=commonjs < docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs
       - name: Save mapping test log
