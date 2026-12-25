@@ -92,5 +92,5 @@ test('Simplified Chinese display converts the conditional +72 assumption note',(
  const zh=buildScore('zh-CN')(panel(128)).notes[1];
  assert.match(zh,/本項 \+72%/);
  assert.match(html,/if \(currentLang === 'zh-CN'\) return toZhCN\(str\);/);
- assert.ok(html.includes("diagEl.innerHTML = [...prevNote, ...res.notes].map(n => `<div>${localizeText(n)}</div>`).join('');"));
+ assert.ok(html.includes("map(n => `<div>• ${localizeText(n)}</div>`)"));
 });
