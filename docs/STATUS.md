@@ -1072,3 +1072,14 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] 補上 17 ÷ 9 非整數穿透詞條換算警告的回歸測試；警告不改輸入、不改分數。
 - [ ] 以上均為 GitHub Actions 靜態／隔離測試，不等於瀏覽器、手機、Google Sites、Windows／WebView2 或遊戲內實機驗收。
 - [ ] WP-15／WP-18／WP-24 存檔 schema 與正式核定、全角色公式／來源、全角色六槽合法性仍未完成；v71.9 仍非正式穩定版。
+
+
+## 2026-12-26｜v71.10 候選施工紀錄（未稽核、非發布核准）
+
+- 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；產品版號更新為 v71.10，沿用 v71.9 作為回退點。
+- 修正：JSON 匯入若 Box 區塊為空物件、null、陣列或非物件，現在在驗證／清理／套用狀態前拒絕匯入，避免空 Box 無聲清空現有玩家資料。此為保守保護措施；不代表已核定 Empty Box 正式政策。
+- 新增 `docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs`，並接入 v71 靜態 workflow。
+- 新增獨立 manifest：`docs/builds/v71.10-candidate-manifest.json`；保留 v71.9 原 manifest，不覆寫歷史版本。
+- 來源 Blob SHA：`a2e33c2a4188f7165bd44faa959eeaad0a2347c5`；SHA-256：`f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36`；908,168 bytes；6 個 v71.10 版號標記。
+- 本次未改計分公式、正式基準、存檔 schema、WP-18／WP-24 政策；v70 FIX8 唯讀未動。
+- CI 尚待確認；瀏覽器／手機／Windows／Sites／遊戲內實機仍未驗收。不得將本候選版宣稱為完整穩定版。
