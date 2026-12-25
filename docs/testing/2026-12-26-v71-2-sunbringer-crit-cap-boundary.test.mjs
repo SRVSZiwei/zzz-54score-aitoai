@@ -61,8 +61,8 @@ test('bar retains the 129.3 theoretical panel maximum and flags values above the
 });
 test('Claret uses its own +71 model, separate from Sunbringer +72',()=>{
  const claret=html.slice(sunEnd,html.indexOf('\n      yidhari: {',sunEnd));
- assert.match(claret,/const crBase = s\.cr \+ 43;/);
- assert.match(claret,/getCritThresholdStatusNote\(v\.cr, 43, 200, '二次銳暴率'\)/);
+ assert.match(claret,/const crBase = s\.cr \+ 71;/);
+ assert.match(claret,/getCritThresholdStatusNote\(v\.cr, 71, 200, '二次銳暴率'\)/);
 });
 test('shared crit-cap note explains over-cap does not directly reduce score',()=>{
  const i=html.indexOf('function getCritThresholdStatusNote');
