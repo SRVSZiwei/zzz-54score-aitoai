@@ -616,3 +616,11 @@
 - [x] GPT-6：Roxy 理論測定狀態不變；來源狀態與理論測定分開處理。3 名角色有社群來源、57 名仍未核實。
 - [x] GPT-6：建立 v71.6 修改前完整 HTML 備份、更新 Manifest／SHA／測試；Run 51828209996 SUCCESS，129／129 PASS。
 - [ ] GPT-6：釐清 Roxy 3.4 上限並完成其餘 57 角色來源與公式卡；M1 未完成。
+
+
+## 2026-12-26｜v71.7 三名支援角色來源參考
+
+- [x] GPT-6：Zhao、Lucia、Astra Yao 有可追溯社群指南／3.4 資料頁，登錄 community_reference；未宣稱公式完整核實。
+- [x] GPT-6：來源狀態 6／60，剩餘 54／60 unverified；理論測定欄位不更動。
+- [x] GPT-6：完整 v71.6 產品備份、v71.7 Manifest／SHA／回歸測試；Run 51828785299 SUCCESS，129／129 PASS。
+- [ ] GPT-6：繼續逐角色核對來源與公式；M1／M2 未完成。

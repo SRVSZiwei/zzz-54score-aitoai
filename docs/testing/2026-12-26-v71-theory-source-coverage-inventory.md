@@ -59,3 +59,10 @@
 - Guildmeta：https://guildmeta.com/zenless-zone-zero/characters/astra-yao
 - 上述三名僅登錄 community_reference；未宣稱公式卡、54 詞配裝、狀態 uptime 或遊戲內實測完成。
 - 目前 6／60 個角色為 community_reference；54／60 仍 unverified。理論測定狀態獨立維持原值，M1 不得標記完成。
+
+
+## 2026-12-26 v71.7 支援角色來源分類
+
+- Zhao、Lucia、Astra Yao 新增 community_reference；依據 Prydwen／Icy Veins 角色指南及 Pity.gg／Guildmeta 的 3.4 build review。
+- 只登錄可追溯社群來源，不宣稱官方來源、公式卡完整或遊戲內實機驗收。
+- 目前 6／60 community_reference，54／60 unverified；理論測定狀態不變。

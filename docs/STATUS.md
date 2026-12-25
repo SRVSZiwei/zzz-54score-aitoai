@@ -1021,3 +1021,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] GitHub Actions Run `51828209996` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
 - [x] v71.6 source Blob `1812801f55cc59b89c6394212969a7e7ff9cd666`；SHA-256 `ff141215c2eabe1411aa8e1efaf030bef1d4d2bb8e5de9ff7dfe6fb7c007337d`；906,098 bytes；6 個版本標記。
 - [ ] Roxy 3.4 當前 Laceration 上限仍待遊戲內或可信 3.4 release data 核實；其餘 57 名角色來源仍待核實，M1 未完成。
+
+
+## 2026-12-26｜v71.7 支援角色來源分類
+
+- [x] Zhao、Lucia、Astra Yao 三名支援角色新增可追溯社群參考；來源狀態登錄 community_reference。
+- [x] 目前 6／60 角色為 community_reference，54／60 仍 unverified；理論測定狀態獨立保留，M1 仍未完成。
+- [x] GitHub Actions Run `51828785299` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
+- [x] v71.7 Blob `6610404b2ef46ad0a664a795cb16114ef26e202f`；SHA-256 `312c61fe8ec5314926a5e10a304664870fbcf7fbdac9bc549fba19ec5b3da83b`；906,209 bytes；6 個版本標記。
+- [ ] 54 個角色來源、公式卡與遊戲內狀態驗收仍未完成；未完成 M1／M2。

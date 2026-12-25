@@ -260,3 +260,10 @@
 - [x] 3／60 個角色有可追溯社群參考；57／60 仍 unverified。
 - [x] Run 51828209996 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
 - [ ] Roxy 3.4 上限、其餘角色公式與來源、全角色 M2、實機驗收仍待完成。
+
+
+### v71.7 支援角色來源追加（2026-12-26）
+
+- [x] Zhao、Lucia、Astra Yao 登錄 community_reference；6／60 有社群參考，54／60 unverified。
+- [x] Run 51828785299 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
+- [ ] 54 個角色來源與公式卡、全角色六槽／套裝、遊戲內與實機驗收仍待完成。

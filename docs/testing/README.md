@@ -115,3 +115,5 @@
 - [v71.4／v71.5 鋒御角色狀態與來源交叉核對](2026-12-26-v71-4-armorer-buff-state-assumptions.md)：v71.4 條件增益提示驗證，v71.5 將兩名鋒御角色來源分類登錄為 community_reference；其餘 58 名仍 unverified。
 
 - [v71.6 Roxy 來源衝突紀錄](2026-12-26-v71-6-roxy-source-conflict.md)：來源分類為 community_reference，但保留 Laceration 上限 10%／20% 衝突，未更改理論狀態或計分公式。
+
+- [v71.7 支援角色來源交叉核對](2026-12-26-v71-7-support-source-review.md)：Zhao、Lucia、Astra Yao 登錄 community_reference；不代表公式卡與理論測定完成。
