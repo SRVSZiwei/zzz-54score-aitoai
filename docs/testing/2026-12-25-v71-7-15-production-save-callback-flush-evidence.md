@@ -82,5 +82,20 @@ Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`
 - 已完成：保存 callback／flush 的精確程式證據整理。
 - 已有測試證據：CB01 production callback VM 可重現 Browser write failure／pending sync 下仍顯示成功。
 - 尚未完成：產品程式修復、全量 54 詞／角色／職業驗收、Chromium FSA 真實測試、Windows／WebView2 實機、Google Sites 驗收。
-- 本次沒有修改產品 HTML；產品版本號不遞增。
+- 本輪後續已修改唯一產品 HTML，產品版號遞增為 v70.16；變更內容與 SHA 以 7-15 PEN 修正紀錄及 GitHub 最新檔案為準。
 - 沒有部署、發布或合併。
+
+
+## 5. 7-15 後續實際產品修正（v70.16）
+
+經核對 S 級驅動盤副詞條 PEN 每次強化增量為 +9，產品中有 PEN 欄位的角色設定仍以 `step: 1` 接受任意整數；例如 17 可輸入，但若該數字只代表 S 級驅動盤 PEN 副詞條累加，17 不是 +9 的整數倍。參考：Prydwen 的 Drive Disks Stats 副詞條表（S Rank PEN +9）。
+
+為避免把可能含其他來源的總值直接拒絕，本次採取「警告、不改值、不改分數」：
+- 單人評分的 54 詞極限模式，若角色有 PEN 欄位且輸入值不是 9 的整數倍，顯示繁中／英文／日文提醒。
+- 提醒玩家拆分確認來源；不自動四捨五入、不拒絕輸入、不改變評分公式。
+- 產品顯示版號遞增為 v70.16。
+- 修改前完整 HTML 已備份：`mailbox/02-GPT-6/2026-12-25_7-15_v70.16_穿透值輸入提示修正前完整產品備份.html`，其 Blob SHA 與舊產品一致：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
+- 修改後產品 Blob SHA：`74260be160651f82228484229b71ac7f9674c4da`。
+- 新增 5 個 production snippet VM tests：`docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`，Blob SHA：`eb8b849f5f8923f16067747dd4edf86510b5cfe6`。
+- 測試檔已提交，但目前沒有對應 GitHub Actions run；尚未宣稱測試執行通過。需在具 Node.js 的環境執行 `node --test docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`。
+- 這是提醒性修正，不是全角色 54 詞合法性驗收，也不代表穿透值 17 的來源已被完全拆解。
