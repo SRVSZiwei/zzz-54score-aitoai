@@ -103,3 +103,28 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - M3／M4：Node／VM 隔離測試有部分通過；真實瀏覽器／手機存檔測試未完成；localStorage 多鍵回滾為補償式而非原生原子交易。WP-15／18／24 未核定。
 - M7–M9：無正式 EXE 產物與 Windows／WebView2／桌寵實機證據。M10：未依 D-026 完成線上交接與發布核准。
 - 結論：v71.11 是 CI 有部分覆蓋的候選工程版，並非完整 v71。不得合併 main、部署 Sites 或標示穩定版。
+
+
+## 2026-12-26｜PR #17 最新 HEAD 與 Run #146 核對
+
+- PR #17 最新 HEAD：`d69b39917c00a7a26faa0ed9292a533989cebe4c`；PR 維持 Open／Draft，未合併。
+- 最新候選 workflow：Run `51845100567`（#146），push event，結論 SUCCESS；static-mapping job 53 個步驟全部完成。
+- Run #146 的 job log 直接核對：唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`；Git Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；911,687 bytes；SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；v71.11 markers 6。與 v71.11 manifest 一致。
+- Run #146 明確執行並成功：V3 product adapter mapping、WP-24 adapter prototype、v71.9 tier gating、Browser save flush、JSON import Browser rollback、Linked write/close/abort、空 Box guard、manifest integrity、raw score/display cap、preview category exclusion、Sunbringer／Claret 200% crit-cap 邊界、完整 HTML 靜態完整性、54-roll attack source、非整數 PEN、theory/source inventory、raw-score marginal diagnostic、roll breakdown、six-slot solver、W0 actual/equivalent regression。
+- 日誌確認 JSON 匯入四情境：正常匯入成功；暫時寫入失敗時回滾並取消；持續失敗時明確警告回滾不完整；快照讀取失敗時零寫入 fail-closed。Linked write/close/abort 6 個合成情境通過。W0 regression 顯示 182 assertions／248 production score calls；14 組攻擊配置 × 54 詞算術檢查。
+- CI 是 GitHub Actions Node／VM／靜態隔離測試。不可延伸宣稱瀏覽器、手機、Windows／WebView2、EXE、Google Sites 或遊戲內實測通過。
+- 產品 manifest 仍標記 un-audited、not stable、not approved for player release；save schema 仍為 null；Google Sites 未部署；EXE／離線產物未建立。
+- 本次未修改產品 HTML／計分公式／玩家資料／schema，未合併 main。FIX8 維持只讀歷史參照，不作 v71 開發基準。
+
+### 本次重新確認的阻擋
+
+1. M0：版本／資料包／評分基準／save schema 尚未全部獨立鎖定；schema 為 null。FIX8 byte-exact GitHub 歸檔獨立受阻，不阻塞主線。
+2. M1：60 角色完整公式卡與來源／獨立複核未完成；15/60 community reference、45/60 unverified。
+3. M2：六槽 witness 仍只覆蓋 14 組強攻配置，未覆蓋全角色／變體／套裝可達性。
+4. M3：Node／VM 靜態回歸有部分通過，瀏覽器／手機完整互動與存檔往返未驗收。
+5. M4：WP-15／WP-18／WP-24 未正式核定；補償回滾不是 localStorage 原生多鍵交易。
+6. M5／M6：完整 UI／多語與新功能驗收未完成。
+7. M7–M9：無正式 EXE 與 Windows／WebView2／桌寵／離線實機證據。
+8. M10：D-026 Gemini Hydrogen 1-2 交接未完成；Sites 未部署、未發布。
+
+**結論：最新 HEAD 已有對應 CI Run #146 SUCCESS；這解除「最新 HEAD 無 CI 證據」的工程阻擋，但不等於完整 v71 驗收或發布核准。**
