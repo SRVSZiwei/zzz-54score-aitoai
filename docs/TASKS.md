@@ -458,8 +458,21 @@
 - [ ] 由操作者在 Chrome／Edge secure context 實測原生 picker、取消、權限、實際 write／close 與重新讀取。操作單：[Chrome／Edge 實際保存測試操作單](testing/7-12_Chrome_Edge_實際保存測試操作單.md)。
 - [ ] 在 Windows／WebView2 實測 Native／Linked 保存、關閉流程及實體磁碟 durability；不得用 Node VM PASS 代替。操作單：[Windows／WebView2 實體磁碟保存測試操作單](testing/7-12_Windows_WebView2_實體磁碟保存測試操作單.md)。
 - [x] 已收到 WP-18 選項填答 A1／B1／C2，並記入核定單；正式核定結果、核定人／日期及主要來源讀取失敗時的保護細節仍待補。核定單：[WP-18 負責人核定單](decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md)。
-- [ ] WP-24 已收到選項填答 A2／B3／C3／D1；仍待正式核定結果、核定人／日期，以及 B3 警告後是否允許直接離開的明確答案。核定單：[WP-24 負責人核定單](decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md)。
+- [ ] WP-24 已收到選項填答 A2／B3／C3／D1，且 B3 子問題已回答「警告後允許直接離開／關閉，不需第二次確認」；正式核定結果勾選仍空白，且 A2 依賴 WP-18 A1 的主要來源選定方式。核定單：[WP-24 負責人核定單](decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md)。
 - [ ] 待政策核定後，提出唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` 的最小可回退修正：首次保存完成前不得宣稱保存成功；逐目的地結果須可辨識且不被單一 toast 靜默覆蓋。
 - [ ] 對 JSON 匯入、既有綁定、空白初始化、Browser write failure、Linked create／write／close failure、Native failure 與多目的地混合成功／失敗執行完整回歸。
 
 **狀態界線：** 本節已完成項目只代表程式追查、合成測試與文件歸檔完成。產品 HTML 未修改，正式保存政策未核定，實機驗收未完成；不得將本節勾選項解讀為 v71 已修復或已發布。
+
+
+## 2026-12-25｜v71 保存鏈收尾核對（7-15）
+
+- [x] GPT-6：重新核對 branch/main compare、唯一產品 HTML SHA、WP-18、WP-24、P0 §9.6、結果模型與既有保存鏈交叉稽核。
+- [x] GPT-6：停止 BAT／PY runner 路線，不再要求專案負責人下載、解壓、雙擊或回傳 runner 日誌。
+- [x] GPT-6：建立 [保存鏈現況、正式核定阻擋與無 BAT 後續方案](testing/2026-12-25-v71-save-chain-current-blockers-and-no-BAT-plan.md)。
+- [ ] 專案負責人：完成 WP-18／WP-24 正式核定結果欄；WP-18 主要來源選定／讀取失敗保護細節仍須補足。
+- [ ] 專案負責人：核定 P0 §9.6／WP-15 未知角色 ID、未知欄位與 schema／legacy mapping 政策。
+- [ ] 專案負責人：核定 Empty Box 匯入清空確認政策。
+- [ ] GPT-6：以上政策完整核定後，才可在唯一產品 HTML 上施工保存鏈最小修正；本輪未修改產品 HTML、Builder、BAT、EXE、玩家資料或 Google Sites。
+
+**狀態界線：** 本輪完成的是 Repository 核對、缺陷根因整理、決策阻擋盤點與文件歸檔；不是產品修復或實機驗收。v70 FIX8 唯讀，未 merge／deploy／publish。
