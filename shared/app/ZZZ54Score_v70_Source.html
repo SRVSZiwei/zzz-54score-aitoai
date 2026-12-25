@@ -4596,6 +4596,7 @@
     } catch(e) { prefsStorageReadBlocked = true; }
 
     let storageBlockedWarned = false;
+    let browserStorageLastOk = true;
     let desktopDiskSaveWarned = false;
     let linkedFileSaveWarned = false;
     let desktopDiskSaveLastOk = true;
@@ -4763,31 +4764,36 @@
 
     function savePortraits() {
       if (isBootstrapping) return;
+      browserStorageLastOk = true;
       if (portraitsStorageReadBlocked) {
+        browserStorageLastOk = false;
         showShareToast(localizeText('頭像存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含頭像的有效完整存檔。'));
         return;
       }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       const portraitJson = JSON.stringify(userPortraits);
       if (portraitJson.length > 3500000) {
+        browserStorageLastOk = false;
         showShareToast(currentLang === 'en'
           ? 'Portrait collection is too large for browser storage. Remove some GIF portraits or use smaller images.'
           : (currentLang === 'ja' ? '画像コレクションがブラウザー保存容量を超えています。GIFを減らすか小さい画像を使用してください。'
             : localizeText('自訂頭像總容量過大，瀏覽器可能無法保存；請減少 GIF 數量或改用較小圖片。')));
       } else {
-        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
+        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
       }
       syncDesktopDiskSave();
     }
 
     function saveNotes() {
       if (isBootstrapping) return;
+      browserStorageLastOk = true;
       if (notesStorageReadBlocked) {
+        browserStorageLastOk = false;
         showShareToast(localizeText('備註存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含備註的有效完整存檔。'));
         return;
       }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
 
@@ -4901,6 +4907,7 @@
           }
         }
       } else {
+        browserStorageLastOk = false;
         clearTimeout(fileSaveTimer);
         fileSaveTimer = null;
       }
@@ -4910,7 +4917,7 @@
       } catch (e) {
         return false;
       }
-      return desktopDiskSaveLastOk && linkedFileSaveLastOk;
+      return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk;
     }
 
     window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;
@@ -4949,9 +4956,11 @@
       return cleaned;
     }
 
-    function savePrefs() {
+    function savePrefs(preserveBrowserStatus = false) {
       if (isBootstrapping) return;
+      if (!preserveBrowserStatus) browserStorageLastOk = true;
       if (prefsStorageReadBlocked) {
+        browserStorageLastOk = false;
         showShareToast(localizeText('偏好設定存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整存檔。'));
         return;
       }
@@ -4959,21 +4968,23 @@
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs));
         storageBlockedWarned = false;
-      } catch(e) { warnStorageWriteFailure(); }
+      } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
+      browserStorageLastOk = true;
       if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked) {
+        browserStorageLastOk = false;
         if (!boxStorageRecoveryWarned) {
           boxStorageRecoveryWarned = true;
           showShareToast(localizeText('玩家資料區塊無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整備份或綁定有效完整存檔。'));
         }
         return;
       }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
-      savePrefs();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
+      savePrefs(true);
     }
 
 
@@ -8058,27 +8069,38 @@
           isBootstrapping = false;
         }
         // Repair only sections actually supplied and validated by this import.
+        let browserImportWriteFailed = false;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); }
-        catch(e) { warnStorageWriteFailure(); }
+        catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
         if (hasNotes) {
           try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); }
-          catch(e) { warnStorageWriteFailure(); }
+          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
         }
         if (hasPortraits) {
           try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); }
-          catch(e) { warnStorageWriteFailure(); }
+          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
         }
         if (hasPrefs) {
           try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); }
-          catch(e) { warnStorageWriteFailure(); }
+          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
         }
         if (hasFullBox && parsed.lang) {
           try { localStorage.setItem(LANG_KEY, currentLang); }
-          catch(e) { warnStorageWriteFailure(); }
+          catch(e) { browserImportWriteFailed = true; warnStorageWriteFailure(); }
         }
+        browserStorageLastOk = !browserImportWriteFailed;
         if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
             !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
           syncDesktopDiskSave();
+        }
+        if (browserImportWriteFailed) {
+          errEl.textContent = currentLang === 'en'
+            ? 'Import was applied to this session, but one or more browser save writes failed. Export a backup immediately and verify after reopening.'
+            : (currentLang === 'ja' ? 'このセッションには取り込みましたが、ブラウザー保存に失敗しました。直ちにバックアップをエクスポートし、再起動後に確認してください。'
+              : localizeText('匯入內容已套用至目前畫面，但部分瀏覽器存檔失敗。請立即匯出備份，並在重新開啟後確認資料。'));
+          errEl.classList.remove('hidden');
+          showShareToast(localizeText('匯入部分完成；瀏覽器存檔失敗，請立即匯出備份。'));
+          return;
         }
         document.getElementById('io-modal')?.classList.add('hidden');
         const _cnt = Object.values(cleaned).filter(x => x.owned).length; showShareToast(currentLang === 'en' ? `Imported ${_cnt} owned agents!` : (currentLang === 'ja' ? `${_cnt}名の所持キャラを取り込みました！` : localizeText(`匯入成功（共載入 ${_cnt} 位已擁有角色）`)));
