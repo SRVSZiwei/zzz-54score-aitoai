@@ -323,3 +323,11 @@
 
 
 - 2026-12-26 v71.10 靜態驗證：Run `51835393684` SUCCESS（commit `28f8fa110733dba6033b9533acf1818e40c775aa`）；空 Box 匯入保護 3/3 PASS，既有 workflow 全部測試步驟 PASS。這是靜態／隔離 CI，不代表瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實測。
+
+### v71.10 存檔回報修正追加（2026-12-26）
+
+- [x] `flushPendingSaves()` 現在納入 Browser `localStorage` 寫入結果；Browser 寫入失敗或讀取保護阻擋時回傳 false，不再只看 Native／Linked 狀態。
+- [x] JSON 匯入的 Browser 復原寫入若部分失敗，不再顯示完整「匯入成功」；改顯示部分完成與立即匯出備份警告，Native／Linked 同步仍會嘗試。
+- [x] 新增／擴充 Node VM 隔離 runtime harness，覆蓋 Browser flush、匯入部分寫入、Linked write/close/abort。
+- [ ] 以上仍未完成 Browser localStorage 多鍵寫入的原子交易與失敗回滾；目前採明確警告，不宣稱資料交易完整。
+- [ ] Run 51835981220（#124）正在等待 checkout 步驟完成；Run 51835919735（#123）因舊 harness 邊界標記未同步而失敗，已修正 harness 並排入後續驗證。不可把 #123 當產品測試失敗或把 #124 當已通過。
