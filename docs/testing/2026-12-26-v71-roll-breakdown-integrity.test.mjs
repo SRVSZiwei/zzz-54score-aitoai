@@ -27,3 +27,11 @@ test('all 60 roster roles have a base roll-breakdown entry',()=>{
 test('only Miyabi M2 and Yixuan M1 use explicit variant roll overrides',()=>{
  assert.deepEqual(entries.map(e=>e.id).filter(id=>!roleIds.includes(id)).sort(),['miyabi_m2','yixuan_m1']);
 });
+
+test('fractional PEN values such as 17 ÷ 9 are warned without rounding or score mutation',()=>{
+ assert.match(html,/Math\.abs\(penValue \/ 9 - Math\.round\(penValue \/ 9\)\) > 1e-9/);
+ assert.match(html,/penValue \/ 9\)\.toFixed\(2\)/);
+ assert.match(html,/not a whole number/);
+ assert.match(html,/此提示不會改動輸入值或分數/);
+ assert.match(html,/res\.notes = Array\.isArray\(res\.notes\) \? \[\.\.\.res\.notes, penWarning\] : \[penWarning\]/);
+});
