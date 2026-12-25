@@ -35,3 +35,9 @@
 
 - 可行結果新增可展開的六槽見證分配明細，逐槽列出暴率／暴傷／大攻／小攻／穿透值 roll 次數及共用主詞條假設。
 - 新增一項 UI 明細回歸測試，六槽 validator 測試由 8 項增至 9 項；CI 待執行。
+
+
+## 六槽見證明細 UI 的 CI 修正（2026-12-26）
+
+- Run `51815776523`：產品語法、前置回歸與 Git Blob SHA／byte length 均通過；manifest 的 SHA-256 欄位與 CI 實際 sha256sum 不一致，導致 manifest suite 5／6。這是 manifest hash 記錄錯誤，不是產品測試失敗。
+- 已改用 GitHub Actions 的精確 SHA-256：`9190291f0dbe3cb81b675840b53089630b499fc3b9c0f45ee390f89bf2581de4`，903,931 bytes；重新執行 CI 待回報。
