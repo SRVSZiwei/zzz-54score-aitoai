@@ -2,7 +2,7 @@
 
 ## 2026-12-26｜v71.0 未稽核候選
 
-- [v71.0 原始計分值與顯示封頂分離](2026-12-26-v71-0-raw-score-display-cap-separation.md)：移除 27 個模型公式外層 105% 截斷，新增 rawPct／displayPct 共用轉換；Node CI 8／8 PASS。
+- [v71.0 原始計分值與顯示封頂分離](2026-12-26-v71-0-raw-score-display-cap-separation.md)：移除 27 個模型公式外層 105% 截斷，新增 rawPct／displayPct 共用轉換；Node CI 9／9 PASS。
 - [v71.0 前瞻角色分類計數排除](2026-12-26-v71-preview-category-count-exclusion.md)：修正搜尋分類數字將前瞻角色計入的問題；Node CI 結果待本次 commit 後回報。
 
 ## 2026-12-25 結案優先補充

@@ -41,3 +41,10 @@
 
 - Run `51815776523`：產品語法、前置回歸與 Git Blob SHA／byte length 均通過；manifest 的 SHA-256 欄位與 CI 實際 sha256sum 不一致，導致 manifest suite 5／6。這是 manifest hash 記錄錯誤，不是產品測試失敗。
 - 已改用 GitHub Actions 的精確 SHA-256：`9190291f0dbe3cb81b675840b53089630b499fc3b9c0f45ee390f89bf2581de4`，903,931 bytes；重新執行 CI 待回報。
+
+
+## 六槽見證明細 UI CI 結果
+
+- Run `51815959655` SUCCESS；六槽 validator／見證明細測試 9／9 PASS。
+- 新增可展開見證分配，逐槽列出五類副詞條次數與共用主詞條模板；只顯示求解器產生的存在性見證。
+- 同次 CI manifest 6／6、角色來源覆蓋 6／6、邊際診斷 9／9、分配算術 6／6、W0 182 assertions／248 score calls PASS。

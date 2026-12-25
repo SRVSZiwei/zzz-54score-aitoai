@@ -916,3 +916,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 六槽 solver Node CI 8／8 PASS；Run `51815179776` SUCCESS。來源 SHA-256 `909d13d73e397572962487fe3e63bbd80ce8a47e73b96e7f58d02b69afc7df7b`，Git Blob `b4f79597558a904e93cb66616121828c6c8c09a0`，902,124 bytes。
 - 同次 CI：raw score 8／8、preview count 5／5、54 詞 6／6、manifest 6／6、角色覆蓋 6／6、邊際診斷 9／9、roll breakdown 6／6；W0 182 assertions／248 score calls PASS。
 - 仍未完成全角色公式來源稽核、全角色六槽／套裝驗證、挽晝暴率邊界獨立複核、保存政策核定及真實瀏覽器／Windows／Google Sites 驗收。
+
+
+## 2026-12-26｜六槽見證明細 UI CI 通過
+
+- 六槽求解器新增可展開的逐槽 witness 明細，讓「可實現」有可檢視分配，不只顯示綠字。
+- 六槽 solver／UI Node CI 9／9 PASS（Run `51815959655`）；manifest 6／6 PASS；來源 SHA-256 `9190291f0dbe3cb81b675840b53089630b499fc3b9c0f45ee390f89bf2581de4`，903,931 bytes。
+- W0 回歸仍為 182 assertions、248 次正式計分呼叫 PASS；114 組 fallback tier 仍未精確核實。
+- 全角色 M1／M2、存檔政策核定、真實瀏覽器／Windows／Google Sites 驗收仍未完成。
