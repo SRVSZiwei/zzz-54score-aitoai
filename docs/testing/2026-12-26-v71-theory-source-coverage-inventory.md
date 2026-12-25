@@ -8,7 +8,7 @@
 - 理論已測定標記：44 個。
 - 未測定：16 個，其中一般角色 15 個，前瞻預估 1 個（Kafka）。
 - 一般未測定：Sunbringer、Roxy、Claret、Chinatsu、Zhao、Lucia、Astra、Caesar、Pan Yinhu、Pulchra、Seth、Piper、Soukaku、Lucy、Nicole。
-- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret 兩名鋒御角色為 `community_reference`；其餘 58 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
+- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret、Roxy 三名角色為 `community_reference`；其餘 57 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
 
 ## 意義與界線
 「理論已測定」只代表產品將角色列入理論測定清單，不等於公式已由官方資料或遊戲內面板驗證。資料來源狀態是獨立軸，目前 60／60 尚未建立可追溯來源註冊。前瞻 Kafka 維持未測定，不混入正式角色理論測定。
@@ -27,3 +27,11 @@
 - Sunbringer：核對 Gachabase 3.4 release data、Tpose Gaming、Icy Veins；確認初始暴傷 0.35 轉暴率已含於面板值，Eternal Day +40%、專武 +20%、Monument 4pc +12%。分類 community_reference。
 - Claret：核對 Gachabase 3.4 release data、Icy Veins；確認初始暴傷 0.35 轉暴率、Crimson Inscription／指定攻擊狀態 +30%、專武 +25%、Thorned Rose 4pc DEF 門檻 +16%。Prydwen 頁面存在 +15%／+30% 文字不一致，已在來源報告標記。分類 community_reference。
 - 其餘 58／60 角色來源仍未核實；M1 不得標記完成。
+
+
+## 2026-12-26｜Roxy 來源衝突紀錄
+
+- Roxy 的 Core Passive 有可追溯社群參考：Mobalytics（2026-12-18）詳細說明 0.4% CRIT DMG／0.2% Laceration 每 1% CRIT Rate，100% CRIT Rate 達上限；Icy Veins（2026-12-01）與 Prydwen（2026-12-02）亦可查到技能與配裝資訊。
+- 但 Prydwen 同一頁技能文字列出 0.2% Laceration 上限 10%，詳細說明卻列出上限 20%；Gachabase 可見的舊版 3.2／3.3 資料並非 3.4 當前 release snapshot，不能拿來消除此衝突。
+- 因已有可追溯社群來源，產品來源狀態登錄為 community_reference；公式上限仍標記待核實，沒有更動 Roxy 理論測定狀態、計分公式或 54 詞配置。
+- 因此目前 3／60 個角色為 community_reference，57／60 仍 unverified；M1 仍未完成。
