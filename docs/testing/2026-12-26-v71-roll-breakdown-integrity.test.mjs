@@ -16,3 +16,14 @@ test('total distribution remains explicit for constrained roles',()=>{const dist
 test('all totals are within the current 50-to-54 effective-roll range',()=>{assert.ok(entries.every(e=>e.total>=50&&e.total<=54));});
 test('roll text contains recognized substat units for every entry',()=>{assert.ok(entries.every(e=>tokenPresent.test(e.text)));});
 test('inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(s=>s.trim());assert.equal(blocks.length,2);for(const b of blocks)assert.doesNotThrow(()=>new Function(b));});
+
+const orderStart=html.indexOf('const ORDER_KEYS = ['),orderEnd=html.indexOf('];',orderStart);
+assert.ok(orderStart>=0&&orderEnd>orderStart,'canonical role order exists');
+const roleIds=[...html.slice(orderStart,orderEnd).matchAll(/['"]([a-z0-9_]+)['"]/g)].map(m=>m[1]);
+test('all 60 roster roles have a base roll-breakdown entry',()=>{
+ assert.equal(roleIds.length,60);
+ assert.equal(roleIds.filter(id=>entries.some(e=>e.id===id)).length,60);
+});
+test('only Miyabi M2 and Yixuan M1 use explicit variant roll overrides',()=>{
+ assert.deepEqual(entries.map(e=>e.id).filter(id=>!roleIds.includes(id)).sort(),['miyabi_m2','yixuan_m1']);
+});
