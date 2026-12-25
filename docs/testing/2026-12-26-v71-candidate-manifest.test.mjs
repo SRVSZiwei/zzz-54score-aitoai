@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const sourcePath='shared/app/ZZZ54Score_v70_Source.html';
 const source=fs.readFileSync(sourcePath);
-const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.0-candidate-manifest.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.1-candidate-manifest.json','utf8'));
 test('manifest SHA-256 matches the exact candidate source bytes',()=>{
  assert.equal(crypto.createHash('sha256').update(source).digest('hex'),manifest.canonical_source.sha256);
 });
@@ -17,7 +17,7 @@ test('manifest byte length and version marker count match source',()=>{
  assert.equal((source.toString('utf8').match(/v71\.0/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
- assert.equal(manifest.product_version,'v71.0');
+ assert.equal(manifest.product_version,'v71.1');
  assert.equal(manifest.game_data_version.label,'ZZZ 3.4');
  assert.match(manifest.scoring_baseline_version.label,/54-word extreme baseline/);
  assert.equal(manifest.save_schema_version.value,null);
@@ -30,7 +30,7 @@ test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.deployment.google_sites_deployed,false);
 });
 
-test('all four language badges identify v71.0 as an un-audited candidate',()=>{
+test('all four language badges identify v71.1 as an un-audited candidate',()=>{
  const badges=source.toString('utf8').split(/\r?\n/).filter(line=>/badge_top:/.test(line));
  assert.equal(badges.length,4);
  for(const line of badges) assert.match(line,/未稽核候選|Un-audited Candidate|未監査候補/);
