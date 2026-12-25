@@ -22,3 +22,11 @@ test('missing roll-breakdown data never defaults to a fabricated 54-roll claim',
  assert.match(html,/Unverified roll breakdown:/);
  assert.doesNotMatch(html,/const rollNum = rb \? String\(rb\.total\) : '54';/);
 });
+
+test('unregistered breakdown is not formatted as a numeric roll total in any language',()=>{
+ assert.match(html,/有効サブステ配分：未登録/);
+ assert.match(html,/詞條分配尚未獨立登錄：/);
+ assert.match(html,/Unverified roll breakdown:/);
+ assert.match(html,/未検証のサブステ配分：/);
+ assert.doesNotMatch(html,/Roll Breakdown \(54\):/);
+});
