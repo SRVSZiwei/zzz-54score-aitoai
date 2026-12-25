@@ -5922,7 +5922,7 @@
           ? `PEN ${penValue} ÷ 9 ≈ ${(penValue / 9).toFixed(2)} S-Rank Drive Disc substat rolls, not a whole number. If it includes other sources, separate those values before comparing. This warning does not change the input or score.`
           : (currentLang === 'ja'
             ? `貫通値 ${penValue} ÷ 9 ≈ ${(penValue / 9).toFixed(2)} 回分のS級ドライブディスク副ステータス強化で、整数回ではありません。他の由来を含む場合は分けて確認してください。この警告は入力値とスコアを変更しません。`
-            : localizeText(`穿透值 ${penValue} ÷ 9 ≈ ${(penValue / 9).toFixed(2)} 次 S 級驅動盤副詞條強化，並非整數次；若包含其他來源，請先拆分核對。此提示不會改動輸入值或分數。`));
+            : localizeText(`穿透值 ${penValue} ÷ 9 ≈ ${(penValue / 9).toFixed(2)} 次 S 級驅動盤副詞條強化，未符合整數次要求；若包含其他來源，請先拆分核對。此提示不會改動輸入值或分數。`));
         res.notes = Array.isArray(res.notes) ? [...res.notes, penWarning] : [penWarning];
       }
       const rawPct = Math.min(105, Math.max(0, res.pct));
