@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.3",
+  "product_version": "v71.4",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,20 +15,20 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "3cfb9020a646e6c77a45ecab88b16ff81f6825c8",
-    "sha256": "c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206",
-    "bytes": 904363,
+    "git_blob_sha": "08f9342ee215d6fce0153ee4c65e9c46c6115150",
+    "sha256": "1255e1c319a315a0dbf97a2fd3e3fba74c8145087d4e401b66e9785be090464f",
+    "bytes": 905981,
     "version_marker_count": 6,
-    "source_commit": "cba888d857b03b7d465f2551694e45279c457ec7",
-    "verification_commit": "f690a976c870549225ed1bd6a105048c3ddced74",
-    "verification_status": "GitHub Actions Run 51818345598 SUCCESS on commit f690a976c870549225ed1bd6a105048c3ddced74; v71.3 source identity verified (Blob 3cfb9020a646e6c77a45ecab88b16ff81f6825c8, SHA-256 c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206, 904363 bytes, 6 markers); Sunbringer 8/8, Claret 8/8, all 12 independent suites PASS"
+    "source_commit": "007b477b05dbbf5f00ca1fa8a2cac36882b1312e",
+    "verification_commit": null,
+    "verification_status": "pending GitHub Actions verification for v71.4 conditional Armorer buff-state notes"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206",
+    "artifact_sha256": "1255e1c319a315a0dbf97a2fd3e3fba74c8145087d4e401b66e9785be090464f",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
