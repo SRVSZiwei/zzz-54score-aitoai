@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.1",
+  "product_version": "v71.2",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,20 +15,20 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "c73948006b9a5e4e1f011749db0dfbef794a5119",
-    "sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
+    "git_blob_sha": "21dc743ee961a1b17cb76d6c4ff51c50282a5d84",
+    "sha256": "6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8",
     "bytes": 904348,
     "version_marker_count": 6,
-    "source_commit": "09598e07fb7981a09a3d15d5b6c14d175256c35b",
-    "verification_commit": "afafbaab459d5739ae8e4ec9a599194208c3395b",
-    "verification_status": "GitHub Actions Run 51816929974 SUCCESS on verification commit afafbaab459d5739ae8e4ec9a599194208c3395b; manifest integrity 6/6, theory/source coverage 8/8, raw score 8/8, marginal diagnostic 9/9, roll arithmetic 6/6, six-slot solver/UI 9/9, and all other product adapter suites PASS"
+    "source_commit": "b6636caf976440e0469a5024a50fa4ee3afd74ce",
+    "verification_commit": null,
+    "verification_status": "pending GitHub Actions verification for v71.2 Sunbringer crit-cap correction"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
+    "artifact_sha256": "6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
