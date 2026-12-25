@@ -4,8 +4,8 @@ import fs from 'node:fs';
 
 const path='docs/testing/2026-12-26-v71-100-point-acceptance-matrix.md';
 const matrix=fs.readFileSync(path,'utf8');
-const numbered=[...matrix.matchAll(/^(\\d+)\\. \\*\\*(.+?)\\*\\* — (.+)$/gm)];
-const headings=[...matrix.matchAll(/^### (M\\d+(?:／M\\d+)? [^\\n]+)$/gm)].map(m=>m[1]);
+const numbered=[...matrix.matchAll(/^(\d+)\. \*\*(.+?)\*\* — (.+)$/gm)];
+const headings=[...matrix.matchAll(/^### (M\d+(?:／M\d+)? [^\n]+)$/gm)].map(m=>m[1]);
 
 test('v71 acceptance matrix contains exactly 100 sequential, uniquely numbered checkpoints',()=>{
  assert.equal(numbered.length,100);
@@ -22,7 +22,7 @@ test('v71 acceptance matrix covers M0 through M10 workstreams in ten-point group
   const start=matrix.indexOf('### '+headings[i]);
   const end=i===9?matrix.length:matrix.indexOf('### '+headings[i+1],start+1);
   const section=matrix.slice(start,end);
-  assert.equal((section.match(/^\\d+\\. \\*\\*/gm)||[]).length,10,headings[i]);
+  assert.equal((section.match(/^\d+\. \*\*/gm)||[]).length,10,headings[i]);
  }
 });
 
