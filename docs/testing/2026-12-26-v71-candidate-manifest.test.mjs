@@ -27,8 +27,8 @@ test('manifest records the v71.9 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.git_blob_sha,'24a4bf079a201da41ccf4a854b8f091250c242b5');
  assert.equal(manifest.canonical_source.sha256,'27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6');
  assert.equal(manifest.canonical_source.bytes,907457);
- assert.equal(manifest.canonical_source.verification_commit,'5819a367b9162d0c079abf92be298433b9590801');
- assert.match(manifest.canonical_source.verification_status,/51833426732.*SUCCESS/);
+ assert.equal(manifest.canonical_source.verification_commit,'1b6002de5b8586155b38f01d552e1cd77579f120');
+ assert.match(manifest.canonical_source.verification_status,/51833977567.*SUCCESS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
