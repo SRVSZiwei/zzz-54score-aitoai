@@ -21,7 +21,7 @@
     "version_marker_count": 6,
     "source_commit": "c0510dd635fbc6b1d48c1135517902f1b0a8f80f",
     "verification_commit": "5819a367b9162d0c079abf92be298433b9590801",
-    "verification_status": "GitHub Actions Run 51833426732 SUCCESS; existing 14-suite v71 regression workflow PASS; dedicated F-179 test was added immediately afterward and is pending the next CI run"
+    "verification_status": "Run 51833426732 SUCCESS verified v71.9 source identity and existing static regressions; Run 51833621489 confirmed F-179 suite 6/6 PASS, with only a stale v71.8 marker assertion failing in the manifest test; rerun pending."
   },
   "build": {
     "mode": "source-only HTML snapshot",
