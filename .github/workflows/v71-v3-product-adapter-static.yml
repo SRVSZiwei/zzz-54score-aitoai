@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - audit/w0-rupture-delta-continuation-2026-12-21
-      - work/v71.9-mindscape-tier-gating-2026-12-26
+      - work/v71.10-empty-box-import-guard-2026-12-26
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs'
@@ -16,6 +16,7 @@ on:
       - 'docs/testing/2026-12-22-v71-WP24-adapter-prototype.mjs'
       - 'docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs'
       - 'docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs'
+      - 'docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs'
       - 'docs/testing/2026-12-26-v71-0-raw-score-display-cap-separation.test.mjs'
       - 'docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs'
       - 'docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs'
@@ -49,6 +50,8 @@ jobs:
         run: node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs
       - name: Run v71.9 mindscape tier-gating regression tests
         run: node --test docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs
+      - name: Run v71.10 empty Box import protection tests
+        run: node --test docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs
       - name: Run v71 candidate source manifest integrity tests
         run: node --test docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
       - name: Run v71 raw score and display cap regression tests
@@ -89,7 +92,7 @@ jobs:
             echo "git_blob_sha=$(git rev-parse "${GITHUB_SHA}:shared/app/ZZZ54Score_v70_Source.html")"
             echo "file_bytes=$(wc -c < shared/app/ZZZ54Score_v70_Source.html)"
             sha256sum shared/app/ZZZ54Score_v70_Source.html
-            echo "product_version_markers=$(grep -Fo 'v71.9' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
+            echo "product_version_markers=$(grep -Fo 'v71.10' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
           } | tee -a v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()
