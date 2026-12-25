@@ -20,8 +20,8 @@
     "bytes": 905981,
     "version_marker_count": 6,
     "source_commit": "007b477b05dbbf5f00ca1fa8a2cac36882b1312e",
-    "verification_commit": "5e81dcb06ad18d9a609caebcb9c5db09b2f4710f",
-    "verification_status": "GitHub Actions Run 51819181156 SUCCESS on commit 5e81dcb06ad18d9a609caebcb9c5db09b2f4710f; v71.4 source SHA-256 c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b, 905981 bytes, 6 markers; all 13 independent suites PASS (127/127)"
+    "verification_commit": "69ddacfddc19caf65ed0abb3c6772a83f855f6a1",
+    "verification_status": "GitHub Actions Run 51819376349 SUCCESS on commit 69ddacfddc19caf65ed0abb3c6772a83f855f6a1; v71.4 source identity (Blob 08f9342ee215d6fce0153ee4c65e9c46c6115150, SHA-256 c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b, 905981 bytes, 6 markers) and all 13 independent suites PASS (127/127)"
   },
   "build": {
     "mode": "source-only HTML snapshot",
