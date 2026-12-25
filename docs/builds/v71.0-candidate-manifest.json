@@ -20,8 +20,8 @@
     "bytes": 904348,
     "version_marker_count": 6,
     "source_commit": "b6636caf976440e0469a5024a50fa4ee3afd74ce",
-    "verification_commit": null,
-    "verification_status": "pending GitHub Actions verification for v71.2 Sunbringer crit-cap correction"
+    "verification_commit": "5f37209ee4e77f43fd78c5cdcb164eebcc87698e",
+    "verification_status": "GitHub Actions Run 51817870944 SUCCESS on commit 5f37209ee4e77f43fd78c5cdcb164eebcc87698e; source identity verified (Blob c739... was superseded by v71.2 Blob 21dc743ee961a1b17cb76d6c4ff51c50282a5d84, SHA-256 6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8, 904348 bytes, 6 markers); Sunbringer boundary 8/8 and all 11 independent test suites PASS"
   },
   "build": {
     "mode": "source-only HTML snapshot",
