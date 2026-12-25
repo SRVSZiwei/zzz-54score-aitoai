@@ -89,3 +89,17 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - FIX8 的 byte-exact Repository 歸檔不應阻塞可獨立進行的 v71 產品修正、測試與文件工作；列為歷史基準保全待辦，工具受限時跳過並記錄。
 - 本次重新確認 PR #17 為 Open／Draft、未合併；HEAD 對應產品 HTML Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`。GitHub Actions push Run #143（`51843693982`）SUCCESS。CI 是隔離測試，不代表實機驗收或 v71 正式完成。
 - 不因上述釐清而合併 main、部署 Google Sites、改動 v70 FIX8 或擅自發布。
+
+
+## 2026-12-26｜v71.11 候選版重新核對（非正式發版核准）
+
+- PR #17：Open／Draft，未合併；候選分支 `work/v71.11-empty-box-import-guard-2026-12-26`。唯一產品主程式為 `shared/app/ZZZ54Score_v70_Source.html`，Blob SHA `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；候選產品 SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；911,687 bytes。
+- 已核對 Run #143（`51843693982`）對應舊候選 HEAD `08376d046bccce64f1fbcc3256fce9b4c363825e`，SUCCESS。稽核文件後續提交 `20756569a8cd8fb5bf09752ebcca75460d0f2bac` 尚未取得對應 CI；不可沿用舊 SHA 的成功結果冒充新 HEAD 通過。
+- 發現 v71 workflow 的 push path filter 未包含 `docs/V71_ACCEPTANCE_CHECKLIST.md`，因此僅更新驗收清單不會觸發 CI。本次補入該路徑，讓後續驗收清單變更會觸發候選 workflow。
+- 正式決策重查：WP-18 選項 A1／B1／C2 已提交但核定欄空白；WP-24 A2／B3／C3／D1 已提交但核定欄空白，B3「警告後是否允許直接離開」子問題未回答；WP-15 schema 仍待核定。不得自行替負責人作決策。
+- D-026：Sites 線上驗收須先交接 1-2（Gemini Hydrogen）並在對話通知負責人。本次未操作 Sites、未發布。
+- FIX8：僅作歷史唯讀公式回歸參照；byte-exact GitHub 歸檔列為獨立保全待辦，不阻塞 v71 開發。
+- M1：目前 15／60 僅為 community_reference，45／60 unverified；沒有完成 60 角色公式卡與獨立複核。M2：14 組強攻配置 witness 不代表其餘角色／變體、套裝合法性或遊戲內可達性已完成。
+- M3／M4：Node／VM 隔離測試有部分通過；真實瀏覽器／手機存檔測試未完成；localStorage 多鍵回滾為補償式而非原生原子交易。WP-15／18／24 未核定。
+- M7–M9：無正式 EXE 產物與 Windows／WebView2／桌寵實機證據。M10：未依 D-026 完成線上交接與發布核准。
+- 結論：v71.11 是 CI 有部分覆蓋的候選工程版，並非完整 v71。不得合併 main、部署 Sites 或標示穩定版。
