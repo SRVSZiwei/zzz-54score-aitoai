@@ -50,6 +50,12 @@ jobs:
         run: node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs
       - name: Run v71.9 mindscape tier-gating regression tests
         run: node --test docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs
+      - name: Run Browser save flush failure propagation harness
+        run: node docs/testing/2026-12-21-v71-save-flush-runtime-harness.mjs
+      - name: Run JSON import Browser destination failure harness
+        run: node docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs
+      - name: Run linked file write close/abort harness
+        run: node docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs
       - name: Run v71.10 empty Box import protection tests
         run: node --test docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs
       - name: Run v71 candidate source manifest integrity tests
