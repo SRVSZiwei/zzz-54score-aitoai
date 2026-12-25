@@ -16,19 +16,19 @@
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
     "git_blob_sha": "c73948006b9a5e4e1f011749db0dfbef794a5119",
-    "sha256": "PENDING_GITHUB_ACTIONS_SHA256",
-    "bytes": 904268,
+    "sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
+    "bytes": 904348,
     "version_marker_count": 6,
     "source_commit": "09598e07fb7981a09a3d15d5b6c14d175256c35b",
     "verification_commit": null,
-    "verification_status": "pending CI verification for v71.1 source snapshot"
+    "verification_status": "source identity calculated from the exact UTF-8 product bytes; GitHub Actions verification pending"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "PENDING_GITHUB_ACTIONS_SHA256",
+    "artifact_sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
