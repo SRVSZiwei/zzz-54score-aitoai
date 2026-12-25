@@ -14,7 +14,7 @@ test('manifest Git blob SHA matches the exact Git blob object',()=>{
 });
 test('manifest byte length and version marker count match source',()=>{
  assert.equal(source.length,manifest.canonical_source.bytes);
- assert.equal((source.toString('utf8').match(/v71\.0/g)||[]).length,manifest.canonical_source.version_marker_count);
+ assert.equal((source.toString('utf8').match(/v71\.1/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
  assert.equal(manifest.product_version,'v71.1');
