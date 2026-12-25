@@ -1,4 +1,5 @@
 name: v71 V3 Product Adapter Static Mapping
+# v71.10 adds Browser persistence result propagation and import partial-failure runtime harnesses.
 on:
   workflow_dispatch:
   push:
