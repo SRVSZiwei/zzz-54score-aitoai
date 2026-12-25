@@ -55,7 +55,7 @@ async function scenario(name, {
     portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
     boxStorageRecoveryWarned:false,storageBlockedWarned:false,
     desktopDiskSaveChain:Promise.resolve(),linkedFileSaveChain:Promise.resolve(),
-    desktopDiskSaveLastOk:priorOk,linkedFileSaveLastOk:priorOk,
+    browserStorageLastOk:priorOk,desktopDiskSaveLastOk:priorOk,linkedFileSaveLastOk:priorOk,
     desktopDiskSaveWarned:false,linkedFileSaveWarned:false,
     linkedFileHandle:linkedHandle,fileSaveTimer:pendingLinked?99:null,
     userBox:{synthetic:{owned:true,pct:80,m:2,w:1}},userNotes:{},userPortraits:{},
@@ -95,14 +95,14 @@ const results = [
 for (const r of results) console.log('SAVE_FLUSH_CASE='+JSON.stringify(r));
 const byName=Object.fromEntries(results.map(r=>[r.name,r]));
 const defects=[];
-if(byName['browser-only-write-failure'].flushResult===true && byName['browser-only-write-failure'].warningCount>0)
-  defects.push('localStorage setItem failure is warned but flush still returns true');
-if(byName['blocked-after-previous-success'].flushResult===true && byName['blocked-after-previous-success'].writes.length===0)
-  defects.push('blocked current attempt inherits prior successful destination flags');
-if(byName['browser-only-success'].flushResult===true && byName['browser-only-success'].writes.length>0)
-  defects.push('flush true is indistinguishable from native/linked destination success when only Browser storage exists');
-if(byName['no-usable-destination'].flushResult===true && byName['no-usable-destination'].order.length===0)
-  defects.push('flush reports success when no persistence destination exists');
+if(byName['browser-only-write-failure'].flushResult!==false || byName['browser-only-write-failure'].browserStorageLastOk!==false)
+  defects.push('localStorage setItem failure must make the current flush return false');
+if(byName['blocked-after-previous-success'].flushResult!==false || byName['blocked-after-previous-success'].browserStorageLastOk!==false)
+  defects.push('blocked current attempt must not inherit prior successful Browser write status');
+if(byName['browser-only-success'].flushResult!==true || byName['browser-only-success'].browserStorageLastOk!==true)
+  defects.push('successful Browser-only storage must remain a successful persistence destination');
+if(byName['no-usable-destination'].flushResult!==false || byName['no-usable-destination'].browserStorageLastOk!==false)
+  defects.push('failed Browser storage with no other destination must report failure');
 if(byName['native-write-pending'].timeoutObservation.settled===false)
   defects.push('flush has no deadline and remains pending while native write promise never settles');
 if(byName['linked-debounce-flushed-before-close'].flushResult!==true ||
