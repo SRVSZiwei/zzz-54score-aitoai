@@ -24,7 +24,9 @@ assert.ok(methodStart>=0,'Sunbringer score method exists');
 const methodOpen=sun.indexOf('{',methodStart);
 const methodEnd=matchingBrace(sun,methodOpen);
 const method=sun.slice(methodStart,methodEnd+1);
-const score=new Function('getCritThresholdStatusNote',`return ({${method}}).score;`)((rate,bonus,cap,label)=>`CR:${rate}+${bonus}/${cap}`);
+const noteStub=(rate,bonus,cap,label)=>`CR:${rate}+${bonus}/${cap}`;
+const buildScore=(lang='zh-TW')=>new Function('getCritThresholdStatusNote','currentLang',`return ({${method}}).score;`)(noteStub,lang);
+const score=buildScore();
 const panel=(cr)=>({def:3023,cr,cd:78.8,pen:27});
 
 test('Sunbringer in-combat crit bonus is +72 for 0+1 Monument 4pc and signature',()=>{
@@ -68,4 +70,20 @@ test('shared crit-cap note explains over-cap does not directly reduce score',()=
  const i=html.indexOf('function getCritThresholdStatusNote');
  const block=html.slice(i,html.indexOf('\n    }',i));
  assert.match(block,/超額不增加轉化收益，也不會直接扣分/);
+});
+
+test('Sunbringer result discloses the conditional +40/+20/+12 buff assumptions',()=>{
+ const note=score(panel(128)).notes[1];
+ assert.match(note,/核心技能滿級/);
+ assert.match(note,/\+40%/);
+ assert.match(note,/\+20%/);
+ assert.match(note,/\+12%/);
+});
+test('Sunbringer conditional buff assumption is localized in English and Japanese',()=>{
+ const en=buildScore('en')(panel(128)).notes[1];
+ const ja=buildScore('ja')(panel(128)).notes[1];
+ assert.match(en,/max Core Skill/);
+ assert.match(en,/team\/mode bonuses are excluded/);
+ assert.match(ja,/コアスキル最大/);
+ assert.match(ja,/味方／モード追加バフは含みません/);
 });
