@@ -1107,3 +1107,13 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 目前 CI 正在驗證 v71.11；不得在 Actions 全部通過前宣稱修正驗收完成。
 - 本次沒有改存檔 schema、WP-15／WP-18／WP-24 正式政策、計分公式或角色數值；v70 FIX8 唯讀未動。
 - 仍未完成：60 角色公式／來源完整稽核、全角色六槽合法性、Windows／WebView2／手機／遊戲內實機、EXE、D-026 Gemini Hydrogen 交接及 Sites 部署。
+
+
+## v71.11 最終候選驗證補記（2026-12-26）
+
+- v71.11 候選分支：`work/v71.11-empty-box-import-guard-2026-12-26`。
+- PR #17：Draft／Open，未合併；PR #16 已關閉並由 #17 接替，未合併。
+- GitHub Actions Run `51837351793` SUCCESS，28 個步驟全數成功；四種 Browser JSON 匯入回滾情境全數 PASS，並通過 Browser flush、Linked write／close／abort、空 Box 保護、manifest 完整性、54 詞／來源／solver／W0 回歸。
+- 產品檔 Blob：`91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；SHA-256：`ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；911,687 bytes。
+- CI 僅為 Node VM／靜態隔離驗證；不代表瀏覽器、手機、Google Sites、Windows／WebView2、EXE、桌寵或遊戲內實機通過。
+- v71.11 仍是未稽核候選，不是完整 v71。M0、M1、M2、M4、M7–M10 仍有明確阻擋；不合併 main、不部署 Sites、不修改 v70 FIX8。
