@@ -944,3 +944,13 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 六槽求解器及 validator wrapper／witness UI 測試 15／15 PASS；manifest identity 6／6 PASS；GitHub Actions Run `51817210739` SUCCESS。
 - 同次 CI：raw score 8／8、preview count 5／5、54 詞 6／6、理論來源覆蓋 6／6、邊際診斷 9／9、分配算術 6／6、W0 182 assertions／248 calls PASS；WP-24 prototype 21／21、save adapter 17／17 PASS。
 - 仍未完成 60 角色公式來源稽核、全角色套裝／六槽合法性、挽晝邊界獨立複核、正式保存政策核定與瀏覽器／Windows／Google Sites 實機驗收。
+
+
+## 2026-12-26｜v71.2 挽晝暴率封頂修正進行中
+
+- 唯一產品主程式已更新為 v71.2，工作分支產品 Blob SHA：`21dc743ee961a1b17cb76d6c4ff51c50282a5d84`。
+- 挽晝 0+1／星之碑 4 件套／專武／核心滿級模型：進戰暴率加成由 +44 改為 +72；128% 局外＝200% 進戰，129.3%＝201.3%；兩者暴率乘區皆封頂，不因超額直接扣分。
+- bar 保留理論極限面板 max 129.3%，warnOver 調整至 128%；克拉蕾 +43 模型未更動。
+- 外部資料：Tpose Gaming 128+40+20+12=200；Icy Veins 對照專武 +20、星之碑 4 件套 +12；遊戲資料頁及其他攻略供交叉核對。
+- 修改前完整備份：`mailbox/02-GPT-6/2026-12-26_v71.2_挽晝暴率有效封頂修正前完整產品備份.html`。
+- 新增 8 項 Node 測試，尚待本輪 CI 回報；瀏覽器／遊戲內／Windows 實機尚未測試。
