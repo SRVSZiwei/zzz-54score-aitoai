@@ -988,3 +988,10 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 13 組獨立 Node 測試共 127／127 PASS：挽晝狀態與封頂 10／10、克拉蕾狀態與封頂 10／10、完整 HTML 4／4、manifest 6／6、六槽 solver 15／15，其餘套件全部通過。
 - v71.4 source：Git Blob `08f9342ee215d6fce0153ee4c65e9c46c6115150`；SHA-256 `c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b`；905,981 bytes；6 個版號標記。
 - 早期 manifest SHA 斷言失敗已以 CI sha256sum 實際值修正，後續 run 通過。
+
+
+## 2026-12-26｜v71.4 最終候選靜態驗證更新
+
+- GitHub Actions Run `51819376349` SUCCESS。
+- 再次確認挽晝 10／10、克拉蕾 10／10、完整 HTML 4／4、manifest 6／6、六槽 solver 15／15，13 組獨立 Node 測試共 127／127 PASS。
+- v71.4 仍是未稽核候選；本次成功只涵蓋 CI 靜態與隔離函式測試，不含瀏覽器、Sites、手機、WebView2、實際遊戲環境與磁碟耐久性驗收。
