@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const sourcePath='shared/app/ZZZ54Score_v70_Source.html';
 const source=fs.readFileSync(sourcePath);
-const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.0-candidate-manifest.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.8-candidate-manifest.json','utf8'));
 test('manifest SHA-256 matches the exact candidate source bytes',()=>{
  assert.equal(crypto.createHash('sha256').update(source).digest('hex'),manifest.canonical_source.sha256);
 });
@@ -22,6 +22,13 @@ test('product, game data, scoring baseline and save schema versions are distinct
  assert.match(manifest.scoring_baseline_version.label,/54-word extreme baseline/);
  assert.equal(manifest.save_schema_version.value,null);
  assert.match(manifest.save_schema_version.status,/WP-15/);
+});
+test('manifest records the v71.8 source verification run and commit',()=>{
+ assert.equal(manifest.canonical_source.git_blob_sha,'2280c3573e30af4adc5aa544fb6b2af6a21eaef1');
+ assert.equal(manifest.canonical_source.sha256,'e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762');
+ assert.equal(manifest.canonical_source.bytes,906543);
+ assert.equal(manifest.canonical_source.verification_commit,'6d7f339c158fc6d6efd44332690eda8d2a808429');
+ assert.match(manifest.canonical_source.verification_status,/51829387282.*150\/150 PASS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
