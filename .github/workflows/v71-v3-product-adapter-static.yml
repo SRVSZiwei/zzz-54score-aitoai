@@ -16,6 +16,7 @@ on:
       - 'docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs'
       - 'docs/testing/2026-12-26-v71-0-raw-score-display-cap-separation.test.mjs'
       - 'docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs'
+      - 'docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs'
       - 'docs/testing/2026-12-26-v71-preview-category-count-exclusion.test.mjs'
       - 'docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs'
       - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
@@ -49,6 +50,8 @@ jobs:
         run: node --test docs/testing/2026-12-26-v71-preview-category-count-exclusion.test.mjs
       - name: Run v71.2 Sunbringer 200% crit-cap boundary tests
         run: node --test docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs
+      - name: Run v71.3 Claret 200% crit-cap boundary tests
+        run: node --test docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs
       - name: Run current 54-roll attack source regression
         run: node --test docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs
       - name: Run v71 candidate source manifest integrity tests
@@ -79,7 +82,7 @@ jobs:
             echo "git_blob_sha=$(git rev-parse "${GITHUB_SHA}:shared/app/ZZZ54Score_v70_Source.html")"
             echo "file_bytes=$(wc -c < shared/app/ZZZ54Score_v70_Source.html)"
             sha256sum shared/app/ZZZ54Score_v70_Source.html
-            echo "product_version_markers=$(grep -Fo 'v71.2' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
+            echo "product_version_markers=$(grep -Fo 'v71.3' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
           } | tee -a v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()
