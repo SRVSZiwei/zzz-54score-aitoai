@@ -48,3 +48,11 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 - 候選來源 SHA-256、Git Blob SHA、byte length、版號標記與四語未稽核 badge 的 manifest tests：6／6 PASS。
 - 同次工作流程 raw score 8／8、preview count 5／5、54 詞回歸 6／6、角色覆蓋 6／6、邊際診斷 9／9 PASS；W0 actual/equivalent 182 項斷言 PASS、248 次計分呼叫。
 - 這些是 Node／靜態回歸證據，非瀏覽器、手機、Windows 或 Google Sites 實機驗收。
+
+
+## 六槽合法性驗證器（有限範圍）
+
+- 新增共用六槽存在性求解器，對 14 組強攻 54 詞分配自動搜尋六槽見證。
+- 模型條件：每槽 4 種不同副詞條、每槽總 9 次、單一副詞條每槽 1–6 次；slot 2／4／6 依固定主詞條模板排除 ATK flat／暴傷／大攻%。
+- 其他角色／變體回報「缺資料」，不會把未驗證當作不可實現。套裝相容及實際遊戲內取得仍未驗證。
+- 新增 8 項 Node 回歸測試，CI 待執行。
