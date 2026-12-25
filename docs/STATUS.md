@@ -924,3 +924,15 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 六槽 solver／UI Node CI 9／9 PASS（Run `51815959655`）；manifest 6／6 PASS；來源 SHA-256 `9190291f0dbe3cb81b675840b53089630b499fc3b9c0f45ee390f89bf2581de4`，903,931 bytes。
 - W0 回歸仍為 182 assertions、248 次正式計分呼叫 PASS；114 組 fallback tier 仍未精確核實。
 - 全角色 M1／M2、存檔政策核定、真實瀏覽器／Windows／Google Sites 驗收仍未完成。
+
+
+## 2026-12-26｜v71.1 未稽核候選最新接續紀錄
+
+- 唯一產品主程式：`shared/app/ZZZ54Score_v70_Source.html`。
+- v71.1 產品 Blob SHA：`c73948006b9a5e4e1f011749db0dfbef794a5119`；UTF-8 bytes：`904348`；SHA-256：`299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69`。
+- 修改：缺少角色／變體有效詞條分配紀錄時，不再錯誤預設顯示 54 詞，改為四語「尚未登錄」；已有資料的總數與內容不變。
+- 修改前完整產品備份：`mailbox/02-GPT-6/2026-12-26_v71.1_有效詞條未登錄錯誤預設修正前完整產品備份.html`。
+- v71.0 已有 rawPct／displayPct 分離、邊際診斷、62 筆分配算術檢查、14 組強攻六槽 witness；這些仍不等於 60 角色公式來源完成或全角色 M2 完成。
+- CI Run `51816355551` 因當時 manifest hash 尚待更新而在 manifest suite 失敗；先前已執行的產品 adapter、WP-24 prototype、raw score、preview count、54 詞回歸均通過；其後步驟被 skip。更新後的 manifest 尚待新 Run 驗證。
+- WP-18／WP-24 核定結果欄仍未勾選；P0 §9.6／WP-15 schema 與 Empty Box 清空政策仍未完成正式核定，因此保存流程與 schema 未更動。
+- 未 merge main、未部署 Google Sites、未產生離線 HTML／BAT／EXE；v70 FIX8 唯讀。
