@@ -17,18 +17,18 @@ test('manifest byte length and version marker count match source',()=>{
  assert.equal((source.toString('utf8').match(/v71\.8/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
- assert.equal(manifest.product_version,'v71.8');
+ assert.equal(manifest.product_version,'v71.9');
  assert.equal(manifest.game_data_version.label,'ZZZ 3.4');
  assert.match(manifest.scoring_baseline_version.label,/54-word extreme baseline/);
  assert.equal(manifest.save_schema_version.value,null);
  assert.match(manifest.save_schema_version.status,/WP-15/);
 });
 test('manifest records the v71.8 source verification run and commit',()=>{
- assert.equal(manifest.canonical_source.git_blob_sha,'2280c3573e30af4adc5aa544fb6b2af6a21eaef1');
- assert.equal(manifest.canonical_source.sha256,'e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762');
- assert.equal(manifest.canonical_source.bytes,906543);
- assert.equal(manifest.canonical_source.verification_commit,'b0646344a083d180ce7b1e93059d52e582fc09be');
- assert.match(manifest.canonical_source.verification_status,/51831009416.*151\/151 PASS/);
+ assert.equal(manifest.canonical_source.git_blob_sha,'24a4bf079a201da41ccf4a854b8f091250c242b5');
+ assert.equal(manifest.canonical_source.sha256,'27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6');
+ assert.equal(manifest.canonical_source.bytes,907457);
+ assert.equal(manifest.canonical_source.verification_commit,'5819a367b9162d0c079abf92be298433b9590801');
+ assert.match(manifest.canonical_source.verification_status,/51833426732.*SUCCESS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
