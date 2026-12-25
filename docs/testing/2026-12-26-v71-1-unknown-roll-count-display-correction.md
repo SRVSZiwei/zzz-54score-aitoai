@@ -29,7 +29,7 @@
 
 - 已把「缺少詞條分配不得預設 54」回歸案例加入既有角色來源覆蓋測試檔；該測試檔由 v71 Product Adapter Static workflow 執行。
 - 前一個 CI Run `51816355551`：產品 adapter、WP-24 prototype、raw score、preview count、54 詞回歸均通過；manifest 測試因本次更新當時仍是 pending hash 而失敗，後續測試被 workflow skip。這是 manifest 暫時未同步，不是產品功能測試失敗。
-- 新版 manifest 已更新 exact Git Blob SHA、UTF-8 byte length 與 SHA-256；需以後續 GitHub Actions run 的實際輸出再次核對。
+- 新版 manifest 的 exact Git Blob SHA、UTF-8 byte length 與 SHA-256 已由 GitHub Actions 實際輸出核對一致：Blob `c73948006b9a5e4e1f011749db0dfbef794a5119`、904,348 bytes、SHA-256 `299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69`；版本標記 6 處。\n- GitHub Actions Run `51816929974` SUCCESS（驗證 commit `afafbaab459d5739ae8e4ec9a599194208c3395b`）：manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 6／6、六槽 solver／UI 9／9；同輪其餘產品 adapter、WP-24 prototype、preview count、54 詞回歸及 W0 測試亦全部通過。
 - 瀏覽器、手機、Windows／WebView2 實機尚未測試。
 
 **判定：** 這是 v71.1 的一項真實顯示錯誤修正；不代表全角色詞條合法性或完整 v71 已完成。
