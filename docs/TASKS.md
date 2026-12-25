@@ -584,3 +584,12 @@
 - [x] GPT-6：新增完整 HTML、script/style 標籤成對、所有 inline JavaScript 語法編譯、核心模組存在性 4 項測試。
 - [x] GPT-6：GitHub Actions Run 51818564666 SUCCESS；完整 HTML 4／4，13 組獨立測試合計 123／123 PASS。
 - [ ] GPT-6：瀏覽器／Google Sites／手機／Windows WebView2 實機驗收仍未完成；依 D-026 先完成 Gemini Hydrogen 交接。
+
+
+## 2026-12-26｜v71.4 鋒御暴率狀態假設明示
+
+- [x] GPT-6：為挽晝 +72 模型補充核心滿級／Eternal Day／專武／星之碑4件套假設提示。
+- [x] GPT-6：為克拉蕾 +71 模型補充猩紅銘刻／指定攻擊／專武／荊棘玫瑰4件套假設提示。
+- [x] GPT-6：繁中／英文／日文狀態提示與兩名角色的 Node 回歸測試已加入。
+- [ ] GPT-6：執行 v71.4 workflow，核對 127 項獨立測試及來源 manifest。
+- [ ] GPT-6：確認遊戲內各觸發時段、隊伍額外暴率與不同配裝變體。
