@@ -97,3 +97,18 @@ test('54-05 every literal 54-roll extreme allocation in the product sums to 54',
     assert.equal(values[4], 3);
   }
 });
+
+test('54-06 attack benchmark crit rates are explicitly classified against 100%', () => {
+  const below = [];
+  const atOrAbove = [];
+  for (const cfg of configs) {
+    const inCombat = Math.round((cfg.cr + cfg.crIn) * 10) / 10;
+    const floor = Math.max(0, +(100 - cfg.crIn).toFixed(1));
+    assert.ok(floor >= 0);
+    if (inCombat < 100) below.push(cfg.name);
+    else atOrAbove.push(cfg.name);
+  }
+  assert.equal(below.length, 11);
+  assert.equal(atOrAbove.length, 3);
+  assert.match(html, /notes\.push\(getCritRateStatusNote\(v\.cr, effectiveCrIn, targetCr\)\)/);
+});
