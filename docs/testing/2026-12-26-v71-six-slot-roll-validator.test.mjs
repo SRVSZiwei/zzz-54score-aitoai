@@ -12,6 +12,35 @@ test('shared main-stat exclusions are encoded for slots 2, 4 and 6',()=>{assert.
 test('impossible target has no witness',()=>{assert.equal(solve([0,54,0,0,0]),null);});
 test('unsupported characters are classified as missing data',()=>{assert.match(html,/if\(!ATTACK_CONFIGS\.some\(c=>c\.id===agentId\)\)return \{status:'missing-data'/);});
 test('UI shows a limited-scope result and does not claim set validation',()=>{assert.match(html,/id="roll-legality-status"/);assert.match(html,/renderRollLegalityStatus\(key,v\.id\);/);assert.match(html,/套裝相容與實際取得尚未驗證/);});
+
+const validateStart=html.indexOf('    function validateRollBreakdown('),validateEnd=html.indexOf('\n    function renderRollLegalityStatus',validateStart);
+assert.ok(validateStart>=0&&validateEnd>validateStart,'validator wrapper exists');
+const validateSource=html.slice(validateStart,validateEnd);
+function makeValidator(breakdowns){return new Function('ATTACK_CONFIGS','AGENT_ROLL_BREAKDOWNS','solveRollSlotWitness',validateSource+';return validateRollBreakdown;')(configs,breakdowns,solve);}
+function textFor(t){return t[0]+'暴率 '+t[1]+'暴傷 '+t[2]+'大攻 '+t[3]+'小攻 '+t[4]+'穿透值';}
+test('validator wrapper returns feasible with a generated witness',()=>{
+ const c=configs[0],t=target(c),validate=makeValidator({[c.id]:{total:54,text:textFor(t)}});
+ const result=validate(c.id,'base');assert.equal(result.status,'feasible');assert.equal(result.witness.length,6);
+});
+test('validator wrapper returns missing-data for unsupported agents',()=>{
+ const validate=makeValidator({});assert.equal(validate('not_in_attack_configs','base').status,'missing-data');
+});
+test('supported attack config with no breakdown returns missing-data',()=>{
+ const c=configs[0],validate=makeValidator({});assert.equal(validate(c.id,'base').status,'missing-data');
+});
+test('breakdown with non-54 total returns missing-data',()=>{
+ const c=configs[0],t=target(c),validate=makeValidator({[c.id]:{total:53,text:textFor(t)}});
+ assert.equal(validate(c.id,'base').status,'missing-data');
+});
+test('impossible 54-roll vector returns infeasible, not missing-data',()=>{
+ const c=configs[0],validate=makeValidator({[c.id]:{total:54,text:'0暴率 54暴傷 0大攻 0小攻 0穿透值'}});
+ assert.equal(validate(c.id,'base').status,'infeasible');
+});
+test('variant-specific breakdown takes precedence over base breakdown',()=>{
+ const c=configs[0],t=target(c),validate=makeValidator({[c.id]:{total:54,text:textFor(t)},[c.id+'_m1']:{total:54,text:'0暴率 54暴傷 0大攻 0小攻 0穿透值'}});
+ assert.equal(validate(c.id,'base').status,'feasible');assert.equal(validate(c.id,'m1').status,'infeasible');
+});
+
 test('inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean);assert.equal(blocks.length,2);for(const x of blocks)assert.doesNotThrow(()=>new Function(x));});
 
 test('feasible result exposes the generated six-slot witness details in the UI',()=>{
