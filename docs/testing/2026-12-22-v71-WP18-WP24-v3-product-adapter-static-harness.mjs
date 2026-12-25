@@ -66,7 +66,7 @@ test('MAP-12 flush waits Native/Linked chains but does not write Browser localSt
  const start=html.indexOf('async function flushPendingSaves() {');
  const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
  const flush=html.slice(start,end);
- assert.ok(has(flush,'await desktopDiskSaveChain','await linkedFileSaveChain','return desktopDiskSaveLastOk && linkedFileSaveLastOk'));
+ assert.ok(has(flush,'await desktopDiskSaveChain','await linkedFileSaveChain','return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk'));
  assert.ok(!flush.includes('localStorage.setItem'));
  assert.ok(files.flush.includes('browser-only-write-failure'));
 });
