@@ -7475,7 +7475,7 @@
       const renderPresetBtn = (item) => {
         const label = item.q[currentLang] || item.q['zh-TW'];
         const sub = item.sub[currentLang] || item.sub['zh-TW'];
-        const cnt = ORDER_KEYS.filter(k => item.test(k, AGENTS[k])).length;
+        const cnt = ORDER_KEYS.filter(k => !PREVIEW_AGENTS[k] && item.test(k, AGENTS[k])).length;
         return `<button type="button" data-search-preset="${label}" class="search-preset-btn w-full px-3 py-2 flex items-center gap-2.5 text-left hover:bg-slate-800/80 rounded-lg transition cursor-pointer">
           <span class="w-6 h-6 rounded-lg bg-slate-800/90 text-slate-300 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">${item.icon}</svg>

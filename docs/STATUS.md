@@ -873,3 +873,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 已建立待執行／待核定文件：Chrome／Edge 實際保存操作單（`docs/testing/7-12_Chrome_Edge_實際保存測試操作單.md`）、Windows／WebView2 實體磁碟操作單（`docs/testing/7-12_Windows_WebView2_實體磁碟保存測試操作單.md`）、WP-18 負責人核定單（`docs/decisions/WP-18_存檔來源權威與衝突處理_負責人核定單.md`）、WP-24 負責人核定單（`docs/decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md`）。這些是操作／核定文件，尚無實機通過或政策核定結果。
 
 - 2026-12-24 收到 WP-18／WP-24 選項填答並寫回核定單與 `docs/DECISIONS.md`；目前僅記錄選項，未填造核定人／日期，尚未修改產品保存流程。
+
+## 2026-12-26｜v71.0 未稽核候選計分與搜尋分類修正
+
+- 最新候選工作分支：`audit/w0-rupture-delta-continuation-2026-12-21`；本節僅記錄未稽核候選，不代表正式發布。
+- rawPct／displayPct 分離已移除 27 個模型公式外層 105% 截斷；產品 Blob SHA：`bd2f61b9987c286b0c4cdafd326bdc40195cf892`。
+- raw-score Node regression：GitHub Actions Run `51812129993`，Node v22，8／8 PASS。
+- 另修正搜尋分類計數排除 preview-only agents；回歸測試已加入 V3 Product Adapter CI，等待結果。
+- v70 FIX8 唯讀；未 merge main、未部署 Google Sites。
+- 尚未完成全角色公式獨立複核、54 詞合法性驗證器、挽晝暴率敏感度獨立審查、玩家存檔政策核定與實機保存驗收、Windows／WebView2／EXE／桌寵測試。
