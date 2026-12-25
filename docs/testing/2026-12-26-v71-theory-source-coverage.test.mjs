@@ -12,7 +12,15 @@ test('roster contains 60 unique agent IDs',()=>{assert.equal(order.length,60);as
 test('44 agents are theory-measured and 16 remain unmeasured',()=>{assert.equal(measured.length,44);assert.equal(unmeasured.length,16);});
 test('15 regular unmeasured agents and one preview agent are separated',()=>{assert.equal(unmeasured.filter(id=>!preview.includes(id)).length,15);assert.equal(preview.length,1);assert.ok(preview.every(id=>unmeasured.includes(id)));});
 test('preview gate overrides theory-measured lookup',()=>{assert.match(html,/if \(!agentId \|\| PREVIEW_AGENTS\[agentId\]\) return 'unmeasured';/);});
-test('data-source registry is empty and defaults to unverified',()=>{assert.match(html,/const AGENT_DATA_SOURCE_STATUS = Object\.freeze\(\{\}\);/);assert.match(html,/return DATA_SOURCE_STATUS_VALUES\.includes\(status\) \? status : 'unverified';/);});
+test('only the two source-reviewed Armorer agents are community references',()=>{
+ const start=html.indexOf('const AGENT_DATA_SOURCE_STATUS = Object.freeze(');
+ const open=html.indexOf('{',start),close=html.indexOf('}',open);
+ assert.ok(start>=0&&open>start&&close>open);
+ const entries=[...html.slice(open+1,close).matchAll(/([a-z0-9_]+):\s*'([a-z_]+)'/g)].map(m=>[m[1],m[2]]).sort((a,b)=>a[0].localeCompare(b[0]));
+ assert.deepEqual(entries,[['claret','community_reference'],['sunbringer','community_reference']]);
+ assert.match(html,/return DATA_SOURCE_STATUS_VALUES\.includes\(status\) \? status : 'unverified';/);
+ assert.equal(order.length-entries.length,58);
+});
 test('all inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(s=>s.trim());assert.equal(blocks.length,2);for(const block of blocks)assert.doesNotThrow(()=>new Function(block));});
 
 test('missing roll-breakdown data never defaults to a fabricated 54-roll claim',()=>{

@@ -8,7 +8,7 @@
 - 理論已測定標記：44 個。
 - 未測定：16 個，其中一般角色 15 個，前瞻預估 1 個（Kafka）。
 - 一般未測定：Sunbringer、Roxy、Claret、Chinatsu、Zhao、Lucia、Astra、Caesar、Pan Yinhu、Pulchra、Seth、Piper、Soukaku、Lucy、Nicole。
-- `AGENT_DATA_SOURCE_STATUS` 目前是空物件；60 個角色的資料來源狀態都由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
+- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret 兩名鋒御角色為 `community_reference`；其餘 58 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
 
 ## 意義與界線
 「理論已測定」只代表產品將角色列入理論測定清單，不等於公式已由官方資料或遊戲內面板驗證。資料來源狀態是獨立軸，目前 60／60 尚未建立可追溯來源註冊。前瞻 Kafka 維持未測定，不混入正式角色理論測定。
@@ -20,3 +20,10 @@
 - 本盤點不修改任何角色公式，不把未核實數值補成已核實，也不改存檔格式。
 
 **判定：** M1 資料覆蓋尚未完整；本文件只提供可回歸的覆蓋現況基準，不是公式稽核通過。
+
+
+## 2026-12-26 來源覆核更新
+
+- Sunbringer：核對 Gachabase 3.4 release data、Tpose Gaming、Icy Veins；確認初始暴傷 0.35 轉暴率已含於面板值，Eternal Day +40%、專武 +20%、Monument 4pc +12%。分類 community_reference。
+- Claret：核對 Gachabase 3.4 release data、Icy Veins；確認初始暴傷 0.35 轉暴率、Crimson Inscription／指定攻擊狀態 +30%、專武 +25%、Thorned Rose 4pc DEF 門檻 +16%。Prydwen 頁面存在 +15%／+30% 文字不一致，已在來源報告標記。分類 community_reference。
+- 其餘 58／60 角色來源仍未核實；M1 不得標記完成。
