@@ -25,6 +25,7 @@ on:
       - 'docs/testing/2026-12-26-v71-full-html-static-integrity.test.mjs'
       - 'docs/testing/2026-12-26-v71-preview-category-count-exclusion.test.mjs'
       - 'docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs'
+      - 'docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs'
       - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
       - 'docs/testing/2026-12-26-v71-8-1-continuation-audit.md'
       - 'docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs'
@@ -75,6 +76,8 @@ jobs:
         run: node --test docs/testing/2026-12-26-v71-full-html-static-integrity.test.mjs
       - name: Run current 54-roll attack source regression
         run: node --test docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs
+      - name: Run non-integer PEN roll equivalent warning regression
+        run: node --test docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs
       - name: Run v71 theory and source coverage inventory tests
         run: node --test docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs
       - name: Run v71 raw-score marginal diagnostic tests
