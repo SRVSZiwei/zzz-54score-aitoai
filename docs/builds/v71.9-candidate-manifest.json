@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.9",
+  "product_version": "v71.10",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,22 +15,22 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "24a4bf079a201da41ccf4a854b8f091250c242b5",
-    "sha256": "27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6",
-    "bytes": 907457,
+    "git_blob_sha": "a2e33c2a4188f7165bd44faa959eeaad0a2347c5",
+    "sha256": "f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36",
+    "bytes": 908168,
     "version_marker_count": 6,
-    "source_commit": "c0510dd635fbc6b1d48c1135517902f1b0a8f80f",
-    "verification_commit": "1b6002de5b8586155b38f01d552e1cd77579f120",
-    "verification_status": "GitHub Actions Run 51833977567 SUCCESS. F-179 mindscape tier-gating 6/6 PASS; candidate manifest 7/7 PASS; all 18 workflow test steps and W0 regression 182 assertions / 248 production score calls PASS. This is static/isolated CI, not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "source_commit": "5e024c02f5f2baef9d41b195493d18f1e79cdc0f",
+    "verification_commit": null,
+    "verification_status": "Pending CI. Added conservative empty-Box import rejection and regression tests; no save schema, merge, or owner policy decision changed. Static CI is not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6",
+    "artifact_sha256": "f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36",
     "created_at_utc": "2026-12-26",
-    "result": "v71.9 source snapshot identity verified by Run 51833977567 SUCCESS; no EXE or derived site artifact produced."
+    "result": "v71.10 source snapshot; empty Box import is blocked pending owner-approved policy. No EXE or derived site artifact produced."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
@@ -38,8 +38,8 @@
     "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
   },
   "rollback": {
-    "previous_candidate_blob_sha": "6610404b2ef46ad0a664a795cb16114ef26e202f",
-    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.8_九名一般角色來源狀態登錄修正前完整產品備份.html",
+    "previous_candidate_blob_sha": "24a4bf079a201da41ccf4a854b8f091250c242b5",
+    "previous_candidate_backup_path": "work/v71.9-mindscape-tier-gating-2026-12-26/shared/app/ZZZ54Score_v70_Source.html",
     "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
     "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
   },
@@ -48,7 +48,7 @@
     "github_byte_exact_archive": "not completed"
   },
   "deployment": {
-    "github_branch": "work/v71.9-mindscape-tier-gating-2026-12-26",
+    "github_branch": "work/v71.10-empty-box-import-guard-2026-12-26",
     "merged_to_main": false,
     "google_sites_deployed": false,
     "offline_html_built": false,
