@@ -470,7 +470,7 @@
 - [x] GPT-6：重新核對 branch/main compare、唯一產品 HTML SHA、WP-18、WP-24、P0 §9.6、結果模型與既有保存鏈交叉稽核。
 - [x] GPT-6：停止 BAT／PY runner 路線，不再要求專案負責人下載、解壓、雙擊或回傳 runner 日誌。
 - [x] GPT-6：建立 [保存鏈現況、正式核定阻擋與無 BAT 後續方案](testing/2026-12-25-v71-save-chain-current-blockers-and-no-BAT-plan.md)。
-- [x] GPT-6：唯讀追查穿透值輸入；確認 number input 的 step=1 未在 input handler 強制驗證，parseFloat 後可將非整數直接送入計分；每次 +9 的遊戲規則仍待可靠來源核實，尚未修改程式。
+- [x] GPT-6：唯讀追查穿透值輸入；確認 number input 的 step=1 未在 input handler 強制驗證，parseFloat 後可將任意數值直接送入計分。外部資料交叉支持 PEN 副詞條 B／A／S 每次 +3／+6／+9；若欄位只代表驅動盤副詞條累加，17 不可達，但若含角色／音擎／隊伍固定加成則須先拆來源。尚未修改程式。
 - [ ] 專案負責人：完成 WP-18／WP-24 正式核定結果欄；WP-18 主要來源選定／讀取失敗保護細節仍須補足。
 - [ ] 專案負責人：核定 P0 §9.6／WP-15 未知角色 ID、未知欄位與 schema／legacy mapping 政策。
 - [ ] 專案負責人：核定 Empty Box 匯入清空確認政策。
