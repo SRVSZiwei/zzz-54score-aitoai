@@ -980,3 +980,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 新增每名角色 2 項狀態提示與語系測試；CI 待回報。
 - v71.4 產品 Blob SHA：`08f9342ee215d6fce0153ee4c65e9c46c6115150`；SHA-256：`c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b`（採 GitHub Actions sha256sum 實際輸出）；905,981 bytes。
 - 修改前完整備份：`mailbox/02-GPT-6/2026-12-26_v71.4_鋒御暴率狀態假設提示新增前完整產品備份.html`。
+
+
+## 2026-12-26｜v71.4 CI 驗證完成
+
+- GitHub Actions Run `51819083819` SUCCESS（commit `ed7d2f344fe3f5edcae6bbc8b3db4ce1acc6ac46`）。
+- 13 組獨立 Node 測試共 127／127 PASS：挽晝狀態與封頂 10／10、克拉蕾狀態與封頂 10／10、完整 HTML 4／4、manifest 6／6、六槽 solver 15／15，其餘套件全部通過。
+- v71.4 source：Git Blob `08f9342ee215d6fce0153ee4c65e9c46c6115150`；SHA-256 `c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b`；905,981 bytes；6 個版號標記。
+- 早期 manifest SHA 斷言失敗已以 CI sha256sum 實際值修正，後續 run 通過。
