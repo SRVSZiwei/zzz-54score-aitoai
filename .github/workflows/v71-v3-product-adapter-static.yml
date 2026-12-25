@@ -85,7 +85,7 @@ jobs:
             echo "git_blob_sha=$(git rev-parse "${GITHUB_SHA}:shared/app/ZZZ54Score_v70_Source.html")"
             echo "file_bytes=$(wc -c < shared/app/ZZZ54Score_v70_Source.html)"
             sha256sum shared/app/ZZZ54Score_v70_Source.html
-            echo "product_version_markers=$(grep -Fo 'v71.7' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
+            echo "product_version_markers=$(grep -Fo 'v71.8' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
           } | tee -a v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()

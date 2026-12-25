@@ -8,7 +8,7 @@
 - 理論已測定標記：44 個。
 - 未測定：16 個，其中一般角色 15 個，前瞻預估 1 個（Kafka）。
 - 一般未測定：Sunbringer、Roxy、Claret、Chinatsu、Zhao、Lucia、Astra、Caesar、Pan Yinhu、Pulchra、Seth、Piper、Soukaku、Lucy、Nicole。
-- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret、Roxy、Zhao、Lucia、Astra Yao 六名角色為 `community_reference`；其餘 54 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
+- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret、Roxy、Zhao、Lucia、Astra Yao、Chinatsu、Caesar、Pan Yinhu、Pulchra、Seth、Piper、Soukaku、Lucy、Nicole 共 15 名角色為 `community_reference`；其餘 45 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
 
 ## 意義與界線
 「理論已測定」只代表產品將角色列入理論測定清單，不等於公式已由官方資料或遊戲內面板驗證。資料來源狀態是獨立軸，目前 60／60 尚未建立可追溯來源註冊。前瞻 Kafka 維持未測定，不混入正式角色理論測定。
@@ -66,3 +66,26 @@
 - Zhao、Lucia、Astra Yao 新增 community_reference；依據 Prydwen／Icy Veins 角色指南及 Pity.gg／Guildmeta 的 3.4 build review。
 - 只登錄可追溯社群來源，不宣稱官方來源、公式卡完整或遊戲內實機驗收。
 - 目前 6／60 community_reference，54／60 unverified；理論測定狀態不變。
+
+## 2026-12-26｜其餘 9 名一般未測定角色來源分類
+
+- Chinatsu：Vortex Gaming 指南與日文 YouTube build／操作指南可追溯，但發布較早；僅作 community_reference，不代表 3.4 當前數值。
+- Caesar：Prydwen 角色指南（頁面有更新，但部分更新追蹤仍指向較舊 patch）；僅作 community_reference。
+- Pan Yinhu：Prydwen 與 Icy Veins 指南；頁面更新日期與實際 build 計算版本不同，僅作 community_reference。
+- Pulchra：Prydwen 角色指南；僅作 community_reference。
+- Seth：Prydwen 角色指南；頁面有新日期，但其 build tracker 指向舊 patch，僅作 community_reference。
+- Piper：Prydwen 與 Icy Veins 指南；僅作 community_reference。
+- Soukaku：Prydwen 角色指南；僅作 community_reference。
+- Lucy：Prydwen 角色指南；僅作 community_reference。
+- Nicole：Prydwen 與 Icy Veins 指南；僅作 community_reference。
+- Chinatsu：https://vortexgaming.io/en/postdetail/664816 ；https://www.youtube.com/watch?v=IcdSLD1KpDw
+- Caesar：https://www.prydwen.gg/zenless/characters/caesar
+- Pan Yinhu：https://www.prydwen.gg/zenless/characters/pan-yinhu ；https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds
+- Pulchra：https://www.prydwen.gg/zenless/characters/pulchra
+- Seth：https://www.prydwen.gg/zenless/characters/seth
+- Piper：https://www.prydwen.gg/zenless/characters/piper ；https://www.icy-veins.com/zenless-zone-zero/piper-wheel-guide-best-builds
+- Soukaku：https://www.prydwen.gg/zenless/characters/soukaku
+- Lucy：https://www.prydwen.gg/zenless/characters/lucy
+- Nicole：https://www.prydwen.gg/zenless/characters/nicole-demara ；https://www.icy-veins.com/zenless-zone-zero/nicole-demara-guide-best-builds
+- 上述 9 名僅登錄來源類別，不宣稱來源已核實到所有公式、cap、狀態 uptime 或 54 詞配裝。
+- 目前 15／60 個角色為 community_reference；45／60 仍 unverified。Kafka 前瞻預估維持未測定。
