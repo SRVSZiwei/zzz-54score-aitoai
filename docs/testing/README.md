@@ -1,5 +1,9 @@
 # 測試與稽核資料索引
 
+## 2026-12-26｜v71.0 未稽核候選
+
+- [v71.0 原始計分值與顯示封頂分離](2026-12-26-v71-0-raw-score-display-cap-separation.md)：移除 27 個模型公式外層 105% 截斷，新增 rawPct／displayPct 共用轉換；附 8 項 Node 回歸測試。建立時已完成隔離 V8 測試及 JavaScript 語法解析，Node runtime／CI 結果另行記錄。
+
 ## 2026-12-25 結案優先補充
 
 - [v70.19 六槽主詞條顯示補強](2026-12-25-v70-19-six-slot-mainstat-display.md)：在快速估算區顯示 1／2／3 號位固定主詞條，保留 4／5／6 號位選項，並明確標示後三者仍是通用推薦；附 4 項 Node 測試（尚未由 Node runtime 執行）。
