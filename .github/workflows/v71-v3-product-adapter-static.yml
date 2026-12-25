@@ -17,6 +17,7 @@ on:
       - 'docs/testing/2026-12-26-v71-0-raw-score-display-cap-separation.test.mjs'
       - 'docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs'
       - 'docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs'
+      - 'docs/testing/2026-12-26-v71-full-html-static-integrity.test.mjs'
       - 'docs/testing/2026-12-26-v71-preview-category-count-exclusion.test.mjs'
       - 'docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs'
       - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
@@ -52,6 +53,8 @@ jobs:
         run: node --test docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs
       - name: Run v71.3 Claret 200% crit-cap boundary tests
         run: node --test docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs
+      - name: Run complete v71 HTML static integrity tests
+        run: node --test docs/testing/2026-12-26-v71-full-html-static-integrity.test.mjs
       - name: Run current 54-roll attack source regression
         run: node --test docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs
       - name: Run v71 candidate source manifest integrity tests
