@@ -31,7 +31,7 @@ test('manifest does not claim a compiled EXE or deployed website',()=>{
 });
 
 test('all four language badges identify v71.0 as an un-audited candidate',()=>{
- const badges=html.split(/\r?\n/).filter(line=>/badge_top:/.test(line));
+ const badges=source.toString('utf8').split(/\r?\n/).filter(line=>/badge_top:/.test(line));
  assert.equal(badges.length,4);
  for(const line of badges) assert.match(line,/未稽核候選|Un-audited Candidate|未監査候補/);
 });

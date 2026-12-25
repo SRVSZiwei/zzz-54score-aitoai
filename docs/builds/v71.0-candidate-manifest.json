@@ -16,20 +16,20 @@
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
     "git_blob_sha": "a71eaa999b8e4bed875888ea03b5941f9cb8e9da",
-    "sha256": "c64eee198627463f51525ca6b47abaa2e97b27ea86fa40702a13190f7f99e764",
+    "sha256": "6d1c119e3f5745e66fec6d17ee10ed552716223f3ed3c268f1ee3b913a89c843",
     "bytes": 892561,
     "version_marker_count": 6,
-    "source_commit": null,
+    "source_commit": "dba9f77e9f4cc3cd187305bf1fcd9cc0350495d8",
     "verification_commit": null,
-    "verification_status": "pending CI"
+    "verification_status": "pending rerun after manifest test harness correction"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "c64eee198627463f51525ca6b47abaa2e97b27ea86fa40702a13190f7f99e764",
-    "created_at_utc": "2026-12-26T00:00:00Z",
+    "artifact_sha256": "6d1c119e3f5745e66fec6d17ee10ed552716223f3ed3c268f1ee3b913a89c843",
+    "created_at_utc": "2026-12-25T16:20:01.276Z",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
   "reproducibility": {

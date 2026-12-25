@@ -26,3 +26,9 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 - 未 merge main、未部署 Google Sites、未取得正式發布核准。
 
 **本 manifest 只證明候選來源檔案身分可追溯，不代表 M0 全關通過或 v71 完整。**
+
+
+## CI correction (2026-12-26)
+
+- Run `51813524738` exposed two test harness issues after the Traditional Chinese badge fix: the locally calculated SHA-256 in the manifest was incorrect, and the appended badge test referenced a non-existent `html` variable. Product source parsed successfully; other suites passed.
+- Replaced the manifest hash with the exact `sha256sum` emitted by GitHub Actions (`6d1c119e…a89c843`, 892,561 bytes; Git Blob `a71eaa…b8e9da`) and changed the test to inspect `source.toString('utf8')`. CI rerun pending.
