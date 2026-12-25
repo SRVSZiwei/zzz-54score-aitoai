@@ -138,7 +138,7 @@ test('MAP-21 Native/Linked boolean flush has no current-attempt identifier or in
  const start=html.indexOf('async function flushPendingSaves() {');
  const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
  const flush=html.slice(start,end);
- assert.ok(flush.includes('return desktopDiskSaveLastOk && linkedFileSaveLastOk'));
+ assert.ok(flush.includes('return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk'));
  assert.ok(!flush.includes('attemptId'));
  assert.ok(!flush.includes('Promise.race'));
 });
