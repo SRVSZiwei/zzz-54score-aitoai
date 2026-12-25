@@ -1042,3 +1042,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] v71.8 專屬 manifest 路徑、source identity 與測試斷言經 Run 51831319493 重新驗證；14 組 Node 測試 151／151 PASS，W0 182 assertions／248 score calls PASS。Run 51831159559、51831240565 曾因測試斷言未同步而失敗，已修正並由本次成功 run 覆蓋。
 - [ ] 60 角色公式卡、45 個未有來源角色、Roxy 上限衝突、其餘角色 54 詞六槽／套裝合法性仍未完成；M1／M2 不得標記完成。
 - [ ] WP-15／WP-18／WP-24 正式核定、瀏覽器／Google Sites／手機／Windows WebView2／磁碟耐久性驗收仍未完成；未 merge main、未部署網站、未產生離線 HTML／BAT／EXE。
+
+
+## 2026-12-26｜F-179 影畫提示提前顯示（新登錄）
+
+- [x] 已重新檢查目前 v71.8 候選 HTML：47 筆 `changes: {}` 影畫資料，其中 39 筆繁中提示同時包含 M1／M2 效果；`getEffectiveVariant()` 會在達到 `minM` 時顯示整段訊息。
+- [ ] F-179 產品提示分階修正及四語系核對尚未完成；此項是提示呈現缺陷，不等於計分公式錯誤。
+- [ ] 修正後須加入 M0／M1／M2／M4／M6 顯示測試，並確認修正前後同輸入計分結果一致；瀏覽器／手機／Sites 實機驗收仍未完成。
+- 詳細證據與驗收條件：`docs/testing/2026-12-26-F179-mindscape-tier-hint.md`。
