@@ -56,3 +56,9 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 - 模型條件：每槽 4 種不同副詞條、每槽總 9 次、單一副詞條每槽 1–6 次；slot 2／4／6 依固定主詞條模板排除 ATK flat／暴傷／大攻%。
 - 其他角色／變體回報「缺資料」，不會把未驗證當作不可實現。套裝相容及實際遊戲內取得仍未驗證。
 - 新增 8 項 Node 回歸測試，CI 待執行。
+
+
+## 六槽驗證器 CI 結果
+
+- Run `51815179776` SUCCESS；六槽 solver 8／8 PASS，14／14 強攻配置找到 witness。
+- 來源 SHA-256／Git Blob／byte length 與候選標籤 manifest tests 均通過；未部署 Google Sites、未產生 EXE。

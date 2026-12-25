@@ -20,8 +20,8 @@
     "bytes": 902124,
     "version_marker_count": 6,
     "source_commit": "367f1adeb86d647f01ccbd2694c0ad5901e26f1f",
-    "verification_commit": null,
-    "verification_status": "pending CI for six-slot validator"
+    "verification_commit": "2bad2f49a7419ce8686fa8b2fda1647df23e6dd0",
+    "verification_status": "GitHub Actions Run 51815179776 SUCCESS; six-slot solver 8/8 PASS; product manifest identity verified"
   },
   "build": {
     "mode": "source-only HTML snapshot",
@@ -29,7 +29,7 @@
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
     "artifact_sha256": "909d13d73e397572962487fe3e63bbd80ce8a47e73b96e7f58d02b69afc7df7b",
-    "created_at_utc": "2026-12-26T00:00:00Z",
+    "created_at_utc": "2026-12-25T16:33:16.170Z",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
   "reproducibility": {

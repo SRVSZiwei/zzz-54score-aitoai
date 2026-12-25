@@ -107,3 +107,5 @@
 - [v71.0 全角色有效詞條分配算術完整性](2026-12-26-v71-roll-breakdown-integrity.md)：62 筆角色／變體分配紀錄加總一致；明確不等於六槽合法性驗證。
 
 - [v71.0 14 組強攻六槽 54 詞存在性驗證器](2026-12-26-v71-six-slot-roll-validator.md)：以 DFS 搜尋六槽 witness；其他角色／變體回報缺資料，不宣稱全角色 M2 完成。
+
+- [v71.0 14 組強攻六槽 54 詞存在性驗證器](2026-12-26-v71-six-slot-roll-validator.md)：以 DFS 搜尋六槽 witness；Node CI 8／8 PASS，其他角色／變體回報缺資料，不宣稱全角色 M2 完成。

@@ -908,3 +908,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 新增 8 項 Node 測試，CI Run pending。
 - 依六槽 witness 表更正 F-210 文件初始副詞條合計為 CR6／CD5／ATK%5／ATKflat5／PEN3（24）；舊文件的 ATK%6／PEN2 與表格不一致，已加更正紀錄。
 - M2 仍未完成；目前只涵蓋 14 組強攻配置，不能視為全角色合法性驗收。
+
+
+## 2026-12-26｜v71.0 六槽求解器 CI 通過
+
+- 六槽 54 詞存在性求解器已加入產品 UI；目前 14 組強攻配置 14／14 找到 witness，其他角色／變體顯示缺資料。
+- 六槽 solver Node CI 8／8 PASS；Run `51815179776` SUCCESS。來源 SHA-256 `909d13d73e397572962487fe3e63bbd80ce8a47e73b96e7f58d02b69afc7df7b`，Git Blob `b4f79597558a904e93cb66616121828c6c8c09a0`，902,124 bytes。
+- 同次 CI：raw score 8／8、preview count 5／5、54 詞 6／6、manifest 6／6、角色覆蓋 6／6、邊際診斷 9／9、roll breakdown 6／6；W0 182 assertions／248 score calls PASS。
+- 仍未完成全角色公式來源稽核、全角色六槽／套裝驗證、挽晝暴率邊界獨立複核、保存政策核定及真實瀏覽器／Windows／Google Sites 驗收。
