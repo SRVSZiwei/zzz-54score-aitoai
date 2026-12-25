@@ -20,8 +20,8 @@
     "bytes": 907457,
     "version_marker_count": 6,
     "source_commit": "c0510dd635fbc6b1d48c1135517902f1b0a8f80f",
-    "verification_commit": "5819a367b9162d0c079abf92be298433b9590801",
-    "verification_status": "Run 51833426732 SUCCESS verified v71.9 source identity and existing static regressions; Run 51833621489 confirmed F-179 suite 6/6 PASS, with only a stale v71.8 marker assertion failing in the manifest test; rerun pending."
+    "verification_commit": "1b6002de5b8586155b38f01d552e1cd77579f120",
+    "verification_status": "GitHub Actions Run 51833977567 SUCCESS. F-179 mindscape tier-gating 6/6 PASS; candidate manifest 7/7 PASS; all 18 workflow test steps and W0 regression 182 assertions / 248 production score calls PASS. This is static/isolated CI, not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
@@ -30,7 +30,7 @@
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
     "artifact_sha256": "27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6",
     "created_at_utc": "2026-12-26",
-    "result": "v71.9 source snapshot; preliminary existing v71 static regression workflow Run 51833426732 SUCCESS; dedicated F-179 tests and refreshed manifest identity are scheduled for the next CI run; no EXE or derived site artifact produced"
+    "result": "v71.9 source snapshot identity verified by Run 51833977567 SUCCESS; no EXE or derived site artifact produced."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
