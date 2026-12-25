@@ -369,3 +369,11 @@
 - M3／M4：Node／VM 隔離測試有部分通過；真實瀏覽器／手機存檔測試未完成；localStorage 多鍵回滾為補償式而非原生原子交易。WP-15／18／24 未核定。
 - M7–M9：無正式 EXE 產物與 Windows／WebView2／桌寵實機證據。M10：未依 D-026 完成線上交接與發布核准。
 - 結論：v71.11 是 CI 有部分覆蓋的候選工程版，並非完整 v71。不得合併 main、部署 Sites 或標示穩定版。
+
+
+### 2026-12-26｜100 項目標逐項追蹤
+
+- 新增 [v71 100 項目標稽核矩陣](testing/2026-12-26-v71-100-point-acceptance-matrix.md)，M0–M10 各 10 項，共 100 項。
+- 本次盤點 37 項已有 Repository／CI／有限來源證據，63 項仍 BLOCKED；37 項不等於 37 個功能完成，尤其 community_reference 不等於公式核實。
+- 矩陣變更已加入 v71 CI workflow path filter；對應 CI 仍須以最新 HEAD 的 Run 結果判定。
+- 不修改產品 HTML、計分公式、玩家資料或存檔 schema；不合併 main、不部署 Sites、不發布。
