@@ -484,7 +484,7 @@
 - [x] 修正 27 個角色／變體公式外層 105% 截斷；新增 rawPct／displayPct 共用結果轉換，Box 仍保留既有 0–105 儲存值。Node CI 8／8 PASS（Run 51812129993）。
 - [x] 四語版號 badge 標示 v71.0 未稽核候選；建立修正前完整 HTML 備份。
 - [ ] 建立並驗證完整邊際收益診斷 UI；rawPct 目前已可供診斷使用，但不能把「原始值分離」視為診斷功能完成。
-- [x] 修正搜尋分類計數排除 preview-only agents；新增 Node 測試，待 CI 執行。
+- [x] 修正搜尋分類計數排除 preview-only agents；新增 Node 測試；CI 5／5 PASS（Run 51812361415）。
 - [ ] 全角色公式卡／面板重建、54 詞合法性驗證器、挽晝暴率邊界審查及獨立複核。
 - [ ] WP-18／WP-24／P0 §9.6／Empty Box 政策正式核定後，才可完成保存鏈修改；Chrome／Edge 與 Windows／WebView2 實機測試仍待執行。
 - [ ] Windows Builder／EXE／桌寵及 Google Sites 交付／實機驗收。

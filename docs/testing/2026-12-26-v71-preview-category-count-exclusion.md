@@ -17,3 +17,6 @@
 
 ## 邊界
 這項修正只處理搜尋分類的計數污染，不代表已完成全角色資料來源、陣營映射或理論公式稽核。
+
+
+Node CI：Run `51812361415`，job `static-mapping` SUCCESS；preview category exclusion **5／5 PASS**（Node v22）。

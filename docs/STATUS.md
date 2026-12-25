@@ -879,6 +879,6 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 最新候選工作分支：`audit/w0-rupture-delta-continuation-2026-12-21`；本節僅記錄未稽核候選，不代表正式發布。
 - rawPct／displayPct 分離已移除 27 個模型公式外層 105% 截斷；產品 Blob SHA：`bd2f61b9987c286b0c4cdafd326bdc40195cf892`。
 - raw-score Node regression：GitHub Actions Run `51812129993`，Node v22，8／8 PASS。
-- 另修正搜尋分類計數排除 preview-only agents；回歸測試已加入 V3 Product Adapter CI，等待結果。
+- 另修正搜尋分類計數排除 preview-only agents；回歸測試已加入 V3 Product Adapter CI；Run `51812361415` SUCCESS，preview exclusion 5／5 PASS。
 - v70 FIX8 唯讀；未 merge main、未部署 Google Sites。
 - 尚未完成全角色公式獨立複核、54 詞合法性驗證器、挽晝暴率敏感度獨立審查、玩家存檔政策核定與實機保存驗收、Windows／WebView2／EXE／桌寵測試。

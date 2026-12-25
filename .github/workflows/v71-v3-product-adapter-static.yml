@@ -41,6 +41,18 @@ jobs:
           node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs > v3-product-adapter-static.log 2>&1 || true
           node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs >> v3-product-adapter-static.log 2>&1 || true
           cat v3-product-adapter-static.log
+      - name: Record v71 candidate source identity
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "commit=${GITHUB_SHA}"
+            echo "source_path=shared/app/ZZZ54Score_v70_Source.html"
+            echo "git_blob_sha=$(git rev-parse "${GITHUB_SHA}:shared/app/ZZZ54Score_v70_Source.html")"
+            echo "file_bytes=$(wc -c < shared/app/ZZZ54Score_v70_Source.html)"
+            sha256sum shared/app/ZZZ54Score_v70_Source.html
+            echo "product_version_markers=$(grep -o 'v71.0' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
+          } | tee -a v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
