@@ -634,3 +634,35 @@
 - [x] 建立 docs/builds/v71.8-candidate-manifest.json；manifest 測試與 workflow 改為使用 v71.8 專屬路徑。
 - [x] 新 manifest 路徑與驗證 commit 的追加 CI 已由 Run 51831319493 完成；14 組 Node 測試 151／151 PASS，W0 182 assertions／248 production score calls PASS。
 - [ ] M1／M2、存檔政策核定、實機驗收均未完成；不 merge、不部署、不宣稱完整穩定版。
+
+
+## 2026-12-26｜F-179 影畫提示分階修正（待處理）
+
+- [ ] GPT-6：逐筆整理影畫資料中同時包含 M1／M2 效果的提示，改為依目前影畫階數顯示已解鎖效果；不可用簡單字串切割猜測遊戲機制。
+- [ ] GPT-6：補齊繁中／簡中／英文／日文分階文案及 M0／M1／M2／M4／M6 Node 測試。
+- [ ] GPT-6：確認修正前後相同輸入的計分結果完全一致；此修正只應改變提示呈現。
+- [ ] 專案負責人／1-2：產品候選完成後再安排瀏覽器、手機與 Google Sites 驗收；線上檢驗依 D-026 先交接 Gemini Hydrogen。
+- 詳細證據：`docs/testing/2026-12-26-F179-mindscape-tier-hint.md`。
+
+
+## 2026-12-26｜v71.9 影畫提示分階防誤導修正
+
+- [x] GPT-6：建立 `work/v71.9-mindscape-tier-gating-2026-12-26`，保存 v71.8 完整 HTML 備份，唯一產品主程式版號由 v71.8 推進為 v71.9。
+- [x] GPT-6：M1 遇到混合 M1／M2 提示時，改顯示四語系安全通用提示；M2 以上保留原始文案；單獨 M1 提示維持原樣。
+- [x] GPT-6：新增 6 項 Node 測試，並讓 v71.9 分支執行既有 v71 靜態回歸 workflow。
+- [ ] GPT-6：取得 CI 結果、更新 v71.9 manifest 與完整驗證紀錄。
+- [ ] GPT-6：逐角色補齊 M1 精確文案；不得把通用提示視為已完成逐階效果核實。
+- [ ] GPT-6／專案負責人：存檔政策核定、全角色公式／54 詞合法性、瀏覽器／Sites／手機／Windows 實機與正式發布驗收仍待完成。
+
+- [x] GPT-6：CI 首輪 5／6 通過，發現受影響資料筆數斷言高估 1 筆；回查目前 source 確認 38 筆，已修正測試預期值與報告數字。
+
+
+## 2026-12-26｜v71.9 靜態回歸結案紀錄（本輪）
+
+- [x] GPT-6：F-179 目前 38 筆混合 M1／M2 提示在 M1 改用通用安全提示，M2 以上保留來源文案；Node 6／6 PASS。
+- [x] GPT-6：v71.9 manifest 7／7 PASS；Run 51833977567 SUCCESS，workflow 18 個測試／檢查步驟成功。
+- [x] GPT-6：17 ÷ 9 穿透詞條換算不為整數時，程式會加警告，不取整、不改輸入、不改分數；新增 Node 回歸測試，roll breakdown 9／9 PASS。
+- [x] GPT-6：完整 HTML、raw/display、前瞻分類、挽晝／克拉蕾封頂、54 詞攻擊回歸、來源覆蓋、邊際診斷、六槽 solver、W0 182 assertions／248 score calls 均通過本次 CI。
+- [ ] GPT-6：M1 逐角色精確文案、45 個未核實角色來源、全角色公式卡及全角色六槽／套裝合法性尚未完成。
+- [ ] 專案負責人：WP-18／WP-24 正式核定與 WP-24 B3 子問題仍待完成；不得自行改保存政策。
+- [ ] 1-2（Gemini Hydrogen）／專案負責人：Google Sites、手機、瀏覽器與 Windows／WebView2 實機驗收仍待交接與回報。

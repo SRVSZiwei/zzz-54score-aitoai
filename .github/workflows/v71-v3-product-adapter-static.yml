@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - audit/w0-rupture-delta-continuation-2026-12-21
+      - work/v71.9-mindscape-tier-gating-2026-12-26
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs'
@@ -14,6 +15,7 @@ on:
       - 'docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs'
       - 'docs/testing/2026-12-22-v71-WP24-adapter-prototype.mjs'
       - 'docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs'
+      - 'docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs'
       - 'docs/testing/2026-12-26-v71-0-raw-score-display-cap-separation.test.mjs'
       - 'docs/testing/2026-12-26-v71-2-sunbringer-crit-cap-boundary.test.mjs'
       - 'docs/testing/2026-12-26-v71-3-claret-crit-cap-boundary.test.mjs'
@@ -28,7 +30,7 @@ on:
       - 'docs/testing/2026-12-26-v71-roll-breakdown-integrity.md'
       - 'docs/testing/2026-12-26-v71-six-slot-roll-validator.test.mjs'
       - 'docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs'
-      - 'docs/builds/v71.8-candidate-manifest.json'
+      - 'docs/builds/v71.9-candidate-manifest.json'
       - 'docs/builds/v71.1-candidate-manifest.json'
       - '.github/workflows/v71-v3-product-adapter-static.yml'
 permissions:
@@ -45,6 +47,10 @@ jobs:
         run: node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs
       - name: Run isolated WP-24 adapter prototype tests
         run: node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs
+      - name: Run v71.9 mindscape tier-gating regression tests
+        run: node --test docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs
+      - name: Run v71 candidate source manifest integrity tests
+        run: node --test docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
       - name: Run v71 raw score and display cap regression tests
         run: node --test docs/testing/2026-12-26-v71-0-raw-score-display-cap-separation.test.mjs
       - name: Run v71 preview category count exclusion tests
@@ -57,8 +63,6 @@ jobs:
         run: node --test docs/testing/2026-12-26-v71-full-html-static-integrity.test.mjs
       - name: Run current 54-roll attack source regression
         run: node --test docs/testing/2026-12-25-v70-18-attack-54-current-source-regression.test.mjs
-      - name: Run v71 candidate source manifest integrity tests
-        run: node --test docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
       - name: Run v71 theory and source coverage inventory tests
         run: node --test docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs
       - name: Run v71 raw-score marginal diagnostic tests
@@ -85,7 +89,7 @@ jobs:
             echo "git_blob_sha=$(git rev-parse "${GITHUB_SHA}:shared/app/ZZZ54Score_v70_Source.html")"
             echo "file_bytes=$(wc -c < shared/app/ZZZ54Score_v70_Source.html)"
             sha256sum shared/app/ZZZ54Score_v70_Source.html
-            echo "product_version_markers=$(grep -Fo 'v71.8' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
+            echo "product_version_markers=$(grep -Fo 'v71.9' shared/app/ZZZ54Score_v70_Source.html | wc -l)"
           } | tee -a v3-product-adapter-static.log
       - uses: actions/upload-artifact@v4
         if: always()

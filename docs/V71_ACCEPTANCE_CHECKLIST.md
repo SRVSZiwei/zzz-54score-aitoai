@@ -267,3 +267,45 @@
 - [x] Zhao、Lucia、Astra Yao 登錄 community_reference；6／60 有社群參考，54／60 unverified。
 - [x] Run 51828785299 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
 - [ ] 54 個角色來源與公式卡、全角色六槽／套裝、遊戲內與實機驗收仍待完成。
+
+
+---
+
+## 2026-12-26｜v71.9 候選版最新關卡狀態（非正式發布核准）
+
+本節更新依據 v71.9 唯一產品主程式及 GitHub Actions Run `51834077277`（SUCCESS）。這次成功只證明列出的靜態／隔離測試通過，不會自動把未執行的關卡改成通過。
+
+### 已完成的可追溯工作
+
+- [x] 建立 v71.9 候選分支：`work/v71.9-mindscape-tier-gating-2026-12-26`。
+- [x] 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；v70 FIX8 未修改。
+- [x] v71.8 完整 HTML 修改前備份已保存；v71.8 manifest 保留原始內容。
+- [x] v71.9 專屬 manifest 已建立，Blob SHA `24a4bf079a201da41ccf4a854b8f091250c242b5`、SHA-256 `27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6`、907,457 bytes、6 個版號標記。
+- [x] F-179：38 筆混合 M1／M2 提示在 M1 階數改用四語系安全通用提示；M2 以上保留來源原文；Node 6／6 PASS。M1 精確文案仍待逐角色核對。
+- [x] 穿透值 17 ÷ 9 非整數警告行為已加入回歸測試；警告不取整、不改輸入、不改分數。
+- [x] Run `51834077277` SUCCESS：F-179、manifest、完整 HTML、54 詞攻擊回歸、來源覆蓋、邊際診斷、roll breakdown 9／9、六槽 solver 15／15、W0 182 assertions／248 production score calls 等本 workflow 測試均通過。
+
+### 各關卡目前狀態
+
+| 關卡 | 狀態 | 尚缺內容 |
+|---|---|---|
+| M0 基準與建置 | 進行中 | v70 FIX8 尚未 byte-exact 歸檔 GitHub；存檔 schema 版本仍為 null；版本／資料包／基準／schema 尚未全部獨立鎖定 |
+| M1 角色公式 | 進行中 | 60 角色公式卡未完成；來源 15／60 有社群參考、45／60 未核實；遊戲內數值及條件未全數核對；挽晝邊界仍需獨立複核 |
+| M2 六槽合法性 | 進行中 | 14 組強攻配置有 solver witness；其他角色／變體、套裝與實際遊戲可達性未完成 |
+| M3 功能回歸 | 部分靜態通過 | 全功能互動、存檔往返、手機／桌面實際操作未完成 |
+| M4 玩家資料安全 | 阻擋中 | WP-15 schema、WP-18 來源權威、WP-24 關閉等待正式核定未完成；不得自行變更政策 |
+| M5／M6 介面與新功能 | 未完成／非首要 | 需先完成核心與資料安全關卡 |
+| M7 Windows Builder／EXE | 未驗收 | 沒有正式 EXE 成品、SHA、建置日誌與 Windows 實測 |
+| M8 桌面寵物 | 未驗收 | 真透明、穿透、多螢幕與 T1–T9 Windows 實機證據缺少 |
+| M9 Windows 矩陣 | 未驗收 | Windows／WebView2／資料路徑／離線等實機矩陣缺少 |
+| M10 Sites 與發布 | 未開始正式發布 | 依 D-026 先交接 1-2（Gemini Hydrogen）；未部署、未核准、未發布 |
+
+### 不得宣稱完成的事項
+
+1. 14 組六槽 witness 不等於 60 角色全數合法配裝。
+2. 15／60 community_reference 不等於 15 名角色的完整公式已核實。
+3. GitHub Actions PASS 不等於瀏覽器、手機、Google Sites、Windows／WebView2 或遊戲內驗收。
+4. v71.9 是候選修正，不是完整穩定版；不得更新最新正式版／最穩定版入口。
+5. PR #15 僅請求整合回 v71 候選工作分支，不得據此合併 main 或部署 Google Sites。
+
+**目前結論：v71.9 的 F-179 防誤導修正與靜態回歸已完成；v71 整體仍未達正式發版條件。**
