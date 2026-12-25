@@ -20,8 +20,8 @@
     "bytes": 909878,
     "version_marker_count": 6,
     "source_commit": "8e86c8ee0d29f5ec9300b0c5eb8ca0715b6c72f7",
-    "verification_commit": null,
-    "verification_status": "Pending CI. The latest source identity was cross-checked by GitHub Actions Run 51835981220: Git Blob SHA and byte count matched; the SHA-256 value was corrected from the workflow's authoritative sha256sum output. Static runtime harnesses for Browser flush, JSON import partial writes, Linked write/close/abort all passed in that run; manifest hash check was the only failing step."
+    "verification_commit": "902b2b62cefd2b9fe06a4aad2f730a086f17c319",
+    "verification_status": "GitHub Actions Run 51836102371 SUCCESS on commit 902b2b62cefd2b9fe06a4aad2f730a086f17c319. Browser save flush failure propagation harness, JSON import Browser destination failure harness, Linked write/close/abort harness, empty Box import guard 3/3, manifest integrity, all existing score/source/solver regression steps and W0 182 assertions / 248 production score calls passed. Static/isolated CI only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
