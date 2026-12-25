@@ -334,3 +334,15 @@
 
 
 - 最終候選驗證：GitHub Actions Run `51836164127`（#128）SUCCESS，所有 25 個主要步驟與清理步驟均完成；包含 Browser flush、JSON import partial-write、Linked write/close/abort、空 Box 3/3、manifest SHA-256／Git Blob／bytes、54 詞回歸、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 182 assertions／248 production score calls。這仍是 Node VM／靜態隔離 CI，不是瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實機驗收。
+
+## 2026-12-26｜v71.11 Browser 匯入回滾補充
+
+| 項目 | 狀態 | 證據／限制 |
+|---|---|---|
+| Browser 舊值快照 | 已實作，待 CI 確認 | 對本次匯入涉及的 key 先呼叫 `getItem`，快照讀取失敗則在寫入前中止 |
+| Browser 多鍵寫入失敗回滾 | 已實作，待 CI 確認 | 依寫入順序反向還原；原本不存在的 key 使用 `removeItem` 還原不存在狀態 |
+| 匯入記憶體狀態回復 | 已實作，待 CI 確認 | 回復 Box／備註／頭像／語言／偏好快照並重新套用主要 UI |
+| 回滾本身失敗 | 有明確警告，待 CI 確認 | 無法保證 localStorage 在瀏覽器或作業系統中遭持續拒絕時仍可完全還原；提示勿關閉並立即匯出 |
+| 真實瀏覽器／手機實測 | 未完成 | Node VM 合成 localStorage 不等於實機測試 |
+
+注意：localStorage 沒有跨多 key 的原生交易。本修正是「舊值快照＋反向補償回滾」，不是瀏覽器提供的 ACID 原子交易；持續性寫入拒絕仍可能使回滾不完整。WP-15／WP-18／WP-24 政策不在本次變更範圍。
