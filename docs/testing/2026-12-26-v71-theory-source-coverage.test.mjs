@@ -17,9 +17,9 @@ test('only the two source-reviewed Armorer agents are community references',()=>
  const open=html.indexOf('{',start),close=html.indexOf('}',open);
  assert.ok(start>=0&&open>start&&close>open);
  const entries=[...html.slice(open+1,close).matchAll(/([a-z0-9_]+):\s*'([a-z_]+)'/g)].map(m=>[m[1],m[2]]).sort((a,b)=>a[0].localeCompare(b[0]));
- assert.deepEqual(entries,[['claret','community_reference'],['roxy','community_reference'],['sunbringer','community_reference']]);
+ assert.deepEqual(entries,[['astra_yao','community_reference'],['claret','community_reference'],['lucia','community_reference'],['roxy','community_reference'],['sunbringer','community_reference'],['zhao','community_reference']]);
  assert.match(html,/return DATA_SOURCE_STATUS_VALUES\.includes\(status\) \? status : 'unverified';/);
- assert.equal(order.length-entries.length,57);
+ assert.equal(order.length-entries.length,54);
 });
 test('all inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(s=>s.trim());assert.equal(blocks.length,2);for(const block of blocks)assert.doesNotThrow(()=>new Function(block));});
 

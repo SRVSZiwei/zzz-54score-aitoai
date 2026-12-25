@@ -8,7 +8,7 @@
 - 理論已測定標記：44 個。
 - 未測定：16 個，其中一般角色 15 個，前瞻預估 1 個（Kafka）。
 - 一般未測定：Sunbringer、Roxy、Claret、Chinatsu、Zhao、Lucia、Astra、Caesar、Pan Yinhu、Pulchra、Seth、Piper、Soukaku、Lucy、Nicole。
-- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret、Roxy 三名角色為 `community_reference`；其餘 57 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
+- `AGENT_DATA_SOURCE_STATUS` 已登錄 Sunbringer、Claret、Roxy、Zhao、Lucia、Astra Yao 六名角色為 `community_reference`；其餘 54 個角色仍由 `getAgentDataSourceStatus()` 預設回傳 `unverified`。
 
 ## 意義與界線
 「理論已測定」只代表產品將角色列入理論測定清單，不等於公式已由官方資料或遊戲內面板驗證。資料來源狀態是獨立軸，目前 60／60 尚未建立可追溯來源註冊。前瞻 Kafka 維持未測定，不混入正式角色理論測定。
@@ -43,3 +43,19 @@
 - Prydwen 頁面技能摘要與詳細說明對 Laceration 上限分別列 10%／20%；Gachabase 可見舊資料主要為 3.2／3.3，不能視為 3.4 當前 release 核定。
 - 本次只登錄來源類別，不更改 Roxy 理論測定狀態、公式或 54 詞配置；衝突待遊戲內核實。
 - 目前 3／60 community_reference，57／60 unverified；M1 未完成。
+
+## 2026-12-26｜Zhao、Lucia、Astra Yao 來源交叉核對
+
+- Zhao：Prydwen、Icy Veins、Pity.gg（標示已核對 3.4）均有角色技能／配裝頁；可追溯的核心參考包含初始生命值對 Core Passive 暴率／隊伍增益的縮放、27,000 HP 門檻與 Ether Veil 啟動條件。
+- Prydwen：https://www.prydwen.gg/zenless/characters/zhao
+- Icy Veins：https://www.icy-veins.com/zenless-zone-zero/zhao-guide-best-builds
+- Pity.gg：https://pity.gg/zenless-zone-zero/characters/zhao/guide
+- Lucia：Prydwen、Icy Veins 有技能／配裝與 24,000 初始 HP 門檻、Darkbreaker／Dream state／Ether Veil 條件說明。
+- Prydwen：https://www.prydwen.gg/zenless/characters/lucia
+- Icy Veins：https://www.icy-veins.com/zenless-zone-zero/lucia-guide-best-builds
+- Astra Yao：Prydwen、Icy Veins、Guildmeta 有技能／配裝與 3,430 ATK Core Passive 門檻、Idyllic Cadenza 團隊增益條件說明；Guildmeta 標記 3.4／2026-12-05。
+- Prydwen：https://www.prydwen.gg/zenless/characters/astra-yao
+- Icy Veins：https://www.icy-veins.com/zenless-zone-zero/astra-yao-guide-best-builds
+- Guildmeta：https://guildmeta.com/zenless-zone-zero/characters/astra-yao
+- 上述三名僅登錄 community_reference；未宣稱公式卡、54 詞配裝、狀態 uptime 或遊戲內實測完成。
+- 目前 6／60 個角色為 community_reference；54／60 仍 unverified。理論測定狀態獨立維持原值，M1 不得標記完成。
