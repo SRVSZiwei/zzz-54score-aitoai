@@ -577,3 +577,10 @@
 - [x] GPT-6：建立修改前完整產品備份，版號推進至 v71.3。
 - [x] GPT-6：GitHub Actions Run 51818345598 SUCCESS；Claret 邊界 8／8、Sunbringer 8／8、manifest 6／6、六槽 solver 15／15，12 組獨立測試共 119／119 PASS；manifest SHA-256／Blob／bytes／版號標記與 CI 一致。
 - [ ] GPT-6：確認猩紅銘刻／指定攻擊狀態覆蓋率、其他武器與套裝變體。
+
+
+## 2026-12-26｜v71.3 完整 HTML 靜態檢查
+
+- [x] GPT-6：新增完整 HTML、script/style 標籤成對、所有 inline JavaScript 語法編譯、核心模組存在性 4 項測試。
+- [x] GPT-6：GitHub Actions Run 51818564666 SUCCESS；完整 HTML 4／4，13 組獨立測試合計 123／123 PASS。
+- [ ] GPT-6：瀏覽器／Google Sites／手機／Windows WebView2 實機驗收仍未完成；依 D-026 先完成 Gemini Hydrogen 交接。
