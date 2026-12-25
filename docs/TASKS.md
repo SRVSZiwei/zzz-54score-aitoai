@@ -698,3 +698,12 @@
 - [ ] CI 全項目通過後更新 v71.11 manifest 驗證紀錄。
 - [ ] 真實 Chromium／手機 localStorage 配額、SecurityError、關閉中斷與重開往返測試。
 - [ ] WP-15／WP-18／WP-24 正式政策仍待負責人核定，不得自行定案。
+
+
+## v71.11 候選驗證結果（2026-12-26）
+
+- [x] Run `51837351793`：28 個 workflow 步驟全數 SUCCESS。
+- [x] JSON 匯入正常／暫時寫入失敗回滾／回滾失敗警告／快照失敗 fail-closed：4 情境 PASS。
+- [x] Browser flush、Linked write-close-abort、空 Box 匯入保護、manifest、54 詞、來源覆蓋、roll breakdown、六槽 solver、W0 回歸 PASS。
+- [ ] Browser／手機／Windows／WebView2／遊戲內實機驗收。
+- [ ] M0–M10 其餘阻擋依 `docs/V71_ACCEPTANCE_CHECKLIST.md` 逐項解除；未解除前不得宣稱 v71 結案。
