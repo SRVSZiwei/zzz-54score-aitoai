@@ -758,6 +758,7 @@
           <div id="metric-bars" class="space-y-3"></div>
           <div id="overflow-weight-box" class="hidden rounded-xl bg-[#0d0f14] border border-slate-800 p-3"></div>
           <div id="diag-box" class="rounded-xl p-3.5 text-xs leading-relaxed border"></div>
+          <div id="marginal-diagnostic" class="rounded-xl p-3.5 bg-[#0d0f14] border border-slate-800 text-xs leading-relaxed"></div>
         </section>
       </div>
 
@@ -5926,6 +5927,77 @@
       else if (rawPct > 105) notes.push(localizeText('模型原始分數超過 105%；畫面與 Box 仍依既有規則封頂顯示 105%。'));
       return { ...result, notes, rawPct, displayPct, pct: displayPct };
     }
+    function calculateMarginalRows(variant, values, baseRawPctOverride) {
+      const fields = Array.isArray(variant?.fields) ? variant.fields : [];
+      const baseValues = { ...(values || {}) };
+      let baseRawPct = baseRawPctOverride;
+      if (!Number.isFinite(baseRawPct)) {
+        try { baseRawPct = variant.score(baseValues)?.pct; }
+        catch (error) { return fields.map(field => ({ field, status: 'invalid', increment: 0, delta: null })); }
+      }
+      if (!Number.isFinite(baseRawPct)) return fields.map(field => ({ field, status: 'invalid', increment: 0, delta: null }));
+      return fields.map(field => {
+        const step = Number(field?.step);
+        const currentValue = Number(baseValues[field?.key] ?? 0);
+        const maxValue = Number(field?.maxVal);
+        if (!field?.key || !Number.isFinite(step) || step <= 0 || !Number.isFinite(currentValue)) return { field, status: 'invalid', increment: 0, delta: null };
+        if (Number.isFinite(maxValue) && currentValue > maxValue + 1e-9) return { field, status: 'over-cap', currentValue, increment: 0, delta: null };
+        if (Number.isFinite(maxValue) && currentValue >= maxValue - 1e-9) return { field, status: 'cap', currentValue, increment: 0, delta: 0 };
+        const nextValue = Number.isFinite(maxValue) ? Math.min(maxValue, currentValue + step) : currentValue + step;
+        const increment = nextValue - currentValue;
+        if (!Number.isFinite(increment) || increment <= 1e-9) return { field, status: 'cap', currentValue, increment: 0, delta: 0 };
+        try {
+          const nextValues = { ...baseValues, [field.key]: nextValue };
+          const nextRawPct = variant.score(nextValues)?.pct;
+          if (!Number.isFinite(nextRawPct)) return { field, status: 'invalid', currentValue, nextValue, increment, delta: null };
+          return { field, status: 'ok', currentValue, nextValue, increment, delta: nextRawPct - baseRawPct, baseRawPct, nextRawPct };
+        } catch (error) { return { field, status: 'invalid', currentValue, nextValue, increment, delta: null }; }
+      });
+    }
+    function renderMarginalDiagnostic(variant, values, rawPct) {
+      const el = document.getElementById('marginal-diagnostic');
+      if (!el) return;
+      el.innerHTML = '';
+      const title = document.createElement('div');
+      title.className = 'font-bold text-slate-200 mb-1';
+      title.textContent = currentLang === 'en' ? 'Local Marginal Score (next input step)' : (currentLang === 'ja' ? '局所限界スコア（次の入力刻み）' : '局部邊際分數（下一格輸入）');
+      el.appendChild(title);
+      const desc = document.createElement('div');
+      desc.className = 'text-[10px] text-slate-500 mb-2';
+      desc.textContent = currentLang === 'en'
+        ? 'Uses the uncapped 54-roll extreme raw score (not stage-scaled). One field changes at a time; this is not a global build optimizer.'
+        : (currentLang === 'ja'
+          ? '上限処理前の54サブステ極限原始値を使用（段階倍率適用前）。各項目を一つずつ変化させる局所試算であり、全体最適化ではありません。'
+          : '使用未封頂的 54 詞極限原始分數（未套用開荒／小畢業階段倍率）；一次只改一欄，不代表整套配裝的全域最佳化。');
+      el.appendChild(desc);
+      const rawLine = document.createElement('div');
+      rawLine.className = 'text-[10px] text-cyan-300 mb-2';
+      rawLine.textContent = (currentLang === 'en' ? '54-roll raw score: ' : (currentLang === 'ja' ? '54サブステ原始値：' : '54 詞原始分數：')) + (Number.isFinite(rawPct) ? rawPct.toFixed(3) + '%' : '—');
+      el.appendChild(rawLine);
+      const list = document.createElement('div');
+      list.className = 'grid grid-cols-1 sm:grid-cols-2 gap-1.5';
+      for (const row of calculateMarginalRows(variant, values, rawPct)) {
+        const item = document.createElement('div');
+        item.className = 'rounded-lg bg-slate-900/70 px-2.5 py-2 text-[11px] text-slate-300';
+        const label = localizeStatLabel(row.field?.label || row.field?.key || '—');
+        if (row.status === 'ok') {
+          const delta = row.delta;
+          const sign = delta > 0 ? '+' : '';
+          const unit = row.field?.unit || '';
+          const deltaUnit = currentLang === 'en' ? 'pp' : (currentLang === 'ja' ? 'ポイント' : '百分點');
+          item.textContent = label + ' +' + Number(row.increment.toFixed(3)) + unit + '：Δ ' + sign + delta.toFixed(3) + ' ' + deltaUnit;
+        } else {
+          const message = row.status === 'cap'
+            ? (currentLang === 'en' ? 'At field cap' : (currentLang === 'ja' ? '項目上限に到達' : '已達欄位上限'))
+            : (row.status === 'over-cap'
+              ? (currentLang === 'en' ? 'Current value exceeds field cap' : (currentLang === 'ja' ? '現在値が項目上限を超過' : '目前數值超過欄位上限'))
+              : (currentLang === 'en' ? 'Not calculable' : (currentLang === 'ja' ? '計算不可' : '目前無法計算')));
+          item.textContent = label + '：' + message;
+        }
+        list.appendChild(item);
+      }
+      el.appendChild(list);
+    }
     function updateScore() {
       const a = AGENTS[state.agent];
       const v = getVariant();
@@ -6034,6 +6106,7 @@
             : '[示範數據] 目前顯示為「理論極限示範值」，請改填你的遊戲局外數值，或切換「⚡ 懶人快選」估算！')
       );
       diagEl.innerHTML = [...prevNote, ...res.notes].map(n => `<div>• ${localizeText(n)}</div>`).join('');
+      renderMarginalDiagnostic(v, state.values, rawPct);
     }
 
     // --- VIEW 2: TEAM SCORER ---
