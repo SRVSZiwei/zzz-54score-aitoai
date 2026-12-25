@@ -16,7 +16,7 @@ const production = [
   slice('function syncDesktopDiskSave() {', 'function queueLinkedFileWrite'),
   slice('function queueLinkedFileWrite(', 'async function flushPendingSaves()'),
   slice('async function flushPendingSaves() {', 'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;'),
-  slice('function savePrefs() {', 'function saveStorage() {'),
+  slice('function savePrefs(preserveBrowserStatus = false) {', 'function saveStorage() {'),
   slice('function saveStorage() {', '// Dual-build variants for key flexible agents')
 ].join('\n\n');
 
