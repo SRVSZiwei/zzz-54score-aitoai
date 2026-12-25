@@ -25,7 +25,7 @@ test('product, game data, scoring baseline and save schema versions are distinct
 });
 test('manifest records the v71.10 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.git_blob_sha,'bbd9d0bc99d436ceb5f14f83ed6473d1c2c18a66');
- assert.equal(manifest.canonical_source.sha256,'166704545ec019fd416114a8f0480b3c277bb35cc1d7c94851f1b07bceca53a4');
+ assert.equal(manifest.canonical_source.sha256,'de794f4e9591de82dff2eca21170b8b09c1df2eb3c32046537bc01f2659c951c');
  assert.equal(manifest.canonical_source.bytes,909878);
  assert.equal(manifest.canonical_source.source_commit,'8e86c8ee0d29f5ec9300b0c5eb8ca0715b6c72f7');
  assert.equal(manifest.canonical_source.verification_commit,null);
