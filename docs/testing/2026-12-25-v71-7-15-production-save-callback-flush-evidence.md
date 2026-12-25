@@ -82,7 +82,7 @@ Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`
 - 已完成：保存 callback／flush 的精確程式證據整理。
 - 已有測試證據：CB01 production callback VM 可重現 Browser write failure／pending sync 下仍顯示成功。
 - 尚未完成：產品程式修復、全量 54 詞／角色／職業驗收、Chromium FSA 真實測試、Windows／WebView2 實機、Google Sites 驗收。
-- 本輪後續已修改唯一產品 HTML，產品版號遞增為 v70.16；變更內容與 SHA 以 7-15 PEN 修正紀錄及 GitHub 最新檔案為準。
+- 本輪後續已修改唯一產品 HTML，產品版號先遞增為 v70.16，後續警告樣式補正為 v70.17；變更內容與 SHA 以 7-15 PEN 修正紀錄及 GitHub 最新檔案為準。
 - 沒有部署、發布或合併。
 
 
@@ -95,8 +95,10 @@ Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`
 - 提醒玩家拆分確認來源；不自動四捨五入、不拒絕輸入、不改變評分公式。
 - 產品顯示版號遞增為 v70.16。
 - 修改前完整 HTML 已備份：`mailbox/02-GPT-6/2026-12-25_7-15_v70.16_穿透值輸入提示修正前完整產品備份.html`，其 Blob SHA 與舊產品一致：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
-- 修改後產品 Blob SHA：`74260be160651f82228484229b71ac7f9674c4da`。
-- 新增 5 個 production snippet VM tests：`docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`，Blob SHA：`eb8b849f5f8923f16067747dd4edf86510b5cfe6`。
+- 修改後v70.16 產品 Blob SHA：`74260be160651f82228484229b71ac7f9674c4da`；後續 v70.17 將警告文字納入警告樣式判斷，最新 Blob SHA：`72e7a619e29bde7b5b5265e972833f3a80ff8dc5`。
+- 新增 6 個 production snippet VM tests：`docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`，Blob SHA：`eb8b849f5f8923f16067747dd4edf86510b5cfe6`。
 - 已直接從最新產品 HTML 擷取上述 production warning block，在隔離 JavaScript 執行環境實際執行 6 個案例：17 提示、18 不提示、非 PEN 角色不提示、非 extreme 模式不提示、英文、日文，6/6 PASS；並確認 17 不改輸入值與分數。這不是完整頁面瀏覽器測試。
 - Node.js 測試檔已提交，但目前沒有對應 GitHub Actions run；尚未在 Node.js runtime 執行整個 `node --test docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs` 測試檔。
 - 這是提醒性修正，不是全角色 54 詞合法性驗收，也不代表穿透值 17 的來源已被完全拆解。
+
+- v70.17 另修正警告樣式判斷，避免顯示非 9 倍數提醒卻仍套用綠色成功樣式；以最新產品原始碼抽取 regex 驗證，提醒文字會命中警告條件。修改前 v70.16 完整 HTML 備份 Blob SHA：`74260be160651f82228484229b71ac7f9674c4da`。
