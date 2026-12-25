@@ -667,6 +667,7 @@
                   <div id="agent-disc-line" class="text-[11px] text-cyan-300 font-medium mt-1 break-words"></div>
                   <p id="agent-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
                   <div id="agent-roll-line" class="text-[11px] text-emerald-300/90 font-medium mt-0.5 break-words"></div>
+                  <div id="roll-legality-status" class="text-[10px] mt-1 text-slate-500"></div>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -5521,6 +5522,51 @@
       seth: { total: 54, text: '22大攻 6小攻 18精通 8暴率' }
     };
 
+    function solveRollSlotWitness(target) {
+      const cats=['cr','cd','atk','flat','pen'];
+      const slots=[['cr','cd','atk','flat'],['cr','cd','atk','pen'],['cr','cd','atk','flat'],['cr','atk','flat','pen'],['cr','cd','atk','flat'],['cr','cd','flat','pen']];
+      if(!Array.isArray(target)||target.length!==5||target.some(v=>!Number.isInteger(v)||v<0)||target.reduce((a,b)=>a+b,0)!==54)return null;
+      const combos=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let c=1;c<=6;c++)for(let d=1;d<=6;d++)if(a+b+c+d===9)combos.push([a,b,c,d]);
+      const candidates=slots.map(allowed=>combos.map(vals=>{const row={cr:0,cd:0,atk:0,flat:0,pen:0};allowed.forEach((k,i)=>row[k]=vals[i]);return cats.map(k=>row[k]);}));
+      const memo=new Set();
+      function search(slot,remaining){
+        if(slot===6)return remaining.every(v=>v===0)?[]:null;
+        const key=slot+':'+remaining.join(',');if(memo.has(key))return null;
+        const future=slots.slice(slot+1);
+        for(const cand of candidates[slot]){
+          if(cand.some((v,i)=>v>remaining[i]))continue;
+          const next=remaining.map((v,i)=>v-cand[i]);let ok=true;
+          for(let i=0;i<cats.length;i++){const n=future.filter(s=>s.includes(cats[i])).length;if(next[i]<n||next[i]>n*6){ok=false;break;}}
+          if(!ok)continue;const tail=search(slot+1,next);if(tail)return [cand,...tail];
+        }
+        memo.add(key);return null;
+      }
+      return search(0,target.slice());
+    }
+    function validateRollBreakdown(agentId,variantId){
+      if(!ATTACK_CONFIGS.some(c=>c.id===agentId))return {status:'missing-data',reason:'目前只有14組強攻配置具備共用六槽模板；其他角色／變體缺少槽位資料。'};
+      const b=AGENT_ROLL_BREAKDOWNS[agentId+'_'+(variantId||'')]||AGENT_ROLL_BREAKDOWNS[agentId];
+      if(!b||b.total!==54)return {status:'missing-data',reason:'此角色／變體尚無完整54詞分配資料。'};
+      const m=b.text.match(/(\d+)暴率\s+(\d+)暴傷\s+(\d+)大攻\s+(\d+)小攻\s+(\d+)穿透值/);
+      if(!m)return {status:'missing-data',reason:'分配資料缺少完整五類副詞條數量。'};
+      const target=m.slice(1).map(Number);if(target.reduce((a,b)=>a+b,0)!==54)return {status:'missing-data',reason:'五類副詞條總數不等於54。'};
+      const witness=solveRollSlotWitness(target);
+      return witness?{status:'feasible',target,witness}:{status:'infeasible',target,witness:null};
+    }
+    function renderRollLegalityStatus(agentId,variantId){
+      const el=document.getElementById('roll-legality-status');if(!el)return;
+      const r=validateRollBreakdown(agentId,variantId);
+      if(r.status==='feasible'){
+        el.className='text-[10px] mt-1 text-emerald-300';
+        el.textContent=currentLang==='en'?'Slot feasibility: feasible under shared six-slot witness (14 attack builds only). Set compatibility and actual in-game acquisition are not verified.':(currentLang==='ja'?'6枠実現性：共通6枠見証で実現可能（強攻14構成のみ）。セット適合性と実ゲーム取得は未検証。':'六槽可達性：共用六槽見證可實現（目前僅14組強攻）。套裝相容與實際取得尚未驗證。');
+      }else if(r.status==='infeasible'){
+        el.className='text-[10px] mt-1 text-rose-300';
+        el.textContent=currentLang==='en'?'No solution under this shared template; other main-stat templates are not ruled out.':(currentLang==='ja'?'共通テンプレートでは解なし。他のメインステ構成まで不可能とは限りません。':'此共用模板下無解；不代表其他主詞條方案也不可行。');
+      }else{
+        el.className='text-[10px] mt-1 text-amber-300';
+        el.textContent=currentLang==='en'?'Slot feasibility: missing data (not yet validated; not impossible).':(currentLang==='ja'?'6枠実現性：データ不足（未検証であり、実現不可能という意味ではありません）。':'六槽可達性：缺資料（尚未驗證，不代表不可實現）。');
+      }
+    }
     function selectAgent(key, variantIdx = 0, presetMode = 'max') {
       state.agent = key;
       state.variantIdx = variantIdx;
@@ -5559,6 +5605,7 @@
       const shiftBanner = document.getElementById('mindscape-shift-banner');
       if (v.shiftMsg) { shiftBanner.textContent = '✦ ' + v.shiftMsg; shiftBanner.classList.remove('hidden'); }
       else { shiftBanner.classList.add('hidden'); }
+      renderRollLegalityStatus(key,v.id);
       const w0Box = document.getElementById('w0-alt-box');
       if ((state.raterW ?? 1) === 0) {
         const alt = getW0Alternatives(key, a);
