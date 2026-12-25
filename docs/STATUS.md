@@ -933,7 +933,7 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 修改：缺少角色／變體有效詞條分配紀錄時，不再錯誤預設顯示 54 詞，改為四語「尚未登錄」；已有資料的總數與內容不變。
 - 修改前完整產品備份：`mailbox/02-GPT-6/2026-12-26_v71.1_有效詞條未登錄錯誤預設修正前完整產品備份.html`。
 - v71.0 已有 rawPct／displayPct 分離、邊際診斷、62 筆分配算術檢查、14 組強攻六槽 witness；這些仍不等於 60 角色公式來源完成或全角色 M2 完成。
-- 早期 CI Run `51816355551`／`51816890195` 曾因 manifest 路徑／版號標記斷言未同步而失敗，已修正；最新 GitHub Actions Run `51816929974` SUCCESS，manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 6／6、六槽 solver／UI 9／9，其他同 workflow suites 全部 PASS。
+- 早期 CI Run `51816355551`／`51816890195` 曾因 manifest 路徑／版號標記斷言未同步而失敗，已修正；最新 GitHub Actions Run `51817350538` SUCCESS，10 組獨立測試共 103／103 PASS：manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 8／8、六槽 solver／UI 15／15、產品 adapter 21／21、WP-24 prototype 17／17、preview count 5／5、54 詞回歸 6／6、W0 21／21。
 - WP-18／WP-24 核定結果欄仍未勾選；P0 §9.6／WP-15 schema 與 Empty Box 清空政策仍未完成正式核定，因此保存流程與 schema 未更動。
 - 未 merge main、未部署 Google Sites、未產生離線 HTML／BAT／EXE；v70 FIX8 唯讀。
 
