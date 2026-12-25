@@ -56,7 +56,7 @@ score 的兩段銳暴乘區各自封頂；因此 129.0、129.1、130.5 的暴率
 
 - 新增 8 項 Node 回歸測試：直接載入產品中的 Claret `score(v)` 方法，固定 DEF 2980／暴傷 78.8／穿透 27，只改暴率，核對 128.9／129.0／129.1／130.5。
 - 另測試 benchmark 201.5、bar max 130.5／warnOver 129、挽晝 +72 未受影響，以及超額不直接扣分提示。
-- 測試已加入 GitHub Actions v71 Product Adapter Static workflow；本文件建立時，新 Run 尚待回報。
+- GitHub Actions Run `51818345598` SUCCESS（commit `f690a976c870549225ed1bd6a105048c3ddced74`）：Claret 邊界測試 8／8、Sunbringer 邊界測試 8／8、manifest 6／6、六槽 solver 15／15，其餘 8 組測試全部通過；12 組獨立 Node 測試共 119／119 PASS。v71.3 來源 SHA-256、904,363 bytes、6 個版號標記均與 CI 輸出一致。
 - 尚未完成遊戲內猩紅銘刻覆蓋率、隊伍額外暴率、武器／套裝變體、瀏覽器 UI、Windows／WebView2 實機驗收。
 - 不把此修正外推至其他角色或其他配裝變體。
 
