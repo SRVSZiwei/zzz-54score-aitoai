@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.2",
+  "product_version": "v71.3",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,20 +15,20 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "21dc743ee961a1b17cb76d6c4ff51c50282a5d84",
-    "sha256": "6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8",
-    "bytes": 904348,
+    "git_blob_sha": "3cfb9020a646e6c77a45ecab88b16ff81f6825c8",
+    "sha256": "c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206",
+    "bytes": 904363,
     "version_marker_count": 6,
-    "source_commit": "b6636caf976440e0469a5024a50fa4ee3afd74ce",
-    "verification_commit": "5f37209ee4e77f43fd78c5cdcb164eebcc87698e",
-    "verification_status": "GitHub Actions Run 51817870944 SUCCESS on commit 5f37209ee4e77f43fd78c5cdcb164eebcc87698e; source identity verified (Blob c739... was superseded by v71.2 Blob 21dc743ee961a1b17cb76d6c4ff51c50282a5d84, SHA-256 6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8, 904348 bytes, 6 markers); Sunbringer boundary 8/8 and all 11 independent test suites PASS"
+    "source_commit": "cba888d857b03b7d465f2551694e45279c457ec7",
+    "verification_commit": null,
+    "verification_status": "pending GitHub Actions verification for v71.3 Claret crit-cap correction"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "6c9fe6e291d62721a2a81746f9c019916e2cee0eb68902bf6c94c1ea8f9042c8",
+    "artifact_sha256": "c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206",
     "created_at_utc": "2026-12-26",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
