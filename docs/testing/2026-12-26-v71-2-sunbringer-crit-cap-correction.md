@@ -56,7 +56,7 @@ score 公式將兩段銳暴率乘區各自限制在 100%；因此 128.0、128.1�
 
 - 新增 8 項 Node 回歸測試：實際載入產品中的挽晝 `score(v)` 方法，固定 DEF 3023／暴傷 78.8／穿透 27，只改暴率，核對 127.9／128.0／128.1／129.3。
 - 另測試 benchmark 201.3、bar max 129.3／warnOver 128、克拉蕾 +43 未受影響，以及超額不直接扣分提示。
-- 測試已加入 GitHub Actions v71 Product Adapter Static workflow；本文件建立時，新 Run 尚待回報。
+- GitHub Actions Run `51817870944` SUCCESS（commit `5f37209ee4e77f43fd78c5cdcb164eebcc87698e`）：挽晝邊界測試 8／8、manifest 6／6、六槽 solver 15／15、其他 8 組測試全部通過；11 組獨立 Node 測試共 111／111 PASS。來源 SHA-256、904,348 bytes、6 個 v71.2 版號標記均與 CI 輸出一致。
 - 尚未完成遊戲內增益覆蓋率、隊伍額外暴率、所有音擎／套裝變體、瀏覽器 UI、Windows／WebView2 實機驗收。
 - 不把此修正外推至克拉蕾、其他角色或其他配裝變體。
 
