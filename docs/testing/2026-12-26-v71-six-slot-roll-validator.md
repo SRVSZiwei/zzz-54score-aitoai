@@ -1,4 +1,4 @@
-# v71.0 未稽核候選｜14 組強攻六槽 54 詞存在性驗證器
+# v71.1 未稽核候選｜14 組強攻六槽 54 詞存在性驗證器
 
 日期：2026-12-26  
 驗證範圍：目前產品內 14 組強攻配置
@@ -48,3 +48,10 @@
 - Run `51815959655` SUCCESS；六槽 validator／見證明細測試 9／9 PASS。
 - 新增可展開見證分配，逐槽列出五類副詞條次數與共用主詞條模板；只顯示求解器產生的存在性見證。
 - 同次 CI manifest 6／6、角色來源覆蓋 6／6、邊際診斷 9／9、分配算術 6／6、W0 182 assertions／248 score calls PASS。
+
+
+## v71.1 CI 驗證（2026-12-26）
+
+- GitHub Actions Run `51817210739` SUCCESS。
+- 六槽 solver／validator wrapper／可展開 witness UI：15／15 PASS；含可實現、不可實現、缺資料、變體覆寫與 witness 明細測試。
+- Manifest identity 6／6 PASS；產品 SHA-256 `299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69`，Git Blob `c73948006b9a5e4e1f011749db0dfbef794a5119`，904,348 bytes。

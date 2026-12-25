@@ -930,9 +930,17 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 
 - 唯一產品主程式：`shared/app/ZZZ54Score_v70_Source.html`。
 - v71.1 產品 Blob SHA：`c73948006b9a5e4e1f011749db0dfbef794a5119`；UTF-8 bytes：`904348`；SHA-256：`299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69`。
-- 修改：缺少任何可用角色／變體分配紀錄時，不再錯誤預設顯示 54 詞，改為四語「尚未登錄」；現有 60／60 角色已有基礎分配資料，Miyabi M2／Yixuan M1 另有變體覆寫，因此本修正屬未知／未來 ID 防呆，非已證實現有角色錯顯。
+- 修改：缺少角色／變體有效詞條分配紀錄時，不再錯誤預設顯示 54 詞，改為四語「尚未登錄」；已有資料的總數與內容不變。
 - 修改前完整產品備份：`mailbox/02-GPT-6/2026-12-26_v71.1_有效詞條未登錄錯誤預設修正前完整產品備份.html`。
 - v71.0 已有 rawPct／displayPct 分離、邊際診斷、62 筆分配算術檢查、14 組強攻六槽 witness；這些仍不等於 60 角色公式來源完成或全角色 M2 完成。
 - 早期 CI Run `51816355551`／`51816890195` 曾因 manifest 路徑／版號標記斷言未同步而失敗，已修正；最新 GitHub Actions Run `51816929974` SUCCESS，manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 6／6、六槽 solver／UI 9／9，其他同 workflow suites 全部 PASS。
 - WP-18／WP-24 核定結果欄仍未勾選；P0 §9.6／WP-15 schema 與 Empty Box 清空政策仍未完成正式核定，因此保存流程與 schema 未更動。
 - 未 merge main、未部署 Google Sites、未產生離線 HTML／BAT／EXE；v70 FIX8 唯讀。
+
+
+## 2026-12-26｜v71.1 六槽驗證與未登錄詞條修正 CI 通過
+
+- v71.1 修正缺少分配紀錄時不再假顯示 54 詞，四語改為「尚未登錄」。
+- 六槽求解器及 validator wrapper／witness UI 測試 15／15 PASS；manifest identity 6／6 PASS；GitHub Actions Run `51817210739` SUCCESS。
+- 同次 CI：raw score 8／8、preview count 5／5、54 詞 6／6、理論來源覆蓋 6／6、邊際診斷 9／9、分配算術 6／6、W0 182 assertions／248 calls PASS；WP-24 prototype 21／21、save adapter 17／17 PASS。
+- 仍未完成 60 角色公式來源稽核、全角色套裝／六槽合法性、挽晝邊界獨立複核、正式保存政策核定與瀏覽器／Windows／Google Sites 實機驗收。

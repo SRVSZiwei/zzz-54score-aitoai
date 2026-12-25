@@ -68,3 +68,9 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 
 - GitHub Actions Run `51815959655` SUCCESS。
 - 六槽 solver／可展開 witness UI 9／9 PASS；manifest 6／6 PASS；SHA-256 `9190291f0dbe3cb81b675840b53089630b499fc3b9c0f45ee390f89bf2581de4`，903,931 bytes。
+
+
+## v71.1 精確來源驗證
+
+- 新增 `docs/builds/v71.1-candidate-manifest.json`；Git Blob `c73948006b9a5e4e1f011749db0dfbef794a5119`、SHA-256 `299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69`、904,348 bytes。
+- Run `51817210739` SUCCESS；manifest tests 6／6、六槽 solver／wrapper／UI 15／15 PASS。

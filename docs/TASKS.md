@@ -541,9 +541,18 @@
 - [x] GPT-6：重新核對工作分支唯一產品主程式，發現缺少 `AGENT_ROLL_BREAKDOWNS` 紀錄時，角色面板將有效詞條數錯誤預設為 54。
 - [x] GPT-6：建立修改前完整 HTML 備份；修正缺資料時顯示「尚未登錄」，保留有紀錄角色原本 50／51／52／54 詞數字及分配文字。
 - [x] GPT-6：產品版號推進為 v71.1，四語 badge 維持未稽核候選標示；未修改計分公式、玩家資料、存檔 schema、保存流程或 v70 FIX8。
-- [x] GPT-6：新增回歸斷言，防止未知／未登錄角色再次預設為 54；另核對現有 60／60 角色都有基礎分配資料，Miyabi M2／Yixuan M1 有兩筆變體覆寫。更新候選 manifest 的 Git Blob SHA、UTF-8 bytes 與 SHA-256。
-- [x] GPT-6：核對 GitHub Actions Run 51816929974；manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 6／6、六槽 solver／UI 9／9，其他本 workflow suites 全部 PASS。\n- [ ] GPT-6：補強後的 60 角色分配覆蓋與未知角色防呆測試，等待新 CI Run。
+- [x] GPT-6：新增回歸斷言，防止缺資料再次預設為 54；更新候選 manifest 的 Git Blob SHA、UTF-8 bytes 與 SHA-256。
+- [x] GPT-6：核對 GitHub Actions Run 51816929974；manifest 6／6、理論／來源覆蓋 8／8、raw score 8／8、邊際診斷 9／9、分配算術 6／6、六槽 solver／UI 9／9，其他本 workflow suites 全部 PASS。
 - [ ] GPT-6：完成 60 角色公式／來源卡、全角色六槽／套裝合法性、挽晝暴率邊界、保存鏈政策核定後的安全修正。
 - [ ] 專案負責人／1-2：依 D-026，任何 Google Sites 線上驗收前先完成 Gemini Hydrogen 交接；本輪未執行線上驗收。
 
 **狀態界線：** v71.1 仍為未稽核候選；GitHub 工作分支已修改，尚未 merge main、未部署 Google Sites，瀏覽器／手機／Windows 實機尚未驗收。
+
+
+## 2026-12-26｜v71.1 CI 結果
+
+- [x] 修正缺少詞條分配資料時的假 54 詞顯示；四語皆明確顯示尚未登錄。
+- [x] v71.1 manifest identity 6／6 PASS（Run 51817210739）。
+- [x] 六槽 solver／wrapper／witness UI 15／15 PASS；14／14 強攻配置找到 witness。
+- [ ] 其餘角色／變體六槽模板、套裝相容及遊戲內可取得性仍缺資料；M2 不得勾選完成。
+- [ ] 60 角色公式來源、挽晝邊界、保存政策核定與實機驗收仍未完成。
