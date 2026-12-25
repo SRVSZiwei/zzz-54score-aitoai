@@ -21,9 +21,10 @@ test('MAP-02 JSON import separates in-memory apply from Browser writes',()=>{
  assert.ok(has(html,'isBootstrapping = true;','userBox = cleaned;','localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox))'));
  assert.ok(files.json.includes('browser-write-warning'));
 });
-test('MAP-03 JSON import Browser writes are independent keys and caught individually',()=>{
- assert.ok(has(html,'localStorage.setItem(STORAGE_KEY','localStorage.setItem(NOTES_KEY','localStorage.setItem(PORTRAITS_KEY','localStorage.setItem(PREFS_KEY','localStorage.setItem(LANG_KEY'));
- assert.ok(files.json.includes('Expected all Browser recovery writes to fail'));
+test('MAP-03 JSON import Browser writes are staged and rolled back after a failed destination',()=>{
+ assert.ok(has(html,'importWrites.push([NOTES_KEY, JSON.stringify(userNotes)])','importWrites.push([PORTRAITS_KEY, JSON.stringify(userPortraits)])','importWrites.push([PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)])','importWrites.push([LANG_KEY, currentLang])'));
+ assert.ok(has(html,'localStorage.getItem(key)','attemptedBrowserKeys.push(key)','localStorage.removeItem(key)','browserRollbackFailed'));
+ assert.ok(files.json.includes('cancelledWithRollback'));
 });
 test('MAP-04 JSON import sync schedule and success toast are distinct later events',()=>{
  assert.ok(has(html,'syncDesktopDiskSave();',"匯入成功（共載入"));
