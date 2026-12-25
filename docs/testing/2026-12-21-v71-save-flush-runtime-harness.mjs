@@ -74,10 +74,11 @@ async function scenario(name, {
     releaseNative(true);
     const eventual=await pendingFlush;
     return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
-      desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
+      browserStorageLastOk:context.browserStorageLastOk,desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
   }
   const flushResult = await context.__flush();
   return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,flushResult,
+    browserStorageLastOk:context.browserStorageLastOk,
     desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,
     linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
 }
