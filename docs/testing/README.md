@@ -16,7 +16,7 @@
 
 ## 2026-12-25｜v70.16 穿透值輸入提醒
 
-- [v70.16 PEN 整數倍提醒與 VM 測試](2026-12-25-v70-16-pen-roll-integrity.test.mjs)：僅提醒 S 級 PEN +9 整數倍，保留玩家輸入與分數；5 個 VM 測試已建立，尚待執行。
+- [v70.16 PEN 整數倍提醒與 VM 測試](2026-12-25-v70-16-pen-roll-integrity.test.mjs)：僅提醒 S 級 PEN +9 整數倍，保留玩家輸入與分數；Node.js 測試檔含 5 項；另已對最新 production snippet 執行 6 個隔離案例，6/6 PASS。完整 Node.js 測試檔與瀏覽器實機仍待執行。
 
 ## 2026-12-25｜保存鏈現況與停止 BAT 路線
 
