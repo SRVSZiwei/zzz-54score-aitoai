@@ -20,8 +20,8 @@
     "bytes": 906063,
     "version_marker_count": 6,
     "source_commit": "3bb3f91b08bf29c4d82573d36765d23e9df85fc2",
-    "verification_commit": null,
-    "verification_status": "pending GitHub Actions verification for v71.5 source identity and regression suites"
+    "verification_commit": "466c49d483338a3177eee65aa66d97564fc84ed9",
+    "verification_status": "GitHub Actions Run 51827515172 SUCCESS; v71.5 source identity (Blob d59b5f0e05258038e20e03cae1475d45c1913557, SHA-256 7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490, 906063 bytes, 6 markers); 13 independent Node suites 129/129 PASS; W0 182 assertions / 248 production score calls PASS"
   },
   "build": {
     "mode": "source-only HTML snapshot",

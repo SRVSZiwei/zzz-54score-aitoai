@@ -1002,3 +1002,13 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] 挽晝 +72%／克拉蕾 +71% 狀態假設提示新增 zh-CN 轉換與診斷區渲染回歸。
 - [x] GitHub Actions Run `51826544319` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
 - [ ] 真實瀏覽器／Sites／手機／Windows／WebView2 與遊戲內增益覆蓋率仍待驗收。
+
+
+## 2026-12-26｜v71.5 角色來源狀態登錄與交叉核對
+
+- [x] Sunbringer、Claret 兩名鋒御角色有可追溯社群／資料鏡像來源，來源狀態登錄為 community_reference；其餘 58 個角色維持 unverified。
+- [x] 來源交叉核對：初始暴傷 0.35 轉暴率已包含在面板暴率；挽晝 +40/+20/+12、克拉蕾 +30/+25/+16 的條件假設均有 3.4 資料與社群指南交叉支持。
+- [x] GitHub Actions Run `51827515172` SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
+- [x] v71.5 source Blob `d59b5f0e05258038e20e03cae1475d45c1913557`；SHA-256 `7bf0d775950ea1101c9d64b3c3c46c76ded890592ad1a62b9ba68af3b9945490`；906,063 bytes；6 個版本標記。
+- [ ] 其餘 58 個角色來源、完整公式卡、54 詞合法配裝、遊戲內狀態覆蓋率仍未完成；M1 不得標記完成。
+- [ ] 瀏覽器／Google Sites／手機／Windows／WebView2 實機驗收仍未完成；未 merge main、未部署網站。

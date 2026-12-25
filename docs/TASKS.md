@@ -600,3 +600,11 @@
 - [x] GPT-6：補上挽晝 +72% 與克拉蕾 +71% 條件增益提示的 zh-CN 轉換路徑測試。
 - [x] GPT-6：修正測試自身兩項字串斷言後，GitHub Actions Run 51826544319 全部通過；13 個獨立 Node 套件 129／129 PASS。
 - [ ] GPT-6／專案負責人：仍需真實瀏覽器、Google Sites 桌面／手機及遊戲內 buff 覆蓋率驗收；本次未做。
+
+
+## 2026-12-26｜v71.5 來源狀態登錄
+
+- [x] GPT-6：完成 Sunbringer、Claret 兩名鋒御角色來源交叉核對，僅登錄 community_reference，不冒充官方來源。
+- [x] GPT-6：產品來源狀態登錄只改兩名角色；其餘 58 名仍 unverified；產品版本 v71.5。
+- [x] GPT-6：修改前完整 v71.4 HTML 備份、更新 manifest／SHA／回歸測試；Run 51827515172 SUCCESS，129／129 PASS。
+- [ ] GPT-6：逐一補齊其餘 58 角色來源證據及 60 角色公式卡；M1 仍未完成。

@@ -111,3 +111,5 @@
 - [v71.0 14 組強攻六槽 54 詞存在性驗證器](2026-12-26-v71-six-slot-roll-validator.md)：以 DFS 搜尋六槽 witness；Node CI 8／8 PASS，其他角色／變體回報缺資料，不宣稱全角色 M2 完成。
 
 - [v71.1 未登錄詞條數錯誤預設修正](2026-12-26-v71-1-unknown-roll-count-display-correction.md)：無分配紀錄時四語顯示尚未登錄，不再假設 54 詞。
+
+- [v71.4／v71.5 鋒御角色狀態與來源交叉核對](2026-12-26-v71-4-armorer-buff-state-assumptions.md)：v71.4 條件增益提示驗證，v71.5 將兩名鋒御角色來源分類登錄為 community_reference；其餘 58 名仍 unverified。

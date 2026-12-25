@@ -244,3 +244,11 @@
 - [x] 挽晝／克拉蕾狀態假設提示 zh-CN 轉換路徑測試；GitHub Actions Run 51826544319 SUCCESS。
 - [x] 13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 production score calls PASS。
 - [ ] 瀏覽器／Sites／手機／Windows 實機仍未驗收；不代表 v71 完整發布核准。
+
+
+### v71.5 來源狀態登錄追加（2026-12-26）
+
+- [x] 兩名鋒御角色登錄 community_reference；其餘 58 個角色維持 unverified。
+- [x] 來源交叉核對報告已記錄 0.35 暴傷轉暴率與各角色條件增益；不代表全角色 M1 完成。
+- [x] Run 51827515172 SUCCESS；13 個獨立 Node 套件 129／129 PASS；W0 182 assertions／248 calls PASS。
+- [ ] 58 個角色來源與公式卡、全角色六槽／套裝、瀏覽器及 Windows 實機仍待驗收。
