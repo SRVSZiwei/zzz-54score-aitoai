@@ -86,3 +86,14 @@ test('54-04 current shared crit note keeps the 58% out-of-combat floor for Manat
   assert.match(over, /超出 100%/);
   assert.match(over, /至少 58\.0%/);
 });
+
+test('54-05 every literal 54-roll extreme allocation in the product sums to 54', () => {
+  const matches = [...html.matchAll(/54\\s*詞極限[：:]\\s*(\\d+)暴率\\s+(\\d+)暴傷\\s+(\\d+)大攻\\s+(\\d+)小攻\\s+(\\d+)穿透值/g)];
+  assert.equal(matches.length, 15);
+  for (const match of matches) {
+    const values = match.slice(1).map(Number);
+    assert.equal(values.reduce((a, b) => a + b, 0), 54);
+    assert.equal(values[3], 5);
+    assert.equal(values[4], 3);
+  }
+});
