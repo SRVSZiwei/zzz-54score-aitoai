@@ -963,3 +963,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - bar 保留理論面板 max 130.5%，warnOver 129%；挽晝 +72 模型保持不變。
 - 修改前完整備份：`mailbox/02-GPT-6/2026-12-26_v71.3_克拉蕾暴率有效封頂修正前完整產品備份.html`。
 - 新增 8 項 Node 測試；GitHub Actions Run 51818345598 SUCCESS，12 組獨立測試 119／119 PASS；Claret 8／8、Sunbringer 8／8，來源 SHA-256／Blob／bytes／版號標記均由 CI 核對。瀏覽器／遊戲內／Windows 實機尚未測試。
+
+
+## 2026-12-26｜v71.3 完整 HTML 靜態完整性檢查完成
+
+- GitHub Actions Run `51818564666` SUCCESS（commit `11973a7be11534ff6846561a6872373e137150b2`）。
+- 完整 HTML 靜態檢查 4／4 PASS：完整文件結構、script/style 閉合、全部 inline JS 語法編譯、核心模組存在。
+- 13 組獨立 Node 測試共 123／123 PASS；挽晝 8／8、克拉蕾 8／8、manifest 6／6、六槽 solver 15／15。
+- 尚未完成瀏覽器／Google Sites／手機／Windows WebView2 實機驗收；未部署，未 merge main。
