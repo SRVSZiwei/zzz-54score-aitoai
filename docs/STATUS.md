@@ -1061,3 +1061,14 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [ ] 全角色來源／公式、54 詞全配置合法性、存檔核定與完整實機驗收仍未結案；v71.9 仍為候選版。
 
 - [x] CI 首輪發現影畫資料盤點測試預期值高估 1 筆；重新以目前來源逐筆核對為 38 筆，測試與文件已更正，未因此更動產品資料。
+
+
+## 2026-12-26｜v71.9 候選版靜態回歸結果
+
+- [x] GitHub Actions Run 51833977567 SUCCESS；完整 workflow 18 個測試／檢查步驟均成功。
+- [x] F-179 影畫提示分階防提前顯示：6／6 PASS；目前 38 筆混合 M1／M2 文案在 M1 改用四語系通用提示，M2 以上顯示原始文案。精確 M1 文案逐角色核對仍待完成。
+- [x] v71.9 manifest identity：7／7 PASS；source Blob `24a4bf079a201da41ccf4a854b8f091250c242b5`；SHA-256 `27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6`；907,457 bytes；6 個版本標記。
+- [x] 全 HTML 靜態完整性、54 詞回歸、理論來源覆蓋、邊際診斷、roll breakdown 9／9、六槽 solver 15／15、Sunbringer／Claret 邊界及 W0 182 assertions／248 production score calls 均 PASS。
+- [x] 補上 17 ÷ 9 非整數穿透詞條換算警告的回歸測試；警告不改輸入、不改分數。
+- [ ] 以上均為 GitHub Actions 靜態／隔離測試，不等於瀏覽器、手機、Google Sites、Windows／WebView2 或遊戲內實機驗收。
+- [ ] WP-15／WP-18／WP-24 存檔 schema 與正式核定、全角色公式／來源、全角色六槽合法性仍未完成；v71.9 仍非正式穩定版。
