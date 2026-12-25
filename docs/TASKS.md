@@ -634,3 +634,12 @@
 - [x] 建立 docs/builds/v71.8-candidate-manifest.json；manifest 測試與 workflow 改為使用 v71.8 專屬路徑。
 - [x] 新 manifest 路徑與驗證 commit 的追加 CI 已由 Run 51831319493 完成；14 組 Node 測試 151／151 PASS，W0 182 assertions／248 production score calls PASS。
 - [ ] M1／M2、存檔政策核定、實機驗收均未完成；不 merge、不部署、不宣稱完整穩定版。
+
+
+## 2026-12-26｜F-179 影畫提示分階修正（待處理）
+
+- [ ] GPT-6：逐筆整理影畫資料中同時包含 M1／M2 效果的提示，改為依目前影畫階數顯示已解鎖效果；不可用簡單字串切割猜測遊戲機制。
+- [ ] GPT-6：補齊繁中／簡中／英文／日文分階文案及 M0／M1／M2／M4／M6 Node 測試。
+- [ ] GPT-6：確認修正前後相同輸入的計分結果完全一致；此修正只應改變提示呈現。
+- [ ] 專案負責人／1-2：產品候選完成後再安排瀏覽器、手機與 Google Sites 驗收；線上檢驗依 D-026 先交接 Gemini Hydrogen。
+- 詳細證據：`docs/testing/2026-12-26-F179-mindscape-tier-hint.md`。
