@@ -320,3 +320,6 @@
 - 來源 Blob SHA：`a2e33c2a4188f7165bd44faa959eeaad0a2347c5`；SHA-256：`f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36`；908,168 bytes；6 個 v71.10 版號標記。
 - 本次未改計分公式、正式基準、存檔 schema、WP-18／WP-24 政策；v70 FIX8 唯讀未動。
 - CI 尚待確認；瀏覽器／手機／Windows／Sites／遊戲內實機仍未驗收。不得將本候選版宣稱為完整穩定版。
+
+
+- 2026-12-26 v71.10 靜態驗證：Run `51835393684` SUCCESS（commit `28f8fa110733dba6033b9533acf1818e40c775aa`）；空 Box 匯入保護 3/3 PASS，既有 workflow 全部測試步驟 PASS。這是靜態／隔離 CI，不代表瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實測。
