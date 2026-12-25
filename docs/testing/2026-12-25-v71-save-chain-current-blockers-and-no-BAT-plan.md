@@ -60,8 +60,15 @@
 - 多個角色的穿透值欄位定義為 `step: 1`；例如基準欄位 `pen` 允許值上限依角色設定（其中一個案例為 27）。
 - 共用 `renderInputs()` 產生的 number input 只有 `step="${f.step}"` 與 `min="0"`，沒有設 `max` 屬性。
 - input handler 直接以 `parseFloat(e.target.value)` 讀值，僅將 NaN 改為 0 並限制不得小於 0；沒有檢查是否為合法整數、是否符合 9 的倍數，也沒有呼叫 `checkValidity()`。
-- 因此「使用者可以輸入 17 或小數並直接進入計分」是程式可確認的事實；「穿透值每次必須增加 9，所以 17 一定不合法」仍須以可靠遊戲資料／正式詞條規則核實，不能把待核實前提當成已證實規則。
-- 本輪未修改輸入驗證或計分，避免在遊戲規則未核實前擅自拒絕玩家輸入。
+- 外部資料交叉核對：Prydwen 的驅動盤副詞條表列出 PEN 每次強化 B／A／S 稀有度分別增加 3／6／9；Yuanaruru 的資料亦列出 S 級 PEN +1 為 18，對應每次 +9；GameVika 的 S 級副詞條表也列出 PEN +9。這些是社群整理／實測資料，不是官方 API 規格。
+- 因此，若該輸入代表「只由驅動盤副詞條累加的穿透值」，所有標準稀有度增量都是 3 的倍數，17 不可能由合法副詞條 roll 相加而成。若欄位還包含角色技能、音擎、隊伍或其他固定加成，則必須先拆開來源，不能直接把總值判為非法。
+- 程式面已確認使用者可以輸入 17 或小數並直接進入計分：`step: 1` 只是 input 屬性，handler 直接 `parseFloat`，沒有驗證 step／roll 可達性。
+- 本輪未修改輸入驗證或計分；應先釐清這個欄位代表純副詞條值還是包含其他來源的總穿透值，再決定驗證規則。
+
+外部資料：
+- Prydwen，Drive Disks Stats（副詞條每次強化 B／A／S PEN：3／6／9）：https://www.prydwen.gg/zenless/guides/disk-drives-stats
+- Yuanaruru，Drive Disc stats（S 級 PEN +1 = 18，即兩次 +9）：https://yuanaruru.com/zzz-wiki/systems/drive-disc-stats/
+- GameVika，Drive Disc Stats（S 級 PEN 每 roll +9）：https://gamevika.com/en/zzz/wiki/drive-disc-stats
 
 ## 3B. 其他白話待辦的範圍提醒
 
