@@ -48,7 +48,7 @@
     "github_byte_exact_archive": "not completed"
   },
   "deployment": {
-    "github_branch": "work/v71.10-empty-box-import-guard-2026-12-26",
+    "github_branch": "work/v71.11-empty-box-import-guard-2026-12-26",
     "merged_to_main": false,
     "google_sites_deployed": false,
     "offline_html_built": false,
