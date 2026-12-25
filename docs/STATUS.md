@@ -1072,3 +1072,55 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [x] 補上 17 ÷ 9 非整數穿透詞條換算警告的回歸測試；警告不改輸入、不改分數。
 - [ ] 以上均為 GitHub Actions 靜態／隔離測試，不等於瀏覽器、手機、Google Sites、Windows／WebView2 或遊戲內實機驗收。
 - [ ] WP-15／WP-18／WP-24 存檔 schema 與正式核定、全角色公式／來源、全角色六槽合法性仍未完成；v71.9 仍非正式穩定版。
+
+
+## 2026-12-26｜v71.10 候選施工紀錄（未稽核、非發布核准）
+
+- 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；產品版號更新為 v71.10，沿用 v71.9 作為回退點。
+- 修正：JSON 匯入若 Box 區塊為空物件、null、陣列或非物件，現在在驗證／清理／套用狀態前拒絕匯入，避免空 Box 無聲清空現有玩家資料。此為保守保護措施；不代表已核定 Empty Box 正式政策。
+- 新增 `docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs`，並接入 v71 靜態 workflow。
+- 新增獨立 manifest：`docs/builds/v71.10-candidate-manifest.json`；保留 v71.9 原 manifest，不覆寫歷史版本。
+- 來源 Blob SHA：`a2e33c2a4188f7165bd44faa959eeaad0a2347c5`；SHA-256：`f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36`；908,168 bytes；6 個 v71.10 版號標記。
+- 本次未改計分公式、正式基準、存檔 schema、WP-18／WP-24 政策；v70 FIX8 唯讀未動。
+- CI 尚待確認；瀏覽器／手機／Windows／Sites／遊戲內實機仍未驗收。不得將本候選版宣稱為完整穩定版。
+
+
+- 2026-12-26 v71.10 靜態驗證：Run `51835393684` SUCCESS（commit `28f8fa110733dba6033b9533acf1818e40c775aa`）；空 Box 匯入保護 3/3 PASS，既有 workflow 全部測試步驟 PASS。這是靜態／隔離 CI，不代表瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實測。
+
+### v71.10 存檔回報修正追加（2026-12-26）
+
+- [x] `flushPendingSaves()` 現在納入 Browser `localStorage` 寫入結果；Browser 寫入失敗或讀取保護阻擋時回傳 false，不再只看 Native／Linked 狀態。
+- [x] JSON 匯入的 Browser 復原寫入若部分失敗，不再顯示完整「匯入成功」；改顯示部分完成與立即匯出備份警告，Native／Linked 同步仍會嘗試。
+- [x] 新增／擴充 Node VM 隔離 runtime harness，覆蓋 Browser flush、匯入部分寫入、Linked write/close/abort。
+- [ ] 以上仍未完成 Browser localStorage 多鍵寫入的原子交易與失敗回滾；目前採明確警告，不宣稱資料交易完整。
+- [ ] Run 51835981220（#124）正在等待 checkout 步驟完成；Run 51835919735（#123）因舊 harness 邊界標記未同步而失敗，已修正 harness 並排入後續驗證。不可把 #123 當產品測試失敗或把 #124 當已通過。
+
+
+- 最終候選驗證：GitHub Actions Run `51836164127`（#128）SUCCESS，所有 25 個主要步驟與清理步驟均完成；包含 Browser flush、JSON import partial-write、Linked write/close/abort、空 Box 3/3、manifest SHA-256／Git Blob／bytes、54 詞回歸、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 182 assertions／248 production score calls。這仍是 Node VM／靜態隔離 CI，不是瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實機驗收。
+
+## 2026-12-26｜v71.11 候選更新（存檔匯入回滾）
+
+- 產品版號推進至 v71.11；唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`。
+- JSON 匯入先讀取本次涉及的 Browser localStorage 舊值，再逐鍵寫入；任何讀取／寫入失敗時，嘗試逐鍵還原舊值，並回復本次匯入前的記憶體資料與畫面狀態。
+- Browser 寫入失敗時取消匯入，不再保留「已套用但部分存檔失敗」的假成功狀態；若回滾本身也失敗，會明確警告不得關閉頁面並立即匯出可救回資料。
+- 已新增隔離測試：健康匯入、單鍵暫時失敗後完整回滾、持續失敗導致回滾不完整三種情境。
+- 目前 CI 正在驗證 v71.11；不得在 Actions 全部通過前宣稱修正驗收完成。
+- 本次沒有改存檔 schema、WP-15／WP-18／WP-24 正式政策、計分公式或角色數值；v70 FIX8 唯讀未動。
+- 仍未完成：60 角色公式／來源完整稽核、全角色六槽合法性、Windows／WebView2／手機／遊戲內實機、EXE、D-026 Gemini Hydrogen 交接及 Sites 部署。
+
+
+## v71.11 最終候選驗證補記（2026-12-26）
+
+- v71.11 候選分支：`work/v71.11-empty-box-import-guard-2026-12-26`。
+- PR #17：Draft／Open，未合併；PR #16 已關閉並由 #17 接替，未合併。
+- GitHub Actions Run `51837351793` SUCCESS，28 個步驟全數成功；四種 Browser JSON 匯入回滾情境全數 PASS，並通過 Browser flush、Linked write／close／abort、空 Box 保護、manifest 完整性、54 詞／來源／solver／W0 回歸。
+- 產品檔 Blob：`91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；SHA-256：`ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；911,687 bytes。
+- CI 僅為 Node VM／靜態隔離驗證；不代表瀏覽器、手機、Google Sites、Windows／WebView2、EXE、桌寵或遊戲內實機通過。
+- v71.11 仍是未稽核候選，不是完整 v71。M0、M1、M2、M4、M7–M10 仍有明確阻擋；不合併 main、不部署 Sites、不修改 v70 FIX8。
+
+
+### PR #17 最新分支最終 CI 補記
+
+- PR #17 head `ff50c8810c77b51710b7f5f2034ada94a392949e` 已由 GitHub Actions Run `51837484578` SUCCESS 驗證，28 個步驟全數成功。
+- PR #17 維持 Draft／Open，未合併；main 未改動；Google Sites 未部署。
+- 此次成功僅涵蓋 Node VM／靜態隔離測試，v71 整體仍未結案。

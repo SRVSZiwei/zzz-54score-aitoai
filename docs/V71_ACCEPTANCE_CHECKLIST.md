@@ -309,3 +309,71 @@
 5. PR #15 僅請求整合回 v71 候選工作分支，不得據此合併 main 或部署 Google Sites。
 
 **目前結論：v71.9 的 F-179 防誤導修正與靜態回歸已完成；v71 整體仍未達正式發版條件。**
+
+
+## 2026-12-26｜v71.10 候選施工紀錄（未稽核、非發布核准）
+
+- 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；產品版號更新為 v71.10，沿用 v71.9 作為回退點。
+- 修正：JSON 匯入若 Box 區塊為空物件、null、陣列或非物件，現在在驗證／清理／套用狀態前拒絕匯入，避免空 Box 無聲清空現有玩家資料。此為保守保護措施；不代表已核定 Empty Box 正式政策。
+- 新增 `docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs`，並接入 v71 靜態 workflow。
+- 新增獨立 manifest：`docs/builds/v71.10-candidate-manifest.json`；保留 v71.9 原 manifest，不覆寫歷史版本。
+- 來源 Blob SHA：`a2e33c2a4188f7165bd44faa959eeaad0a2347c5`；SHA-256：`f0f7ccf7c965daa8ff8d08aef09fb419015e4a749338042093e49f36c3275c36`；908,168 bytes；6 個 v71.10 版號標記。
+- 本次未改計分公式、正式基準、存檔 schema、WP-18／WP-24 政策；v70 FIX8 唯讀未動。
+- CI 尚待確認；瀏覽器／手機／Windows／Sites／遊戲內實機仍未驗收。不得將本候選版宣稱為完整穩定版。
+
+
+- 2026-12-26 v71.10 靜態驗證：Run `51835393684` SUCCESS（commit `28f8fa110733dba6033b9533acf1818e40c775aa`）；空 Box 匯入保護 3/3 PASS，既有 workflow 全部測試步驟 PASS。這是靜態／隔離 CI，不代表瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實測。
+
+### v71.10 存檔回報修正追加（2026-12-26）
+
+- [x] `flushPendingSaves()` 現在納入 Browser `localStorage` 寫入結果；Browser 寫入失敗或讀取保護阻擋時回傳 false，不再只看 Native／Linked 狀態。
+- [x] JSON 匯入的 Browser 復原寫入若部分失敗，不再顯示完整「匯入成功」；改顯示部分完成與立即匯出備份警告，Native／Linked 同步仍會嘗試。
+- [x] 新增／擴充 Node VM 隔離 runtime harness，覆蓋 Browser flush、匯入部分寫入、Linked write/close/abort。
+- [ ] 以上仍未完成 Browser localStorage 多鍵寫入的原子交易與失敗回滾；目前採明確警告，不宣稱資料交易完整。
+- [ ] Run 51835981220（#124）正在等待 checkout 步驟完成；Run 51835919735（#123）因舊 harness 邊界標記未同步而失敗，已修正 harness 並排入後續驗證。不可把 #123 當產品測試失敗或把 #124 當已通過。
+
+
+- 最終候選驗證：GitHub Actions Run `51836164127`（#128）SUCCESS，所有 25 個主要步驟與清理步驟均完成；包含 Browser flush、JSON import partial-write、Linked write/close/abort、空 Box 3/3、manifest SHA-256／Git Blob／bytes、54 詞回歸、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 182 assertions／248 production score calls。這仍是 Node VM／靜態隔離 CI，不是瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實機驗收。
+
+## 2026-12-26｜v71.11 Browser 匯入回滾補充
+
+| 項目 | 狀態 | 證據／限制 |
+|---|---|---|
+| Browser 舊值快照 | 已實作，待 CI 確認 | 對本次匯入涉及的 key 先呼叫 `getItem`，快照讀取失敗則在寫入前中止 |
+| Browser 多鍵寫入失敗回滾 | 已實作，待 CI 確認 | 依寫入順序反向還原；原本不存在的 key 使用 `removeItem` 還原不存在狀態 |
+| 匯入記憶體狀態回復 | 已實作，待 CI 確認 | 回復 Box／備註／頭像／語言／偏好快照並重新套用主要 UI |
+| 回滾本身失敗 | 有明確警告，待 CI 確認 | 無法保證 localStorage 在瀏覽器或作業系統中遭持續拒絕時仍可完全還原；提示勿關閉並立即匯出 |
+| 真實瀏覽器／手機實測 | 未完成 | Node VM 合成 localStorage 不等於實機測試 |
+
+注意：localStorage 沒有跨多 key 的原生交易。本修正是「舊值快照＋反向補償回滾」，不是瀏覽器提供的 ACID 原子交易；持續性寫入拒絕仍可能使回滾不完整。WP-15／WP-18／WP-24 政策不在本次變更範圍。
+
+
+## v71.11 候選驗證狀態更新（2026-12-26）
+
+- Browser 匯入舊值快照：Node VM 4 情境 PASS；實機仍待測。
+- Browser 多鍵補償回滾：暫時失敗可完整還原的合成案例 PASS；持續失敗的合成案例正確顯示回滾不完整警告。不得宣稱原生原子交易。
+- Browser flush／Linked 寫入鏈／空 Box guard／manifest／54 詞與來源及 solver 回歸：Run `51837351793` SUCCESS。
+- 本次只解除候選版的部分 M4 技術缺陷；WP-15／WP-18／WP-24 正式決策與實機存檔驗收仍未完成，M4 不得標記整體完成。
+- v71 整體仍未達正式發版條件；M0、M1、M2、M3 實機、M4 決策、M7、M8、M9、M10 尚未完成。
+
+
+## 2026-12-26｜v71.11 候選版重新核對（非正式發版核准）
+
+- PR #17：Open／Draft，未合併；候選分支 `work/v71.11-empty-box-import-guard-2026-12-26`。唯一產品主程式為 `shared/app/ZZZ54Score_v70_Source.html`，Blob SHA `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；候選產品 SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；911,687 bytes。
+- 已核對 Run #143（`51843693982`）對應舊候選 HEAD `08376d046bccce64f1fbcc3256fce9b4c363825e`，SUCCESS。稽核文件後續提交 `20756569a8cd8fb5bf09752ebcca75460d0f2bac` 尚未取得對應 CI；不可沿用舊 SHA 的成功結果冒充新 HEAD 通過。
+- 發現 v71 workflow 的 push path filter 未包含 `docs/V71_ACCEPTANCE_CHECKLIST.md`，因此僅更新驗收清單不會觸發 CI。本次補入該路徑，讓後續驗收清單變更會觸發候選 workflow。
+- 正式決策重查：WP-18 選項 A1／B1／C2 已提交但核定欄空白；WP-24 A2／B3／C3／D1 已提交但核定欄空白，B3「警告後是否允許直接離開」子問題未回答；WP-15 schema 仍待核定。不得自行替負責人作決策。
+- D-026：Sites 線上驗收須先交接 1-2（Gemini Hydrogen）並在對話通知負責人。本次未操作 Sites、未發布。
+- FIX8：僅作歷史唯讀公式回歸參照；byte-exact GitHub 歸檔列為獨立保全待辦，不阻塞 v71 開發。
+- M1：目前 15／60 僅為 community_reference，45／60 unverified；沒有完成 60 角色公式卡與獨立複核。M2：14 組強攻配置 witness 不代表其餘角色／變體、套裝合法性或遊戲內可達性已完成。
+- M3／M4：Node／VM 隔離測試有部分通過；真實瀏覽器／手機存檔測試未完成；localStorage 多鍵回滾為補償式而非原生原子交易。WP-15／18／24 未核定。
+- M7–M9：無正式 EXE 產物與 Windows／WebView2／桌寵實機證據。M10：未依 D-026 完成線上交接與發布核准。
+- 結論：v71.11 是 CI 有部分覆蓋的候選工程版，並非完整 v71。不得合併 main、部署 Sites 或標示穩定版。
+
+
+### 2026-12-26｜100 項目標逐項追蹤
+
+- 新增 [v71 100 項目標稽核矩陣](testing/2026-12-26-v71-100-point-acceptance-matrix.md)，M0–M10 各 10 項，共 100 項。
+- 本次盤點 37 項已有 Repository／CI／有限來源證據，63 項仍 BLOCKED；37 項不等於 37 個功能完成，尤其 community_reference 不等於公式核實。
+- 矩陣變更已加入 v71 CI workflow path filter；對應 CI 仍須以最新 HEAD 的 Run 結果判定。
+- 不修改產品 HTML、計分公式、玩家資料或存檔 schema；不合併 main、不部署 Sites、不發布。
