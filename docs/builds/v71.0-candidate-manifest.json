@@ -20,8 +20,8 @@
     "bytes": 905981,
     "version_marker_count": 6,
     "source_commit": "007b477b05dbbf5f00ca1fa8a2cac36882b1312e",
-    "verification_commit": null,
-    "verification_status": "SHA-256 corrected to exact sha256sum output from GitHub Actions Run 51818894910; rerun pending"
+    "verification_commit": "ed7d2f344fe3f5edcae6bbc8b3db4ce1acc6ac46",
+    "verification_status": "GitHub Actions Run 51819083819 SUCCESS on commit ed7d2f344fe3f5edcae6bbc8b3db4ce1acc6ac46; exact sha256sum c00bc1155e1a8e693072ffa4be6d56243044b28a9f5e1665813c38fc2902fd7b, 905981 bytes, 6 v71.4 markers; all 13 independent suites PASS (127/127)"
   },
   "build": {
     "mode": "source-only HTML snapshot",
