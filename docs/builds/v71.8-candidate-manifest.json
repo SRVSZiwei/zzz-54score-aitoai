@@ -1,6 +1,6 @@
 {
   "candidate_status": "un-audited; not stable; not approved for player release",
-  "product_version": "v71.9",
+  "product_version": "v71.8",
   "game_data_version": {
     "label": "ZZZ 3.4",
     "status": "embedded product label; game data package is not independently versioned"
@@ -15,22 +15,22 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "24a4bf079a201da41ccf4a854b8f091250c242b5",
-    "sha256": "27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6",
-    "bytes": 907457,
+    "git_blob_sha": "2280c3573e30af4adc5aa544fb6b2af6a21eaef1",
+    "sha256": "e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762",
+    "bytes": 906543,
     "version_marker_count": 6,
-    "source_commit": "c0510dd635fbc6b1d48c1135517902f1b0a8f80f",
-    "verification_commit": "5819a367b9162d0c079abf92be298433b9590801",
-    "verification_status": "Run 51833426732 SUCCESS verified v71.9 source identity and existing static regressions; Run 51833621489 confirmed F-179 suite 6/6 PASS, with only a stale v71.8 marker assertion failing in the manifest test; rerun pending."
+    "source_commit": "acc26f1852331b4df1be1a1137034e5e9bfc1b13",
+    "verification_commit": "b0646344a083d180ce7b1e93059d52e582fc09be",
+    "verification_status": "GitHub Actions Run 51831009416 SUCCESS; 14 suites 151/151 PASS; W0 182 assertions and 248 score calls PASS"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6",
+    "artifact_sha256": "e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762",
     "created_at_utc": "2026-12-26",
-    "result": "v71.9 source snapshot; preliminary existing v71 static regression workflow Run 51833426732 SUCCESS; dedicated F-179 tests and refreshed manifest identity are scheduled for the next CI run; no EXE or derived site artifact produced"
+    "result": "v71.8 source snapshot identity and v71.8-specific manifest tests verified by GitHub Actions Run 51831009416; no EXE or derived site artifact produced"
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
@@ -48,7 +48,7 @@
     "github_byte_exact_archive": "not completed"
   },
   "deployment": {
-    "github_branch": "work/v71.9-mindscape-tier-gating-2026-12-26",
+    "github_branch": "audit/w0-rupture-delta-continuation-2026-12-21",
     "merged_to_main": false,
     "google_sites_deployed": false,
     "offline_html_built": false,
