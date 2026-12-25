@@ -5559,6 +5559,25 @@
       if(r.status==='feasible'){
         el.className='text-[10px] mt-1 text-emerald-300';
         el.textContent=currentLang==='en'?'Slot feasibility: feasible under shared six-slot witness (14 attack builds only). Set compatibility and actual in-game acquisition are not verified.':(currentLang==='ja'?'6枠実現性：共通6枠見証で実現可能（強攻14構成のみ）。セット適合性と実ゲーム取得は未検証。':'六槽可達性：共用六槽見證可實現（目前僅14組強攻）。套裝相容與實際取得尚未驗證。');
+        const details=document.createElement('details');
+        details.className='mt-1 rounded-lg bg-slate-900/70 px-2 py-1.5 text-[10px] text-slate-400';
+        const summary=document.createElement('summary');
+        summary.textContent=currentLang==='en'?'Show generated six-slot witness':(currentLang==='ja'?'生成した6枠見証を表示':'展開程式搜尋出的六槽見證');
+        details.appendChild(summary);
+        const note=document.createElement('div');
+        note.className='mt-1 text-slate-500';
+        note.textContent=currentLang==='en'?'Shared main stats: slot 1 HP, 2 ATK, 3 DEF, 4 CD, 5 elemental/penetration%, 6 ATK%. This is an existence witness only.':(currentLang==='ja'?'共通メイン：1 HP、2 ATK、3 DEF、4 CD、5 属性／貫通%、6 ATK%。存在性の証明のみです。':'共用主詞條：1 HP、2 ATK、3 DEF、4 暴傷、5 屬傷／穿透%、6 大攻%。這只證明存在一組分配。');
+        details.appendChild(note);
+        const categoryLabels=currentLang==='en'?['CR','CD','ATK%','ATK flat','PEN']:(currentLang==='ja'?['会心率','会心ダメ','攻撃%','攻撃実数','貫通値']:['暴率','暴傷','大攻','小攻','穿透值']);
+        const slotLabels=currentLang==='en'?['Slot 1','Slot 2','Slot 3','Slot 4','Slot 5','Slot 6']:(currentLang==='ja'?['1枠','2枠','3枠','4枠','5枠','6枠']:['1號位','2號位','3號位','4號位','5號位','6號位']);
+        r.witness.forEach((row,index)=>{
+          const line=document.createElement('div');
+          line.className='mt-1';
+          const parts=row.map((count,i)=>count?categoryLabels[i]+' '+count:null).filter(Boolean);
+          line.textContent=slotLabels[index]+'：'+parts.join('／');
+          details.appendChild(line);
+        });
+        el.appendChild(details);
       }else if(r.status==='infeasible'){
         el.className='text-[10px] mt-1 text-rose-300';
         el.textContent=currentLang==='en'?'No solution under this shared template; other main-stat templates are not ruled out.':(currentLang==='ja'?'共通テンプレートでは解なし。他のメインステ構成まで不可能とは限りません。':'此共用模板下無解；不代表其他主詞條方案也不可行。');

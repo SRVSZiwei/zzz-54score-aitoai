@@ -13,3 +13,9 @@ test('impossible target has no witness',()=>{assert.equal(solve([0,54,0,0,0]),nu
 test('unsupported characters are classified as missing data',()=>{assert.match(html,/if\(!ATTACK_CONFIGS\.some\(c=>c\.id===agentId\)\)return \{status:'missing-data'/);});
 test('UI shows a limited-scope result and does not claim set validation',()=>{assert.match(html,/id="roll-legality-status"/);assert.match(html,/renderRollLegalityStatus\(key,v\.id\);/);assert.match(html,/套裝相容與實際取得尚未驗證/);});
 test('inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(Boolean);assert.equal(blocks.length,2);for(const x of blocks)assert.doesNotThrow(()=>new Function(x));});
+
+test('feasible result exposes the generated six-slot witness details in the UI',()=>{
+ assert.match(html,/Show generated six-slot witness/);
+ assert.match(html,/r\.witness\.forEach\(\(row,index\)=>/);
+ assert.match(html,/共用主詞條：1 HP、2 ATK、3 DEF、4 暴傷、5 屬傷／穿透%、6 大攻%/);
+});
