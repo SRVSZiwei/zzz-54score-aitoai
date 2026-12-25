@@ -140,3 +140,16 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - Run #147 仍只代表 Node／VM／靜態測試，不代表實際瀏覽器 pagehide、手機、Windows／WebView2 或真實磁碟耐久性。
 
 **結論：最新稽核文件提交已取得對應 CI；產品候選仍 v71.11，存檔多目的地 per-attempt 回報與關閉等待缺口明確保留為 M4 阻擋，不宣稱已修復。**
+
+
+## 2026-12-26｜100 項目標拆解與 CI 觸發
+
+- 新增 `docs/testing/2026-12-26-v71-100-point-acceptance-matrix.md`，將 M0–M10 拆成 100 個逐項驗收檢查點。
+- 目前矩陣：37 項已有 Repository／CI／有限來源證據（其中部分項目明確只屬社群參考），63 項 BLOCKED。這是盤點結果，不是 37 個產品功能已完成。
+- 100 項分布：M0 10、M1 10、M2 10、M3 10、M4 10、M5/M6 10、M7 10、M8 10、M9 10、M10 10。
+- 更新 workflow paths，將 100-point matrix 納入觸發條件；後續矩陣變更會跑 v71 static mapping workflow。
+- 建立矩陣的 commit：`b7a68b177d1132c70f1171e5cc3efb4783a14093`；workflow path 更新 commit：`a109dbef92b14e3e67ae4a4ecae96c98bd01c9a1`。
+- 本次沒有修改產品 HTML、計分公式、玩家資料或存檔 schema；沒有合併 main、部署 Sites 或發布。
+- 100 點盤點中真正阻擋完整 v71 的工作仍包含 M1 60 角色公式卡、M2 全角色／套裝合法性、M4 WP-15／18／24 核定及 Native／Linked per-attempt 模型、M3／M7–M9 實機驗收與 M10 D-026 交接。
+
+**結論：完成 100 個驗收目標的逐項拆解與證據分類，沒有把待辦灌水成已完成；候選版仍不是正式 v71。**
