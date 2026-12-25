@@ -20,8 +20,8 @@
     "bytes": 904363,
     "version_marker_count": 6,
     "source_commit": "cba888d857b03b7d465f2551694e45279c457ec7",
-    "verification_commit": null,
-    "verification_status": "pending GitHub Actions verification for v71.3 Claret crit-cap correction"
+    "verification_commit": "f690a976c870549225ed1bd6a105048c3ddced74",
+    "verification_status": "GitHub Actions Run 51818345598 SUCCESS on commit f690a976c870549225ed1bd6a105048c3ddced74; v71.3 source identity verified (Blob 3cfb9020a646e6c77a45ecab88b16ff81f6825c8, SHA-256 c4e6b176521f6f867fb0d98d62ef1895c785ba4c18f8a4d3cb9d0bfb2906a206, 904363 bytes, 6 markers); Sunbringer 8/8, Claret 8/8, all 12 independent suites PASS"
   },
   "build": {
     "mode": "source-only HTML snapshot",
