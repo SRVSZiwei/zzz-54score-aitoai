@@ -1097,3 +1097,13 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 
 
 - 最終候選驗證：GitHub Actions Run `51836164127`（#128）SUCCESS，所有 25 個主要步驟與清理步驟均完成；包含 Browser flush、JSON import partial-write、Linked write/close/abort、空 Box 3/3、manifest SHA-256／Git Blob／bytes、54 詞回歸、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 182 assertions／248 production score calls。這仍是 Node VM／靜態隔離 CI，不是瀏覽器、手機、Sites、Windows/WebView2 或遊戲內實機驗收。
+
+## 2026-12-26｜v71.11 候選更新（存檔匯入回滾）
+
+- 產品版號推進至 v71.11；唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`。
+- JSON 匯入先讀取本次涉及的 Browser localStorage 舊值，再逐鍵寫入；任何讀取／寫入失敗時，嘗試逐鍵還原舊值，並回復本次匯入前的記憶體資料與畫面狀態。
+- Browser 寫入失敗時取消匯入，不再保留「已套用但部分存檔失敗」的假成功狀態；若回滾本身也失敗，會明確警告不得關閉頁面並立即匯出可救回資料。
+- 已新增隔離測試：健康匯入、單鍵暫時失敗後完整回滾、持續失敗導致回滾不完整三種情境。
+- 目前 CI 正在驗證 v71.11；不得在 Actions 全部通過前宣稱修正驗收完成。
+- 本次沒有改存檔 schema、WP-15／WP-18／WP-24 正式政策、計分公式或角色數值；v70 FIX8 唯讀未動。
+- 仍未完成：60 角色公式／來源完整稽核、全角色六槽合法性、Windows／WebView2／手機／遊戲內實機、EXE、D-026 Gemini Hydrogen 交接及 Sites 部署。
