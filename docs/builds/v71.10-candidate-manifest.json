@@ -20,8 +20,8 @@
     "bytes": 908168,
     "version_marker_count": 6,
     "source_commit": "5e024c02f5f2baef9d41b195493d18f1e79cdc0f",
-    "verification_commit": null,
-    "verification_status": "Pending CI. Added conservative empty-Box import rejection and regression tests; no save schema, merge, or owner policy decision changed. Static CI is not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "verification_commit": "28f8fa110733dba6033b9533acf1818e40c775aa",
+    "verification_status": "GitHub Actions Run 51835393684 SUCCESS on commit 28f8fa110733dba6033b9533acf1818e40c775aa. Empty Box import protection 3/3 tests PASS; existing V3 adapter, WP-24 prototype, F-179, manifest integrity, score-cap, preview exclusion, Sunbringer/Claret boundaries, full HTML integrity, 54-roll regression, source coverage, marginal diagnostics, roll breakdown, six-slot solver and W0 182 assertions / 248 production score calls all PASS. Static/isolated CI only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
