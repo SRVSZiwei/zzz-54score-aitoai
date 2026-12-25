@@ -14,6 +14,10 @@
 8. [隔離 Chromium 人工觀察結果](2026-12-23-v71-GPT-6-7-14-isolated-chromium-manual-observation-result.md)：Runner／人工觀察紀錄；須區分 CI 靜態檢查與操作者實機完成狀態。
 9. [Google Sites 五頁 Gemini 檢驗報告](2026-12-22-Gemini-Hydrogen-Google-Sites-five-page-inspection-report.md)：舊網址與代理環境限制，不能當成現行五頁已完整實機驗收。
 
+## 2026-12-25｜保存鏈現況與停止 BAT 路線
+
+- [保存鏈現況、正式核定阻擋與無 BAT 後續方案](2026-12-25-v71-save-chain-current-blockers-and-no-BAT-plan.md)：重新核對唯一產品 HTML、WP-18／WP-24／P0 §9.6，記錄產品保存鏈缺陷與正式修復前置條件；明確停止 BAT／PY runner 操作，不代表產品已修復。
+
 ## 依主題查找
 
 | 主題 | 主要檔案／範圍 | 說明 |
