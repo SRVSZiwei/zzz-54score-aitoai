@@ -74,3 +74,9 @@ Branch：`audit/w0-rupture-delta-continuation-2026-12-21`
 - 已完成：最新產品資料抽取、14/14 54 詞總數、14/14 六槽見證重新驗算、賽斯提示現況核對、真斗暴率邊界邏輯核對。
 - 未完成：Node test runner 執行、全角色面板來源重建、遊戲內技能覆蓋率、瀏覽器／Windows 實機。
 - 未修改產品 HTML；沒有改變任何角色 benchmark；沒有修改 v70 FIX8；沒有 merge、deploy 或發布 Google Sites。
+
+
+## CI test harness correction (2026-12-26)
+
+- Run `51812796407` executed the new Node suite: 5／6 PASS, 1 failed because the test's regex was over-escaped and matched 0 allocation strings instead of 15. This was a test-harness defect, not a product formula failure.
+- Corrected the regex to match actual whitespace and the 15 literal 54-word allocations. A direct source scan now finds 15／15 and each sums to 54. Node CI rerun is pending.
