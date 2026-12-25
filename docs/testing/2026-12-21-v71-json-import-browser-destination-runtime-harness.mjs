@@ -10,7 +10,7 @@ const start=html.indexOf(marker);
 const end=html.indexOf("\n    });\n\n    function openDesktopModal",start);
 if(start<0||end<0)throw new Error('Could not locate production JSON import callback');
 const callback=html.slice(start+marker.length,end).trimEnd().replace(/^\s*\n/,'');
-async function runCase({failKey=null,persistent=false}) {
+async function runCase({failKey=null,persistent=false,snapshotFailKey=null}) {
   const attempted=[],successful=[],restored=[],events=[],counts={};
   const storage=new Map([['box','old-box'],['notes','old-notes'],['portraits','old-portraits'],['prefs','old-prefs'],['lang','old-lang']]);
   const elements={
@@ -35,7 +35,7 @@ async function runCase({failKey=null,persistent=false}) {
     applyUiFontScale:()=>{},selectAgent:()=>{},switchView:()=>{},
     buildFullDesktopPayload:()=>({prefs:{view:'rater'}}),
     localStorage:{
-      getItem:key=>storage.has(key)?storage.get(key):null,
+      getItem:key=>{if(key===snapshotFailKey)throw new Error('Synthetic snapshot SecurityError');return storage.has(key)?storage.get(key):null;},
       setItem:(key,value)=>{
         attempted.push(key);counts[key]=(counts[key]||0)+1;
         if(key===failKey && (persistent || counts[key]===1))throw new Error('Synthetic SecurityError');
@@ -50,7 +50,7 @@ async function runCase({failKey=null,persistent=false}) {
   };
   const source='function importHandler(){'+callback+'}\nimportHandler();';
   vm.runInNewContext(source,context,{timeout:1500});
-  return {failKey,persistent,attempted,successful,restored,
+  return {failKey,persistent,snapshotFailKey,attempted,successful,restored,memoryBox:context.userBox,
     storage:Object.fromEntries(storage),nativeSyncAttempts:events.filter(x=>x==='native-sync-attempt').length,
     successToast:events.some(x=>x.includes('匯入成功')),
     cancelledWithRollback:elements['io-modal-error'].textContent.includes('已回復原有存檔並取消'),
@@ -60,7 +60,8 @@ async function runCase({failKey=null,persistent=false}) {
 const healthy=await runCase({});
 const transient=await runCase({failKey:'notes',persistent:false});
 const persistentFailure=await runCase({failKey:'notes',persistent:true});
-for(const c of [healthy,transient,persistentFailure])console.log('JSON_IMPORT_TRANSACTION_CASE='+JSON.stringify(c));
+const snapshotFailure=await runCase({snapshotFailKey:'notes'});
+for(const c of [healthy,transient,persistentFailure,snapshotFailure])console.log('JSON_IMPORT_TRANSACTION_CASE='+JSON.stringify(c));
 if(healthy.successToast!==true||healthy.nativeSyncAttempts!==1)
  throw new Error('Healthy transaction did not complete and sync');
 if(!transient.cancelledWithRollback||transient.successToast||transient.nativeSyncAttempts!==0||
@@ -69,5 +70,7 @@ if(!transient.cancelledWithRollback||transient.successToast||transient.nativeSyn
  throw new Error('Transient Browser write failure did not restore all prior Browser values and cancel import');
 if(!persistentFailure.incompleteRollbackWarning||persistentFailure.successToast||persistentFailure.nativeSyncAttempts!==0)
  throw new Error('Persistent rollback failure was not explicitly surfaced');
-console.log('PASS: healthy import commits; transient write failure restores previous Browser values and cancels; persistent rollback failure is surfaced without false success.');
-console.log('SUMMARY: 3 isolated runtime cases.');
+if(snapshotFailure.attempted.length!==0||snapshotFailure.successToast||snapshotFailure.nativeSyncAttempts!==0||!snapshotFailure.memoryBox.old)
+ throw new Error('Browser snapshot failure did not fail closed before writes and restore in-memory state');
+console.log('PASS: healthy import commits; transient write failure restores previous Browser values and cancels; persistent rollback failure is surfaced; snapshot failure aborts before any write.');
+console.log('SUMMARY: 4 isolated runtime cases.');
