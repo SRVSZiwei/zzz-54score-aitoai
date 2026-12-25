@@ -882,3 +882,11 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 另修正搜尋分類計數排除 preview-only agents；回歸測試已加入 V3 Product Adapter CI；Run `51812361415` SUCCESS，preview exclusion 5／5 PASS。
 - v70 FIX8 唯讀；未 merge main、未部署 Google Sites。
 - 尚未完成全角色公式獨立複核、54 詞合法性驗證器、挽晝暴率敏感度獨立審查、玩家存檔政策核定與實機保存驗收、Windows／WebView2／EXE／桌寵測試。
+
+
+## 2026-12-26｜v71.0 候選來源身分與回退紀錄
+
+- 建立 `docs/builds/v71.0-candidate-manifest.json`，分開記錄產品版號 v71.0、遊戲資料標籤 ZZZ 3.4、54 詞極限 100.0% 基準標籤及未宣告的存檔 schema 狀態。
+- 唯一來源 `shared/app/ZZZ54Score_v70_Source.html`：Git Blob `411a48023a047581e3fd7cc1c500e3f7f6cf4536`；SHA-256 `89f1035ceb477543a164543e648cde252c16a8b0249c729057e96ed039cbcc04`；892,545 bytes；由 GitHub Actions Run 51812527794 取得。
+- 這是 source-only HTML snapshot，沒有宣稱已產生 BAT／EXE／離線包，也沒有部署 Google Sites。
+- M0 尚未全關：v70 FIX8 byte-exact GitHub 歸檔未完成；schemaVersion 尚未定義／核定；衍生產物 build pipeline 未完成。

@@ -490,3 +490,11 @@
 - [ ] Windows Builder／EXE／桌寵及 Google Sites 交付／實機驗收。
 
 **狀態：** 以上已勾選項目只表示分支程式修改與指定 CI 測試完成；不代表完整 v71 或正式發布核准。
+
+
+## 2026-12-26｜v71.0 M0 來源追溯補充
+
+- [x] 建立候選來源 manifest，記錄 canonical HTML 路徑、Git Blob SHA、SHA-256、byte length、source commit、建置模式、驗證時間及回退來源。
+- [x] 分開記錄產品版號、遊戲資料標籤、54 詞計分基準標籤與存檔 schema 狀態；schemaVersion 未宣告，不虛構版號。
+- [ ] v70 FIX8 byte-exact 歸檔至 GitHub；目前仍以檔案庫正本為受保護參照。
+- [ ] 存檔 schema／legacy mapping 正式核定；離線 HTML／BAT／EXE 及 Google Sites 衍生產物建置／驗收。

@@ -1,0 +1,28 @@
+# v71.0 未稽核候選｜來源與建置身分清單
+
+日期：2026-12-26  
+來源：`shared/app/ZZZ54Score_v70_Source.html`  
+Manifest：`docs/builds/v71.0-candidate-manifest.json`
+
+## 已記錄
+- 產品版本：v71.0（未稽核候選）。
+- 遊戲資料版本：ZZZ 3.4（目前只確認產品內嵌標籤，未有獨立資料包版本）。
+- 計分基準：54 詞極限 100.0%（目前是內嵌基準標籤，未有獨立版號；v70 FIX8 仍是唯讀回歸參照）。
+- 玩家存檔 schema：現行 HTML 沒有明確 schemaVersion；WP-15 及負責人決策仍待完成，未改存檔格式。
+- 唯一產品來源：`shared/app/ZZZ54Score_v70_Source.html`。
+- Git Blob SHA：`411a48023a047581e3fd7cc1c500e3f7f6cf4536`。
+- SHA-256：`89f1035ceb477543a164543e648cde252c16a8b0249c729057e96ed039cbcc04`。
+- 檔案大小：892,545 bytes。
+- 驗證來源：GitHub Actions Run `51812527794` 的 source identity step。
+
+## 建置與回退
+這一版目前是單檔 HTML 原始碼快照，沒有編譯／打包工具，因此不宣稱已產生離線包、BAT 或 EXE。重現方式是 checkout manifest 記錄的 source commit，再核對 Git Blob SHA、SHA-256 與 byte length。
+
+v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完整備份路徑列於 manifest。v70 FIX8 未修改，GitHub byte-exact 歸檔仍未完成。
+
+## 未完成
+- 遊戲資料包、計分基準與存檔 schema 尚未都有獨立正式版號。
+- v70 FIX8 byte-exact 歸檔、正式 build pipeline、離線 HTML／BAT／EXE 產物及 SHA 尚未完成。
+- 未 merge main、未部署 Google Sites、未取得正式發布核准。
+
+**本 manifest 只證明候選來源檔案身分可追溯，不代表 M0 全關通過或 v71 完整。**
