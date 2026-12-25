@@ -21,6 +21,8 @@ on:
       - 'docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs'
       - 'docs/testing/2026-12-26-v71-theory-source-coverage-inventory.md'
       - 'docs/testing/2026-12-26-v71-marginal-diagnostic.test.mjs'
+      - 'docs/testing/2026-12-26-v71-roll-breakdown-integrity.test.mjs'
+      - 'docs/testing/2026-12-26-v71-roll-breakdown-integrity.md'
       - 'docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs'
       - 'docs/builds/v71.0-candidate-manifest.json'
       - '.github/workflows/v71-v3-product-adapter-static.yml'
@@ -50,6 +52,8 @@ jobs:
         run: node --test docs/testing/2026-12-26-v71-theory-source-coverage.test.mjs
       - name: Run v71 raw-score marginal diagnostic tests
         run: node --test docs/testing/2026-12-26-v71-marginal-diagnostic.test.mjs
+      - name: Run all-agent roll breakdown arithmetic integrity tests
+        run: node --test docs/testing/2026-12-26-v71-roll-breakdown-integrity.test.mjs
       - name: Run W0 actual-versus-equivalent production regression
         run: node --input-type=commonjs < docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs
       - name: Save mapping test log
