@@ -1,0 +1,58 @@
+{
+  "candidate_status": "un-audited; not stable; not approved for player release",
+  "product_version": "v71.1",
+  "game_data_version": {
+    "label": "ZZZ 3.4",
+    "status": "embedded product label; game data package is not independently versioned"
+  },
+  "scoring_baseline_version": {
+    "label": "54-word extreme baseline = 100.0%",
+    "status": "embedded benchmark label; no separate versioned baseline package; v70 FIX8 remains a read-only regression reference"
+  },
+  "save_schema_version": {
+    "value": null,
+    "status": "not declared in current HTML; WP-15 and owner decisions remain pending; no save schema migration performed"
+  },
+  "canonical_source": {
+    "path": "shared/app/ZZZ54Score_v70_Source.html",
+    "git_blob_sha": "c73948006b9a5e4e1f011749db0dfbef794a5119",
+    "sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
+    "bytes": 904348,
+    "version_marker_count": 6,
+    "source_commit": "09598e07fb7981a09a3d15d5b6c14d175256c35b",
+    "verification_commit": null,
+    "verification_status": "pending GitHub Actions verification for v71.1 source identity"
+  },
+  "build": {
+    "mode": "source-only HTML snapshot",
+    "tool": "none; no compilation or bundling",
+    "tool_version": "not applicable",
+    "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
+    "artifact_sha256": "299956311f8db05067845be993267b1a023746c5cffd3dc8d57b5f5a951d7d69",
+    "created_at_utc": "2026-12-26",
+    "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
+  },
+  "reproducibility": {
+    "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
+    "verify_sha256": "sha256sum shared/app/ZZZ54Score_v70_Source.html",
+    "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
+  },
+  "rollback": {
+    "previous_candidate_blob_sha": "53a3ebfa81da01ca44cb7b0b40328f1806971e19",
+    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.1_有效詞條未登錄錯誤預設修正前完整產品備份.html",
+    "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
+    "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
+  },
+  "protected_reference": {
+    "v70_fix8": "read-only; not modified",
+    "github_byte_exact_archive": "not completed"
+  },
+  "deployment": {
+    "github_branch": "audit/w0-rupture-delta-continuation-2026-12-21",
+    "merged_to_main": false,
+    "google_sites_deployed": false,
+    "offline_html_built": false,
+    "bat_built": false,
+    "exe_built": false
+  }
+}
