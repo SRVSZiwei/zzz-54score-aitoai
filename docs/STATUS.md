@@ -1117,3 +1117,10 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 產品檔 Blob：`91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`；SHA-256：`ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`；911,687 bytes。
 - CI 僅為 Node VM／靜態隔離驗證；不代表瀏覽器、手機、Google Sites、Windows／WebView2、EXE、桌寵或遊戲內實機通過。
 - v71.11 仍是未稽核候選，不是完整 v71。M0、M1、M2、M4、M7–M10 仍有明確阻擋；不合併 main、不部署 Sites、不修改 v70 FIX8。
+
+
+### PR #17 最新分支最終 CI 補記
+
+- PR #17 head `ff50c8810c77b51710b7f5f2034ada94a392949e` 已由 GitHub Actions Run `51837484578` SUCCESS 驗證，28 個步驟全數成功。
+- PR #17 維持 Draft／Open，未合併；main 未改動；Google Sites 未部署。
+- 此次成功僅涵蓋 Node VM／靜態隔離測試，v71 整體仍未結案。
