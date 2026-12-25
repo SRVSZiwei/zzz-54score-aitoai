@@ -1,6 +1,6 @@
 # 測試與稽核資料索引
 
-## 2026-12-26｜v71.1 未稽核候選
+## 2026-12-26｜v71.2 未稽核候選\n\n- [v71.2 挽晝 200% 銳暴率封頂修正](2026-12-26-v71-2-sunbringer-crit-cap-correction.md)：依 128% 局外暴率＋72% 進戰加成修正挽晝模型；新增 8 項實際 score 函式邊界測試，CI 待回報。\n\n## 2026-12-26｜v71.1 未稽核候選
 
 - [v71.1 未登錄詞條數不再誤顯示 54](2026-12-26-v71-1-unknown-roll-count-display-correction.md)：修正缺少獨立分配資料時錯誤預設為 54 詞；新增回歸測試，CI 待本次提交後執行。\n- [v71.1 未登錄詞條數不再誤顯示 54](2026-12-26-v71-1-unknown-roll-count-display-correction.md)：修正缺少獨立分配資料時錯誤預設為 54 詞；回歸測試已加入既有來源覆蓋測試檔；GitHub Actions Run 51816929974 SUCCESS，理論／來源覆蓋 8／8，manifest 6／6。\n- [v71.0 原始計分值與顯示封頂分離](2026-12-26-v71-0-raw-score-display-cap-separation.md)：移除 27 個模型公式外層 105% 截斷，新增 rawPct／displayPct 共用轉換；Node CI 15／15 PASS。
 - [v71.0 前瞻角色分類計數排除](2026-12-26-v71-preview-category-count-exclusion.md)：修正搜尋分類數字將前瞻角色計入的問題；Node CI 結果待本次 commit 後回報。
