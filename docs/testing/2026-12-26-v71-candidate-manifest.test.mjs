@@ -29,3 +29,9 @@ test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.deployment.exe_built,false);
  assert.equal(manifest.deployment.google_sites_deployed,false);
 });
+
+test('all four language badges identify v71.0 as an un-audited candidate',()=>{
+ const badges=html.split(/\r?\n/).filter(line=>/badge_top:/.test(line));
+ assert.equal(badges.length,4);
+ for(const line of badges) assert.match(line,/未稽核候選|Un-audited Candidate|未監査候補/);
+});

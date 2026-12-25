@@ -15,30 +15,31 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "411a48023a047581e3fd7cc1c500e3f7f6cf4536",
-    "sha256": "89f1035ceb477543a164543e648cde252c16a8b0249c729057e96ed039cbcc04",
-    "bytes": 892545,
+    "git_blob_sha": "a71eaa999b8e4bed875888ea03b5941f9cb8e9da",
+    "sha256": "c64eee198627463f51525ca6b47abaa2e97b27ea86fa40702a13190f7f99e764",
+    "bytes": 892561,
     "version_marker_count": 6,
-    "source_commit": "cf1176bec5630cdcb613eba5a6a7785ffa3f0193",
-    "verification_commit": "87909f286652694a36f530c0694c7dff9d390d03"
+    "source_commit": null,
+    "verification_commit": null,
+    "verification_status": "pending CI"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "89f1035ceb477543a164543e648cde252c16a8b0249c729057e96ed039cbcc04",
-    "created_at_utc": "2026-12-25T16:12:06.584Z",
-    "result": "source snapshot identity verified by GitHub Actions; no EXE or derived site artifact produced"
+    "artifact_sha256": "c64eee198627463f51525ca6b47abaa2e97b27ea86fa40702a13190f7f99e764",
+    "created_at_utc": "2026-12-26T00:00:00Z",
+    "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
   "reproducibility": {
-    "checkout_commit": "cf1176bec5630cdcb613eba5a6a7785ffa3f0193",
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
     "verify_sha256": "sha256sum shared/app/ZZZ54Score_v70_Source.html",
     "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
   },
   "rollback": {
-    "v71_candidate_pre_preview_fix_blob_sha": "bd2f61b9987c286b0c4cdafd326bdc40195cf892",
+    "previous_candidate_blob_sha": "411a48023a047581e3fd7cc1c500e3f7f6cf4536",
+    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_前瞻角色分類計數修正前完整產品備份.html",
     "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
     "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
   },
