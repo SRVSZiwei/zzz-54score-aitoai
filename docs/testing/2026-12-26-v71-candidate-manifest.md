@@ -81,5 +81,5 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 - v71.8 正式候選身分檔為 docs/builds/v71.8-candidate-manifest.json；不再以 v71.0 路徑承載新版本 manifest。
 - 唯一來源 shared/app/ZZZ54Score_v70_Source.html：Blob 2280c3573e30af4adc5aa544fb6b2af6a21eaef1；SHA-256 e698d045be72b6e27f9ff120f543a95be866d4b01e54ad6002a9f930620f4762；906,543 bytes；6 個 v71.8 標記。
 - Run 51829387282 在原 manifest 路徑下已對 v71.8 source 執行 14 組測試，150／150 PASS，W0 182 assertions／248 calls PASS。
-- 已將測試與 workflow 改為讀取／監看 v71.8 專屬 manifest；這項路徑更換需要新 CI 再次確認。
+- 已將測試與 workflow 改為讀取／監看 v71.8 專屬 manifest；Run 51831319493 SUCCESS，14 組測試 151／151 PASS，W0 182 assertions／248 calls PASS。前兩次追加 run 的 manifest 測試斷言錯誤已修正。
 - 仍為未稽核候選；不代表 M1／M2、存檔安全、桌面／網站實機或正式發布驗收通過。
