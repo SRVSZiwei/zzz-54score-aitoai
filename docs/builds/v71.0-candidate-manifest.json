@@ -15,21 +15,21 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "a71eaa999b8e4bed875888ea03b5941f9cb8e9da",
-    "sha256": "6d1c119e3f5745e66fec6d17ee10ed552716223f3ed3c268f1ee3b913a89c843",
-    "bytes": 892561,
+    "git_blob_sha": "95afe52d65ccc1f05b2aa91c208e9d69642578dc",
+    "sha256": "944c770367dd7d378b0697776bd8c9cdafbb25c397a0f730066f736bab18afc5",
+    "bytes": 897960,
     "version_marker_count": 6,
-    "source_commit": "dba9f77e9f4cc3cd187305bf1fcd9cc0350495d8",
+    "source_commit": "9ed7a857f34008ba54b7f7f2eb7db84dd8343a49",
     "verification_commit": null,
-    "verification_status": "pending rerun after manifest test harness correction"
+    "verification_status": "pending CI for local marginal diagnostic"
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "6d1c119e3f5745e66fec6d17ee10ed552716223f3ed3c268f1ee3b913a89c843",
-    "created_at_utc": "2026-12-25T16:20:01.276Z",
+    "artifact_sha256": "944c770367dd7d378b0697776bd8c9cdafbb25c397a0f730066f736bab18afc5",
+    "created_at_utc": "2026-12-26T00:00:00Z",
     "result": "source snapshot identity to be verified by GitHub Actions; no EXE or derived site artifact produced"
   },
   "reproducibility": {
@@ -38,8 +38,8 @@
     "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
   },
   "rollback": {
-    "previous_candidate_blob_sha": "411a48023a047581e3fd7cc1c500e3f7f6cf4536",
-    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_前瞻角色分類計數修正前完整產品備份.html",
+    "previous_candidate_blob_sha": "a71eaa999b8e4bed875888ea03b5941f9cb8e9da",
+    "previous_candidate_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_邊際診斷新增前完整產品備份.html",
     "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
     "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
   },

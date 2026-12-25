@@ -32,3 +32,11 @@ v70.19 原始產品備份 SHA：`b4fe89cd87a89573d26731fe253c1027cd4f6c5b`；完
 
 - Run `51813524738` exposed two test harness issues after the Traditional Chinese badge fix: the locally calculated SHA-256 in the manifest was incorrect, and the appended badge test referenced a non-existent `html` variable. Product source parsed successfully; other suites passed.
 - Replaced the manifest hash with the exact `sha256sum` emitted by GitHub Actions (`6d1c119e…a89c843`, 892,561 bytes; Git Blob `a71eaa…b8e9da`) and changed the test to inspect `source.toString('utf8')`. CI rerun pending.
+
+
+## v71 邊際診斷功能新增（2026-12-26）
+
+- 新增「局部邊際分數（下一格輸入）」面板；逐欄位以該欄位 step 增加一次，重新呼叫未封頂模型分數，顯示 Δ 百分點。
+- 明確標示這是 54 詞極限原始值（未套用開荒／小畢業倍率）、單欄位局部試算，不是全域最佳配裝。
+- 面板能分辨已達欄位上限、目前超出欄位上限及非有限模型值；不改使用者輸入、不寫入 Box。
+- 新增 9 項 Node 回歸測試，CI 待執行。
