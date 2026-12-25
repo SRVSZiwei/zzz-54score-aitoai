@@ -59,7 +59,7 @@ test('bar retains the 129.3 theoretical panel maximum and flags values above the
  assert.equal(crBar.max,129.3);
  assert.equal(crBar.warnOver,128);
 });
-test('Claret remains on its separate +43 model and is not changed by Sunbringer correction',()=>{
+test('Claret uses its own +71 model, separate from Sunbringer +72',()=>{
  const claret=html.slice(sunEnd,html.indexOf('\n      yidhari: {',sunEnd));
  assert.match(claret,/const crBase = s\.cr \+ 43;/);
  assert.match(claret,/getCritThresholdStatusNote\(v\.cr, 43, 200, '二次銳暴率'\)/);
