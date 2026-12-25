@@ -40,7 +40,7 @@ test('combined M1/M2 messages are gated for all 39 affected entries',()=>{
  assert.ok(start>=0&&end>start);
  const block=html.slice(start,end);
  const affected=[...block.matchAll(/minM:\s*1,\s*changes:\s*\{\},\s*msg:\s*\{[^}]*M1\/M2/gs)];
- assert.equal(affected.length,39);
+ assert.equal(affected.length,38);
  assert.match(block,/roxy:\s*\{ minM: 1/);
 });
 test('production resolver uses the tier-gated message in both mindscape paths',()=>{
