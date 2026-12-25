@@ -14,3 +14,11 @@ test('15 regular unmeasured agents and one preview agent are separated',()=>{ass
 test('preview gate overrides theory-measured lookup',()=>{assert.match(html,/if \(!agentId \|\| PREVIEW_AGENTS\[agentId\]\) return 'unmeasured';/);});
 test('data-source registry is empty and defaults to unverified',()=>{assert.match(html,/const AGENT_DATA_SOURCE_STATUS = Object\.freeze\(\{\}\);/);assert.match(html,/return DATA_SOURCE_STATUS_VALUES\.includes\(status\) \? status : 'unverified';/);});
 test('all inline JavaScript blocks compile',()=>{const blocks=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(s=>s.trim());assert.equal(blocks.length,2);for(const block of blocks)assert.doesNotThrow(()=>new Function(block));});
+
+test('missing roll-breakdown data never defaults to a fabricated 54-roll claim',()=>{
+ assert.match(html,/const rollNum = rb \? String\(rb\.total\) : null;/);
+ assert.match(html,/Effective-roll breakdown: not registered/);
+ assert.match(html,/有效詞條分配：尚未登錄/);
+ assert.match(html,/Unverified roll breakdown:/);
+ assert.doesNotMatch(html,/const rollNum = rb \? String\(rb\.total\) : '54';/);
+});
