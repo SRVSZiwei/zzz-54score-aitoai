@@ -86,3 +86,10 @@ test('Claret conditional buff assumption is localized in English and Japanese',(
  assert.match(ja,/猩紅銘刻／対象攻撃/);
  assert.match(ja,/味方追加バフは含みません/);
 });
+
+test('Simplified Chinese display converts the conditional +71 assumption note',()=>{
+ const zh=buildScore('zh-CN')(panel(129)).notes[1];
+ assert.match(zh,/本項 \\+71%/);
+ assert.match(html,/if \(currentLang === 'zh-CN'\) return toZhCN\(str\);/);
+ assert.ok(html.includes("diagEl.innerHTML = [...prevNote, ...res.notes].map(n => `<div>${localizeText(n)}</div>`).join('');"));
+});
