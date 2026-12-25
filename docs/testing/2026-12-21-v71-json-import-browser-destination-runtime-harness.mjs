@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Execute production JSON import callback with synthetic transactional storage.
- * Node VM only; not browser, Windows, or real localStorage validation.
+ * Node VM only; covers snapshot failure, compensating rollback and rollback failure; not browser, Windows, or real localStorage validation.
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
