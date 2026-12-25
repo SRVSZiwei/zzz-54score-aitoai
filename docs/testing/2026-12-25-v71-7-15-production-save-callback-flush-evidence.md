@@ -97,5 +97,6 @@ Blob SHA：`1ff21aebfc48d380f122a2636edd11115f75325f`
 - 修改前完整 HTML 已備份：`mailbox/02-GPT-6/2026-12-25_7-15_v70.16_穿透值輸入提示修正前完整產品備份.html`，其 Blob SHA 與舊產品一致：`d9d9f0b2b5c823fb6245699c5b11b8407ae82dee`。
 - 修改後產品 Blob SHA：`74260be160651f82228484229b71ac7f9674c4da`。
 - 新增 5 個 production snippet VM tests：`docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`，Blob SHA：`eb8b849f5f8923f16067747dd4edf86510b5cfe6`。
-- 測試檔已提交，但目前沒有對應 GitHub Actions run；尚未宣稱測試執行通過。需在具 Node.js 的環境執行 `node --test docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs`。
+- 已直接從最新產品 HTML 擷取上述 production warning block，在隔離 JavaScript 執行環境實際執行 6 個案例：17 提示、18 不提示、非 PEN 角色不提示、非 extreme 模式不提示、英文、日文，6/6 PASS；並確認 17 不改輸入值與分數。這不是完整頁面瀏覽器測試。
+- Node.js 測試檔已提交，但目前沒有對應 GitHub Actions run；尚未在 Node.js runtime 執行整個 `node --test docs/testing/2026-12-25-v70-16-pen-roll-integrity.test.mjs` 測試檔。
 - 這是提醒性修正，不是全角色 54 詞合法性驗收，也不代表穿透值 17 的來源已被完全拆解。
