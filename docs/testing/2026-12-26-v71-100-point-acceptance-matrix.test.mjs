@@ -31,3 +31,16 @@ test('each acceptance checkpoint has an explicit evidence or blocker status',()=
   assert.ok(m[3].startsWith('PASS｜')||m[3].startsWith('部分｜')||m[3].startsWith('BLOCKED｜'),m[2]);
  }
 });
+
+
+test('summary table matches the 100 individually classified checkpoints',()=>{
+ const counts={PASS:0,'部分':0,'BLOCKED':0};
+ for(const m of numbered){
+  const status=m[3].split('｜')[0];
+  assert.ok(Object.hasOwn(counts,status),status);
+  counts[status]++;
+ }
+ assert.deepEqual(counts,{PASS:34,'部分':4,'BLOCKED':62});
+ assert.match(matrix,/\| M4 玩家資料保存安全 \| 10 \| 6 \| 4 \|/);
+ assert.match(matrix,/\| \*\*合計\*\* \| \*\*100\*\* \| \*\*38\*\* \| \*\*62\*\* \|/);
+});
