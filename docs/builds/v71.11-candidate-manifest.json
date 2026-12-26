@@ -15,22 +15,22 @@
   },
   "canonical_source": {
     "path": "shared/app/ZZZ54Score_v70_Source.html",
-    "git_blob_sha": "7ee7ed4492fe21dbf306a53453f7a857b8bc9cf3",
-    "sha256": "0ce08529ae7ab4a2b652ed0bd63ed2eec1d5b53ca31118f03a1cd9b3c2050486",
-    "bytes": 913461,
+    "git_blob_sha": "5ac6004bf8bfe7cfa53c96c6306d7158497789a9",
+    "sha256": "3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2",
+    "bytes": 913541,
     "version_marker_count": 6,
-    "source_commit": "11b2ff722d06c5ed1d039cb5fa6ccf964c4191ec",
-    "verification_commit": "c6f4118931ce560095c1ae3178cd4c47a2bff2d9",
-    "verification_status": "Source identity captured by GitHub Actions Run 162; workflow failed at JSON import runtime harness because the harness context lacked the new per-key status helper. Save/flush harness ran 11 isolated cases but cross-key cases were not actually invoked yet. This verification is not a PASS; see subsequent corrective commits. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "source_commit": "e6c33cc4d8f14a213f43c259e275e978c82b6974",
+    "verification_commit": "744fd34c33203f96acf898943279834fd3a9b182",
+    "verification_status": "Run #169 includes the per-key Browser save/flush fix and two opposite-order cross-key failure cases; final run result pending. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "0ce08529ae7ab4a2b652ed0bd63ed2eec1d5b53ca31118f03a1cd9b3c2050486",
+    "artifact_sha256": "3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2",
     "created_at_utc": "2026-12-26",
-    "result": "v71.11 source snapshot; Browser persistence now tracks Box, prefs, notes and portraits independently to prevent a later successful key write from clearing an earlier failure. Cross-key and JSON import regression harness corrections are pending CI verification. No EXE or derived site artifact produced."
+    "result": "v71.11 source snapshot; Browser persistence tracks Box, prefs, notes and portraits independently; flush and blocked-state handling preserve unrelated prior failures. Opposite-order cross-key and JSON import rollback VM tests included. Run #169 final CI result pending. No EXE or derived site artifact produced."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
