@@ -377,3 +377,16 @@
 - 本次盤點 37 項已有 Repository／CI／有限來源證據，63 項仍 BLOCKED；37 項不等於 37 個功能完成，尤其 community_reference 不等於公式核實。
 - 矩陣變更已加入 v71 CI workflow path filter；對應 CI 仍須以最新 HEAD 的 Run 結果判定。
 - 不修改產品 HTML、計分公式、玩家資料或存檔 schema；不合併 main、不部署 Sites、不發布。
+
+
+## 2026-12-27｜v71.11 最新候選 HEAD 複核（8-4）
+
+- [x] 重新核對 PR #17：Open／Draft／未合併；分支 `work/v71.11-empty-box-import-guard-2026-12-26`。
+- [x] 產品唯一主程式：`shared/app/ZZZ54Score_v70_Source.html`；Blob `5ac6004bf8bfe7cfa53c96c6306d7158497789a9`；SHA-256 `3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2`；913,541 bytes；6 個 v71.11 markers。
+- [x] Run `51971726181` SUCCESS；30 個 job steps 全部成功，含矩陣、V3 adapter、存檔隔離測試、54 詞／PEN／solver／W0 回歸。
+- [ ] Native／Linked per-attempt result 尚未整合正式產品；WP-15／WP-18／WP-24 未核定，存檔政策不得自行變更。
+- [ ] M1 仍只有 15／60 community_reference，45／60 unverified；完整公式卡及遊戲內核對未完成。
+- [ ] M2 仍僅 14 組強攻配置有 witness；全角色／變體、套裝互斥與遊戲可達性未完成。
+- [ ] Chrome／Edge／WebView2、手機、Windows／EXE／桌寵、D-026 Gemini Hydrogen 1-2 交接、Google Sites 實測與發布核准均未完成。
+- v70 FIX8 維持唯讀；本次不修改玩家資料、不合併 main、不部署、不發布。
+- 本紀錄只代表 CI／Repository 證據更新，不代表 v71 整體完成。
