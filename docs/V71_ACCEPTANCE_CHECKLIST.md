@@ -399,3 +399,11 @@
 - [ ] WP-24 正式核定結果勾選仍未完成；WP-18 正式核定結果勾選及主要來源操作細節仍待補。
 - [ ] WP-15 schema 正式核定單未找到，save schema 仍未定義；Python 3.14.4 測試不等於 Python 3.15.3／Windows 實機驗收。
 - [ ] Native／Linked per-attempt result、瀏覽器／手機／Windows 實測與 D-026 發布交接仍未完成。
+
+
+### 2026-12-27｜8-6 文件一致性校正
+
+- [x] 更正 B3 子問題狀態：已回答選項 1（警告後允許直接離開／關閉，不要求第二次確認）。
+- [ ] WP-24 正式核定結果勾選仍未完成；WP-18 正式核定及主要來源操作細節仍未完成；WP-15 schema 未核定。
+- [ ] Native／Linked per-attempt destination result 尚未整合正式產品；Chrome／Edge／WebView2、手機、Windows／EXE／桌寵與 Google Sites 實測未完成。
+- 8-6 只修正文件一致性，並未解除 M4 或任何實機驗收關卡。
