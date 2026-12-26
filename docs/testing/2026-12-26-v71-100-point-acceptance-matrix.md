@@ -1,7 +1,7 @@
 # v71 100 項目標稽核矩陣（候選版）
 
 日期：2026-12-26  
-基準：PR #17 HEAD `614450efccc3c635d200eb0d57573328472872ff`；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
+基準：PR #17 HEAD `f94e4ba959cc92dbe0dd0fc54262645728f71e2c`（2026-12-26 重新核對）；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
 
 ## 判讀規則
 
@@ -163,3 +163,17 @@
 
 本矩陣將 v71 拆成 100 個可追蹤驗收點。已完成的項目集中在 Repository 識別、CI 靜態回歸及有限的 Node／VM 存檔測試；角色公式全覆蓋、全角色六槽合法性、正式存檔政策、瀏覽器／手機／Windows 實測、D-026 交接及發布核准仍是阻擋。這份矩陣不授權合併 main、Sites 部署或玩家發布。
 
+
+
+## 2026-12-26｜8-3 Native／Linked 保存路徑現況複核
+
+- 本次直接讀取 PR #17 HEAD `f94e4ba959cc92dbe0dd0fc54262645728f71e2c` 的唯一產品主程式；產品 Blob 仍為 `5ac6004bf8bfe7cfa53c96c6306d7158497789a9`。
+- Native `syncDesktopDiskSave()` 仍以全域 `desktopDiskSaveLastOk` 記錄最後結果；Linked `queueLinkedFileWrite()` 仍以全域 `linkedFileSaveLastOk` 記錄最後結果。兩者沒有 per-attempt identity、attemptId 或各目的地結果物件。
+- `flushPendingSaves()` 仍先重設 Native／Linked 狀態，再排入／等待目前的 Promise chain；回報的是當前全域旗標，不是可追溯的單次保存結果。
+- `pagehide` handler 只呼叫 flush 並附加 catch，不等待完成。這是現行程式行為盤點；是否改為等待或允許離開，受 WP-24 未核定的 B3 子問題限制，不擅自更改。
+- WP-18 已收到 A1／B1／C2 選項，但正式核定欄仍空白；WP-24 已收到 A2／B3／C3／D1，但 B3 子問題及核定欄仍空白。不得將選項提交視為產品修改授權。WP-15 schema 亦未核定，manifest 的 save_schema_version.value 仍為 null。
+- 因上述正式決策未核定，本輪不把 V3 per-attempt prototype 接入正式產品，避免改變主要來源、部分成功與關閉等待語意。
+- 最新 HEAD 對應 push CI Run `51968229492`（#179）SUCCESS；此為 Node／VM／靜態隔離測試，不代表 Native 實際磁碟、File System Access API、pagehide、Chrome／Edge／WebView2 或 Windows 實測。
+- 100 點矩陣原有 37 PASS／部分、63 BLOCKED 統計不變；本次只更新基準 HEAD 與補充證據，不把缺少的實機或負責人核定改標通過。
+
+**結論：Native／Linked per-attempt destination result 仍是 M4 阻擋；此輪完成最新 HEAD 與程式行為複核，沒有擅自更改存檔政策、產品 HTML、玩家資料或發布狀態。**
