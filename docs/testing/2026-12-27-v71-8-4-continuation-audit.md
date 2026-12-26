@@ -27,14 +27,14 @@
 
 - M1：15／60 只有 community_reference，45／60 unverified；完整公式卡、官方／遊戲內數值與獨立複核未完成。
 - M2：14 組強攻配置有六槽 witness；其他角色／變體、主副詞條互斥、套裝可達性與遊戲內取得仍未完成。
-- M4：Native／Linked per-attempt destination result 尚未整合正式產品；WP-15、WP-18、WP-24 未核定。WP-24 B3 子問題未回答，不能自行決定關閉等待政策。
+- M4：Native／Linked per-attempt destination result 尚未整合正式產品；WP-15 schema 尚未核定；WP-18／WP-24 正式核定結果勾選仍未完成。WP-24 B3 子問題已回答為選項 1（警告後允許直接離開／關閉，不要求第二次確認），但尚未形成完整正式產品修改授權。
 - M3／M5／M6：完整瀏覽器互動、手機／桌面操作、存檔往返、可及性及全頁四語校對未完成。
 - M7–M9：無正式 EXE、SHA、建置日誌、Windows／WebView2／桌寵／離線實機證據。
 - M10：依 D-026，Sites 線上驗收前需先交接 1-2（Gemini Hydrogen）並通知負責人；尚未交接、部署或發布。
 
 ## 卡關／跳過紀錄
 
-- 跳過 Native／Linked per-attempt 產品整合：正式存檔政策未核定，避免擅自改變來源權威、部分成功及關閉語意。
+- 跳過 Native／Linked per-attempt 產品整合：正式存檔政策仍未完整核定；雖 WP-24 B3 子問題已有答案，但 WP-18 主要來源細節與兩份核定結果勾選仍未完成，避免擅自改變來源權威、部分成功及關閉語意。
 - 跳過 Windows／瀏覽器／手機／遊戲內實測：目前工具沒有這些目標實機證據，不以 Node VM 代替。
 - 跳過 EXE 建置與 Sites 部署：無已核准工具鏈／實機驗收／D-026 交接與發布核准。
 - v70 FIX8 保持唯讀；不合併 main、不建立平行產品 HTML、不發布玩家正式版。
@@ -50,3 +50,12 @@
 - 原始日誌顯示 manifest 的 SHA-256、Git Blob SHA、bytes、version markers、schema null 與部署狀態測試均通過；唯一失敗是 test fixture 沒有同步。
 - 已將 `docs/testing/2026-12-26-v71-candidate-manifest.test.mjs` 的 expected verification commit、Run ID 與測試名稱同步為 manifest 現值。
 - 這是測試基準不同步，不是產品 HTML／玩家存檔功能失敗；仍須等待修正後新 CI 確認。未把失敗 Run 當成成功。
+
+
+## WP-24 決策狀態更正（直接核對核定單）
+
+- 直接讀取 `docs/decisions/WP-24_保存完成與關閉等待政策_負責人核定單.md`：B3 子問題已填答「選項 1」，警告後允許玩家直接離開／關閉，不要求第二次確認。
+- 核定人姓名不公開，核定日期記錄為 2026-12-24；正式核定結果勾選仍未完成。
+- WP-18 核定單亦記錄 A1／B1／C2、核定日期 2026-12-24、核定人姓名不公開，但正式核定結果勾選仍未完成，且主要來源選擇／讀取失敗時的操作細節待補。
+- 因此，先前「B3 子問題未回答」是文件摘要過時，本次已更正；但不把已填答選項升格成正式核定授權。
+- WP-15 目前在 `docs/decisions/` 未找到正式核定單；僅有舊稽核／測試文件，schema 仍未核定。
