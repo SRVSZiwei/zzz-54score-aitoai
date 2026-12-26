@@ -4597,6 +4597,15 @@
 
     let storageBlockedWarned = false;
     let browserStorageLastOk = true;
+    // Track each Browser persistence key independently so a later successful
+    // write cannot erase an earlier failure from the same save cycle.
+    let browserStorageKeyStatus = { box: true, prefs: true, notes: true, portraits: true };
+    function setBrowserStorageKeyStatus(key, ok) {
+      if (Object.prototype.hasOwnProperty.call(browserStorageKeyStatus, key)) {
+        browserStorageKeyStatus[key] = Boolean(ok);
+      }
+      browserStorageLastOk = Object.values(browserStorageKeyStatus).every(Boolean);
+    }
     let desktopDiskSaveWarned = false;
     let linkedFileSaveWarned = false;
     let desktopDiskSaveLastOk = true;
@@ -4764,36 +4773,34 @@
 
     function savePortraits() {
       if (isBootstrapping) return;
-      browserStorageLastOk = true;
       if (portraitsStorageReadBlocked) {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('portraits', false);
         showShareToast(localizeText('頭像存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含頭像的有效完整存檔。'));
         return;
       }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       const portraitJson = JSON.stringify(userPortraits);
       if (portraitJson.length > 3500000) {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('portraits', false);
         showShareToast(currentLang === 'en'
           ? 'Portrait collection is too large for browser storage. Remove some GIF portraits or use smaller images.'
           : (currentLang === 'ja' ? '画像コレクションがブラウザー保存容量を超えています。GIFを減らすか小さい画像を使用してください。'
             : localizeText('自訂頭像總容量過大，瀏覽器可能無法保存；請減少 GIF 數量或改用較小圖片。')));
       } else {
-        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
+        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); storageBlockedWarned = false; setBrowserStorageKeyStatus('portraits', true); } catch(e) { setBrowserStorageKeyStatus('portraits', false); warnStorageWriteFailure(); }
       }
       syncDesktopDiskSave();
     }
 
     function saveNotes() {
       if (isBootstrapping) return;
-      browserStorageLastOk = true;
       if (notesStorageReadBlocked) {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('notes', false);
         showShareToast(localizeText('備註存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含備註的有效完整存檔。'));
         return;
       }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); storageBlockedWarned = false; setBrowserStorageKeyStatus('notes', true); } catch(e) { setBrowserStorageKeyStatus('notes', false); warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
 
@@ -4958,9 +4965,8 @@
 
     function savePrefs(preserveBrowserStatus = false) {
       if (isBootstrapping) return;
-      if (!preserveBrowserStatus) browserStorageLastOk = true;
       if (prefsStorageReadBlocked) {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('prefs', false);
         showShareToast(localizeText('偏好設定存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整存檔。'));
         return;
       }
@@ -4968,22 +4974,25 @@
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs));
         storageBlockedWarned = false;
-      } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
+        setBrowserStorageKeyStatus('prefs', true);
+      } catch(e) { setBrowserStorageKeyStatus('prefs', false); warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      browserStorageLastOk = true;
       if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked) {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('box', !boxStorageReadBlocked);
+        setBrowserStorageKeyStatus('notes', !notesStorageReadBlocked);
+        setBrowserStorageKeyStatus('portraits', !portraitsStorageReadBlocked);
+        setBrowserStorageKeyStatus('prefs', !prefsStorageReadBlocked);
         if (!boxStorageRecoveryWarned) {
           boxStorageRecoveryWarned = true;
           showShareToast(localizeText('玩家資料區塊無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整備份或綁定有效完整存檔。'));
         }
         return;
       }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); storageBlockedWarned = false; } catch(e) { browserStorageLastOk = false; warnStorageWriteFailure(); }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); storageBlockedWarned = false; setBrowserStorageKeyStatus('box', true); } catch(e) { setBrowserStorageKeyStatus('box', false); warnStorageWriteFailure(); }
       savePrefs(true);
     }
 
