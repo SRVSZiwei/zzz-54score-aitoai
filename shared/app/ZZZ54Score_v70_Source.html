@@ -4914,10 +4914,10 @@
           }
         }
       } else {
-        setBrowserStorageKeyStatus('box', !boxStorageReadBlocked);
-        setBrowserStorageKeyStatus('notes', !notesStorageReadBlocked);
-        setBrowserStorageKeyStatus('portraits', !portraitsStorageReadBlocked);
-        setBrowserStorageKeyStatus('prefs', !prefsStorageReadBlocked);
+        if (boxStorageReadBlocked) setBrowserStorageKeyStatus('box', false);
+        if (notesStorageReadBlocked) setBrowserStorageKeyStatus('notes', false);
+        if (portraitsStorageReadBlocked) setBrowserStorageKeyStatus('portraits', false);
+        if (prefsStorageReadBlocked) setBrowserStorageKeyStatus('prefs', false);
         clearTimeout(fileSaveTimer);
         fileSaveTimer = null;
       }
@@ -4985,10 +4985,10 @@
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked) {
-        setBrowserStorageKeyStatus('box', !boxStorageReadBlocked);
-        setBrowserStorageKeyStatus('notes', !notesStorageReadBlocked);
-        setBrowserStorageKeyStatus('portraits', !portraitsStorageReadBlocked);
-        setBrowserStorageKeyStatus('prefs', !prefsStorageReadBlocked);
+        if (boxStorageReadBlocked) setBrowserStorageKeyStatus('box', false);
+        if (notesStorageReadBlocked) setBrowserStorageKeyStatus('notes', false);
+        if (portraitsStorageReadBlocked) setBrowserStorageKeyStatus('portraits', false);
+        if (prefsStorageReadBlocked) setBrowserStorageKeyStatus('prefs', false);
         if (!boxStorageRecoveryWarned) {
           boxStorageRecoveryWarned = true;
           showShareToast(localizeText('玩家資料區塊無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整備份或綁定有效完整存檔。'));
