@@ -4914,7 +4914,10 @@
           }
         }
       } else {
-        browserStorageLastOk = false;
+        setBrowserStorageKeyStatus('box', !boxStorageReadBlocked);
+        setBrowserStorageKeyStatus('notes', !notesStorageReadBlocked);
+        setBrowserStorageKeyStatus('portraits', !portraitsStorageReadBlocked);
+        setBrowserStorageKeyStatus('prefs', !prefsStorageReadBlocked);
         clearTimeout(fileSaveTimer);
         fileSaveTimer = null;
       }
@@ -8120,6 +8123,15 @@
           miniFontScale = rollback.miniFontScale;
           Object.assign(state, rollback.state);
           browserStorageLastOk = false;
+          const importStatusKeys = [
+            [STORAGE_KEY, 'box'], [NOTES_KEY, 'notes'],
+            [PORTRAITS_KEY, 'portraits'], [PREFS_KEY, 'prefs']
+          ];
+          for (const [storageKey, statusKey] of importStatusKeys) {
+            if (attemptedBrowserKeys.includes(storageKey)) {
+              setBrowserStorageKeyStatus(statusKey, !browserRollbackFailed);
+            }
+          }
           try {
             applyLanguage();
             applyUiFontScale();
@@ -8139,7 +8151,10 @@
               ? 'ブラウザー保存に失敗しました。以前の保存データを復元し、インポートを取り消しました。'
               : localizeText('瀏覽器存檔失敗；已回復原有存檔並取消本次匯入。')));
         }
-        browserStorageLastOk = true;
+        setBrowserStorageKeyStatus('box', true);
+        if (hasNotes) setBrowserStorageKeyStatus('notes', true);
+        if (hasPortraits) setBrowserStorageKeyStatus('portraits', true);
+        if (hasPrefs) setBrowserStorageKeyStatus('prefs', true);
         if (!boxStorageReadBlocked && !notesStorageReadBlocked &&
             !portraitsStorageReadBlocked && !prefsStorageReadBlocked) {
           syncDesktopDiskSave();
