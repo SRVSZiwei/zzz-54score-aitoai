@@ -20,8 +20,8 @@
     "bytes": 913541,
     "version_marker_count": 6,
     "source_commit": "e6c33cc4d8f14a213f43c259e275e978c82b6974",
-    "verification_commit": "744fd34c33203f96acf898943279834fd3a9b182",
-    "verification_status": "Run #169 includes the per-key Browser save/flush fix and two opposite-order cross-key failure cases; final run result pending. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "verification_commit": "6ee62000d13e3a06cc37b5e4a38a00ec1e9aa966",
+    "verification_status": "GitHub Actions Run #175 (51968112321) SUCCESS; 55 workflow steps completed. Includes 11 isolated save/flush cases (including both cross-key failure orders), 4 JSON import rollback cases, Linked write/close/abort, manifest integrity, full HTML integrity, 54-word/PEN/solver and W0 regression tests. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
@@ -30,7 +30,7 @@
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
     "artifact_sha256": "3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2",
     "created_at_utc": "2026-12-26",
-    "result": "v71.11 source snapshot; Browser persistence tracks Box, prefs, notes and portraits independently; flush and blocked-state handling preserve unrelated prior failures. Opposite-order cross-key and JSON import rollback VM tests included. Run #169 final CI result pending. No EXE or derived site artifact produced."
+    "result": "v71.11 source snapshot; Browser persistence tracks Box, prefs, notes and portraits independently; flush and blocked-state handling preserve unrelated prior failures. Run #175 SUCCESS with 55 workflow steps, including opposite-order cross-key failures and JSON import rollback. No EXE or derived site artifact produced."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
