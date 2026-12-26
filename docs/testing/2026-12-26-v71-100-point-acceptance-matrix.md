@@ -91,7 +91,7 @@
 46. **WP-15 save schema 正式核定** — BLOCKED｜待負責人
 47. **WP-18 來源權威正式核定** — BLOCKED｜待負責人
 48. **WP-24 關閉等待／離開政策正式核定** — BLOCKED｜待負責人
-49. **Native／Linked per-attempt destination result 整合** — BLOCKED｜尚未整合
+49. **Native／Linked per-attempt result 整合；Browser 跨 key 單一成功旗標 false-success 風險** — BLOCKED｜尚未整合／待補跨 key 回歸
 50. **Chrome／Edge／WebView2 實體磁碟及 pagehide 驗收** — BLOCKED｜未實機
 
 ### M5／M6 介面與擴充
