@@ -189,3 +189,13 @@
 - 100 點狀態統計維持 37 PASS／部分、63 BLOCKED；本輪沒有任何實機項目取得新證據，因此不改標記。
 - 8-3 的 Native／Linked source-level review 仍成立：每次保存結果識別未整合正式產品；WP-15／WP-18／WP-24 未核定，不能擅自變更資料保存政策。
 - 此次只更新追蹤基準與證據，不修改產品 HTML、玩家資料、正式計分基準、存檔 schema；不合併 main、不部署 Sites、不發布。
+
+
+## 2026-12-27｜WP-15 Builder AST 與正式決策狀態補充
+
+- 新增 CI step 執行 `docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`；Run `51988274886` 使用 Ubuntu 26.04／Python 3.14.4，24 tests／24 PASS。
+- 測試擷取 Builder ENTRY_TEMPLATE 的 production helper 與 ApiController load／write methods，使用合成 TemporaryDirectory；沒有玩家資料讀寫。
+- Python 3.14.4 有 embedded ENTRY_TEMPLATE invalid escape `\\Z` SyntaxWarning；不是 Python 3.15.3 Preview／Windows 實測。
+- WP-24 B3 子問題已在核定單填答為選項 1（警告後允許直接離開／關閉）；正式核定結果勾選仍未完成。
+- WP-18 正式核定結果勾選仍未完成，主要來源選定及讀取失敗細節待補。
+- WP-15 尚未找到正式核定單；save schema 仍為 null。上述 24/24 測試不代表正式 schema 核定或整體 M4 通過。
