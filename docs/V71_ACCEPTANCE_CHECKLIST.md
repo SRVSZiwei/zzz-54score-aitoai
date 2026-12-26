@@ -415,3 +415,5 @@
 - [x] 最新已確認的前置基準 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4`，GitHub Actions Run `51990988774` SUCCESS；V3 Product Adapter Static Mapping 工作 31 個步驟（含 setup／post steps）全數成功，所有 28 個主要 steps 成功。
 - [ ] 新增 8-7 稽核及 manifest fixture 更新後，仍需等待新 HEAD 的 CI；不得把前置 HEAD 的 SUCCESS 當成新 HEAD 驗收。
 - [ ] 62 個 BLOCKED 檢查點仍須逐項解除；需負責人決策或實機環境者不得由協作者代核定。
+
+- [x] 8-7 後續 fixture 同步完成；Run `51991844823` SUCCESS（HEAD `819f762d3daebb7b0debf96ea55275801a8d3e4a`），100 點矩陣加總、manifest integrity 及其餘主要測試步驟成功。
