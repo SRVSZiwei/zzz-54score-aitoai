@@ -91,7 +91,7 @@
 46. **WP-15 save schema 正式核定** — BLOCKED｜待負責人
 47. **WP-18 來源權威正式核定** — BLOCKED｜待負責人
 48. **WP-24 關閉等待／離開政策正式核定** — BLOCKED｜待負責人
-49. **Browser per-key 結果旗標與跨 key 回歸** — IMPLEMENTED｜Node VM 反向順序 2 案例通過；Native／Linked per-attempt result 整合仍 BLOCKED
+49. **Browser per-key 結果旗標與跨 key 回歸** — 部分｜Node VM 反向順序 2 案例通過；Native／Linked per-attempt result 整合仍待完成
 50. **Chrome／Edge／WebView2 實體磁碟及 pagehide 驗收** — BLOCKED｜未實機
 
 ### M5／M6 介面與擴充
