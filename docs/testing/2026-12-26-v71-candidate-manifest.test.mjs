@@ -29,7 +29,7 @@ test('manifest records the v71.10 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.bytes,913541);
  assert.equal(manifest.canonical_source.source_commit,'e6c33cc4d8f14a213f43c259e275e978c82b6974');
  assert.equal(manifest.canonical_source.verification_commit,'744fd34c33203f96acf898943279834fd3a9b182');
- assert.match(manifest.canonical_source.verification_status,/Browser persistence now tracks Box, prefs, notes and portraits independently/);
+ assert.match(manifest.canonical_source.verification_status,/per-key Browser save\/flush fix and two opposite-order cross-key failure cases/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
