@@ -717,3 +717,11 @@
 - [x] 維持 100 點矩陣 37 PASS／部分、63 BLOCKED；不把統計換算成完成率。
 - [ ] 尚未解除：WP-15 schema 核定、WP-18／WP-24 正式核定、M1／M2 全角色資料、瀏覽器／手機／Windows 實機、EXE／桌寵、D-026 交接及 Sites 發布。
 - 本次僅修正協作文件，不修改產品 HTML、玩家資料、schema、保存政策，不合併 main、不部署、不發布。
+
+
+## 2026-12-27｜8-7 數量複核與候選 CI 基準
+
+- [x] 重新解析 100 點驗收矩陣：34 PASS、4 部分、62 BLOCKED；合計 38 PASS／部分。修正 M4 第 49 項部分狀態漏計造成的摘要錯誤。
+- [x] 核對前置 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4` 的 Run `51990988774` SUCCESS；主要工作步驟全數成功，涵蓋 WP-15 Builder AST、100 點矩陣、V3 mapping、WP-24 prototype、Browser flush/import、Linked write／close／abort、空 Box、manifest、HTML integrity、54 詞／PEN／source coverage／marginal／roll breakdown／six-slot solver／W0。
+- [ ] 新增 8-7 文件與 fixture 修正後的新 HEAD CI 尚待結果。
+- [ ] 尚有 62 個驗收 BLOCKED 點；全角色公式、六槽合法性、正式保存政策、實機、EXE／桌寵、D-026 交接及 Sites 發布均未結案。
