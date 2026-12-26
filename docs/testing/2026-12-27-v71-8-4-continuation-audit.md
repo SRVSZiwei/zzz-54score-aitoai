@@ -42,3 +42,11 @@
 ## 結論
 
 本輪完成 Repository 複核、驗收文件／manifest 更新與既有 workflow 的 CI 結果確認。CI PASS 只覆蓋 Node／VM／靜態隔離測試；v71 仍未完整，不能標示正式完成或穩定發布。
+
+
+## CI 失敗修復紀錄（同日）
+
+- Run `51987958614` 曾失敗，失敗點只有 candidate manifest integrity test 的驗證 commit 固定值仍指向舊 SHA `6ee62000d13e3a06cc37b5e4a38a00ec1e9aa966`，但 manifest 已更新為 `eaef55b02366a56a5317e0fb5fad14d185e2d2d7`。
+- 原始日誌顯示 manifest 的 SHA-256、Git Blob SHA、bytes、version markers、schema null 與部署狀態測試均通過；唯一失敗是 test fixture 沒有同步。
+- 已將 `docs/testing/2026-12-26-v71-candidate-manifest.test.mjs` 的 expected verification commit、Run ID 與測試名稱同步為 manifest 現值。
+- 這是測試基準不同步，不是產品 HTML／玩家存檔功能失敗；仍須等待修正後新 CI 確認。未把失敗 Run 當成成功。
