@@ -193,3 +193,13 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 最新產品 Blob `7ee7ed4492fe21dbf306a53453f7a857b8bc9cf3`，SHA-256 `0ce08529ae7ab4a2b652ed0bd63ed2eec1d5b53ca31118f03a1cd9b3c2050486`，913,461 bytes（由 Run #164 日誌核對）。
 - **尚待**：確認最新產品 commit `e6c33cc4d8f14a213f43c259e275e978c82b6974` 的完整 CI；檢查 manifest 完整性測試更新後全套回歸；補上跨 key blocked-state 案例；Browser 實機／手機／Windows 尚未驗收。
 - 此修正是隔離 Node VM 證據，不是瀏覽器實機測試。WP-15／WP-18／WP-24 未核定政策不變，PR 不合併、不部署。
+
+
+### 2026-12-26｜8-2 最終整合測試結果
+
+- GitHub Actions Run #175：`51968112321`，SUCCESS，55 個 workflow 步驟全部完成。
+- 已通過 100 項矩陣格式與證據測試、V3 adapter mapping、WP-24 prototype、mindscape gating、Browser save/flush 11 案例、JSON import 4 案例、Linked write/close/abort、空 Box guard、candidate manifest integrity、HTML integrity、54 詞、PEN、solver 與 W0 regression。
+- Browser per-key 狀態修正之兩個反向案例：Notes 失敗後 Portraits 成功仍回傳 false；Portraits 失敗後 Notes 成功仍回傳 false。
+- 產品識別：Blob `5ac6004bf8bfe7cfa53c96c6306d7158497789a9`；SHA-256 `3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2`；913,541 bytes。
+- Run #175 為 Node VM／靜態隔離測試，不代表 Chrome／Edge／WebView2、手機、Windows、Google Sites 或遊戲內實機驗收。
+- Native／Linked per-attempt destination result 整合、WP-15／18／24 核定、M1／M2 全面核實、M7–M10 實機與發布仍未完成；PR 保持 Draft，不合併、不部署。
