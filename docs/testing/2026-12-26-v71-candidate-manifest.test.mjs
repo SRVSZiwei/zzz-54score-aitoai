@@ -23,13 +23,13 @@ test('product, game data, scoring baseline and save schema versions are distinct
  assert.equal(manifest.save_schema_version.value,null);
  assert.match(manifest.save_schema_version.status,/WP-15/);
 });
-test('manifest records the v71.10 source verification run and commit',()=>{
+test('manifest records the v71.11 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.git_blob_sha,'5ac6004bf8bfe7cfa53c96c6306d7158497789a9');
  assert.equal(manifest.canonical_source.sha256,'3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2');
  assert.equal(manifest.canonical_source.bytes,913541);
  assert.equal(manifest.canonical_source.source_commit,'e6c33cc4d8f14a213f43c259e275e978c82b6974');
- assert.equal(manifest.canonical_source.verification_commit,'6ee62000d13e3a06cc37b5e4a38a00ec1e9aa966');
- assert.match(manifest.canonical_source.verification_status,/Run #175 .*SUCCESS/);
+ assert.equal(manifest.canonical_source.verification_commit,'eaef55b02366a56a5317e0fb5fad14d185e2d2d7');
+ assert.match(manifest.canonical_source.verification_status,/Run #51971726181 .*SUCCESS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
