@@ -68,6 +68,10 @@ async function scenario(name, {
     warnStorageWriteFailure:()=>warnings.push('browser-write-failed'),
     buildFullDesktopPayload:()=>({version:'v70',box:{synthetic:{owned:true,pct:80,m:2,w:1}},prefs:{}})
   };
+  context.setBrowserStorageKeyStatus = (key, ok) => {
+    context.browserStorageKeyStatus[key] = Boolean(ok);
+    context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
+  };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
   vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
   if (!blocked) context.__saveStorage();
