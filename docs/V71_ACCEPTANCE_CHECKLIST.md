@@ -390,3 +390,12 @@
 - [ ] Chrome／Edge／WebView2、手機、Windows／EXE／桌寵、D-026 Gemini Hydrogen 1-2 交接、Google Sites 實測與發布核准均未完成。
 - v70 FIX8 維持唯讀；本次不修改玩家資料、不合併 main、不部署、不發布。
 - 本紀錄只代表 CI／Repository 證據更新，不代表 v71 整體完成。
+
+
+### 2026-12-27｜WP-15 Builder AST／WP-24 子問題校正
+
+- [x] 將 WP-15 production Builder save guard AST 測試加入候選 CI；Run `51988274886`：Python 3.14.4、24／24 PASS、合成暫存檔，不使用玩家真實資料。
+- [x] 直接核對 WP-24 核定單：B3 子問題已回答選項 1，警告後允許直接離開／關閉，不要求第二次確認。
+- [ ] WP-24 正式核定結果勾選仍未完成；WP-18 正式核定結果勾選及主要來源操作細節仍待補。
+- [ ] WP-15 schema 正式核定單未找到，save schema 仍未定義；Python 3.14.4 測試不等於 Python 3.15.3／Windows 實機驗收。
+- [ ] Native／Linked per-attempt result、瀏覽器／手機／Windows 實測與 D-026 發布交接仍未完成。
