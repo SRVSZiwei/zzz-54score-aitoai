@@ -27,8 +27,8 @@ test('manifest records the v71.10 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.git_blob_sha,'91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d');
  assert.equal(manifest.canonical_source.sha256,'ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f');
  assert.equal(manifest.canonical_source.bytes,911687);
- assert.equal(manifest.canonical_source.source_commit,'dce48f80a6004b496677071b35b5857e583dc410');
- assert.equal(manifest.canonical_source.verification_commit,'6d3c99e2d546720425c4736b123076035ec59112');
+ assert.equal(manifest.canonical_source.source_commit,'e6c33cc4d8f14a213f43c259e275e978c82b6974');
+ assert.equal(manifest.canonical_source.verification_commit,'744fd34c33203f96acf898943279834fd3a9b182');
  assert.match(manifest.canonical_source.verification_status,/Browser persistence now tracks Box, prefs, notes and portraits independently/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
