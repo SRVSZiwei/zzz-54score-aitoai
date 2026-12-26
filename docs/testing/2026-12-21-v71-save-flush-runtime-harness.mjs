@@ -73,8 +73,14 @@ async function scenario(name, {
     context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
   };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
-  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
-  if (!blocked) context.__saveStorage();
+  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
+  if (!blocked) {
+    context.__saveStorage();
+    for (const key of followupSaves) {
+      if (key==='notes') context.__saveNotes();
+      if (key==='portraits') context.__savePortraits();
+    }
+  }
   if(nativeMode==='pending') {
     const pendingFlush=context.__flush();
     const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
