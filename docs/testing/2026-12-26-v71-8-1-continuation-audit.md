@@ -181,3 +181,15 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - 此為由產品控制流程直接推導的潛在 false-success 缺陷；本輪未將它標成已重現的實機故障，也未修改產品程式。尚需在隔離 VM harness 加入跨 key 順序案例，並以每 key 結果狀態或完整 Browser flush／驗證策略修正。
 - 修正可能影響匯入回滾、Native／Linked 同步與 flush 回報，故不以單純刪除旗標重設的方式草率修改；WP-15／WP-18／WP-24 未核定政策維持不變。
 - **狀態：BLOCKED／待產品修正與回歸測試。** 不影響已通過的舊 CI 結果；目前產品 Blob 仍為 `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`，本次未修改 HTML。
+
+
+### 2026-12-26｜8-2 Browser per-key persistence repair
+
+- 產品唯一主程式 `shared/app/ZZZ54Score_v70_Source.html` 已新增 `browserStorageKeyStatus`，分別追蹤 Box、Prefs、Notes、Portraits 寫入結果；成功寫入只更新自己的 key，不再重設其他 key 的失敗狀態。
+- `flushPendingSaves()` 及 `saveStorage()` 在 read-blocked 狀態只標記真正被阻擋的 key，不會把其他 key 既有失敗狀態洗成成功。
+- JSON 匯入成功時只清除本次確實寫入的資料區塊狀態；失敗且回滾成功時標記已嘗試且已恢復的區塊，回滾失敗則保留失敗狀態。
+- 擴充 Node VM 隔離 harness：新增 Notes 失敗後 Portraits 成功、Portraits 失敗後 Notes 成功兩種反向順序；Run #164 的 11 個 save/flush 案例均執行，兩個跨 key 案例均正確回傳 false。JSON import 的 4 種案例亦通過。
+- Run #162、#163 失敗原因為 harness 尚未納入 per-key helper；Run #164 已修正該 harness，但 manifest integrity test 仍因 manifest test 固定比對舊產品 Blob 而失敗。已更新 manifest 及測試預期，並新增 workflow path 使 manifest 測試變更可觸發 CI。
+- 最新產品 Blob `7ee7ed4492fe21dbf306a53453f7a857b8bc9cf3`，SHA-256 `0ce08529ae7ab4a2b652ed0bd63ed2eec1d5b53ca31118f03a1cd9b3c2050486`，913,461 bytes（由 Run #164 日誌核對）。
+- **尚待**：確認最新產品 commit `e6c33cc4d8f14a213f43c259e275e978c82b6974` 的完整 CI；檢查 manifest 完整性測試更新後全套回歸；補上跨 key blocked-state 案例；Browser 實機／手機／Windows 尚未驗收。
+- 此修正是隔離 Node VM 證據，不是瀏覽器實機測試。WP-15／WP-18／WP-24 未核定政策不變，PR 不合併、不部署。
