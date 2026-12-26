@@ -707,3 +707,13 @@
 - [x] Browser flush、Linked write-close-abort、空 Box 匯入保護、manifest、54 詞、來源覆蓋、roll breakdown、六槽 solver、W0 回歸 PASS。
 - [ ] Browser／手機／Windows／WebView2／遊戲內實機驗收。
 - [ ] M0–M10 其餘阻擋依 `docs/V71_ACCEPTANCE_CHECKLIST.md` 逐項解除；未解除前不得宣稱 v71 結案。
+
+
+## 2026-12-27｜8-6 文件一致性校正與候選基準複核
+
+- [x] 重新核對 PR #17、候選 HEAD、唯一產品主程式、100 點矩陣、manifest 與正式決策紀錄。
+- [x] 校正舊任務文字：WP-24 B3 子問題已於 2026-12-24 回答「選項 1：警告後允許直接離開／關閉，不要求第二次確認」；仍未完成的是 WP-24 正式核定結果勾選，不得再寫成 B3 子問題尚未回答。
+- [x] 將 Native／Linked per-attempt 整合列為需政策核定後的產品工作；不自行推定 WP-15 schema、WP-18 主要來源細節或 WP-24 正式授權。
+- [x] 維持 100 點矩陣 37 PASS／部分、63 BLOCKED；不把統計換算成完成率。
+- [ ] 尚未解除：WP-15 schema 核定、WP-18／WP-24 正式核定、M1／M2 全角色資料、瀏覽器／手機／Windows 實機、EXE／桌寵、D-026 交接及 Sites 發布。
+- 本次僅修正協作文件，不修改產品 HTML、玩家資料、schema、保存政策，不合併 main、不部署、不發布。
