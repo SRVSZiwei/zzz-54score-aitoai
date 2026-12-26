@@ -1,0 +1,44 @@
+# v71.11 continuation audit｜8-4 最新候選 HEAD／CI 複核
+
+日期：2026-12-27（Asia/Taipei）
+
+## 核對基準
+
+- Repository：`SRVSZiwei/zzz-54score-aitoai`
+- PR #17：Open／Draft／未合併。
+- 候選分支：`work/v71.11-empty-box-import-guard-2026-12-26`
+- 本輪複核起始 HEAD：`eaef55b02366a56a5317e0fb5fad14d185e2d2d7`
+- 唯一產品主程式：`shared/app/ZZZ54Score_v70_Source.html`
+- 產品 Blob：`5ac6004bf8bfe7cfa53c96c6306d7158497789a9`
+- 產品 SHA-256：`3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2`
+- 產品大小：913,541 bytes；v71.11 markers：6。
+- Run `51971726181`：SUCCESS，30 個 job steps 全部成功。
+
+## 本輪實際完成
+
+1. 重新核對 PR metadata、候選 HEAD、產品 Blob、manifest、100 點矩陣與驗收清單。
+2. 取得 Run `51971726181` job details，逐項確認 30 個步驟均成功；其中測試步驟包含矩陣格式、V3 adapter、Browser flush／JSON import、Linked write／close／abort、空 Box guard、manifest、HTML integrity、54 詞、PEN、source coverage、marginal、roll breakdown、six-slot solver、W0。
+3. 更新 100 點矩陣的基準 HEAD，追加 8-4 CI 證據；維持 37 PASS／部分、63 BLOCKED。
+4. 更新 `docs/V71_ACCEPTANCE_CHECKLIST.md`，加入 8-4 最新候選狀態。
+5. 更新 v71.11 candidate manifest 的 verification commit／status，指向 Run `51971726181` 所驗證的候選 HEAD。
+6. 沒有修改唯一產品 HTML、計分公式、玩家資料、存檔 schema 或正式計分基準。
+
+## 仍未解除的阻擋
+
+- M1：15／60 只有 community_reference，45／60 unverified；完整公式卡、官方／遊戲內數值與獨立複核未完成。
+- M2：14 組強攻配置有六槽 witness；其他角色／變體、主副詞條互斥、套裝可達性與遊戲內取得仍未完成。
+- M4：Native／Linked per-attempt destination result 尚未整合正式產品；WP-15、WP-18、WP-24 未核定。WP-24 B3 子問題未回答，不能自行決定關閉等待政策。
+- M3／M5／M6：完整瀏覽器互動、手機／桌面操作、存檔往返、可及性及全頁四語校對未完成。
+- M7–M9：無正式 EXE、SHA、建置日誌、Windows／WebView2／桌寵／離線實機證據。
+- M10：依 D-026，Sites 線上驗收前需先交接 1-2（Gemini Hydrogen）並通知負責人；尚未交接、部署或發布。
+
+## 卡關／跳過紀錄
+
+- 跳過 Native／Linked per-attempt 產品整合：正式存檔政策未核定，避免擅自改變來源權威、部分成功及關閉語意。
+- 跳過 Windows／瀏覽器／手機／遊戲內實測：目前工具沒有這些目標實機證據，不以 Node VM 代替。
+- 跳過 EXE 建置與 Sites 部署：無已核准工具鏈／實機驗收／D-026 交接與發布核准。
+- v70 FIX8 保持唯讀；不合併 main、不建立平行產品 HTML、不發布玩家正式版。
+
+## 結論
+
+本輪完成 Repository 複核、驗收文件／manifest 更新與既有 workflow 的 CI 結果確認。CI PASS 只覆蓋 Node／VM／靜態隔離測試；v71 仍未完整，不能標示正式完成或穩定發布。
