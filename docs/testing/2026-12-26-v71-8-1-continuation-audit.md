@@ -172,3 +172,12 @@ Repository：`SRVSZiwei/zzz-54score-aitoai`
 - Run #155 驗證的是產品 Blob `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`，產品 SHA-256 `ca3ee52ded99e379c2d11bbb91e2b38ae77c12705e0affccd4e351e05857687f`，911,687 bytes。矩陣的 37／100 是有 Repository／CI／有限來源證據的檢查點，不是產品功能完成率；63／100 仍阻擋。
 
 **結論：100 點追蹤機制與候選版靜態 CI 已通過；完整 v71 仍未達正式發版條件。**
+
+
+### 2026-12-26｜M4 Browser 多區塊寫入狀態交叉覆蓋風險（新增阻擋）
+
+- 重新讀取唯一產品主程式並追蹤 `saveNotes()`、`savePortraits()`、`savePrefs()`、`saveStorage()` 與 `flushPendingSaves()`。
+- 發現 `browserStorageLastOk` 是單一全域布林值；Notes／Portraits／Prefs 的個別保存函式會在每次新呼叫時先重設為 `true`。因此若某個 key 的寫入失敗，另一個 key 後續寫入成功可能覆蓋先前失敗狀態；flush 隨後只讀取全域旗標，可能回報成功而沒有重新驗證失敗的 key。
+- 此為由產品控制流程直接推導的潛在 false-success 缺陷；本輪未將它標成已重現的實機故障，也未修改產品程式。尚需在隔離 VM harness 加入跨 key 順序案例，並以每 key 結果狀態或完整 Browser flush／驗證策略修正。
+- 修正可能影響匯入回滾、Native／Linked 同步與 flush 回報，故不以單純刪除旗標重設的方式草率修改；WP-15／WP-18／WP-24 未核定政策維持不變。
+- **狀態：BLOCKED／待產品修正與回歸測試。** 不影響已通過的舊 CI 結果；目前產品 Blob 仍為 `91ca20ba2ed42760e6c0ca8d7e43bcf4ad6a2a9d`，本次未修改 HTML。
