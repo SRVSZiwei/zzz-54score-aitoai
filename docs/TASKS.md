@@ -725,3 +725,5 @@
 - [x] 核對前置 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4` 的 Run `51990988774` SUCCESS；主要工作步驟全數成功，涵蓋 WP-15 Builder AST、100 點矩陣、V3 mapping、WP-24 prototype、Browser flush/import、Linked write／close／abort、空 Box、manifest、HTML integrity、54 詞／PEN／source coverage／marginal／roll breakdown／six-slot solver／W0。
 - [ ] 新增 8-7 文件與 fixture 修正後的新 HEAD CI 尚待結果。
 - [ ] 尚有 62 個驗收 BLOCKED 點；全角色公式、六槽合法性、正式保存政策、實機、EXE／桌寵、D-026 交接及 Sites 發布均未結案。
+
+- [x] 8-7 manifest 測試 fixture 的舊 Run ID 預期值已修正；Run `51991844823` SUCCESS（HEAD `819f762d3daebb7b0debf96ea55275801a8d3e4a`）。
