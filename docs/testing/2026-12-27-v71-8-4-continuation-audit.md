@@ -59,3 +59,14 @@
 - WP-18 核定單亦記錄 A1／B1／C2、核定日期 2026-12-24、核定人姓名不公開，但正式核定結果勾選仍未完成，且主要來源選擇／讀取失敗時的操作細節待補。
 - 因此，先前「B3 子問題未回答」是文件摘要過時，本次已更正；但不把已填答選項升格成正式核定授權。
 - WP-15 目前在 `docs/decisions/` 未找到正式核定單；僅有舊稽核／測試文件，schema 仍未核定。
+
+
+## 8-5｜WP-24 核定單校正與 WP-15 Builder AST 測試
+
+- 直接讀取 WP-24 核定單後確認：B3 子問題已回答選項 1（警告後允許直接離開／關閉，不要求第二次確認）；核定日期記錄為 2026-12-24，核定人姓名不公開。正式核定結果勾選仍未完成。
+- WP-18 核定單記錄 A1／B1／C2、核定日期 2026-12-24、核定人姓名不公開；正式核定結果勾選仍未完成，且主要來源選定／讀取失敗時的操作細節待補。
+- WP-15 正式決策核定單目前不存在於 `docs/decisions/`；schema 仍未核定。
+- 將既有 `docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py` 接入 v71 GitHub Actions。Run `51988274886` 使用 GitHub Ubuntu 26.04 runner、Python 3.14.4，執行 24 個 production Builder AST／合成存檔案例，**24/24 PASS**。
+- 測試使用 TemporaryDirectory 合成檔案，擷取 Builder ENTRY_TEMPLATE 中的 production helper 與 ApiController load／write methods；未讀取或修改玩家真實存檔。
+- Python 3.14.4 輸出一則 embedded ENTRY_TEMPLATE 的 invalid escape sequence `\\Z` SyntaxWarning；24 項測試仍全部通過。此環境不是 Builder 宣告的 Python 3.15.3 Preview，因此不能據此宣稱 Python 3.15／Windows／pywebview 相容。
+- 同一 Run 的 30 個 workflow steps 全部 SUCCESS。這增加了 Builder save guard 的 AST 測試證據，但不解除 WP-15 schema 決策、Native／Linked per-attempt 整合或 Windows 實機阻擋。
