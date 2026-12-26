@@ -407,3 +407,11 @@
 - [ ] WP-24 正式核定結果勾選仍未完成；WP-18 正式核定及主要來源操作細節仍未完成；WP-15 schema 未核定。
 - [ ] Native／Linked per-attempt destination result 尚未整合正式產品；Chrome／Edge／WebView2、手機、Windows／EXE／桌寵與 Google Sites 實測未完成。
 - 8-6 只修正文件一致性，並未解除 M4 或任何實機驗收關卡。
+
+
+### 2026-12-27｜8-7 驗收數量複核與 CI 基準更新
+
+- [x] 逐筆解析 100 個驗收檢查點：34 PASS、4 部分、62 BLOCKED；PASS／部分合計 38。修正 M4 分組少計的 1 個部分項目（第 49 項）。
+- [x] 最新已確認的前置基準 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4`，GitHub Actions Run `51990988774` SUCCESS；V3 Product Adapter Static Mapping 工作 31 個步驟（含 setup／post steps）全數成功，所有 28 個主要 steps 成功。
+- [ ] 新增 8-7 稽核及 manifest fixture 更新後，仍需等待新 HEAD 的 CI；不得把前置 HEAD 的 SUCCESS 當成新 HEAD 驗收。
+- [ ] 62 個 BLOCKED 檢查點仍須逐項解除；需負責人決策或實機環境者不得由協作者代核定。
