@@ -1,7 +1,7 @@
 # v71 100 項目標稽核矩陣（候選版）
 
 日期：2026-12-26  
-基準：PR #17 HEAD `f94e4ba959cc92dbe0dd0fc54262645728f71e2c`（2026-12-26 重新核對）；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
+基準：PR #17 HEAD `eaef55b02366a56a5317e0fb5fad14d185e2d2d7`（2026-12-27 重新核對）；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
 
 ## 判讀規則
 
@@ -177,3 +177,15 @@
 - 100 點矩陣原有 37 PASS／部分、63 BLOCKED 統計不變；本次只更新基準 HEAD 與補充證據，不把缺少的實機或負責人核定改標通過。
 
 **結論：Native／Linked per-attempt destination result 仍是 M4 阻擋；此輪完成最新 HEAD 與程式行為複核，沒有擅自更改存檔政策、產品 HTML、玩家資料或發布狀態。**
+
+
+## 2026-12-27｜8-4 最新候選 HEAD 與 CI 重新核對
+
+- PR #17 最新核對：Open／Draft／未合併；候選分支 `work/v71.11-empty-box-import-guard-2026-12-26`。
+- 本節基準 HEAD：`eaef55b02366a56a5317e0fb5fad14d185e2d2d7`。
+- 唯一產品主程式 Blob：`5ac6004bf8bfe7cfa53c96c6306d7158497789a9`；SHA-256：`3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2`；913,541 bytes；v71.11 markers 6。
+- 最新 HEAD 對應 GitHub Actions Run `51971726181` SUCCESS；30 個 job steps 全部成功。包含 100 點矩陣格式、V3 mapping、WP-24 prototype、Browser flush／JSON import、Linked write／close／abort、空 Box guard、manifest、完整 HTML、54 詞、PEN、來源覆蓋、邊際診斷、roll breakdown、六槽 solver、W0 回歸。
+- 上述仍是 GitHub Actions Node 22／VM／靜態隔離測試，不代表 Chrome／Edge／WebView2、手機、Windows、Google Sites 或遊戲內實機驗收。
+- 100 點狀態統計維持 37 PASS／部分、63 BLOCKED；本輪沒有任何實機項目取得新證據，因此不改標記。
+- 8-3 的 Native／Linked source-level review 仍成立：每次保存結果識別未整合正式產品；WP-15／WP-18／WP-24 未核定，不能擅自變更資料保存政策。
+- 此次只更新追蹤基準與證據，不修改產品 HTML、玩家資料、正式計分基準、存檔 schema；不合併 main、不部署 Sites、不發布。
