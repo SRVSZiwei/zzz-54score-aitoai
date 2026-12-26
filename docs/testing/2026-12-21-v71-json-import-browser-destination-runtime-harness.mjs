@@ -26,6 +26,7 @@ async function runCase({failKey=null,persistent=false,snapshotFailKey=null}) {
     currentLang:'zh-TW',userBox:{old:{owned:true}},userNotes:{old:'keep'},userPortraits:{old:'keep'},
     state:{view:'rater',agent:'sunbringer',variantIdx:0},uiFontScale:1,miniFontScale:1.15,
     boxStorageReadBlocked:false,notesStorageReadBlocked:false,portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
+    browserStorageKeyStatus:{box:true,prefs:true,notes:true,portraits:true},
     boxStorageRecoveryWarned:false,isBootstrapping:false,isViewingSharedSnapshot:false,browserStorageLastOk:true,
     STORAGE_KEY:'box',NOTES_KEY:'notes',PORTRAITS_KEY:'portraits',PREFS_KEY:'prefs',LANG_KEY:'lang',
     AGENTS:{sunbringer:{}},
@@ -47,6 +48,10 @@ async function runCase({failKey=null,persistent=false,snapshotFailKey=null}) {
     syncDesktopDiskSave:()=>events.push('native-sync-attempt'),
     showShareToast:m=>events.push('toast:'+String(m)),
     localizeText:x=>x
+  };
+  context.setBrowserStorageKeyStatus = (key, ok) => {
+    context.browserStorageKeyStatus[key] = Boolean(ok);
+    context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
   };
   const source='function importHandler(){'+callback+'}\nimportHandler();';
   vm.runInNewContext(source,context,{timeout:1500});
