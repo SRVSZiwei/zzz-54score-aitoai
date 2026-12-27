@@ -20,8 +20,8 @@
     "bytes": 914263,
     "version_marker_count": 6,
     "source_commit": "34750e158193ef008d85d4e1e58bfbb572976f3b",
-    "verification_commit": "34750e158193ef008d85d4e1e58bfbb572976f3b",
-    "verification_status": "CI verification pending on v71.12 branch. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "verification_commit": "6f0b4bfaa66461cfa6f3b3029a77f740fccb524e",
+    "verification_status": "GitHub Actions Run #52059849926 SUCCESS against commit 6f0b4bfaa66461cfa6f3b3029a77f740fccb524e; 28 workflow steps completed. Includes 11 save/flush VM cases (0 expected failure observations), 21 V3 static contract tests, 24 WP-15 Python tests and existing v71 regression suites. Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
@@ -30,7 +30,7 @@
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
     "artifact_sha256": "3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2",
     "created_at_utc": "2026-12-26",
-    "result": "v71.12 source snapshot; save flush now has an 8-second observation deadline by default; a timeout returns false but does not cancel or release serialized Native/Linked writes. CI pending."
+    "result": "v71.12 source snapshot; flush observation deadline defaults to 8,000 ms. Timeout returns false without cancelling Native/Linked I/O or releasing serialized chains. Run #52059849926 SUCCESS; Node VM/static isolation only; no EXE or deployed site artifact."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
