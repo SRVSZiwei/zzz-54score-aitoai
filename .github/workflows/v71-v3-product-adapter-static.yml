@@ -49,6 +49,7 @@ on:
       - 'docs/testing/2026-12-20-v71-w0-actual-equivalent-regression.mjs'
       - 'docs/builds/v71.11-candidate-manifest.json'
       - 'docs/builds/v71.12-candidate-manifest.json'
+      - 'docs/testing/2026-12-27-v71.12-bounded-save-flush-audit.md'
       - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
       - 'docs/builds/v71.1-candidate-manifest.json'
       - '.github/workflows/v71-v3-product-adapter-static.yml'
@@ -80,7 +81,7 @@ jobs:
         run: node docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs
       - name: Run linked file write close/abort harness
         run: node docs/testing/2026-12-21-v71-linked-write-close-abort-runtime-harness.mjs
-      - name: Run v71.11 empty Box import protection tests
+      - name: Run v71.10 empty Box import protection tests
         run: node --test docs/testing/2026-12-26-v71.10-empty-box-import-guard.test.mjs
       - name: Run v71 candidate source manifest integrity tests
         run: node --test docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
