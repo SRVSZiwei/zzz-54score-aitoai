@@ -45,7 +45,7 @@ async function scenario(name, {
   };
   const context = {
     window:{addEventListener:()=>{}},
-    setTimeout:()=>1,clearTimeout:()=>{},
+    setTimeout:(fn,ms)=>ms===250?1:setTimeout(fn,ms),clearTimeout:id=>{if(id!==1)clearTimeout(id)},
     document:{getElementById:()=>({value:'localappdata'})},
     STORAGE_KEY:'synthetic-box',PREFS_KEY:'synthetic-prefs',NOTES_KEY:'synthetic-notes',PORTRAITS_KEY:'synthetic-portraits',LANG_KEY:'synthetic-lang',
     localStorage:{setItem:(key,value)=>{
@@ -73,7 +73,7 @@ async function scenario(name, {
     context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
   };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
-  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
+  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves; globalThis.__getDesktopChain = () => desktopDiskSaveChain;',context,{timeout:1500});
   if (!blocked) {
     context.__saveStorage();
     for (const key of followupSaves) {
@@ -82,11 +82,17 @@ async function scenario(name, {
     }
   }
   if(nativeMode==='pending') {
-    const pendingFlush=context.__flush();
-    const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
+    const pendingFlush=context.__flush({timeoutMs:35});
+    const timed=await pendingFlush.then(value=>({settled:true,value}));
+    const chainStayedPending=await Promise.race([
+      context.__getDesktopChain().then(()=>false),
+      new Promise(resolve=>setTimeout(()=>resolve(true),10))
+    ]);
     releaseNative(true);
+    await context.__getDesktopChain();
     const eventual=await pendingFlush;
-    return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
+    return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,
+      chainStayedPending,eventualFlushResult:eventual,lateNativeWriteSettled:context.desktopDiskSaveLastOk,
       browserStorageLastOk:context.browserStorageLastOk,desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
   }
   const flushResult = await context.__flush();
@@ -123,8 +129,12 @@ if(byName['portraits-fail-then-notes-succeed'].flushResult!==false || byName['po
   defects.push('later successful notes write must not erase an earlier portrait write failure');
 if(byName['no-usable-destination'].flushResult!==false || byName['no-usable-destination'].browserStorageLastOk!==false)
   defects.push('failed Browser storage with no other destination must report failure');
-if(byName['native-write-pending'].timeoutObservation.settled===false)
-  defects.push('flush has no deadline and remains pending while native write promise never settles');
+if(byName['native-write-pending'].timeoutObservation.settled!==true ||
+   byName['native-write-pending'].timeoutObservation.value!==false ||
+   byName['native-write-pending'].chainStayedPending!==true ||
+   byName['native-write-pending'].eventualFlushResult!==false ||
+   byName['native-write-pending'].lateNativeWriteSettled!==true)
+  throw new Error('Native flush deadline must return false while preserving the serialized write chain and late completion');
 if(byName['linked-debounce-flushed-before-close'].flushResult!==true ||
    byName['linked-debounce-flushed-before-close'].order.join(',')!=='createWritable,write,close')
   throw new Error('Linked debounce flush control did not complete as expected');
