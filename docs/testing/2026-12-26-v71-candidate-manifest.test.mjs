@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const sourcePath='shared/app/ZZZ54Score_v70_Source.html';
 const source=fs.readFileSync(sourcePath);
-const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.9-candidate-manifest.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync('docs/builds/v71.11-candidate-manifest.json','utf8'));
 test('manifest SHA-256 matches the exact candidate source bytes',()=>{
  assert.equal(crypto.createHash('sha256').update(source).digest('hex'),manifest.canonical_source.sha256);
 });
@@ -14,21 +14,22 @@ test('manifest Git blob SHA matches the exact Git blob object',()=>{
 });
 test('manifest byte length and version marker count match source',()=>{
  assert.equal(source.length,manifest.canonical_source.bytes);
- assert.equal((source.toString('utf8').match(/v71\.9/g)||[]).length,manifest.canonical_source.version_marker_count);
+ assert.equal((source.toString('utf8').match(/v71\.11/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
- assert.equal(manifest.product_version,'v71.9');
+ assert.equal(manifest.product_version,'v71.11');
  assert.equal(manifest.game_data_version.label,'ZZZ 3.4');
  assert.match(manifest.scoring_baseline_version.label,/54-word extreme baseline/);
  assert.equal(manifest.save_schema_version.value,null);
  assert.match(manifest.save_schema_version.status,/WP-15/);
 });
-test('manifest records the v71.9 source verification run and commit',()=>{
- assert.equal(manifest.canonical_source.git_blob_sha,'24a4bf079a201da41ccf4a854b8f091250c242b5');
- assert.equal(manifest.canonical_source.sha256,'27a5b475745aae80f918a1c615102a6e373e2ce4bc8a89939b624fe6814a44e6');
- assert.equal(manifest.canonical_source.bytes,907457);
- assert.equal(manifest.canonical_source.verification_commit,'1b6002de5b8586155b38f01d552e1cd77579f120');
- assert.match(manifest.canonical_source.verification_status,/51833977567.*SUCCESS/);
+test('manifest records the v71.11 source verification run and commit',()=>{
+ assert.equal(manifest.canonical_source.git_blob_sha,'5ac6004bf8bfe7cfa53c96c6306d7158497789a9');
+ assert.equal(manifest.canonical_source.sha256,'3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2');
+ assert.equal(manifest.canonical_source.bytes,913541);
+ assert.equal(manifest.canonical_source.source_commit,'e6c33cc4d8f14a213f43c259e275e978c82b6974');
+ assert.equal(manifest.canonical_source.verification_commit,'819f762d3daebb7b0debf96ea55275801a8d3e4a');
+ assert.match(manifest.canonical_source.verification_status,/Run #51991844823 .*SUCCESS/);
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.build.mode,'source-only HTML snapshot');
@@ -37,7 +38,7 @@ test('manifest does not claim a compiled EXE or deployed website',()=>{
  assert.equal(manifest.deployment.google_sites_deployed,false);
 });
 
-test('all four language badges identify v71.9 as an un-audited candidate',()=>{
+test('all four language badges identify v71.10 as an un-audited candidate',()=>{
  const badges=source.toString('utf8').split(/\r?\n/).filter(line=>/badge_top:/.test(line));
  assert.equal(badges.length,4);
  for(const line of badges) assert.match(line,/未稽核候選|Un-audited Candidate|未監査候補/);

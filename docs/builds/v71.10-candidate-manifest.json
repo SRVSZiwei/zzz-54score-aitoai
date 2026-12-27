@@ -1,0 +1,58 @@
+{
+  "candidate_status": "un-audited; not stable; not approved for player release",
+  "product_version": "v71.10",
+  "game_data_version": {
+    "label": "ZZZ 3.4",
+    "status": "embedded product label; game data package is not independently versioned"
+  },
+  "scoring_baseline_version": {
+    "label": "54-word extreme baseline = 100.0%",
+    "status": "embedded benchmark label; no separate versioned baseline package; v70 FIX8 remains a read-only regression reference"
+  },
+  "save_schema_version": {
+    "value": null,
+    "status": "not declared in current HTML; WP-15 and owner decisions remain pending; no save schema migration performed"
+  },
+  "canonical_source": {
+    "path": "shared/app/ZZZ54Score_v70_Source.html",
+    "git_blob_sha": "bbd9d0bc99d436ceb5f14f83ed6473d1c2c18a66",
+    "sha256": "de794f4e9591de82dff2eca21170b8b09c1df2eb3c32046537bc01f2659c951c",
+    "bytes": 909878,
+    "version_marker_count": 6,
+    "source_commit": "8e86c8ee0d29f5ec9300b0c5eb8ca0715b6c72f7",
+    "verification_commit": "902b2b62cefd2b9fe06a4aad2f730a086f17c319",
+    "verification_status": "GitHub Actions Run 51836102371 SUCCESS on commit 902b2b62cefd2b9fe06a4aad2f730a086f17c319. Browser save flush failure propagation harness, JSON import Browser destination failure harness, Linked write/close/abort harness, empty Box import guard 3/3, manifest integrity, all existing score/source/solver regression steps and W0 182 assertions / 248 production score calls passed. Static/isolated CI only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+  },
+  "build": {
+    "mode": "source-only HTML snapshot",
+    "tool": "none; no compilation or bundling",
+    "tool_version": "not applicable",
+    "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
+    "artifact_sha256": "de794f4e9591de82dff2eca21170b8b09c1df2eb3c32046537bc01f2659c951c",
+    "created_at_utc": "2026-12-26",
+    "result": "v71.10 source snapshot; empty Box imports blocked; Browser storage write failures now affect flush result and partial JSON imports no longer show a full-success message. No EXE or derived site artifact produced."
+  },
+  "reproducibility": {
+    "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
+    "verify_sha256": "sha256sum shared/app/ZZZ54Score_v70_Source.html",
+    "verify_bytes": "wc -c < shared/app/ZZZ54Score_v70_Source.html"
+  },
+  "rollback": {
+    "previous_candidate_blob_sha": "24a4bf079a201da41ccf4a854b8f091250c242b5",
+    "previous_candidate_backup_path": "work/v71.9-mindscape-tier-gating-2026-12-26/shared/app/ZZZ54Score_v70_Source.html",
+    "v70_19_pre_v71_blob_sha": "b4fe89cd87a89573d26731fe253c1027cd4f6c5b",
+    "v70_19_backup_path": "mailbox/02-GPT-6/2026-12-26_v71.0_原始分數與顯示封頂分離_修正前完整產品備份.html"
+  },
+  "protected_reference": {
+    "v70_fix8": "read-only; not modified",
+    "github_byte_exact_archive": "not completed"
+  },
+  "deployment": {
+    "github_branch": "work/v71.10-empty-box-import-guard-2026-12-26",
+    "merged_to_main": false,
+    "google_sites_deployed": false,
+    "offline_html_built": false,
+    "bat_built": false,
+    "exe_built": false
+  }
+}

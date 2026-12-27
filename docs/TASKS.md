@@ -666,3 +666,64 @@
 - [ ] GPT-6：M1 逐角色精確文案、45 個未核實角色來源、全角色公式卡及全角色六槽／套裝合法性尚未完成。
 - [ ] 專案負責人：WP-18／WP-24 正式核定與 WP-24 B3 子問題仍待完成；不得自行改保存政策。
 - [ ] 1-2（Gemini Hydrogen）／專案負責人：Google Sites、手機、瀏覽器與 Windows／WebView2 實機驗收仍待交接與回報。
+
+
+## v71.10 新增項目
+- [x] 空 Box 匯入保護：空 Box 不再能清空現有資料；新增回歸測試並接入 CI。
+- [ ] WP-15／WP-18／WP-24 正式決策仍待負責人核定；本修正不替代政策核定。
+- [ ] Browser localStorage 寫入失敗仍需完整匯入交易／回滾測試。
+- [ ] 60 角色公式、全角色 54 詞、實機矩陣與 Sites 發布仍未完成。
+
+
+## v71.10 存檔安全更新
+- [x] Browser 寫入結果納入 flush 回傳；失敗回傳 false。
+- [x] JSON 匯入部分 Browser 寫入失敗不再顯示完整成功，改為警告並建議立即備份。
+- [ ] Browser 多鍵存檔交易原子性／失敗回滾仍未完成。
+- [ ] WP-15／WP-18／WP-24 正式決策仍待負責人核定。
+
+
+## v71.10 CI 結果
+- [x] Run 51836164127 SUCCESS：完整靜態／Node VM 回歸步驟全部通過。
+- [ ] Browser 多鍵匯入失敗回滾、正式保存 schema／權威政策及關閉等待決策仍未完成。
+- [ ] M1／M2 全角色驗收、M3 實機、M7–M10 Windows／Sites 發布仍未完成。
+
+
+## v71.11 新增工作紀錄（2026-12-26）
+
+- [x] 建立 Browser 匯入寫入前的舊值快照。
+- [x] Browser 匯入任一寫入失敗時，逐鍵嘗試還原舊值。
+- [x] Browser 回滾失敗時明確顯示高風險警告；不顯示完整匯入成功。
+- [x] 回滾失敗路徑回復記憶體中的 Box／備註／頭像／語言／偏好狀態與主要畫面。
+- [x] 增加 Node VM 三情境回歸測試與靜態映射測試。
+- [ ] CI 全項目通過後更新 v71.11 manifest 驗證紀錄。
+- [ ] 真實 Chromium／手機 localStorage 配額、SecurityError、關閉中斷與重開往返測試。
+- [ ] WP-15／WP-18／WP-24 正式政策仍待負責人核定，不得自行定案。
+
+
+## v71.11 候選驗證結果（2026-12-26）
+
+- [x] Run `51837351793`：28 個 workflow 步驟全數 SUCCESS。
+- [x] JSON 匯入正常／暫時寫入失敗回滾／回滾失敗警告／快照失敗 fail-closed：4 情境 PASS。
+- [x] Browser flush、Linked write-close-abort、空 Box 匯入保護、manifest、54 詞、來源覆蓋、roll breakdown、六槽 solver、W0 回歸 PASS。
+- [ ] Browser／手機／Windows／WebView2／遊戲內實機驗收。
+- [ ] M0–M10 其餘阻擋依 `docs/V71_ACCEPTANCE_CHECKLIST.md` 逐項解除；未解除前不得宣稱 v71 結案。
+
+
+## 2026-12-27｜8-6 文件一致性校正與候選基準複核
+
+- [x] 重新核對 PR #17、候選 HEAD、唯一產品主程式、100 點矩陣、manifest 與正式決策紀錄。
+- [x] 校正舊任務文字：WP-24 B3 子問題已於 2026-12-24 回答「選項 1：警告後允許直接離開／關閉，不要求第二次確認」；仍未完成的是 WP-24 正式核定結果勾選，不得再寫成 B3 子問題尚未回答。
+- [x] 將 Native／Linked per-attempt 整合列為需政策核定後的產品工作；不自行推定 WP-15 schema、WP-18 主要來源細節或 WP-24 正式授權。
+- [x] 維持 100 點矩陣 37 PASS／部分、63 BLOCKED；不把統計換算成完成率。
+- [ ] 尚未解除：WP-15 schema 核定、WP-18／WP-24 正式核定、M1／M2 全角色資料、瀏覽器／手機／Windows 實機、EXE／桌寵、D-026 交接及 Sites 發布。
+- 本次僅修正協作文件，不修改產品 HTML、玩家資料、schema、保存政策，不合併 main、不部署、不發布。
+
+
+## 2026-12-27｜8-7 數量複核與候選 CI 基準
+
+- [x] 重新解析 100 點驗收矩陣：34 PASS、4 部分、62 BLOCKED；合計 38 PASS／部分。修正 M4 第 49 項部分狀態漏計造成的摘要錯誤。
+- [x] 核對前置 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4` 的 Run `51990988774` SUCCESS；主要工作步驟全數成功，涵蓋 WP-15 Builder AST、100 點矩陣、V3 mapping、WP-24 prototype、Browser flush/import、Linked write／close／abort、空 Box、manifest、HTML integrity、54 詞／PEN／source coverage／marginal／roll breakdown／six-slot solver／W0。
+- [ ] 新增 8-7 文件與 fixture 修正後的新 HEAD CI 尚待結果。
+- [ ] 尚有 62 個驗收 BLOCKED 點；全角色公式、六槽合法性、正式保存政策、實機、EXE／桌寵、D-026 交接及 Sites 發布均未結案。
+
+- [x] 8-7 manifest 測試 fixture 的舊 Run ID 預期值已修正；Run `51991844823` SUCCESS（HEAD `819f762d3daebb7b0debf96ea55275801a8d3e4a`）。

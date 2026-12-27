@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const html = fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html', 'utf8');
 const start = html.indexOf('      const penValue = Number(state.values?.pen);');
-const end = html.indexOf('      const rawPct = Math.min(105, Math.max(0, res.pct));', start);
+const end = html.indexOf('      const rawPct = res.rawPct;', start);
 if (start < 0 || end < 0) throw new Error('PEN integrity warning block not found');
 const productionBlock = html.slice(start, end);
 

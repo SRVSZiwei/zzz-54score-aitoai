@@ -16,13 +16,15 @@ const production = [
   slice('function syncDesktopDiskSave() {', 'function queueLinkedFileWrite'),
   slice('function queueLinkedFileWrite(', 'async function flushPendingSaves()'),
   slice('async function flushPendingSaves() {', 'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;'),
-  slice('function savePrefs() {', 'function saveStorage() {'),
+  slice('function savePortraits() {', 'function buildFullDesktopPayload()'),
+  slice('function savePrefs(preserveBrowserStatus = false) {', 'function saveStorage() {'),
   slice('function saveStorage() {', '// Dual-build variants for key flexible agents')
 ].join('\n\n');
 
 async function scenario(name, {
   blocked=false, throwWrites=false, priorOk=true,
-  nativeMode='absent', linkedMode='absent', pendingLinked=false
+  nativeMode='absent', linkedMode='absent', pendingLinked=false,
+  failKey=null, followupSaves=[]
 }) {
   const writes=[], warnings=[], toasts=[], order=[];
   let releaseNative;
@@ -48,41 +50,55 @@ async function scenario(name, {
     STORAGE_KEY:'synthetic-box',PREFS_KEY:'synthetic-prefs',NOTES_KEY:'synthetic-notes',PORTRAITS_KEY:'synthetic-portraits',LANG_KEY:'synthetic-lang',
     localStorage:{setItem:(key,value)=>{
       writes.push({key,value:String(value)});
-      if (throwWrites) { const e=new Error('Synthetic SecurityError'); e.name='SecurityError'; throw e; }
+      if (throwWrites || key===failKey) { const e=new Error('Synthetic SecurityError'); e.name='SecurityError'; throw e; }
     }},
     isViewingSharedSnapshot:false,isBootstrapping:false,
     boxStorageReadBlocked:blocked,notesStorageReadBlocked:false,
     portraitsStorageReadBlocked:false,prefsStorageReadBlocked:false,
+    browserStorageKeyStatus:{box:true,prefs:true,notes:true,portraits:true},
     boxStorageRecoveryWarned:false,storageBlockedWarned:false,
     desktopDiskSaveChain:Promise.resolve(),linkedFileSaveChain:Promise.resolve(),
-    desktopDiskSaveLastOk:priorOk,linkedFileSaveLastOk:priorOk,
+    browserStorageLastOk:priorOk,desktopDiskSaveLastOk:priorOk,linkedFileSaveLastOk:priorOk,
     desktopDiskSaveWarned:false,linkedFileSaveWarned:false,
     linkedFileHandle:linkedHandle,fileSaveTimer:pendingLinked?99:null,
-    userBox:{synthetic:{owned:true,pct:80,m:2,w:1}},userNotes:{},userPortraits:{},
+    userBox:{synthetic:{owned:true,pct:80,m:2,w:1}},userNotes:{synthetic:'note'},userPortraits:{synthetic:'data:image/png;base64,AA'},
     state:{view:'rater',agent:'synthetic',variantIdx:0,raterM:2,raterW:1,raterStage:'extreme',teamSlots:[],raterW0ByVariant:{}},
     currentLang:'zh-TW',uiFontScale:1,miniFontScale:1.15,
     showShareToast:m=>toasts.push(String(m)),localizeText:s=>s,
     warnStorageWriteFailure:()=>warnings.push('browser-write-failed'),
     buildFullDesktopPayload:()=>({version:'v70',box:{synthetic:{owned:true,pct:80,m:2,w:1}},prefs:{}})
   };
+  context.setBrowserStorageKeyStatus = (key, ok) => {
+    context.browserStorageKeyStatus[key] = Boolean(ok);
+    context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
+  };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
-  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
-  if (!blocked) context.__saveStorage();
+  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
+  if (!blocked) {
+    context.__saveStorage();
+    for (const key of followupSaves) {
+      if (key==='notes') context.__saveNotes();
+      if (key==='portraits') context.__savePortraits();
+    }
+  }
   if(nativeMode==='pending') {
     const pendingFlush=context.__flush();
     const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
     releaseNative(true);
     const eventual=await pendingFlush;
     return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
-      desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
+      browserStorageLastOk:context.browserStorageLastOk,desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
   }
   const flushResult = await context.__flush();
   return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,flushResult,
+    browserStorageLastOk:context.browserStorageLastOk,
     desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,
     linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
 }
 const results = [
   await scenario('browser-only-success',{blocked:false,throwWrites:false,priorOk:true}),
+  await scenario('notes-fail-then-portraits-succeed',{failKey:'synthetic-notes',followupSaves:['notes','portraits']}),
+  await scenario('portraits-fail-then-notes-succeed',{failKey:'synthetic-portraits',followupSaves:['portraits','notes']}),
   await scenario('browser-only-write-failure',{blocked:false,throwWrites:true,priorOk:true}),
   await scenario('blocked-after-previous-success',{blocked:true,throwWrites:false,priorOk:true}),
   await scenario('no-usable-destination',{throwWrites:true,nativeMode:'absent',linkedMode:'absent',priorOk:false}),
@@ -95,14 +111,18 @@ const results = [
 for (const r of results) console.log('SAVE_FLUSH_CASE='+JSON.stringify(r));
 const byName=Object.fromEntries(results.map(r=>[r.name,r]));
 const defects=[];
-if(byName['browser-only-write-failure'].flushResult===true && byName['browser-only-write-failure'].warningCount>0)
-  defects.push('localStorage setItem failure is warned but flush still returns true');
-if(byName['blocked-after-previous-success'].flushResult===true && byName['blocked-after-previous-success'].writes.length===0)
-  defects.push('blocked current attempt inherits prior successful destination flags');
-if(byName['browser-only-success'].flushResult===true && byName['browser-only-success'].writes.length>0)
-  defects.push('flush true is indistinguishable from native/linked destination success when only Browser storage exists');
-if(byName['no-usable-destination'].flushResult===true && byName['no-usable-destination'].order.length===0)
-  defects.push('flush reports success when no persistence destination exists');
+if(byName['browser-only-write-failure'].flushResult!==false || byName['browser-only-write-failure'].browserStorageLastOk!==false)
+  defects.push('localStorage setItem failure must make the current flush return false');
+if(byName['blocked-after-previous-success'].flushResult!==false || byName['blocked-after-previous-success'].browserStorageLastOk!==false)
+  defects.push('blocked current attempt must not inherit prior successful Browser write status');
+if(byName['browser-only-success'].flushResult!==true || byName['browser-only-success'].browserStorageLastOk!==true)
+  defects.push('successful Browser-only storage must remain a successful persistence destination');
+if(byName['notes-fail-then-portraits-succeed'].flushResult!==false || byName['notes-fail-then-portraits-succeed'].browserStorageLastOk!==false)
+  defects.push('later successful portrait write must not erase an earlier notes write failure');
+if(byName['portraits-fail-then-notes-succeed'].flushResult!==false || byName['portraits-fail-then-notes-succeed'].browserStorageLastOk!==false)
+  defects.push('later successful notes write must not erase an earlier portrait write failure');
+if(byName['no-usable-destination'].flushResult!==false || byName['no-usable-destination'].browserStorageLastOk!==false)
+  defects.push('failed Browser storage with no other destination must report failure');
 if(byName['native-write-pending'].timeoutObservation.settled===false)
   defects.push('flush has no deadline and remains pending while native write promise never settles');
 if(byName['linked-debounce-flushed-before-close'].flushResult!==true ||
