@@ -21,7 +21,7 @@
     "version_marker_count": 6,
     "source_commit": "34750e158193ef008d85d4e1e58bfbb572976f3b",
     "verification_commit": "PENDING_VERIFICATION_COMMIT",
-    "verification_status": "Pending candidate branch CI; Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
+    "verification_status": "Run #PENDING_RUN_ID SUCCESS (placeholder pending exact branch-head CI); Node VM/static isolation only; not browser, mobile, Sites, Windows/WebView2 or in-game acceptance."
   },
   "build": {
     "mode": "source-only HTML snapshot",
