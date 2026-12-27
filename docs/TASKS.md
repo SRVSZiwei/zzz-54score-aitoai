@@ -727,3 +727,18 @@
 - [ ] 尚有 62 個驗收 BLOCKED 點；全角色公式、六槽合法性、正式保存政策、實機、EXE／桌寵、D-026 交接及 Sites 發布均未結案。
 
 - [x] 8-7 manifest 測試 fixture 的舊 Run ID 預期值已修正；Run `51991844823` SUCCESS（HEAD `819f762d3daebb7b0debf96ea55275801a8d3e4a`）。
+
+
+## 2026-12-27｜v71.12 Native／Linked flush 觀察期限修正
+
+- [x] 建立獨立可回退分支 `work/v71.12-bounded-save-flush-2026-12-27`，以 v71.11 候選 HEAD `3fa4553566e84a5442878fb579d944d22fe165eb` 為起點。
+- [x] 唯一產品主程式版號推進至 v71.12；flush 預設 8,000 ms 觀察期限，逾時回傳 false。
+- [x] 逾時只結束呼叫端的等待觀察，不取消 Native／Linked I/O、不釋放序列佇列，避免新寫入越過舊寫入。
+- [x] Native Promise 永不 settle 合成案例：flush 在 35 ms 測試期限回傳 false；底層 chain 保持 pending；釋放晚到 Promise 後原 chain 完成；11／11 runtime cases PASS，0 expected failure observations。
+- [x] V3 static contract 21／21、WP-15 Builder Python 24／24、WP-24 prototype 17／17、100 點矩陣 4／4；Run `52060134698` SUCCESS，31／31 job steps。
+- [x] 建立 v71.12 candidate manifest 與 bounded flush audit；PR #18 Draft／Open，base v71.11，不合併 main、不部署、不發布。
+- [ ] Native／Linked per-attempt destination result 尚未整合；WP-15 schema、WP-18／WP-24 正式核定仍待完成。
+- [ ] Chrome／Edge／手機／Windows／WebView2／pagehide 真實關閉流程與 Google Sites 實機仍未驗收。
+- [ ] M1 全角色公式來源、M2 全角色合法性、M3 完整互動、M7–M10 EXE／桌寵／離線／D-026／Sites 仍未結案。
+
+**狀態界線：** v71.12 是保存 flush 觀察期限的候選修正，不等於 v71 全部完成或正式發布。產品 Blob SHA `fee87eefb11000047270217a7cbd5a516a70252a`；SHA-256 `4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197`；914,263 bytes。
