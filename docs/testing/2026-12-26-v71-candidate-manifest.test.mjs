@@ -28,7 +28,7 @@ test('manifest records the v71.12 source verification run and commit',()=>{
  assert.equal(manifest.canonical_source.sha256,'4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197');
  assert.equal(manifest.canonical_source.bytes,914263);
  assert.equal(manifest.canonical_source.source_commit,'34750e158193ef008d85d4e1e58bfbb572976f3b');
- assert.equal(manifest.canonical_source.verification_commit,'6f0b4bfaa66461cfa6f3b3029a77f740fccb524e');
+ assert.equal(manifest.canonical_source.verification_commit,'b59d1748ea8ad39f280cf8557e31e9e9254abded');
  assert.ok(manifest.canonical_source.verification_status.includes('Node VM/static isolation only'));
 });
 test('manifest does not claim a compiled EXE or deployed website',()=>{
