@@ -63,21 +63,24 @@ test('MAP-11 Linked abort is cleanup after write/close failure, not success',()=
  assert.ok(q>=0&&abort>q&&success>abort);
  assert.ok(files.linked.includes('expectedAbort'));
 });
-test('MAP-12 flush waits Native/Linked chains but does not write Browser localStorage',()=>{
- const start=html.indexOf('async function flushPendingSaves() {');
+test('MAP-12 flush awaits both serialized chains through a bounded Promise race without Browser writes',()=>{
+ const start=html.indexOf('async function flushPendingSaves(options = {}) {');
  const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
  const flush=html.slice(start,end);
- assert.ok(has(flush,'await desktopDiskSaveChain','await linkedFileSaveChain','return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk'));
+ assert.ok(has(flush,'Promise.all([desktopDiskSaveChain, linkedFileSaveChain])','Promise.race([writesSettled, deadline])','return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk'));
  assert.ok(!flush.includes('localStorage.setItem'));
  assert.ok(files.flush.includes('browser-only-write-failure'));
 });
-test('MAP-13 flush resets legacy last-ok flags before scheduling and has no internal deadline',()=>{
- const start=html.indexOf('async function flushPendingSaves() {');
+test('MAP-13 flush has an 8-second default observation deadline and preserves serialized chains on timeout',()=>{
+ const start=html.indexOf('async function flushPendingSaves(options = {}) {');
  const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
  const flush=html.slice(start,end);
  assert.ok(has(flush,'desktopDiskSaveLastOk = true;','linkedFileSaveLastOk = true;'));
- assert.ok(!flush.includes('Promise.race'));
- assert.ok(files.flush.includes('native-write-pending'));
+ assert.ok(flush.includes('Promise.race([writesSettled, deadline])'));
+ assert.ok(flush.includes('? options.timeoutMs : 8000'));
+ assert.ok(flush.includes('It does not cancel Native/Linked I/O'));
+ assert.ok(files.flush.includes('chainStayedPending'));
+ assert.ok(files.flush.includes('lateNativeWriteSettled'));
 });
 test('MAP-14 saveStorage and syncDesktopDiskSave corruption guards return before persistence scheduling',()=>{
  const a=html.indexOf('function saveStorage() {'),b=html.indexOf('function syncDesktopDiskSave() {',a);
@@ -113,7 +116,7 @@ test('MAP-17 Native writes still expose only legacy last-ok state, not per-attem
 });
 
 test('MAP-18 flush snapshot shortcut can return true without a persistence destination attempt',()=>{
- const start=html.indexOf('async function flushPendingSaves() {');
+ const start=html.indexOf('async function flushPendingSaves(options = {}) {');
  const flush=html.slice(start,html.indexOf('window.__ZZZ54_FLUSH_SAVES',start));
  assert.ok(flush.includes('if (typeof isViewingSharedSnapshot !== \'undefined\' && isViewingSharedSnapshot) return true;'));
  assert.ok(!flush.includes('destinationResults'));
@@ -135,11 +138,12 @@ test('MAP-20 Linked durable success is recorded only after close resolves',()=>{
  assert.ok(queue.indexOf('linkedFileSaveLastOk = true;')>queue.indexOf('await writable.close()'));
 });
 
-test('MAP-21 Native/Linked boolean flush has no current-attempt identifier or internal deadline',()=>{
- const start=html.indexOf('async function flushPendingSaves() {');
+test('MAP-21 Native/Linked flush now has a bounded observation but still lacks current-attempt identity',()=>{
+ const start=html.indexOf('async function flushPendingSaves(options = {}) {');
  const end=html.indexOf('window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;',start);
  const flush=html.slice(start,end);
  assert.ok(flush.includes('return browserStorageLastOk && desktopDiskSaveLastOk && linkedFileSaveLastOk'));
  assert.ok(!flush.includes('attemptId'));
- assert.ok(!flush.includes('Promise.race'));
+ assert.ok(flush.includes('Promise.race([writesSettled, deadline])'));
+ assert.ok(flush.includes('timeoutMs : 8000'));
 });
