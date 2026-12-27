@@ -1,7 +1,7 @@
 # v71 100 項目標稽核矩陣（候選版）
 
 日期：2026-12-26  
-基準：PR #17 HEAD `67a85d18e896feff19e1449630a6ef91a8495ec4`（2026-12-27 重新核對）；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
+基準：PR #17 候選分支 `work/v71.11-empty-box-import-guard-2026-12-26`；本輪初始 HEAD `eb88851b0e37b757aa9aba6d7f2b8e9b6282efd3`（2026-12-27 09:24 Asia/Taipei）；唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`。
 
 ## 判讀規則
 
