@@ -742,3 +742,10 @@
 - [ ] M1 全角色公式來源、M2 全角色合法性、M3 完整互動、M7–M10 EXE／桌寵／離線／D-026／Sites 仍未結案。
 
 **狀態界線：** v71.12 是保存 flush 觀察期限的候選修正，不等於 v71 全部完成或正式發布。產品 Blob SHA `fee87eefb11000047270217a7cbd5a516a70252a`；SHA-256 `4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197`；914,263 bytes。
+
+
+## 2026-12-28｜v71.12 flush zero-deadline 邊界測試（Auto 0002）
+
+- [x] 在既有 production-function Node VM harness 新增 `timeoutMs: 0` 的 Native pending 情境；明確斷言 flush 在零等待期限回傳 `false`、底層序列 chain 仍 pending、釋放晚到 Native Promise 後原 chain 可完成，且先前 flush 結果不被改寫。
+- [ ] 等待本次候選 HEAD 的 GitHub Actions 實際結果；目前只完成測試程式修改，未把測試結果預先標為 PASS。
+- 本項只擴充測試，不修改產品 HTML、玩家資料、schema、正式存檔政策或 v70 FIX8；100 點驗收分類不變（待本輪重新核對逐筆矩陣）。
