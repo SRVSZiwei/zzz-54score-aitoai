@@ -747,5 +747,6 @@
 ## 2026-12-28｜v71.12 flush zero-deadline 邊界測試（Auto 0002）
 
 - [x] 在既有 production-function Node VM harness 新增 `timeoutMs: 0` 的 Native pending 情境；明確斷言 flush 在零等待期限回傳 `false`、底層序列 chain 仍 pending、釋放晚到 Native Promise 後原 chain 可完成，且先前 flush 結果不被改寫。
-- [ ] 等待本次候選 HEAD 的 GitHub Actions 實際結果；目前只完成測試程式修改，未把測試結果預先標為 PASS。
+- [x] GitHub Actions Run `52204833610`（#236）實際執行 12 個 isolated runtime cases，0 expected failure observations；zero-deadline case 驗證逾時回傳 false、序列 chain 保持 pending、晚到 Native Promise 仍可完成。
+- [x] 最終文件 HEAD `1205ce513b1678c5a5828164648e4e6ece0de722` 的 Run `52204866860`（#237）整套 workflow SUCCESS。
 - 本項只擴充測試，不修改產品 HTML、玩家資料、schema、正式存檔政策或 v70 FIX8；100 點驗收分類不變（待本輪重新核對逐筆矩陣）。
