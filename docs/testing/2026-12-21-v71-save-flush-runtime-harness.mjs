@@ -14,8 +14,8 @@ function slice(startMarker, endMarker) {
 }
 const production = [
   slice('function syncDesktopDiskSave() {', 'function queueLinkedFileWrite'),
-  slice('function queueLinkedFileWrite(', 'async function flushPendingSaves()'),
-  slice('async function flushPendingSaves() {', 'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;'),
+  slice('function queueLinkedFileWrite(', 'async function flushPendingSaves(options = {})'),
+  slice('async function flushPendingSaves(options = {}) {', 'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;'),
   slice('function savePortraits() {', 'function buildFullDesktopPayload()'),
   slice('function savePrefs(preserveBrowserStatus = false) {', 'function saveStorage() {'),
   slice('function saveStorage() {', '// Dual-build variants for key flexible agents')
@@ -24,7 +24,7 @@ const production = [
 async function scenario(name, {
   blocked=false, throwWrites=false, priorOk=true,
   nativeMode='absent', linkedMode='absent', pendingLinked=false,
-  failKey=null, followupSaves=[]
+  failKey=null, followupSaves=[], timeoutMs=35
 }) {
   const writes=[], warnings=[], toasts=[], order=[];
   let releaseNative;
@@ -45,7 +45,7 @@ async function scenario(name, {
   };
   const context = {
     window:{addEventListener:()=>{}},
-    setTimeout:()=>1,clearTimeout:()=>{},
+    setTimeout:(fn,ms)=>ms===250?1:setTimeout(fn,ms),clearTimeout:id=>{if(id!==1)clearTimeout(id)},
     document:{getElementById:()=>({value:'localappdata'})},
     STORAGE_KEY:'synthetic-box',PREFS_KEY:'synthetic-prefs',NOTES_KEY:'synthetic-notes',PORTRAITS_KEY:'synthetic-portraits',LANG_KEY:'synthetic-lang',
     localStorage:{setItem:(key,value)=>{
@@ -73,7 +73,7 @@ async function scenario(name, {
     context.browserStorageLastOk = Object.values(context.browserStorageKeyStatus).every(Boolean);
   };
   if(nativeMode!=='absent') context.window.pywebview={api:{write_save:()=>{order.push('native-write');return nativePromise;}}};
-  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves;',context,{timeout:1500});
+  vm.runInNewContext(production + '\n; globalThis.__saveStorage = saveStorage; globalThis.__saveNotes = saveNotes; globalThis.__savePortraits = savePortraits; globalThis.__flush = flushPendingSaves; globalThis.__getDesktopChain = () => desktopDiskSaveChain;',context,{timeout:1500});
   if (!blocked) {
     context.__saveStorage();
     for (const key of followupSaves) {
@@ -82,11 +82,17 @@ async function scenario(name, {
     }
   }
   if(nativeMode==='pending') {
-    const pendingFlush=context.__flush();
-    const timed=await Promise.race([pendingFlush.then(value=>({settled:true,value})),new Promise(resolve=>setTimeout(()=>resolve({settled:false}),35))]);
+    const pendingFlush=context.__flush({timeoutMs});
+    const timed=await pendingFlush.then(value=>({settled:true,value}));
+    const chainStayedPending=await Promise.race([
+      context.__getDesktopChain().then(()=>false),
+      new Promise(resolve=>setTimeout(()=>resolve(true),10))
+    ]);
     releaseNative(true);
+    await context.__getDesktopChain();
     const eventual=await pendingFlush;
-    return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,eventualFlushResult:eventual,
+    return {name,writes:writes.map(x=>x.key),warningCount:warnings.length,timeoutObservation:timed,
+      chainStayedPending,eventualFlushResult:eventual,lateNativeWriteSettled:context.desktopDiskSaveLastOk,
       browserStorageLastOk:context.browserStorageLastOk,desktopDiskSaveLastOk:context.desktopDiskSaveLastOk,linkedFileSaveLastOk:context.linkedFileSaveLastOk,order,toasts};
   }
   const flushResult = await context.__flush();
@@ -104,7 +110,8 @@ const results = [
   await scenario('no-usable-destination',{throwWrites:true,nativeMode:'absent',linkedMode:'absent',priorOk:false}),
   await scenario('native-write-false',{nativeMode:'false'}),
   await scenario('native-write-reject',{nativeMode:'reject'}),
-  await scenario('native-write-pending',{nativeMode:'pending'}),
+  await scenario('native-write-pending',{nativeMode:'pending',timeoutMs:35}),
+  await scenario('native-write-pending-zero-deadline',{nativeMode:'pending',timeoutMs:0}),
   await scenario('linked-debounce-flushed-before-close',{linkedMode:'success',pendingLinked:true}),
   await scenario('linked-close-reject',{linkedMode:'close-reject',pendingLinked:true})
 ];
@@ -123,8 +130,18 @@ if(byName['portraits-fail-then-notes-succeed'].flushResult!==false || byName['po
   defects.push('later successful notes write must not erase an earlier portrait write failure');
 if(byName['no-usable-destination'].flushResult!==false || byName['no-usable-destination'].browserStorageLastOk!==false)
   defects.push('failed Browser storage with no other destination must report failure');
-if(byName['native-write-pending'].timeoutObservation.settled===false)
-  defects.push('flush has no deadline and remains pending while native write promise never settles');
+if(byName['native-write-pending'].timeoutObservation.settled!==true ||
+   byName['native-write-pending'].timeoutObservation.value!==false ||
+   byName['native-write-pending'].chainStayedPending!==true ||
+   byName['native-write-pending'].eventualFlushResult!==false ||
+   byName['native-write-pending'].lateNativeWriteSettled!==true)
+  throw new Error('Native flush deadline must return false while preserving the serialized write chain and late completion');
+if(byName['native-write-pending-zero-deadline'].timeoutObservation.settled!==true ||
+   byName['native-write-pending-zero-deadline'].timeoutObservation.value!==false ||
+   byName['native-write-pending-zero-deadline'].chainStayedPending!==true ||
+   byName['native-write-pending-zero-deadline'].eventualFlushResult!==false ||
+   byName['native-write-pending-zero-deadline'].lateNativeWriteSettled!==true)
+  throw new Error('Zero-deadline observation must return false without releasing the serialized Native write chain');
 if(byName['linked-debounce-flushed-before-close'].flushResult!==true ||
    byName['linked-debounce-flushed-before-close'].order.join(',')!=='createWritable,write,close')
   throw new Error('Linked debounce flush control did not complete as expected');

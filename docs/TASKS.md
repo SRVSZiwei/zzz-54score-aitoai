@@ -727,3 +727,78 @@
 - [ ] 尚有 62 個驗收 BLOCKED 點；全角色公式、六槽合法性、正式保存政策、實機、EXE／桌寵、D-026 交接及 Sites 發布均未結案。
 
 - [x] 8-7 manifest 測試 fixture 的舊 Run ID 預期值已修正；Run `51991844823` SUCCESS（HEAD `819f762d3daebb7b0debf96ea55275801a8d3e4a`）。
+
+
+## 2026-12-27｜v71.12 Native／Linked flush 觀察期限修正
+
+- [x] 建立獨立可回退分支 `work/v71.12-bounded-save-flush-2026-12-27`，以 v71.11 候選 HEAD `3fa4553566e84a5442878fb579d944d22fe165eb` 為起點。
+- [x] 唯一產品主程式版號推進至 v71.12；flush 預設 8,000 ms 觀察期限，逾時回傳 false。
+- [x] 逾時只結束呼叫端的等待觀察，不取消 Native／Linked I/O、不釋放序列佇列，避免新寫入越過舊寫入。
+- [x] Native Promise 永不 settle 合成案例：flush 在 35 ms 測試期限回傳 false；底層 chain 保持 pending；釋放晚到 Promise 後原 chain 完成；11／11 runtime cases PASS，0 expected failure observations。
+- [x] V3 static contract 21／21、WP-15 Builder Python 24／24、WP-24 prototype 17／17、100 點矩陣 4／4；Run `52060134698` SUCCESS，31／31 job steps。
+- [x] 建立 v71.12 candidate manifest 與 bounded flush audit；PR #18 Draft／Open，base v71.11，不合併 main、不部署、不發布。
+- [ ] Native／Linked per-attempt destination result 尚未整合；WP-15 schema、WP-18／WP-24 正式核定仍待完成。
+- [ ] Chrome／Edge／手機／Windows／WebView2／pagehide 真實關閉流程與 Google Sites 實機仍未驗收。
+- [ ] M1 全角色公式來源、M2 全角色合法性、M3 完整互動、M7–M10 EXE／桌寵／離線／D-026／Sites 仍未結案。
+
+**狀態界線：** v71.12 是保存 flush 觀察期限的候選修正，不等於 v71 全部完成或正式發布。產品 Blob SHA `fee87eefb11000047270217a7cbd5a516a70252a`；SHA-256 `4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197`；914,263 bytes。
+
+
+## 2026-12-28｜v71.12 flush zero-deadline 邊界測試（Auto 0002）
+
+- [x] 在既有 production-function Node VM harness 新增 `timeoutMs: 0` 的 Native pending 情境；明確斷言 flush 在零等待期限回傳 `false`、底層序列 chain 仍 pending、釋放晚到 Native Promise 後原 chain 可完成，且先前 flush 結果不被改寫。
+- [x] GitHub Actions Run `52204833610`（#236）實際執行 12 個 isolated runtime cases，0 expected failure observations；zero-deadline case 驗證逾時回傳 false、序列 chain 保持 pending、晚到 Native Promise 仍可完成。
+- [x] 最終文件 HEAD `1205ce513b1678c5a5828164648e4e6ece0de722` 的 Run `52204866860`（#237）整套 workflow SUCCESS。
+- 本項只擴充測試，不修改產品 HTML、玩家資料、schema、正式存檔政策或 v70 FIX8；100 點驗收分類不變（待本輪重新核對逐筆矩陣）。
+
+
+## 2026-12-28｜全角色面板數值計算初步稽核
+
+- [x] 以 v71.12 候選 HEAD `e00d91a8cfc55a7bee3fca95f981ea611a4e4df0` 為基準，核對唯一產品主程式 Blob SHA `fee87eefb11000047270217a7cbd5a516a70252a`。
+- [x] 盤點 60 個角色 ID、44 個理論測定標記、16 個未測定標記、15 個 community_reference 與 45 個 unverified 來源狀態。
+- [x] 建立全角色面板計算初步稽核及 12 項修改表：`docs/testing/2026-12-28-v71-all-agent-panel-stat-calculation-audit.md`。
+- [ ] 尚待目前 HEAD 全部角色／variant 的 fields、score、bars、benchmark 逐筆自動化對照與端點測試。
+- [ ] 尚待 60 名角色官方來源、角色技能增益條件、裝備可達性及遊戲內面板實測；本次未修改產品公式。
+- **狀態界線：** 本次為初步靜態盤點及修改計畫，不代表 60 名角色已完成公式驗收，不代表 v71 結案；v70 FIX8 唯讀，PR #18 保持 Draft／Open，不合併、不部署、不發布。
+
+
+## 2026-12-28｜全角色面板逐角計算（第 1／60 位）
+
+- [x] 依 `ORDER_KEYS` 順序完成第 1 位挽晝（sunbringer）逐欄位、逐公式與 10 個邊界／敏感度情境實算。
+- [x] 基準 DEF 3,023／CR 129.3／CD 78.8／PEN 27，模型有效防禦 3,476.45、銳暴倍率 6.25、防禦倍率 0.5191578396756897、calcP 11,280.164198378447、分數 100.0000%。
+- [x] 確認 CR 128.0 已達進戰 200% 封頂，基準 CR 129.3 多 1.3 個百分點；欄位 max／benchmark 與封頂提示語意需調整，但先待來源核定，不擅改公式。
+- [x] 確認 CD 欄位在本模型不直接進 score，需依「已轉換至 CR」輸入語意使用；官方來源及遊戲內面板尚未驗收。
+- [x] 詳細算式與邊界紀錄：`docs/testing/2026-12-28-v71-agent-panel-calculation-01-sunbringer.md`。
+- [ ] 官方技能／音擎／套裝來源與遊戲內面板實測。
+- [ ] 其餘 59 名角色逐一計算；下一位為蕾米埃爾（remiel）。
+- **狀態界線：** 第 1 位程式數學核算完成，但未取得官方來源與實機證據，不標記為完整通過；本輪未修改產品 HTML／公式，v70 FIX8 唯讀，PR #18 維持 Draft／Open。
+
+
+## 2026-12-28｜全角色面板逐角計算（第 2／60 位）
+
+- [x] 依序完成第 2 位蕾米埃爾（remiel）逐欄位、公式及 10 個邊界／敏感度情境實算。
+- [x] 基準 ATK 3,997／AP 574／PEN 54，防禦倍率 0.4689899586532782、calcP 1,345,193.5806261075、分數 100.0000%。
+- [x] 確認 ATK 4,000 得 100.0600%，ATK 4,001 得 100.0475%；3,997 配裝基準與 4,000 核心上限之間存在可重現的基準端點差異。
+- [x] 確認 AP 100 地板及 PEN 敵防夾限的數學行為；遊戲機制來源仍待核實。
+- [x] 詳細紀錄：`docs/testing/2026-12-28-v71-agent-panel-calculation-02-remiel.md`。
+- [ ] 官方技能／專武／套裝來源與遊戲內異常傷害實測。
+- [ ] 其餘 58 名角色逐一計算；下一位葉瞬光（shunguang）。
+- **狀態界線：** 第 2 位程式數學核算完成，但來源與實機未完成；本輪未修改產品 HTML／公式，v70 FIX8 唯讀，PR #18 維持 Draft／Open。
+
+
+## 2026-12-28｜挽晝傷害模型補充更正
+- [x] 重新核對挽晝 score()：確認目前沒有燎源／火傷傷害欄位或乘區。
+- [x] 拆分自身 DEF 與敵方 DEF：自身 3,023×1.15＝3,476.45；敵方防禦 953×0.80−27＝735.4；敵方防禦倍率 0.5191578396756897。
+- [x] 更正先前驗收：先前 100% 僅代表現有四欄模型，不能代表完整燎源／火傷輸出；挽晝完整傷害模型改列未通過。
+- [ ] 核實燎源傷害類型、技能傷害段、星之碑／啄木鳥／音擎實際增傷條件與 1.15 自身防禦倍率來源。
+- [ ] 補齊傷害乘區與欄位後，重算挽晝完整 100% 基準與敏感度測試。
+
+
+## 2026-12-28｜挽晝 DEF 3,023 極限數值撤回待驗證
+- [x] 確認 3,023 是產品 HTML 寫死的 `maxVal`、placeholder 與 benchmark 分母，不是由挽晝 54 詞求解器證明的最大值。
+- [x] 查核既有 54 詞 solver 記錄：已知 14 組 witness 僅為強攻配置，沒有挽晝六槽合法 witness，故不能援引為挽晝 3,023 可達證據。
+- [x] 外部配裝指南將挽晝 endgame DEF 列為 2,300–2,600+，屬目標值而非上限；3,023 仍未證明可達或不可達。
+- [ ] 取得挽晝六槽完整詞條／roll／主詞條／套裝限制，實際求解 54 詞最高局外 DEF，輸出 witness 並重算。
+- [ ] 區分局外 DEF 與戰鬥增益 DEF，分別計算。
+- [ ] 在取得求解證據前，產品介面「100% 極限：防 3,023」不得視為已驗證；暫不擅自改產品 HTML。
+- **狀態：** 3,023 僅為程式 benchmark，真正極限未驗證；挽晝完整傷害模型未通過。
