@@ -24,7 +24,7 @@ const production = [
 async function scenario(name, {
   blocked=false, throwWrites=false, priorOk=true,
   nativeMode='absent', linkedMode='absent', pendingLinked=false,
-  failKey=null, followupSaves=[]
+  failKey=null, followupSaves=[], timeoutMs=35
 }) {
   const writes=[], warnings=[], toasts=[], order=[];
   let releaseNative;
@@ -82,7 +82,7 @@ async function scenario(name, {
     }
   }
   if(nativeMode==='pending') {
-    const pendingFlush=context.__flush({timeoutMs:35});
+    const pendingFlush=context.__flush({timeoutMs});
     const timed=await pendingFlush.then(value=>({settled:true,value}));
     const chainStayedPending=await Promise.race([
       context.__getDesktopChain().then(()=>false),
@@ -110,7 +110,8 @@ const results = [
   await scenario('no-usable-destination',{throwWrites:true,nativeMode:'absent',linkedMode:'absent',priorOk:false}),
   await scenario('native-write-false',{nativeMode:'false'}),
   await scenario('native-write-reject',{nativeMode:'reject'}),
-  await scenario('native-write-pending',{nativeMode:'pending'}),
+  await scenario('native-write-pending',{nativeMode:'pending',timeoutMs:35}),
+  await scenario('native-write-pending-zero-deadline',{nativeMode:'pending',timeoutMs:0}),
   await scenario('linked-debounce-flushed-before-close',{linkedMode:'success',pendingLinked:true}),
   await scenario('linked-close-reject',{linkedMode:'close-reject',pendingLinked:true})
 ];
@@ -135,6 +136,12 @@ if(byName['native-write-pending'].timeoutObservation.settled!==true ||
    byName['native-write-pending'].eventualFlushResult!==false ||
    byName['native-write-pending'].lateNativeWriteSettled!==true)
   throw new Error('Native flush deadline must return false while preserving the serialized write chain and late completion');
+if(byName['native-write-pending-zero-deadline'].timeoutObservation.settled!==true ||
+   byName['native-write-pending-zero-deadline'].timeoutObservation.value!==false ||
+   byName['native-write-pending-zero-deadline'].chainStayedPending!==true ||
+   byName['native-write-pending-zero-deadline'].eventualFlushResult!==false ||
+   byName['native-write-pending-zero-deadline'].lateNativeWriteSettled!==true)
+  throw new Error('Zero-deadline observation must return false without releasing the serialized Native write chain');
 if(byName['linked-debounce-flushed-before-close'].flushResult!==true ||
    byName['linked-debounce-flushed-before-close'].order.join(',')!=='createWritable,write,close')
   throw new Error('Linked debounce flush control did not complete as expected');
