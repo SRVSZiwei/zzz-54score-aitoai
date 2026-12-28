@@ -750,3 +750,13 @@
 - [x] GitHub Actions Run `52204833610`（#236）實際執行 12 個 isolated runtime cases，0 expected failure observations；zero-deadline case 驗證逾時回傳 false、序列 chain 保持 pending、晚到 Native Promise 仍可完成。
 - [x] 最終文件 HEAD `1205ce513b1678c5a5828164648e4e6ece0de722` 的 Run `52204866860`（#237）整套 workflow SUCCESS。
 - 本項只擴充測試，不修改產品 HTML、玩家資料、schema、正式存檔政策或 v70 FIX8；100 點驗收分類不變（待本輪重新核對逐筆矩陣）。
+
+
+## 2026-12-28｜全角色面板數值計算初步稽核
+
+- [x] 以 v71.12 候選 HEAD `e00d91a8cfc55a7bee3fca95f981ea611a4e4df0` 為基準，核對唯一產品主程式 Blob SHA `fee87eefb11000047270217a7cbd5a516a70252a`。
+- [x] 盤點 60 個角色 ID、44 個理論測定標記、16 個未測定標記、15 個 community_reference 與 45 個 unverified 來源狀態。
+- [x] 建立全角色面板計算初步稽核及 12 項修改表：`docs/testing/2026-12-28-v71-all-agent-panel-stat-calculation-audit.md`。
+- [ ] 尚待目前 HEAD 全部角色／variant 的 fields、score、bars、benchmark 逐筆自動化對照與端點測試。
+- [ ] 尚待 60 名角色官方來源、角色技能增益條件、裝備可達性及遊戲內面板實測；本次未修改產品公式。
+- **狀態界線：** 本次為初步靜態盤點及修改計畫，不代表 60 名角色已完成公式驗收，不代表 v71 結案；v70 FIX8 唯讀，PR #18 保持 Draft／Open，不合併、不部署、不發布。
