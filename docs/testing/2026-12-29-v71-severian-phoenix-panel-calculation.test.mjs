@@ -13,7 +13,7 @@ function extractJsonArray(name) {
     const c = source[i];
     if (inString) {
       if (escaped) escaped = false;
-      else if (c === '\\\\') escaped = true;
+      else if (c.charCodeAt(0) === 92) escaped = true;
       else if (c === '"') inString = false;
       continue;
     }
