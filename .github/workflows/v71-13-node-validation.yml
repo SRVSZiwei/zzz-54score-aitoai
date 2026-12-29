@@ -65,3 +65,5 @@ jobs:
 # Eight-role audit regression tests are included in the Node 22 gate.
 
 # Latest eight-role arithmetic and source assertions are gated here.
+
+# Revalidated after correcting the v71 28-30 audit test regex.
