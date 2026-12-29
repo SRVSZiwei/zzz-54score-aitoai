@@ -13,7 +13,9 @@ test('manifest Git blob SHA matches the exact Git blob object',()=>{
  assert.equal(crypto.createHash('sha1').update(Buffer.concat([header,source])).digest('hex'),manifest.canonical_source.git_blob_sha);
 });
 test('manifest byte length and version marker count match source',()=>{
- assert.equal(source.length,manifest.canonical_source.bytes);\n assert.equal(manifest.build.artifact_path,sourcePath);\n assert.equal(manifest.build.artifact_sha256,manifest.canonical_source.sha256);
+ assert.equal(source.length,manifest.canonical_source.bytes);
+ assert.equal(manifest.build.artifact_path,sourcePath);
+ assert.equal(manifest.build.artifact_sha256,manifest.canonical_source.sha256);
  assert.equal((source.toString('utf8').match(/v71\.12/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
@@ -39,7 +41,8 @@ test('manifest does not claim a compiled EXE or deployed website',()=>{
 });
 
 test('all four language badges identify v71.12 as an un-audited candidate',()=>{
- const badges=source.toString('utf8').split(/\r?\n/).filter(line=>/badge_top:/.test(line));
+ const badges=source.toString('utf8').split(/\r?
+/).filter(line=>/badge_top:/.test(line));
  assert.equal(badges.length,4);
  for(const line of badges) assert.match(line,/未稽核候選|Un-audited Candidate|未監査候補/);
 });
