@@ -815,3 +815,12 @@
 - [ ] 葉瞬光 54 詞六槽合法 witness、裝備可達性與遊戲內面板仍待驗收。
 - [ ] 第 4／60 位儀玄（yixuan）逐角核算。
 - 狀態界線：本輪不修改產品 HTML／公式，不改矩陣 PASS；v70 FIX8 唯讀，不合併 main、不部署 Sites、不發布正式玩家版。稽核：`docs/testing/2026-12-29 Auto 0003.md`。
+
+
+- [x] Auto 0003：葉瞬光第 3／60 位程式公式與 bars／fields 核算；新增 7 個 source-contract／算術 Node tests。
+- [x] Auto 0003：修正 candidate manifest 同一路徑 artifact_sha256 與 canonical_source.sha256 不一致，並新增 manifest regression assertion。
+- [x] Auto 0003：修正測試 selector 錨點（避免命中前面的 tier map），並確認 V8 source assertions 8 組通過。
+- [x] Auto 0003：修正 workflow branch/path/test 接線；實際檢查 workflow 已包含 v71.13 branch 與新 Node test step。
+- [ ] Auto 0003：GitHub Actions 新 HEAD run 尚未出現（API empty array / branch runs total_count=0）；Node test runner／CI 結果待執行，不標 PASS。
+- [ ] 葉瞬光 CR／CD／DEF／PEN 公式官方來源、54 詞 witness 與遊戲內面板仍待核實；下一位儀玄。
+- 稽核：`docs/testing/2026-12-29 Auto 0003.md`；branch `work/v71.13-shunguang-panel-audit-2026-12-29`；final HEAD `a91ee403c089bc77d44181f273b6296eadace14d`。
