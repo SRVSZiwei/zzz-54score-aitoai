@@ -864,3 +864,13 @@
 - [ ] 第 6／60 位 Kafka（kafka）待接續。
 - [x] 100 點矩陣重新逐項解析：34 PASS、4 部分、62 BLOCKED；66 項尚未完全通過。本輪角色公式核算不解除來源／合法 witness／實機阻擋，不增加 PASS。
 - 狀態界線：未修改產品 HTML／正式公式／玩家資料／save schema；v70 FIX8 唯讀；不合併 main、不部署、不發布。
+
+
+## 2026-12-29｜8-5 卡芙卡第 6／60 位逐角核算
+
+- [x] GPT-6（2 號作者）：依唯一產品主程式 `ORDER_KEYS` 確認卡芙卡為第 6／60 位，並擷取唯一 M0／0+1 variant 的實際公式、欄位與 benchmark。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-kafka-panel-calculation.md`，獨立計算基準 calcP 971,504.25753101，核對 ATK／AP／ER／PEN 邊界。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-kafka-panel-calculation.test.mjs`，涵蓋公式結構、基準算術、三個未封頂輸入與 ER 轉換邊界；納入 v71.13 Node 22 workflow。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29 Auto 0006.md` 記錄結果與驗收界線。
+- [ ] 待 Node 22 GitHub Actions 對最新 HEAD 完成測試後，補登 run ID、實際 PASS／FAIL 數。
+- [ ] 52 詞合法 witness、官方技能／專武／套裝來源與遊戲內面板仍待核實；不得把詞數加總當成六槽合法證明。
