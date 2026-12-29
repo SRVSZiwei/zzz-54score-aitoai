@@ -929,3 +929,19 @@
 - [ ] 兩位54詞六槽合法witness仍待完成；目前只核對詞數加總。
 - [ ] 遊戲內面板、專武／套裝觸發覆蓋及實戰輪轉未驗證。
 - [x] GitHub Actions Run 52530043070（HEAD `04216869ddc8d99f438e8e6aab8e1e0bd0832f0a`）：Node 22，61 tests／61 PASS／0 FAIL；後續本次CI回填提交仍須由新HEAD workflow再驗證。
+
+
+## 2026-12-29｜第12–15位四角色逐項核算（Sigrid／Promeia／Norma／Velina）
+
+- [x] 重新核對 HEAD、D-026、唯一產品 HTML Blob；確認 ORDER_KEYS 第12–15位依序為 sigrid、promeia、norma、velina。
+- [x] 希格莉德：確認角色識別、M1/M2、音擎與54詞摘要有資料，但唯一產品 HTML 的 AGENTS 與 AGENT_FIELD_REASONS 缺少計分設定；無法計算score，列 BLOCKED，不反推公式。
+- [x] 普羅米娅：確認M1/M2、W0差值、音擎與52詞摘要有資料，但 AGENTS 與 AGENT_FIELD_REASONS 缺少計分設定；無法計算score，列 BLOCKED，不反推公式。
+- [x] 諾姆：獨立重算四項加權基準100%；三個直接傷害欄位各可達105%分項，三項同時超基準時總分104%；ER在1.92封頂。
+- [x] 諾姆：發現 AGENTS.sub 的9大攻4小攻，與 AGENT_ROLL_BREAKDOWNS／AGENT_FIELD_REASONS 的10大攻3小攻矛盾；兩者總詞數皆54，待正式核定。
+- [x] 維琳娜：獨立重算基準calcP 955,001.4388659184；驗算ER 1.20/2.04/2.88為72%/86%/100%乘區、AP100地板、PEN952敵防地板。
+- [x] 新增四份角色報告、Auto 0012–0015紀錄與Node 22測試，納入v71.13 workflow。
+- [ ] 四位六槽主副詞條合法witness均未完成；52詞異常配置不能套用54詞強攻驗證器。
+- [ ] 官方技能／音擎／套裝完整觸發、遊戲內面板與實戰輪轉仍待核實。
+- [ ] 本次新HEAD的Node 22 CI結果待回填。
+
+修正前次全60初掃紀錄的過度概括：ORDER_KEYS有60個角色ID，不代表60位均有可執行評分設定；本批已確認Sigrid與Promeia在AGENTS缺項。報告：`docs/testing/2026-12-29-v71-sigrid-panel-calculation.md`、`docs/testing/2026-12-29-v71-promeia-panel-calculation.md`、`docs/testing/2026-12-29-v71-norma-panel-calculation.md`、`docs/testing/2026-12-29-v71-velina-panel-calculation.md`。本批不修改唯一產品HTML／正式公式／v70 FIX8，不合併main、不部署Google Sites、不發布玩家版。
