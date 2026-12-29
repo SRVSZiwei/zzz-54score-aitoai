@@ -57,3 +57,5 @@ jobs:
           docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs
 
 # Eight-role audit regression tests are included in the Node 22 gate.
+
+# Latest eight-role arithmetic and source assertions are gated here.
