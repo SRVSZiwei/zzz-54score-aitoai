@@ -8,6 +8,7 @@ on:
       - work/v71.10-empty-box-import-guard-2026-12-26
       - work/v71.11-empty-box-import-guard-2026-12-26
       - work/v71.12-bounded-save-flush-2026-12-27
+      - work/v71.13-shunguang-panel-audit-2026-12-29
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/testing/2026-12-21-v71-json-import-browser-destination-runtime-harness.mjs'
@@ -37,6 +38,8 @@ on:
       - 'docs/testing/2026-12-27-v71-8-7-continuation-audit.md'
       - 'docs/testing/2026-12-27 Auto 0001.md'
       - 'docs/testing/2026-12-28 Auto 0002.md'
+      - 'docs/testing/2026-12-29 Auto 0003.md'
+      - 'docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-26-v71-100-point-acceptance-matrix.md'
       - 'docs/testing/2026-12-26-v71-100-point-acceptance-matrix.test.mjs'
       - 'docs/V71_ACCEPTANCE_CHECKLIST.md'
@@ -75,6 +78,8 @@ jobs:
         run: node --test docs/testing/2026-12-22-v71-WP18-WP24-v3-product-adapter-static-harness.mjs
       - name: Run isolated WP-24 adapter prototype tests
         run: node --test docs/testing/2026-12-22-v71-WP24-adapter-prototype.test.mjs
+      - name: Run v71 Shunguang panel formula contract and arithmetic tests
+        run: node --test docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs
       - name: Run v71.9 mindscape tier-gating regression tests
         run: node --test docs/testing/2026-12-26-v71.9-mindscape-tier-gating.test.mjs
       - name: Run v71.12 bounded save flush and late Native completion harness
