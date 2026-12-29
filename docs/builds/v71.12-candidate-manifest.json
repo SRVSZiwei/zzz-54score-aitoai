@@ -28,9 +28,9 @@
     "tool": "none; no compilation or bundling",
     "tool_version": "not applicable",
     "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
-    "artifact_sha256": "3a4df5cd0f26b3a662c8a0939d1e5a9d60fae275acf9a520539c84ab2bf419f2",
+    "artifact_sha256": "4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197",
     "created_at_utc": "2026-12-26",
-    "result": "v71.12 source snapshot; flush observation deadline defaults to 8,000 ms. Timeout returns false without cancelling Native/Linked I/O or releasing serialized chains. Run #52060046924 SUCCESS with 31 job steps; Node VM/static isolation only; no EXE or deployed site artifact."
+    "result": "v71.12 source snapshot; flush observation deadline defaults to 8,000 ms. Timeout returns false without cancelling Native/Linked I/O or releasing serialized chains. Run #52060046924 SUCCESS with 31 job steps; Node VM/static isolation only; no EXE or deployed site artifact. Manifest artifact_sha256 corrected to match canonical_source.sha256 because both identify the same source-only HTML path."
   },
   "reproducibility": {
     "verify_git_blob": "git rev-parse HEAD:shared/app/ZZZ54Score_v70_Source.html",
