@@ -908,7 +908,8 @@
 - [x] GPT-6：為賽維里安 54 詞及菲歐妮 52 詞各構造六槽主副詞條 witness，逐槽驗證四種不同副詞條、每槽 9 次記錄與主副詞條互斥。
 - [x] GPT-6：新增 `docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs`，涵蓋角色順序、設定、公式、基準算術、邊界、AM 機制差異及兩組六槽 witness。
 - [x] GPT-6：將新測試納入 `.github/workflows/v71-13-node-validation.yml`，並加入本稽核分支觸發條件。
-- [ ] GPT-6：最新 HEAD 的 Node 22 GitHub Actions 驗證尚待執行／回填；不得先報 PASS。
+- [x] GPT-6：首輪 Node 22 Run `52523821175` 為 53 PASS／2 FAIL；兩項失敗皆為新測試見證／期望值錯誤（Severian PEN 上限百分比、Phoenix 2 號 ATK 主詞條與小攻副詞條衝突），已修正測試及文件，未修改產品公式。
+- [ ] GPT-6：修正後最新 HEAD 的 Node 22 GitHub Actions 重跑尚待結果；不得先報 PASS。
 - [ ] GPT-6：賽維里安 CD +40 的來源／技能等級與外部最大核心被動 +60 的差額、局外面板分解、隊伍觸發覆蓋仍待遊戲內核對。
 - [ ] GPT-6：菲歐妮 AP 518 是否已包含核心被動 +85 與專武 +90、AM 權重應採養成 proxy 或實際異常暴擊期望值、隊伍暴傷與專武火傷覆蓋仍待正式模型定義。
 - [ ] GPT-6：兩位遊戲內面板、實際隊伍輪轉及實戰傷害尚未測試。
