@@ -945,3 +945,5 @@
 - [x] 首輪 Run 52531255768（commit `2742470fd680a395c3a9eaf298fa8c4badad3416`）：69 tests，68 PASS／1 FAIL；唯一失敗是 Norma 101.75% 浮點嚴格相等（實際101.74999999999999）。已將斷言改為1e-10容差，未改公式；第二次 Run 52531374748（commit `421056df8611ea5e4ea4d82fdf5509c988ba3ca7`）仍68／69，為 Norma ER=1.00 嚴格浮點相等誤差約2e-14；已將該斷言改為1e-10容差，未改公式。最終HEAD CI待回填。
 
 修正前次全60初掃紀錄的過度概括：ORDER_KEYS有60個角色ID，不代表60位均有可執行評分設定；本批已確認Sigrid與Promeia在AGENTS缺項。報告：`docs/testing/2026-12-29-v71-sigrid-panel-calculation.md`、`docs/testing/2026-12-29-v71-promeia-panel-calculation.md`、`docs/testing/2026-12-29-v71-norma-panel-calculation.md`、`docs/testing/2026-12-29-v71-velina-panel-calculation.md`。本批不修改唯一產品HTML／正式公式／v70 FIX8，不合併main、不部署Google Sites、不發布玩家版。
+
+- [x] 第12–15位最終 Node 22 驗證：Run 52531476478（測試樹 HEAD `21dde036c8d15cfdaeac8f43adaf17535c20a60f`）69／69 PASS；其後僅更新 Auto／TASKS 紀錄，未變更產品 HTML、測試程式或 workflow。Auto 紀錄更新樹 Run 52531556533（HEAD `b7a751d14c7276042f36759786af05cad478d6b7`）亦成功。
