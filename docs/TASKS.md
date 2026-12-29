@@ -928,4 +928,4 @@
 - [x] 新增雙角色Node測試並納入Node22 workflow。
 - [ ] 兩位54詞六槽合法witness仍待完成；目前只核對詞數加總。
 - [ ] 遊戲內面板、專武／套裝觸發覆蓋及實戰輪轉未驗證。
-- [ ] 本次新HEAD的CI結果待回填。
+- [x] GitHub Actions Run 52530043070（HEAD `04216869ddc8d99f438e8e6aab8e1e0bd0832f0a`）：Node 22，61 tests／61 PASS／0 FAIL；後續本次CI回填提交仍須由新HEAD workflow再驗證。
