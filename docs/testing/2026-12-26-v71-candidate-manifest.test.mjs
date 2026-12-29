@@ -13,7 +13,7 @@ test('manifest Git blob SHA matches the exact Git blob object',()=>{
  assert.equal(crypto.createHash('sha1').update(Buffer.concat([header,source])).digest('hex'),manifest.canonical_source.git_blob_sha);
 });
 test('manifest byte length and version marker count match source',()=>{
- assert.equal(source.length,manifest.canonical_source.bytes);
+ assert.equal(source.length,manifest.canonical_source.bytes);\n assert.equal(manifest.build.artifact_path,sourcePath);\n assert.equal(manifest.build.artifact_sha256,manifest.canonical_source.sha256);
  assert.equal((source.toString('utf8').match(/v71\.12/g)||[]).length,manifest.canonical_source.version_marker_count);
 });
 test('product, game data, scoring baseline and save schema versions are distinct',()=>{
