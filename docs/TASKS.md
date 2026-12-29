@@ -973,4 +973,4 @@
 - [x] 新增四份報告、一份Auto 0024–0027紀錄與Node 22獨立測試，納入workflow。
 - [ ] 待補：琉音詞條衝突正式核定；奧菲scorer與基準；四位六槽合法witness及遊戲內／官方技能條件驗證。
 - [ ] Google Sites線上實機測試未進行；若啟動，依D-026先交接1-2並告知專案負責人。
-- [ ] 最新HEAD Node 22 CI結果待回填；CI不等於遊戲內或瀏覽器實機驗收。
+- [x] Node 22 CI Run 52539006230（測試HEAD `65fa3dd9b866e20358fcdf940eec42e73fe2c067`）：84 tests／84 PASS／0 FAIL；文件回填提交後再核對最新HEAD workflow。CI不等於遊戲內或瀏覽器實機驗收。
