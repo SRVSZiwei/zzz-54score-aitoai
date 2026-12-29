@@ -2,7 +2,7 @@
 
 - ORDER_KEYS[16] = `cissia`；本輪起始主程式 Blob SHA：`fee87eefb11000047270217a7cbd5a516a70252a`。
 - `AGENTS` 沒有 Cissia 的 scorer／fields／benchmarkText；M1/M2 文字只描述電系倍率與抗性無視提升，不能代替可執行公式。
-- `AGENT_ROLL_BREAKDOWNS` 沒有 Cissia 專屬詞條配置；不可把別名或其他強攻角色的配置當作證據。
+- `AGENT_ROLL_BREAKDOWNS` 有 Cissia 專屬54詞摘要：21暴率＋14暴傷＋11大攻＋5小攻＋3穿透值＝54；只證明摘要加總，不證明六槽合法性。
 - 狀態：**BLOCKED**。55.4% 暴率是描述文字，不足以決定局內暴率、暴傷、攻擊、音擎與計分權重。
 - 待補：正式 scorer、基準面板、M0/M1/M2、專武／替代音擎、電直傷技能倍率、抗性無視作用範圍、隊伍增益與六槽配置。
 ## 必查屬性範圍與證據界線

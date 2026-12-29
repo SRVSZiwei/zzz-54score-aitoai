@@ -2,7 +2,7 @@
 
 - ORDER_KEYS[15] = `pelois`；本輪起始主程式 Blob SHA：`fee87eefb11000047270217a7cbd5a516a70252a`。
 - `AGENTS` 中沒有 Pelois 的角色 scorer／fields／benchmarkText；可見 M1/M2 描述、W0 音擎替代與推薦資料，不構成計分公式。
-- `AGENT_ROLL_BREAKDOWNS` 沒有 Pelois 專屬 roll breakdown。不得以其他強攻角色的54詞配置套用。
+- `AGENT_ROLL_BREAKDOWNS` 有 Pelois 專屬54詞摘要：17暴率＋24暴傷＋5大攻＋5小攻＋3穿透值＝54；只證明摘要加總，不證明六槽合法性。
 - 狀態：**BLOCKED**。無法獨立計算基準分、各屬性邊際分數或上限；不可由 84.2% 暴率敘述推算完整面板。
 - 待補：官方／核定的面板基準、M0/M1/M2 影畫差異、專武／替代音擎主副屬性、日珥資源與雙終結技倍率、失衡窗口、以太傷害／抗性與減抗、六槽合法配置。
 ## 必查屬性範圍與證據界線
