@@ -29,7 +29,7 @@ test('Alice has metadata and a 52-roll summary but no executable AGENTS scorer',
   assert.match(rolls, /alice:\s*\{\s*total:\s*52,\s*text:\s*'30精通 11大攻 5小攻 6穿透值/);
 });
 
-test('Yuzuha scorer baseline arithmetic exposes 100.85% versus 100% benchmark label', () => {
+test('Yuzuha scorer baseline is exactly 100% at the documented benchmark', () => {
   const score = (atk, am, ap, er) => {
     const atkBase = Math.min(1, atk / 3000);
     const atkOver = atk > 3000 ? Math.min(0.06, ((atk - 3000) / 329) * 0.06) : 0;
@@ -39,14 +39,15 @@ test('Yuzuha scorer baseline arithmetic exposes 100.85% versus 100% benchmark la
       + 0.17 * Math.min(1.05, ap / 396)
       + erBonus) * 100;
   };
-  near(score(3329, 171, 396, 2.16), 100.85);
-  near(score(3329, 171, 378, 2.16), 100);
-  near(score(3000, 171, 396, 2.16), 94.85);
+  near(score(3329, 171, 396, 2.16), 100);
+  near(score(3329, 171, 415.8, 2.16), 100.85);
+  near(score(3329, 171, 378, 2.16), 99.22727272727273);
+  near(score(3000, 171, 396, 2.16), 94);
   assert.match(agents, /yuzuha:\s*makeSupportDefenseAgent/);
   assert.match(agents, /benchmarkText:\s*'100% 極限：[\s\S]{0,80}精通 396/);
 });
 
-test('Yuzuha stat caps do not reward values above the current benchmark maxima', () => {
+test('Yuzuha stat caps do not reward values above the current formula caps', () => {
   const score = (atk, am, ap, er) => {
     const atkBase = Math.min(1, atk / 3000);
     const atkOver = atk > 3000 ? Math.min(0.06, ((atk - 3000) / 329) * 0.06) : 0;
@@ -56,7 +57,7 @@ test('Yuzuha stat caps do not reward values above the current benchmark maxima',
       + 0.17 * Math.min(1.05, ap / 396)
       + erBonus) * 100;
   };
-  near(score(3329, 171, 396, 2.16), score(4000, 200, 500, 3.0));
+  near(score(3329, 171, 415.8, 2.16), score(4000, 200, 500, 3.0));
 });
 
 test('All three roll summaries are totals only, not six-slot witnesses', () => {
