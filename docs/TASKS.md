@@ -874,3 +874,13 @@
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29 Auto 0006.md` 記錄結果與驗收界線。
 - [x] Node 22 GitHub Actions Run `52513142868`（測試 commit `7d7429e54df5a659c778111658be4c7b8f28a0c9`）：35 tests／35 PASS／0 FAIL，Kafka 新增 7 項全數通過。後續 TASKS／紀錄文件提交未更動程式與測試。
 - [ ] 52 詞合法 witness、官方技能／專武／套裝來源與遊戲內面板仍待核實；不得把詞數加總當成六槽合法證明。
+
+
+## 2026-12-29｜8-5 知更鳥第 7／60 位逐角核算
+
+- [x] GPT-6（2 號作者）：依唯一產品主程式 ORDER_KEYS 確認知更鳥為第 7／60 位，擷取唯一 0+1 variant、欄位與 score() 公式。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-robin-panel-calculation.md`，獨立計算基準100%，核對生命、回能、暴率與暴傷門檻。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs`，涵蓋公式權重、基準、HP/ER門檻、CR/CD超標至100.3%及52詞聲稱界線；納入Node22 workflow。
+- [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29 Auto 0007.md`。
+- [ ] 待 Node 22 GitHub Actions 對新增知更鳥測試完成後，補登實際 run ID 與 PASS／FAIL。
+- [ ] 52詞合法六槽 witness、官方技能／音擎／音碟來源及遊戲內實測仍待核實。
