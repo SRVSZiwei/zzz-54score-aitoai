@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/v71.13-shunguang-panel-audit-2026-12-29
+      - work/v71.13-severian-phoenix-audit-2026-12-29
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/builds/v71.12-candidate-manifest.json'
@@ -13,6 +14,8 @@ on:
       - 'docs/testing/2026-12-29-v71-miyabi-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-kafka-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs'
+      - 'docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs'
+      - 'docs/testing/2026-12-29 Auto 0008-0009.md'
       - 'docs/testing/2026-12-29 Auto 0007.md'
       - '.github/workflows/v71-13-node-validation.yml'
       - 'docs/TASKS.md'
@@ -43,3 +46,4 @@ jobs:
           docs/testing/2026-12-29-v71-miyabi-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-kafka-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs
+          docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs
