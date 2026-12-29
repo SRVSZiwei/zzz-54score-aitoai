@@ -981,9 +981,9 @@
 - [x] 依最新唯一產品HTML的 `ORDER_KEYS[27:30]` 確認順序：席德（Seed）、愛麗絲（Alice）、浮波柚葉（Yuzuha）。
 - [x] 席德：確認有角色總評、M1/M2、音擎資料及54詞摘要，但缺少 `AGENTS` scorer／fields／benchmarkText；列 BLOCKED，不反推公式。
 - [x] 愛麗絲：確認有角色資料、M1/M2、專武及52詞摘要，但缺少 `AGENTS` scorer／fields／benchmarkText；列 BLOCKED，不套用其他角色公式。
-- [x] 浮波柚葉：依現行 `makeSupportDefenseAgent` scorer 獨立重算 ATK3329／AM171／AP396／ER2.16，結果100.85%；benchmarkText卻標示100%，確認基準與公式不一致。AP378才會在其他基準滿值時得到100.00%。未擅自改正式公式。
+- [x] 浮波柚葉：依現行 `makeSupportDefenseAgent` scorer 獨立重算 ATK3329／AM171／AP396／ER2.16，結果100.00%，與benchmarkText一致；AP415.8才會取得1.05精通子項上限，總分100.85%。初版手算誤把上限當基準值，已更正。
 - [x] 新增三份獨立角色報告、一份Auto 0028–0030紀錄及六項Node 22測試。
-- [ ] 待補：席德、愛麗絲正式 scorer／基準；柚葉100.85%與100%基準矛盾需正式核定。
+- [ ] 待補：席德、愛麗絲正式 scorer／基準；柚葉初版手算誤差已更正，基準一致；仍需驗證超額AP欄位是否可輸入及實機面板。
 - [ ] 待補：三位六槽合法配置 witness、官方技能倍率、音擎／套裝觸發、隊伍增益覆蓋及遊戲內面板。
 - [ ] Google Sites線上實機測試未進行；若啟動，依D-026先交接1-2（Gemini Hydrogen）並通知專案負責人。
 - [x] 累計第30／60位；22位有可執行公式完成算術核算，8位因缺少正式 scorer 阻塞。Node CI只代表自動化算術／來源測試，不代表瀏覽器或遊戲實機驗收。
