@@ -872,5 +872,5 @@
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-kafka-panel-calculation.md`，獨立計算基準 calcP 971,504.25753101，核對 ATK／AP／ER／PEN 邊界。
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-kafka-panel-calculation.test.mjs`，涵蓋公式結構、基準算術、三個未封頂輸入與 ER 轉換邊界；納入 v71.13 Node 22 workflow。
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29 Auto 0006.md` 記錄結果與驗收界線。
-- [ ] 待 Node 22 GitHub Actions 對最新 HEAD 完成測試後，補登 run ID、實際 PASS／FAIL 數。
+- [x] Node 22 GitHub Actions Run `52513142868`（測試 commit `7d7429e54df5a659c778111658be4c7b8f28a0c9`）：35 tests／35 PASS／0 FAIL，Kafka 新增 7 項全數通過。後續 TASKS／紀錄文件提交未更動程式與測試。
 - [ ] 52 詞合法 witness、官方技能／專武／套裝來源與遊戲內面板仍待核實；不得把詞數加總當成六槽合法證明。
