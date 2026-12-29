@@ -18,7 +18,7 @@ test('Pelois, Cissia and Aria are not executable AGENTS scorer entries', () => {
 });
 test('Nangong Yu scorer baseline and soft caps', () => {
   const score=(am,ap,atk,pen)=>(.42*Math.min(1,am/211)+.33*Math.min(1.05,ap/410)+.17*Math.min(1.05,atk/2259)+.08*Math.min(1.05,pen/54))*100;
-  near(score(211,410,2259,54),100); near(score(211,430.5,2371.95,56.7),100.4);
+  near(score(211,410,2259,54),100); near(score(211,430.5,2371.95,56.7),102.9);
   assert.match(agentBlock,/nangongyu:\s*makeSupportDefenseAgent/);
 });
 test('Chinatsu benchmark, 3500 ATK gate and overcap', () => {
