@@ -43,6 +43,6 @@ test('Banyue shared Rupture scorer exact baseline', () => {
 });
 test('roll summaries are not mistaken for slot witnesses', () => {
   assert.match(rollsBlock,/aria:\s*\{\s*total:\s*52/);
-  assert.equal(/pelois:\s*\{\s*total:/.test(rollsBlock),false);
-  assert.equal(/cissia:\s*\{\s*total:/.test(rollsBlock),false);
+  assert.match(rollsBlock,/pelois:\s*\{\s*total:\s*54/);
+  assert.match(rollsBlock,/cissia:\s*\{\s*total:\s*54/);
 });
