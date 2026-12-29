@@ -16,7 +16,8 @@ on:
       - 'docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-roxy-claret-panel-calculation.test.mjs'
-      - 'docs/testing/2026-12-29-v71-sigrid-promeia-norma-velina-panel-calculation.test.mjs'\n      - 'docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs'
+      - 'docs/testing/2026-12-29-v71-sigrid-promeia-norma-velina-panel-calculation.test.mjs'
+      - 'docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29 Auto 0012-0015.md'
       - 'docs/testing/2026-12-29 Auto 0010-0011.md'
       - 'docs/testing/2026-12-29 Auto 0008-0009.md'
@@ -52,4 +53,5 @@ jobs:
           docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-roxy-claret-panel-calculation.test.mjs
-          docs/testing/2026-12-29-v71-sigrid-promeia-norma-velina-panel-calculation.test.mjs\n          docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs
+          docs/testing/2026-12-29-v71-sigrid-promeia-norma-velina-panel-calculation.test.mjs
+          docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs
