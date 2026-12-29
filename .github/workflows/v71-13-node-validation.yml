@@ -1,0 +1,36 @@
+name: v71.13 Node 22 validation
+
+on:
+  push:
+    branches:
+      - work/v71.13-shunguang-panel-audit-2026-12-29
+    paths:
+      - 'shared/app/ZZZ54Score_v70_Source.html'
+      - 'docs/builds/v71.12-candidate-manifest.json'
+      - 'docs/testing/2026-12-26-v71-candidate-manifest.test.mjs'
+      - 'docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs'
+      - 'docs/testing/2026-12-29-v71-yixuan-panel-calculation.test.mjs'
+      - '.github/workflows/v71-13-node-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node-22-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact pushed commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Report Node.js version
+        run: node --version
+      - name: Run candidate manifest, Shunguang and Yixuan tests
+        run: >-
+          node --test
+          docs/testing/2026-12-26-v71-candidate-manifest.test.mjs
+          docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs
+          docs/testing/2026-12-29-v71-yixuan-panel-calculation.test.mjs
