@@ -46,3 +46,4 @@
 - [v71 HTML 程式差異初步報告](V71_CODE_DIFF_REPORT.md)
 
 - [完整專案交接文件（2026-12-29）](HANDOVER_2026-12-29.md)：專案目標、正式決策、版本／分支／PR、v71 角色稽核、存檔政策、網站與桌面交付、驗收界線及接手步驟。
+- [v71 交接存取限制排除與直接證據核對（2026-12-29）](testing/2026-12-29-v71-handover-access-recovery-audit.md)：直接核對 2 Issues、13 PRs、PR #8 討論與唯一產品 HTML 完整讀取結果。
