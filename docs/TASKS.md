@@ -898,3 +898,19 @@
 - [ ] GPT-6：完成角色逐項來源與遊戲內面板／輪轉實測；目前均未驗證。
 
 報告：`docs/testing/2026-12-29-v71-60-agent-attribute-completeness-sweep.md`。本次僅提交稽核文件與任務紀錄，未修改唯一產品 HTML、未碰 v70 FIX8、未合併 main、未部署 Google Sites、未發布玩家版。
+
+## 2026-12-29｜v71.13 賽維里安／菲歐妮第 8、9 位雙角色深查
+
+- [x] GPT-6：重新核對 v71.13 稽核分支、main 分支決策與唯一產品 HTML；確認 main 的舊產品檔不可直接覆蓋 v71.13 候選主程式，保留分支隔離。
+- [x] GPT-6：依 `ORDER_KEYS` 確認賽維里安（severian）第 8／60 位、菲歐妮（phoenix）第 9／60 位；擷取各自實際 config、variant、fields 與共用 score() 公式。
+- [x] GPT-6：新增 `docs/testing/2026-12-29-v71-severian-panel-calculation.md`；獨立計算 calcP 6,566.97088372093，檢查 CR 封頂、ATK／CD／PEN 超標邊界及角色被動／專武缺口。
+- [x] GPT-6：新增 `docs/testing/2026-12-29-v71-phoenix-panel-calculation.md`；獨立計算 calcP 855,866.3414057886，檢查 AP／AM／PEN 邊界，對照 AM 255 異常暴擊機制與程式線性 AM proxy。
+- [x] GPT-6：為賽維里安 54 詞及菲歐妮 52 詞各構造六槽主副詞條 witness，逐槽驗證四種不同副詞條、每槽 9 次記錄與主副詞條互斥。
+- [x] GPT-6：新增 `docs/testing/2026-12-29-v71-severian-phoenix-panel-calculation.test.mjs`，涵蓋角色順序、設定、公式、基準算術、邊界、AM 機制差異及兩組六槽 witness。
+- [x] GPT-6：將新測試納入 `.github/workflows/v71-13-node-validation.yml`，並加入本稽核分支觸發條件。
+- [ ] GPT-6：最新 HEAD 的 Node 22 GitHub Actions 驗證尚待執行／回填；不得先報 PASS。
+- [ ] GPT-6：賽維里安 CD +40 的來源／技能等級與外部最大核心被動 +60 的差額、局外面板分解、隊伍觸發覆蓋仍待遊戲內核對。
+- [ ] GPT-6：菲歐妮 AP 518 是否已包含核心被動 +85 與專武 +90、AM 權重應採養成 proxy 或實際異常暴擊期望值、隊伍暴傷與專武火傷覆蓋仍待正式模型定義。
+- [ ] GPT-6：兩位遊戲內面板、實際隊伍輪轉及實戰傷害尚未測試。
+
+稽核紀錄：`docs/testing/2026-12-29 Auto 0008-0009.md`。本輪沒有修改唯一產品 HTML／正式公式／玩家資料／save schema；v70 FIX8 唯讀；不合併 main、不部署 Google Sites、不發布玩家版。100 點矩陣維持上一輪已讀取數字 34 PASS／4 部分／62 BLOCKED，本批公式核算不解除其他來源及實機阻擋。
