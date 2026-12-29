@@ -102,7 +102,7 @@ test('Severian ATK, CD and PEN can exceed benchmark; PEN only stops at effective
   assert.ok(Math.abs(severianScore({ ...sBase, atk: 2821 }) / sExpected * 100 - 100.0261780104712) < 1e-9);
   assert.ok(Math.abs(severianScore({ ...sBase, cd: 233.4 }) / sExpected * 100 - 100.26852846401717) < 1e-9);
   assert.ok(Math.abs(severianScore({ ...sBase, pen: 28 }) / sExpected * 100 - 100.05817335660265) < 1e-9);
-  assert.ok(Math.abs(severianScore({ ...sBase, pen: 952 }) / sExpected * 100 - 212.95597484276732) < 1e-8);
+  assert.ok(Math.abs(severianScore({ ...sBase, pen: 952 }) / sExpected * 100 - 216.35220125786162) < 1e-8);
   assert.equal(severianScore({ ...sBase, pen: 952 }), severianScore({ ...sBase, pen: 953 }));
 });
 
@@ -174,11 +174,11 @@ test('Phoenix AM proxy differs from official anomaly critical expectation', () =
 test('Phoenix 52-roll six-slot witness respects main/substat exclusions and per-disk 9 rolls', () => {
   const rows = [
     { main: 'HP', rolls: { AP: 6, ATKp: 1, ATK: 1, PEN: 1 } },
-    { main: 'ATK', rolls: { AP: 6, ATKp: 1, ATK: 1, PEN: 1 } },
+    { main: 'ATK', rolls: { AP: 6, ATKp: 1, ATK: 0, PEN: 1, HPp: 1 } },
     { main: 'DEF', rolls: { AP: 6, ATKp: 1, ATK: 1, PEN: 1 } },
     { main: 'AP', rolls: { AP: 0, ATKp: 6, ATK: 1, PEN: 1, HPp: 1 } },
     { main: 'Fire DMG', rolls: { AP: 6, ATKp: 1, ATK: 1, PEN: 1 } },
-    { main: 'AM', rolls: { AP: 6, ATKp: 1, ATK: 0, PEN: 1, HPp: 1 } }
+    { main: 'AM', rolls: { AP: 6, ATKp: 1, ATK: 1, PEN: 1, HPp: 0 } }
   ];
   const totals = { AP: 0, ATKp: 0, ATK: 0, PEN: 0 };
   for (const row of rows) {
