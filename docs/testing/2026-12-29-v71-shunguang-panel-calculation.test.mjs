@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const source = fs.readFileSync('shared/app/ZZZ54Score_v70_Source.html', 'utf8');
-const start = source.indexOf('      shunguang: {');
+const agentsStart = source.indexOf('const AGENTS = {');\nassert.ok(agentsStart >= 0, 'AGENTS registry must exist');\nconst start = source.indexOf('      shunguang: {', agentsStart);
 const end = source.indexOf('      remiel: {', start);
 assert.ok(start >= 0 && end > start, 'Shunguang variant block must exist before Remiel');
 const block = source.slice(start, end);
