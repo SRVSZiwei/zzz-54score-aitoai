@@ -947,3 +947,12 @@
 修正前次全60初掃紀錄的過度概括：ORDER_KEYS有60個角色ID，不代表60位均有可執行評分設定；本批已確認Sigrid與Promeia在AGENTS缺項。報告：`docs/testing/2026-12-29-v71-sigrid-panel-calculation.md`、`docs/testing/2026-12-29-v71-promeia-panel-calculation.md`、`docs/testing/2026-12-29-v71-norma-panel-calculation.md`、`docs/testing/2026-12-29-v71-velina-panel-calculation.md`。本批不修改唯一產品HTML／正式公式／v70 FIX8，不合併main、不部署Google Sites、不發布玩家版。
 
 - [x] 第12–15位最終 Node 22 驗證：Run 52531476478（測試樹 HEAD `21dde036c8d15cfdaeac8f43adaf17535c20a60f`）69／69 PASS；其後僅更新 Auto／TASKS 紀錄，未變更產品 HTML、測試程式或 workflow。Auto 紀錄更新樹 Run 52531556533（HEAD `b7a751d14c7276042f36759786af05cad478d6b7`）亦成功。
+
+## 2026-12-29｜v71 第16–23位角色逐項面板核算
+
+- [x] GPT-6：依唯一主程式 `ORDER_KEYS[15:23]` 確認順序：Pelois、Cissia、南宮羽、Aria、千夏、照、星徽·比利、般岳。
+- [x] GPT-6：完成8份獨立角色核算／阻塞報告；南宮羽、千夏、照、星徽·比利、般岳依實際 scorer 重算；Pelois、Cissia、Aria 因缺少角色 scorer 不推算。
+- [x] GPT-6：新增8角色 Node 22 獨立算術與來源結構測試；確認52／54詞摘要只代表加總，不當成六槽合法 witness。
+- [ ] 待補：Pelois、Cissia、Aria 的正式 scorer、面板基準與六槽配置；另補8位官方技能倍率／音擎／隊伍條件及遊戲內面板證據。
+- [ ] 待補：8位六槽主副詞條 witness；完成前不宣稱詞條配置已證明合法。
+- [ ] 線上 Google Sites 實機測試依 D-026 先交接 1-2（Gemini Hydrogen）；本輪只有 Repository 靜態檢查與 Node CI，沒有進行線上／手機／遊戲內測試。
