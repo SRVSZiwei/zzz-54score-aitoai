@@ -841,3 +841,11 @@
 - [ ] 儀玄 M0／M1 所列 54 詞加總雖均為 54，但尚無六槽主副詞條、互斥、roll 檔位及每盤次數完整 witness；不認定合法可達。
 - [ ] 雲巋套裝、專武、影畫及盧西婭 +900 等加成的官方機制來源與遊戲內面板仍待核實；程式公式核算不等於官方公式驗證。
 - 狀態界線：本輪沒有修改正式計分公式、玩家資料、存檔 schema、Google Sites 或 v70 FIX8；不合併 main、不部署、不發布。
+
+
+### Auto 0004 CI 實際結果補記
+
+- [x] GitHub Actions Run `52511241486`（workflow run #3）對 commit `cae6634072179e6d78c072d509b9f059261f93e6` 執行 Node.js `v22.24.0`；`node --test` 三個檔案共 21 tests，21 PASS、0 FAIL。
+- [x] 21 項包含 manifest 7 項、葉瞬光 7 項、儀玄 7 項；原始 TAP log 已取得，checkout SHA 與該 commit 相同。
+- [ ] 同一 commit 的完整 v71 V3 Product Adapter Static Mapping Run `52511241515`（#251）仍在執行；需待結果，不能以 Node 21/21 代替整套 CI。
+- [ ] 本補記提交會產生新 HEAD；Node 22 workflow 已監看 TASKS 路徑，仍須以新 HEAD 的對應 run 判定。
