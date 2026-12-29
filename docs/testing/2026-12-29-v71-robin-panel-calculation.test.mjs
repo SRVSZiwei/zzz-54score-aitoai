@@ -43,7 +43,7 @@ test('HP full-support threshold is 26000 and overflow score reaches cap at 29860
   assert.ok(Math.abs(score({ ...base, hp: 26000 }) - 96) < 1e-12);
   assert.ok(Math.abs(score(base) - 100) < 1e-12);
   assert.equal(score({ ...base, hp: 30000 }), 100);
-  assert.ok(Math.abs(score({ ...base, hp: 25999 }) - 99.99723076923077) < 1e-9);
+  assert.ok(Math.abs(score({ ...base, hp: 25999 }) - 95.99723076923077) < 1e-9);
   assert.ok(Math.abs(score({ ...base, hp: 26001 }) - 96.00103626943005) < 1e-9);
 });
 
@@ -66,5 +66,5 @@ test('CR and CD score factors permit 5 percent overflow above benchmark', () => 
 test('Robin 52-roll distribution sums arithmetically but is not itself a six-slot witness', () => {
   assert.equal(14 + 10 + 14 + 14, 52);
   assert.match(block, /14大生 10小生 14暴率 14暴傷/);
-  assert.match(block, /1號小生命與 4 號大生命互斥/);
+  assert.match(block, /1 號小生命與 4 號大生命互斥/);
 });
