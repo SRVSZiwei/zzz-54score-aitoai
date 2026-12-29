@@ -824,3 +824,20 @@
 - [ ] Auto 0003：GitHub Actions 新 HEAD run 尚未出現（API empty array / branch runs total_count=0）；Node test runner／CI 結果待執行，不標 PASS。
 - [ ] 葉瞬光 CR／CD／DEF／PEN 公式官方來源、54 詞 witness 與遊戲內面板仍待核實；下一位儀玄。
 - 稽核：`docs/testing/2026-12-29 Auto 0003.md`；branch `work/v71.13-shunguang-panel-audit-2026-12-29`；final HEAD `a91ee403c089bc77d44181f273b6296eadace14d`。
+
+
+## 2026-12-29｜Auto 0004 逐字元測試修復與儀玄第 4／60 位核算
+
+- [x] 重新核對 v71.13 分支及唯一產品主程式；產品 Blob SHA 仍為 `fee87eefb11000047270217a7cbd5a516a70252a`，本輪未修改產品 HTML。
+- [x] 逐字元檢查葉瞬光測試檔，確認 2 處字面反斜線+n 被誤當換行，已修正並重新讀回；最終檔案不含該類錯誤序列。
+- [x] 逐字元檢查候選 manifest 測試檔，修正 2 處非法字面反斜線+n；另檢查並恢復換行正規表示式為 `/\\r?\\n/`，重新讀回確認正規表示式完整。
+- [x] 新增專屬 Node.js 測試：`docs/testing/2026-12-29-v71-yixuan-panel-calculation.test.mjs`；新增逐步算式紀錄：`docs/testing/2026-12-29-v71-yixuan-panel-calculation.md`。
+- [x] 依 `ORDER_KEYS` 核算第 4／60 位儀玄（yixuan）兩種程式變體：M0 原始模型分 13,725.98；M1 原始模型分 14,368.7576。兩者分別以自身 benchmark 正規化為 100%，不得解讀為跨角色／跨變體實際傷害比較。
+- [x] M0 公式：`sheer=max(0,ATK)×0.3+max(0,HP)×0.1+900`；`CR_eff=clamp((CR+32)/100,0,1)`；`CD_mult=max(0,(CD+100)/100)`；`calcP=sheer×(1+CR_eff×CD_mult)`。輸入 HP 18,250／ATK 2,076／CR 69.8／CD 210.0；sheer 3,347.8、進戰 CR 100%、CD multiplier 3.10。
+- [x] M1 同式但 CR bonus 改為 +42；輸入 HP 18,250／ATK 2,076／CR 60.2／CD 229.2；sheer 3,347.8、進戰 CR 100%、CD multiplier 3.292。
+- [x] 重新逐筆讀取 100 項矩陣：100 項均有狀態，34 PASS、4 部分、62 BLOCKED，尚未完全通過 66。因新測試尚未執行、角色公式仍缺官方／實機證據，本輪不把新增計算改標 PASS。
+- [x] 新增 `.github/workflows/v71-13-node-validation.yml`，固定 Node.js 22 執行 manifest、葉瞬光及儀玄三個測試檔；包含工作分支與 TASKS 路徑觸發。
+- [ ] GitHub Actions Run `52511159976` 對 commit `d871476a6ecc9dde08cb8ed17992fb62fca38120` 已排入佇列；需等候實際結果。新增 TASKS 後的新 HEAD 亦須以對應 run 判定。
+- [ ] 儀玄 M0／M1 所列 54 詞加總雖均為 54，但尚無六槽主副詞條、互斥、roll 檔位及每盤次數完整 witness；不認定合法可達。
+- [ ] 雲巋套裝、專武、影畫及盧西婭 +900 等加成的官方機制來源與遊戲內面板仍待核實；程式公式核算不等於官方公式驗證。
+- 狀態界線：本輪沒有修改正式計分公式、玩家資料、存檔 schema、Google Sites 或 v70 FIX8；不合併 main、不部署、不發布。
