@@ -882,5 +882,5 @@
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-robin-panel-calculation.md`，獨立計算基準100%，核對生命、回能、暴率與暴傷門檻。
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29-v71-robin-panel-calculation.test.mjs`，涵蓋公式權重、基準、HP/ER門檻、CR/CD超標至100.3%及52詞聲稱界線；納入Node22 workflow。
 - [x] GPT-6（2 號作者）：新增 `docs/testing/2026-12-29 Auto 0007.md`。
-- [ ] 待 Node 22 GitHub Actions 對新增知更鳥測試完成後，補登實際 run ID 與 PASS／FAIL。
+- [x] Node 22 GitHub Actions Run `52514660134`（測試 commit `f9144f6e38b6823eba2637a756b463cab41fcd57`）：42 tests／42 PASS／0 FAIL，知更鳥新增7項全數通過。首輪 Run `52514596544` 因兩項測試期望值／文字比對錯誤失敗，已修正並重跑通過；產品公式未修改。
 - [ ] 52詞合法六槽 witness、官方技能／音擎／音碟來源及遊戲內實測仍待核實。
