@@ -811,7 +811,7 @@
 - [x] 確認程式 CR +50% 後封頂 100%；局外 CR 50.0% 即達封頂，benchmark 50.6% 多出的 0.6% 不增加 CR 乘區。
 - [x] 新增 7 項 Node source-contract／獨立算術測試：`docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs`。
 - [ ] 本輪測試需由新 HEAD CI 實際執行；前置 HEAD Run #244 不算本輪測試。
-- [ ] CR +50%、CD +80%、DEF 953×0.76、794 防禦常數與 27 PEN 的官方機制來源仍待核實；不把程式公式當成官方公式。
+- [x] 發現 v71.12 candidate manifest 的 `build.artifact_sha256` 與 `canonical_source.sha256` 不一致；因兩者的 `artifact_path`／canonical path 同為唯一 HTML，已修正為相同 SHA-256，並在 manifest regression test 新增一致性 assertion。\n- [ ] CR +50%、CD +80%、DEF 953×0.76、794 防禦常數與 27 PEN 的官方機制來源仍待核實；不把程式公式當成官方公式。
 - [ ] 葉瞬光 54 詞六槽合法 witness、裝備可達性與遊戲內面板仍待驗收。
 - [ ] 第 4／60 位儀玄（yixuan）逐角核算。
 - 狀態界線：本輪不修改產品 HTML／公式，不改矩陣 PASS；v70 FIX8 唯讀，不合併 main、不部署 Sites、不發布正式玩家版。稽核：`docs/testing/2026-12-29 Auto 0003.md`。
