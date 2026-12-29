@@ -802,3 +802,16 @@
 - [ ] 區分局外 DEF 與戰鬥增益 DEF，分別計算。
 - [ ] 在取得求解證據前，產品介面「100% 極限：防 3,023」不得視為已驗證；暫不擅自改產品 HTML。
 - **狀態：** 3,023 僅為程式 benchmark，真正極限未驗證；挽晝完整傷害模型未通過。
+
+
+## 2026-12-29｜v71.13 葉瞬光面板公式逐角核算（Auto 0003）
+
+- [x] 依 ORDER_KEYS 完成第 3／60 位葉瞬光（shunguang）M0 variant 現有 fields、benchmark、score()、bars 對照；四欄一致。
+- [x] 獨立重算 benchmark calcP = 9,762.487908374012，基準分數 100%。
+- [x] 確認程式 CR +50% 後封頂 100%；局外 CR 50.0% 即達封頂，benchmark 50.6% 多出的 0.6% 不增加 CR 乘區。
+- [x] 新增 7 項 Node source-contract／獨立算術測試：`docs/testing/2026-12-29-v71-shunguang-panel-calculation.test.mjs`。
+- [ ] 本輪測試需由新 HEAD CI 實際執行；前置 HEAD Run #244 不算本輪測試。
+- [ ] CR +50%、CD +80%、DEF 953×0.76、794 防禦常數與 27 PEN 的官方機制來源仍待核實；不把程式公式當成官方公式。
+- [ ] 葉瞬光 54 詞六槽合法 witness、裝備可達性與遊戲內面板仍待驗收。
+- [ ] 第 4／60 位儀玄（yixuan）逐角核算。
+- 狀態界線：本輪不修改產品 HTML／公式，不改矩陣 PASS；v70 FIX8 唯讀，不合併 main、不部署 Sites、不發布正式玩家版。稽核：`docs/testing/2026-12-29 Auto 0003.md`。
