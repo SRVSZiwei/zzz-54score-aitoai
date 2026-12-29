@@ -849,3 +849,18 @@
 - [x] 21 項包含 manifest 7 項、葉瞬光 7 項、儀玄 7 項；原始 TAP log 已取得，checkout SHA 與該 commit 相同。
 - [ ] 同一 commit 的完整 v71 V3 Product Adapter Static Mapping Run `52511241515`（#251）仍在執行；需待結果，不能以 Node 21/21 代替整套 CI。
 - [ ] 本補記提交會產生新 HEAD；Node 22 workflow 已監看 TASKS 路徑，仍須以新 HEAD 的對應 run 判定。
+
+
+## 2026-12-29｜Auto 0005 星見雅第 5／60 位面板核算
+
+- [x] 依 `ORDER_KEYS` 逐角完成第 5／60 位星見雅（miyabi）M0、M2 兩個 variant 的四欄、score()、bars／benchmark 對照。
+- [x] M0 輸入 ATK 2,951／CR 89.8／CD 210.0／AP 292；有效 ATK 3,951、進戰 CR 100%、CD multiplier 2.90、calcP 15,408.9。
+- [x] M2 輸入 ATK 3,048／CR 74.6／CD 214.8／AP 292；有效 ATK 4,048、進戰 CR 100%、CD multiplier 2.948、calcP 15,981.504。
+- [x] 發現 benchmark CR 超額：M0 完整暴擊門檻局外 88%，benchmark 89.8%；M2 門檻 73%，benchmark 74.6%。寒炎係數分別在局外 CR 68%／53% 封頂。
+- [x] 發現 AP 292 並非 score() 公式上限：AP 293 在相同其他輸入下為 100.0547945205%，因 anomaly factor 沒有上限 clamp；已新增回歸測試鎖定此行為。此為程式模型發現，不代表遊戲中 AP 293 合法可達。
+- [x] 新增 `docs/testing/2026-12-29-v71-miyabi-panel-calculation.test.mjs`、`docs/testing/2026-12-29-v71-miyabi-panel-calculation.md`，Node.js 22 Run `52511753428`（對應 HEAD `ac999adcf59d5ed785f6153aff33308e9d99c392`）28／28 PASS。
+- [x] 新增本輪稽核：`docs/testing/2026-12-29 Auto 0005.md`。
+- [ ] M0／M2 54 詞六槽合法 witness、官方技能／套裝來源與遊戲內面板仍未完成。
+- [ ] 第 6／60 位 Kafka（kafka）待接續。
+- [x] 100 點矩陣重新逐項解析：34 PASS、4 部分、62 BLOCKED；66 項尚未完全通過。本輪角色公式核算不解除來源／合法 witness／實機阻擋，不增加 PASS。
+- 狀態界線：未修改產品 HTML／正式公式／玩家資料／save schema；v70 FIX8 唯讀；不合併 main、不部署、不發布。
