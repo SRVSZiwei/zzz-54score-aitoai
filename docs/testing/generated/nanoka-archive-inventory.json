@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T09:47:21.894241+00:00",
+  "generated_at_utc": "2026-12-30T09:47:33.066972+00:00",
   "archive": "mailbox/00-Shared/未整理/nanoka_crawl_output.rar",
   "status": "ok",
   "errors": [],
@@ -5593,6 +5593,7 @@
       "ID",
       "Agent",
       "URL",
+      "source_capture_file",
       "page_title",
       "http_status",
       "crawl_status",
@@ -5635,7 +5636,7 @@
       "_status_Decibel Regen",
       "_status_Sharpness Regen"
     ],
-    "sha256": "1721f6ced0fb0671ac800f8ef691d77d7662af5c8ceb21b65b0cb7e3462554dd",
+    "sha256": "a502a75501875139734cd447e739ae032af42f2792c5de6070724213b351cd06",
     "note": "Candidate only; derived from captured Nanoka top-panel text. Original archive CSV is unchanged."
   }
 }

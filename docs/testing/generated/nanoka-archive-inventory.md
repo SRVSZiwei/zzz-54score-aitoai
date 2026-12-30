@@ -25,7 +25,7 @@
 
 - Path: `docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
 - Rows: 67
-- SHA256: `1721f6ced0fb0671ac800f8ef691d77d7662af5c8ceb21b65b0cb7e3462554dd`
+- SHA256: `a502a75501875139734cd447e739ae032af42f2792c5de6070724213b351cd06`
 - Candidate only; not approved for product import.
 
 ## CSV vs captured text panel
