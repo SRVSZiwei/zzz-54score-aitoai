@@ -91,6 +91,7 @@ def main() -> int:
         "files": [],
         "manifests": [],
         "csv_scans": [],
+        "text_samples": [],
     }
 
     if not archive.exists():
@@ -163,6 +164,17 @@ def main() -> int:
                                     result["errors"].append(
                                         f"CSV parse failed ({path.name}): {type(exc).__name__}: {exc}"
                                     )
+                        for sample_name in ("agent-1011.txt", "agent-1601.txt"):
+                            sample_path = next(
+                                (p for p in files if p.name == sample_name), None
+                            )
+                            if sample_path:
+                                result["text_samples"].append({
+                                    "path": sample_path.relative_to(extract_dir).as_posix(),
+                                    "head_lines": sample_path.read_text(
+                                        encoding="utf-8", errors="replace"
+                                    ).splitlines()[:90],
+                                })
                         result["status"] = "ok" if not result["errors"] else "partial"
 
     report_json.write_text(
