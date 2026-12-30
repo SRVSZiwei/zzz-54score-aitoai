@@ -145,7 +145,7 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 
 - 路徑：`docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
 - 67 筆角色資料、44 欄（含每個屬性的 `_status_` 欄）。
-- SHA256：`add654fb282a73a8f0631ccdcca692910341d618cba28957e08ec4d9a20ce5b7`
+- SHA256：`da2c7baebfb7292498e87fbc7139770cc6d4f059b06f8a396a850c6b6e10e5df`
 - 資料值取自壓縮檔內的角色 TXT 頂層面板，並保留原 CSV 的 ID、名稱、URL、HTML SHA、抓取時間。
 - 原始 RAR 與原始 `agents.csv` 均未覆寫。
 - **此 CSV 是候選資料，不代表已核定或已匯入產品／試算表。**
@@ -162,10 +162,14 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 4. 保持 `Energy Regen`、`Decibel Regen`、`Sharpness Regen`、`Laceration DMG` 分開，不互相代填。
 5. 新增 Nanoka 頁首三段式 `Specialty • Attribute • Damage Type` 解析，並將原始頁首文字寫入 evidence。
 6. CSV 欄位清單同步加入 Rank Evaluation 與 Sharpness Regen。
+7. 把純文字面板解析器獨立成 `tools/nanoka_text_parser.py`，由爬蟲與 RAR 稽核工具共用，避免兩套解析邏輯漂移。
+8. 以原始頁文字補足 DOM 漏抓欄位；若 DOM 與文字面板數值不同，清空該欄並標記 `ambiguous`，不靜默採用其中一方。
+9. 移除 `Attack`／`Defense` 作為 ATK／DEF 別名，因為它們同時是 Specialty 的合法值，會把 HP 誤當 ATK／DEF。
 
 ## 尚未完成／驗證限制
 
-- 新爬蟲尚未在實際 Python + Playwright + Chromium 環境完整執行。
+- GitHub Actions 已成功執行 `python -m py_compile`，確認爬蟲、共用解析器、RAR 稽核工具語法可編譯；並使用共用解析器解析壓縮檔內 67 份 TXT，已解析欄位沒有 ambiguous。
+- **新爬蟲尚未在實際 Python + Playwright + Chromium 環境執行完整 live crawl**；上述成功是語法編譯與既有 TXT 重解析，不是瀏覽器端到端驗收。
 - 尚未用新爬蟲對全部角色重爬，也尚未比對 67 筆舊 CSV 的逐欄差異。
 - `nanoka_crawl_output.rar` 尚未解壓；因此尚不知道內含 HTML、JSON、CSV、manifest 的實際數量、完整性與涵蓋角色。
 - 曾嘗試瀏覽器下載，但第一次提供的 raw URL 漏掉 `未整理/` 路徑層級；該次 404 不代表檔案不存在。正確檔案路徑與 Blob SHA 已由 Repository 目錄查核確認。
