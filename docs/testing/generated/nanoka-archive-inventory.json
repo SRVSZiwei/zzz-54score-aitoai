@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T09:39:36.429646+00:00",
+  "generated_at_utc": "2026-12-30T09:42:53.543547+00:00",
   "archive": "mailbox/00-Shared/未整理/nanoka_crawl_output.rar",
   "status": "ok",
   "errors": [],
@@ -1159,18 +1159,3284 @@
       }
     }
   ],
-  "text_samples": [
+  "text_samples": [],
+  "text_panels": [
     {
+      "ID": "1011",
+      "Agent": "STUN • ELECTRIC • SLASH Anby ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1011.txt",
-      "head_lines": [
-        "STUN • ELECTRIC • SLASH Anby ★ ★ ★ ★ Faction: Cunning Hares Full Name: Anby Demara Gender: Female Birthday: FEB 20 Stature: 156cm SIGNATURE Demara Battery Mark II ★ ★ ★ ★ Version Diff BEFORE 3.5.3 (21449960) 3.5.3 (21444591) 3.5.3 (21437789) 3.5.3 (21425291) 3.5.2 (21242081) 3.4 AFTER 3.5.3 (21449960) 3.5.3 (21444591) 3.5.3 (21437789) 3.5.3 (21425291) 3.5.2 (21242081) 3.4 Reset Level Lv.60 1 10 20 30 40 50 60 Rank Evaluation A-Rank Specialty Stun HP 7,500 ATK 658 DEF 612 Impact 136 CRIT Rate 5% CRIT DMG 50% Anomaly Mastery 94 Anomaly Proficiency 93 PEN Ratio 0% Energy Regen 1.2 Promotion Materials Lv.1 -> Lv.60 x800,000 x4 x32 x30 Level Lv.1 -> Lv.60 From 1 To 60 1 10 20 30 40 50 60 Total Build Materials Level: Lv.1 -> Lv.60 x3,705,000 x25 x75 x250 x4 x32 x30 x5 x9 x60 Core Passive 0 -> 6 FROM TO 0 6 Basic Attack 1 -> 12 FROM TO 1 16 Dodge 1 -> 12 FROM TO 1 16 Assist 1 -> 12 FROM TO 1 16 Special Attack 1 -> 12 FROM TO 1 16 Chain Attack 1 -> 12 FROM TO 1 16 Skills Basic Attack Lv.12 Basic Attack: Turbo Volt Press to activate: Unleashes up to 4 slashes. The first 3 hits deal Physical DMG, the 4th hit deals Electric DMG. Basic Attack: Thunderbolt After unleashing the 3rd hit of the Basic Attack, hold down or pause for a short while, and then press to activate: Unleashes a downward strike that deals Electric DMG. Anti-Interrupt level is increased while using this skill. Basic Attack: Turbo Volt SKILL ATTRIBUTES (LV.12) 1st-Hit DMG Multiplier 63.1% 2nd-Hit DMG Multiplier 67.8% 3rd-Hit DMG Multiplier 228% 4th-Hit DMG Multiplier 478.9% 1st-Hit Daze Multiplier 24.4% 2nd-Hit Daze Multiplier 44.1% 3rd-Hit Daze Multiplier 134.7% 4th-Hit Daze Multiplier 282% DETAILED SKILL DATA (LV.12) Basic Attack: Thunderbolt SKILL ATTRIBUTES (LV.12) DMG Multiplier 657.5% Daze Multiplier 213.9% DETAILED SKILL DATA (LV.12) Dodge Lv.12 Dodge: Slide Press to activate: A quick dash dodge. Character is invulnerable while using this skill. Dash Attack: Taser Blast Press during a dodge to activate: Slashes all nearby enemies, dealing Physical DMG. Dodge Counter: Thunderclap Press during a Perfect Dodge to activate: Slashes enemies in front, dealing Electric DMG. Character is invulnerable while using this skill. Dash Attack: Taser Blast SKILL ATTRIBUTES (LV.12) DMG Multiplier 113.9% Daze Multiplier 42.7% DETAILED SKILL DATA (LV.12) Dodge Counter: Thunderclap SKILL ATTRIBUTES (LV.12) DMG Multiplier 360.6% Daze Multiplier 243.1% DETAILED SKILL DATA (LV.12) Assist Lv.12 Quick Assist: Thunderfall When the active character is launched, press to activate: Slashes enemies in front, dealing Electric DMG. Character is invulnerable while using this skill. Defensive Assist: Flash When the character on field is about to be attacked, press to activate: Parries the enemy's attack, dealing massive Daze. Character is invulnerable while using this skill. Assist Follow-Up: Lightning Whirl Press after a Defensive Assist to activate: Perform a spinning slash against enemies in front, dealing Electric DMG. Character is invulnerable while using this skill. Quick Assist: Thunderfall SKILL ATTRIBUTES (LV.12) DMG Multiplier 124.4% Daze Multiplier 93.6% DETAILED SKILL DATA (LV.12) Defensive Assist: Flash SKILL ATTRIBUTES (LV.12) Light Defensive Daze Multiplier 371% Heavy Defensive Daze Multiplier 467.9% Chain Defensive Daze Multiplier 227.6% DETAILED SKILL DATA (LV.12) Assist Follow-Up: Lightning Whirl SKILL ATTRIBUTES (LV.12) DMG Multiplier 670.7% Daze Multiplier 437.7% DETAILED SKILL DATA (LV.12) Special Attack Lv.12 Special Attack: Fork Lightning Press to activate: Unleashes an upward slash that deals Electric DMG. This attack launches faster when used after the 3rd hit of the Basic Attack or Basic Attack: Thunderbolt. Anti-Interrupt level is increased while using this skill. EX Special Attack: Lightning Bolt With enough Energy, press to activate: Unleashes a powerful upward slash that deals massive Electric DMG. This attack launches faster when used after the 3rd hit of her Basic Attack or Basic Attack: Thunderbolt. Character is invulnerable while using this skill. Special Attack: Fork Lightning SKILL ATTRIBUTES (LV.12) DMG Multiplier 186.9% Daze Multiplier 140.7% DETAILED SKILL DATA (LV.12) EX Special Attack: Lightning Bolt SKILL ATTRIBUTES (LV.12) DMG Multiplier 1166% Daze Multiplier 722.7% Energy Cost 60 DETAILED SKILL DATA (LV.12) Chain Attack Lv.12 Chain Attack: Electro Engine When a Chain Attack is triggered, select the character to activate: Unleashes a powerful upwards slash at enemies in a small area, dealing massive Electric DMG. Character is invulnerable while using this skill. Ultimate: Overdrive Engine When Decibel Rating is at Maximum, press to activate: Unleashes a powerful upward slash at enemies in a small area followed by several downward strikes, dealing massive Electric DMG. Character is invulnerable while using this skill. Chain Attack: Electro Engine SKILL ATTRIBUTES (LV.12) DMG Multiplier 1085.8% Daze Multiplier 216% DETAILED SKILL DATA (LV.12) Ultimate: Overdrive Engine SKILL ATTRIBUTES (LV.12) DMG Multiplier 3026.2% Daze Multiplier 1487.7% DETAILED SKILL DATA (LV.12) Core Passive Lv.6 Core Passive: Fluctuating Voltage Launch a Basic Attack: Thunderbolt, Special Attack, or EX Special Attack after the 3rd hit of Anby's Basic Attack for an extra 64% Daze. Additional Ability: Parallel Connection When another character in your squad shares the same Attribute or Faction: When Anby's Dodge Counter hits an enemy, she gains an extra 7.2 Energy. This effect can trigger once every 5s. Mindscape Cinema Rapid Charge Mode Mindscape Cinema 1 When the 4th hit of Anby's Basic Attack hits an enemy, her Energy Generation Rate is increased by 12% for 30s. \"Charge up for just a minute, and you're set to fight for an hour!\" That's the sales pitch for these weapon expansion modules. And they deliver exactly that. Precision Discharge Mindscape Cinema 2 When Basic Attack: Thunderbolt hits a Stunned enemy, its DMG is increased by 30%. When Anby's EX Special Attack hits an enemy that is not Stunned, the Daze inflicted is increased by 10%. \"Electric shocks will knock you out cold.\" Looking at the enemy out cold at her feet, she added: \"At least, that's what happens in the movies.\" Well-Disciplined Mindscape Cinema 3 Basic Attack, Dodge, Assist, Special Attack, and Chain Attack Lv. +2 Run, slash, move like lightning. She is no amateur when it comes to Hollows—she's an expert. Conducting Charge Mindscape Cinema 4 When Anby launches a Chain Attack or uses her Ultimate, off-field Electric Agents recover 3 Energy. For every 12% Energy Generation Rate Anby has, recover an additional 2 Energy, up to a maximum of 6. You won't last long fighting solo. An experienced Hollow Raider knows how to create opportunities for their teammates. Street Experience Mindscape Cinema 5 Basic Attack, Dodge, Assist, Special Attack, and Chain Attack Lv. +2 Working for the Cunning Hares not only builds your mental toughness but also helps (or rather, forces) you to get in shape. Charging Field Mindscape Cinema 6 When Anby uses her EX Special Attack, she gains 8 stacks of Charge (max 8 stacks). When she hits an enemy with her Basic Attack or Dash Attack, 1 stack of Charge is consumed, increasing that attack's DMG by 45%. Coils of electricity flickered over her fingertips. Anby raised her head, eyes brimming with determination beyond her years. Perhaps, one day, she will be the one with total mastery over electricity. IMAGE VARIANT 1 2 3 Recommended Build 07 Electric, Stun Consistently Stuns enemies and accumulates Daze 4 CRIT Rate › ATK% 5 Electric DMG Bonus › ATK% 6 Impact › ATK% RECOMMENDED SUBSTATS CRIT Rate / ATK% / CRIT DMG King of the Summit 2-Pc:Increases Daze of attacks by 6% 4-Pc:When the equipper is a Stun character and uses an EX Special Attack or Chain Attack, increases CRIT DMG of all squad members by 15%, and when the equipper's CRIT Rate is more than or equal to 50%, further increases CRIT DMG by 15%, lasting 15s. Repeated triggers reset the duration. Passive effects of the same name do not stack. Shockstar Disco 2-Pc:Impact +6% 4-Pc:Basic Attacks, Dash Attacks, and Dodge Counters inflict 20% more Daze to the main target. Swing Jazz 2-Pc:Energy Regen +20% 4-Pc:Launching a Chain Attack or Ultimate increases all squad members' DMG by 15% for 12s. Passive effects of the same name do not stack. SKILL UPGRADE PRIORITY M0–M6 Core Skill = Special Attack > Basic Attack = Chain Attack > Dodge = Assist Move List 01 Basic Attack: Turbo Volt 02 Basic Attack: Thunderbolt ; ; ; (Delayed press or hold down) 03 Special Attack: Fork Lightning 04 Special Attack: Fork Lightning (Quick Launch) ; ; ; 05 EX Special Attack: Lightning Bolt 06 EX Special Attack: Lightning Bolt (Quick Launch) ; ; ; 07 Dash Attack: Taser Blast ; 08 Dodge Counter: Thunderclap (Perfect) ; 09 Chain Attack: Electro Engine 10 Ultimate: Overdrive Engine 11 Quick Assist: Thunderfall (When Triggering Quick Assist) 12 Defensive Assist: Flash (When Triggering Defensive Assist) 13 Assist Follow-Up: Lightning Whirl (After Defensive Assist) Overview Story Gallery nanoka.cc is a fan-made website. All game-related images and assets are copyrighted and trademarked by HoYoverse."
-      ]
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Stun",
+        "HP": "7,500",
+        "ATK": "658",
+        "DEF": "612",
+        "Impact": "136",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
     },
     {
+      "ID": "1021",
+      "Agent": "ATTACK • PHYSICAL • SLASH Nekomata ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1021.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,560",
+        "ATK": "910",
+        "DEF": "587",
+        "Impact": "92",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "97",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1031",
+      "Agent": "SUPPORT • ETHER • STRIKE Nicole ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1031.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
+        "HP": "8,145",
+        "ATK": "649",
+        "DEF": "622",
+        "Impact": "88",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "90",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1041",
+      "Agent": "ATTACK • FIRE • SLASH Soldier 11 ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1041.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "888",
+        "DEF": "612",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1051",
+      "Agent": "0% RUPTURE • ICE • STRIKE Yidhari ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1051.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
+        "HP": "8,497",
+        "ATK": "859",
+        "DEF": "448",
+        "Impact": "95",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "87",
+        "Anomaly Proficiency": "90",
+        "Decibel Regen": "2",
+        "Attribute": "Ice",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1061",
+      "Agent": "ATTACK • PHYSICAL • SLASH Corin ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1061.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
+        "HP": "6,976",
+        "ATK": "807",
+        "DEF": "604",
+        "Impact": "93",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "78.8%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1071",
+      "Agent": "DEFENSE • PHYSICAL • SLASH / STRIKE Caesar ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1071.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
+        "HP": "9,526",
+        "ATK": "711",
+        "DEF": "753",
+        "Impact": "123",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "87",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash / Strike"
+      }
+    },
+    {
+      "ID": "1081",
+      "Agent": "ATTACK • PHYSICAL • PIERCE Billy ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1081.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
+        "HP": "6,907",
+        "ATK": "787",
+        "DEF": "606",
+        "Impact": "91",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "91",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1091",
+      "Agent": "0% ANOMALY • FROST • SLASH Miyabi ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1091.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,673",
+        "ATK": "880",
+        "DEF": "606",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "116",
+        "Anomaly Proficiency": "238",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Frost",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1101",
+      "Agent": "STUN • FIRE • STRIKE Koleda ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1101.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,127",
+        "ATK": "735",
+        "DEF": "594",
+        "Impact": "134",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "97",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1111",
+      "Agent": "ATTACK • ELECTRIC • PIERCE Anton ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1111.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
+        "HP": "7,219",
+        "ATK": "791",
+        "DEF": "622",
+        "Impact": "95",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "86",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1121",
+      "Agent": "DEFENSE • FIRE • STRIKE Ben ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1121.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
+        "HP": "8,577",
+        "ATK": "1,232",
+        "DEF": "724",
+        "Impact": "95",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "86",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1131",
+      "Agent": "SUPPORT • ICE • SLASH Soukaku ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1131.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
+        "HP": "8,025",
+        "ATK": "665",
+        "DEF": "597",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1141",
+      "Agent": "STUN • ICE • STRIKE Lycaon ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1141.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,416",
+        "ATK": "728",
+        "DEF": "606",
+        "Impact": "137",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "91",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1151",
+      "Agent": "SUPPORT • FIRE • STRIKE Lucy ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1151.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
+        "HP": "8,025",
+        "ATK": "658",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1161",
+      "Agent": "STUN • FIRE • STRIKE Lighter ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1161.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,253",
+        "ATK": "797",
+        "DEF": "612",
+        "Impact": "137",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "91",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1171",
+      "Agent": "0% ANOMALY • FIRE • PIERCE Burnice ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1171.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,368",
+        "ATK": "863",
+        "DEF": "600",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "118",
+        "Anomaly Proficiency": "120",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Fire",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1181",
+      "Agent": "ANOMALY • ELECTRIC • PIERCE Grace ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1181.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,482",
+        "ATK": "825",
+        "DEF": "600",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "151",
+        "Anomaly Proficiency": "116",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1191",
+      "Agent": "0% ATTACK • ICE • SLASH Ellen ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1191.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "938",
+        "DEF": "606",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1201",
+      "Agent": "0% ATTACK • ELECTRIC • SLASH / PIERCE Harumasa ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1201.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,405",
+        "ATK": "915",
+        "DEF": "600",
+        "Impact": "90",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "80",
+        "Anomaly Proficiency": "95",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1211",
+      "Agent": "SUPPORT • ELECTRIC • STRIKE Rina ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1211.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,609",
+        "ATK": "717",
+        "DEF": "600",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "92",
+        "PEN Ratio": "14.4%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1221",
+      "Agent": "0% ANOMALY • ELECTRIC • SLASH Yanagi ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1221.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,788",
+        "ATK": "872",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "148",
+        "Anomaly Proficiency": "114",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1241",
+      "Agent": "ATTACK • ETHER • PIERCE Zhu Yuan ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1241.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,482",
+        "ATK": "919",
+        "DEF": "600",
+        "Impact": "90",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "78.8%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "92",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ether",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1251",
+      "Agent": "0% STUN • ELECTRIC • STRIKE Qingyi ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1251.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,250",
+        "ATK": "758",
+        "DEF": "612",
+        "Impact": "136",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1261",
+      "Agent": "0% ANOMALY • PHYSICAL • SLASH Jane ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1261.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,788",
+        "ATK": "880",
+        "DEF": "606",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "148",
+        "Anomaly Proficiency": "114",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1271",
+      "Agent": "DEFENSE • ELECTRIC • SLASH Seth ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1271.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
+        "HP": "8,701",
+        "ATK": "643",
+        "DEF": "746",
+        "Impact": "94",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "86",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1281",
+      "Agent": "ANOMALY • PHYSICAL • SLASH Piper ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1281.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Anomaly",
+        "HP": "6,976",
+        "ATK": "758",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "116",
+        "Anomaly Proficiency": "118",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1291",
+      "Agent": "0% ATTACK • ICE • SLASH Hugo ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1291.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,940",
+        "ATK": "919",
+        "DEF": "616",
+        "Impact": "95",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "86",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1301",
+      "Agent": "0% ATTACK • FIRE • SLASH / PIERCE Orphie & Magus ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1301.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,788",
+        "ATK": "929",
+        "DEF": "612",
+        "Impact": "93",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Fire",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1311",
+      "Agent": "0% SUPPORT • ETHER • STRIKE Astra Yao ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1311.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,609",
+        "ATK": "715",
+        "DEF": "600",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "92",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1321",
+      "Agent": "0% ATTACK • FIRE • SLASH Evelyn ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1321.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,788",
+        "ATK": "929",
+        "DEF": "612",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1331",
+      "Agent": "0% ANOMALY • ETHER • SLASH Vivian ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1331.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,673",
+        "ATK": "880",
+        "DEF": "606",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "144",
+        "Anomaly Proficiency": "118",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ether",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1341",
+      "Agent": "0% DEFENSE • ICE • SLASH Zhao ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1341.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
+        "HP": "9,117",
+        "ATK": "765",
+        "DEF": "701",
+        "Impact": "93",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1351",
+      "Agent": "STUN • PHYSICAL • SLASH Pulchra ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1351.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Stun",
+        "HP": "7,612",
+        "ATK": "665",
+        "DEF": "606",
+        "Impact": "136",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1361",
+      "Agent": "STUN • ELECTRIC • PIERCE Trigger ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1361.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "7,923",
+        "ATK": "750",
+        "DEF": "600",
+        "Impact": "131",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "96",
+        "Anomaly Proficiency": "95",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1371",
+      "Agent": "RUPTURE • AURIC INK • STRIKE Yixuan ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1371.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
+        "HP": "8,373",
+        "ATK": "872",
+        "DEF": "441",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "90",
+        "Decibel Regen": "2",
+        "Attribute": "Auric Ink",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1381",
+      "Agent": "0% ATTACK • ELECTRIC • SLASH Soldier 0 - Anby ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1381.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "929",
+        "DEF": "612",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1391",
+      "Agent": "0% STUN • FIRE • STRIKE Ju Fufu ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1391.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,250",
+        "ATK": "765",
+        "DEF": "597",
+        "Impact": "118",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "96",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1401",
+      "Agent": "ANOMALY • PHYSICAL • SLASH Alice ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1401.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,673",
+        "ATK": "880",
+        "DEF": "606",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "142",
+        "Anomaly Proficiency": "118",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1411",
+      "Agent": "0% SUPPORT • PHYSICAL • STRIKE Yuzuha ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1411.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,829",
+        "ATK": "758",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "124",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1421",
+      "Agent": "DEFENSE • PHYSICAL • STRIKE Pan Yinhu ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1421.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
+        "HP": "8,453",
+        "ATK": "661",
+        "DEF": "712",
+        "Impact": "94",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "91",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Physical",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1431",
+      "Agent": "0% ATTACK • HONED EDGE • SLASH Ye Shunguang ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1431.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "938",
+        "DEF": "606",
+        "Impact": "83",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Honed Edge",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1441",
+      "Agent": "RUPTURE • FIRE • SLASH Manato ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1441.txt",
+      "fields": {
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Rupture",
+        "HP": "7,724",
+        "ATK": "755",
+        "DEF": "443",
+        "Impact": "95",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "87",
+        "Anomaly Proficiency": "90",
+        "Decibel Regen": "0",
+        "Attribute": "Fire",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1451",
+      "Agent": "SUPPORT • ETHER • STRIKE Lucia ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1451.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,477",
+        "ATK": "758",
+        "DEF": "594",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "96",
+        "Anomaly Proficiency": "95",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1461",
+      "Agent": "0% ATTACK • ELECTRIC • SLASH / STRIKE Seed ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1461.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "929",
+        "DEF": "612",
+        "Impact": "93",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "78.8%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash / Strike"
+      }
+    },
+    {
+      "ID": "1471",
+      "Agent": "0% RUPTURE • FIRE • STRIKE Banyue ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1471.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
+        "HP": "8,497",
+        "ATK": "859",
+        "DEF": "445",
+        "Impact": "95",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "90",
+        "Anomaly Proficiency": "89",
+        "Decibel Regen": "2",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1481",
+      "Agent": "0% STUN • PHYSICAL • SLASH Dialyn ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1481.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,250",
+        "ATK": "758",
+        "DEF": "612",
+        "Impact": "110",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1491",
+      "Agent": "0% SUPPORT • PHYSICAL • STRIKE Sunna ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1491.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,477",
+        "ATK": "750",
+        "DEF": "600",
+        "Impact": "98",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "96",
+        "Anomaly Proficiency": "95",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1",
+        "Attribute": "Physical",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1501",
+      "Agent": "0% ANOMALY • ETHER • STRIKE Aria ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1501.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,749",
+        "ATK": "863",
+        "DEF": "619",
+        "Impact": "87",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "151",
+        "Anomaly Proficiency": "116",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1511",
+      "Agent": "0% STUN • ETHER • STRIKE Nangong Yu ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1511.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,373",
+        "ATK": "746",
+        "DEF": "622",
+        "Impact": "120",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "126",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1521",
+      "Agent": "0% ATTACK • ELECTRIC • SLASH Cissia ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1521.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "938",
+        "DEF": "606",
+        "Impact": "93",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.56",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1531",
+      "Agent": "0% RUPTURE • PHYSICAL • SLASH Starlight - Billy ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1531.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
+        "HP": "8,497",
+        "ATK": "859",
+        "DEF": "445",
+        "Impact": "95",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "90",
+        "Anomaly Proficiency": "89",
+        "Decibel Regen": "2",
+        "Attribute": "Physical",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1541",
+      "Agent": "0% ANOMALY • ICE • SLASH Promeia ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1541.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,788",
+        "ATK": "872",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "148",
+        "Anomaly Proficiency": "114",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1551",
+      "Agent": "ATTACK • ETHER • SLASH Pyrois ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1551.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,673",
+        "ATK": "924",
+        "DEF": "612",
+        "Impact": "94",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1",
+        "Attribute": "Ether",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1561",
+      "Agent": "ANOMALY • WIND • SLASH Velina ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1561.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,788",
+        "ATK": "872",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "112",
+        "Anomaly Proficiency": "165",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Wind",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1571",
+      "Agent": "0% STUN • FIRE • STRIKE Norma ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1571.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "7,799",
+        "ATK": "762",
+        "DEF": "582",
+        "Impact": "106",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "99",
+        "Anomaly Proficiency": "98",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1581",
+      "Agent": "0% ANOMALY • LUMIFLUX • SLASH Remielle ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1581.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,482",
+        "ATK": "823",
+        "DEF": "600",
+        "Impact": "83",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "115",
+        "Anomaly Proficiency": "170",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Lumiflux",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1591",
+      "Agent": "0% ATTACK • ICE • PIERCE Sigrid ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1591.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,788",
+        "ATK": "938",
+        "DEF": "606",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "92",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ice",
+        "Damage Type": "Pierce"
+      }
+    },
+    {
+      "ID": "1601",
+      "Agent": "0% ARMORER • GENESIS FLARE • SLASH Sunbringer ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1601.txt",
-      "head_lines": [
-        "0% ARMORER • GENESIS FLARE • SLASH Sunbringer ★ ★ ★ ★ ★ Faction: Roscaelifer SIGNATURE Dragonfire Mirage ★ ★ ★ ★ ★ Version Diff BEFORE 3.5.3 (21449960) 3.5.3 (21444591) 3.5.3 (21437789) 3.5.3 (21425291) 3.5.2 (21242081) 3.4 AFTER 3.5.3 (21449960) 3.5.3 (21444591) 3.5.3 (21437789) 3.5.3 (21425291) 3.5.2 (21242081) 3.4 Reset Level Lv.60 1 10 20 30 40 50 60 LIVE2D Enable Live2D Rank Evaluation S-Rank Specialty Armorer HP 5,736 ATK 626 DEF 441 Impact 93 CRIT Rate 33.8% Laceration DMG 150% Anomaly Mastery 78 Anomaly Proficiency 77 PEN Ratio 0% Energy Regen 0 Sharpness Regen 1.5 Promotion Materials Lv.1 -> Lv.60 x800,000 x4 x32 x30 Level Lv.1 -> Lv.60 From 1 To 60 1 10 20 30 40 50 60 Total Build Materials Level: Lv.1 -> Lv.60 x3,705,000 x25 x75 x250 x4 x32 x30 x5 x9 x60 Core Passive 0 -> 6 FROM TO 0 6 Basic Attack 1 -> 12 FROM TO 1 16 Dodge 1 -> 12 FROM TO 1 16 Assist 1 -> 12 FROM TO 1 16 Special Attack 1 -> 12 FROM TO 1 16 Chain Attack 1 -> 12 FROM TO 1 16 Skills Basic Attack Lv.12 Basic Attack: Thornbreak Press to activate: Lindverne launches up to 4 attacks forward, dealing Genesis Flare DMG. During the 4th attack, repeatedly press to continue slashing the enemy. When the finishing heavy attack of the 4th attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable for a brief period upon performing the 4th attack. During the 3rd and 4th attacks, Anti-Interrupt Level is increased, and DMG taken is reduced by 40%. Basic Attack: Flagbearer Press to activate: Eldreda launches up to 4 attacks forward, dealing Genesis Flare DMG. When the finishing heavy attack of the 4th attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable for a brief period upon performing the 4th attack. During the 3rd and 4th attacks, Anti-Interrupt Level is increased and DMG taken is reduced by 40%. Basic Attack: Flagbearer - Gathering Blades With enough Wishfire and no Chain Teeth, Flag Order, or Wishcore, hold to activate: Switch to Eldreda and launch an attack, dealing Genesis Flare DMG. Character is invulnerable while using this skill. After using this skill, gain Chain Teeth and Flag Order. Basic Attack: Hurled Light Press to activate: Dracaene hurls her shield forward to attack, dealing Genesis Flare DMG. After using this skill, for a brief window, if hit by an enemy attack, she will automatically block and throw her shield. Basic Attack: Thornbreak SKILL ATTRIBUTES (LV.12) 1st-Hit DMG Multiplier 166.7% 2nd-Hit DMG Multiplier 190.7% 3rd-Hit DMG Multiplier 340.7% 4th-Hit DMG Multiplier 621.9% 1st-Hit Daze Multiplier 85% 2nd-Hit Daze Multiplier 97.5% 3rd-Hit Daze Multiplier 173.8% 4th-Hit Daze Multiplier 316.4% Maim DMG Multiplier 161.9% DETAILED SKILL DATA (LV.12) Basic Attack: Flagbearer SKILL ATTRIBUTES (LV.12) 1st-Hit DMG Multiplier 107.4% 2nd-Hit DMG Multiplier 194.9% 3rd-Hit DMG Multiplier 250.1% 4th-Hit DMG Multiplier 325.1% 1st-Hit Daze Multiplier 55% 2nd-Hit Daze Multiplier 98.8% 3rd-Hit Daze Multiplier 127.5% 4th-Hit Daze Multiplier 166.2% Maim DMG Multiplier 161.9% DETAILED SKILL DATA (LV.12) Basic Attack: Flagbearer - Gathering Blades SKILL ATTRIBUTES (LV.12) DMG Multiplier 1961.8% Daze Multiplier 572.8% DETAILED SKILL DATA (LV.12) Basic Attack: Hurled Light SKILL ATTRIBUTES (LV.12) DMG Multiplier 165% Daze Multiplier 118.5% DETAILED SKILL DATA (LV.12) Dodge Lv.12 Dodge: Phase Collapse Press to activate: Lindverne performs a quick dash dodge. Character is invulnerable while using this skill. Dash Attack: Void Cleave Press during a dodge to activate: Lindverne slashes enemies in front, dealing Genesis Flare DMG. Dodge Counter: Rising Embers When triggering a Perfect Dodge, press to activate: Lindverne launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press to quickly chain directly into the 3rd attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill. Dodge: Spatial Reconstruction Press to activate: Eldreda performs a quick dash dodge. Character is invulnerable while using this skill. Dash Attack: Reality Reversal Press during a dodge to activate: Eldreda performs a forward thrust, dealing Genesis Flare DMG. Dodge: Expedition While moving the /, hold to activate: Switch to Eldreda and enter the Night Glide state, allowing her to move at high speed. While in the Night Glide state, use the / to control her direction. Release the / to stop. Character is invulnerable at the moment this skill activates. Dash Attack: Expedition - Shadowrealm Assault While in the Night Glide state, press to activate: Eldreda performs a swift sweeping attack, dealing Genesis Flare DMG. Dodge Counter: Frostflame Edge When triggering a Perfect Dodge, press to activate: Eldreda launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill. Switch Control: United as One Hold to activate: When controlling Eldreda, switch Lindverne into battle. When controlling Lindverne, switch Dracaene into battle. When controlling Dracaene, switch Eldreda into battle. While controlling Dracaene, DMG received is reduced by 40%. If Dracaene is attacked or uses a Special Attack or Ultimate during this time, switch back to Eldreda or Lindverne. Dash Attack: Void Cleave SKILL ATTRIBUTES (LV.12) DMG Multiplier 69.7% Daze Multiplier 49.5% DETAILED SKILL DATA (LV.12) Dodge Counter: Rising Embers SKILL ATTRIBUTES (LV.12) DMG Multiplier 743.5% Daze Multiplier 448.5% DETAILED SKILL DATA (LV.12) Dash Attack: Reality Reversal SKILL ATTRIBUTES (LV.12) DMG Multiplier 73.9% Daze Multiplier 52.5% DETAILED SKILL DATA (LV.12) Dodge Counter: Frostflame Edge SKILL ATTRIBUTES (LV.12) DMG Multiplier 679.2% Daze Multiplier 412.5% DETAILED SKILL DATA (LV.12) Dash Attack: Expedition - Shadowrealm Assault SKILL ATTRIBUTES (LV.12) DMG Multiplier 261.2% Daze Multiplier 187.4% DETAILED SKILL DATA (LV.12) Assist Lv.12 Quick Assist: Fearless Aid When the active character is launched, press to activate: Lindverne launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press to quickly chain directly into the 3rd attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill. Assist Follow-Up: Unfaltering Zeal Press after Dracaene uses a Defensive Assist to activate: Lindverne performs a swift slash forward, then detonates an explosion, dealing Genesis Flare DMG. After using this skill, press to quickly chain directly into the 4th attack of Basic Attack: Thornbreak. During the skill, repeatedly press to continue slashing enemies. Character is invulnerable while using this skill. Quick Assist: Blade's Path When the active character is launched, press to activate: Eldreda launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill. Assist Follow-Up: Unwavering Devotion Press after Dracaene uses a Defensive Assist to activate: Eldreda performs a swift slash forward, then detonates an explosion, dealing Genesis Flare DMG. After using this skill, press to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill. Defensive Assist: Vow of Protection When the on-field character is about to be attacked, press to activate: Dracaene parries enemy attacks, accumulating a large amount of Daze. When Lindverne or Eldreda is on the field, this skill can also be activated by switching to the next character. When Sunbringer is in the squad, squad members are given higher priority for triggering Defensive Assists. When is pressed to switch to the next character just before the on-field character is attacked, Dracaene's Defensive Assist priority is further increased. This skill has excellent parry capabilities, reducing the consumption of Assist Points when blocking powerful attacks. Character is invulnerable while using this skill. Counter Assist: Bastion of Hope When Sunbringer or the on-field character is about to be hit by certain enemies' Control Skills, press to activate: Engages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal Genesis Flare DMG. When pressing to switch to the next character, Dracaene's priority for triggering a Counter Assist is further increased. Character is invulnerable while using this skill. Assist Follow-Up: Lighthouse in the Sky After performing a Counter Assist, press to activate: Dracaene deals massive Genesis Flare DMG, directly applying 1 stack of Gash to enemies hit. After using this skill, automatically follow up with Eldreda's or Lindverne's Assist Follow-Up. When a heavy attack from this automatic Assist Follow-Up hits an enemy with Gash, if Sunbringer is the active Agent and does not have max Wishfire, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. Quick Assist: Fearless Aid SKILL ATTRIBUTES (LV.12) DMG Multiplier 197.8% Daze Multiplier 141.8% DETAILED SKILL DATA (LV.12) Assist Follow-Up: Unfaltering Zeal SKILL ATTRIBUTES (LV.12) DMG Multiplier 1055.6% Daze Multiplier 671.2% DETAILED SKILL DATA (LV.12) Quick Assist: Blade's Path SKILL ATTRIBUTES (LV.12) DMG Multiplier 173.2% Daze Multiplier 124.3% DETAILED SKILL DATA (LV.12) Assist Follow-Up: Unwavering Devotion SKILL ATTRIBUTES (LV.12) DMG Multiplier 964.9% Daze Multiplier 609.8% DETAILED SKILL DATA (LV.12) Defensive Assist: Vow of Protection SKILL ATTRIBUTES (LV.12) Light Defensive Daze Multiplier 407.7% Heavy Defensive Daze Multiplier 514.4% Chain Defensive Daze Multiplier 250.4% DETAILED SKILL DATA (LV.12) Counter Assist: Bastion of Hope SKILL ATTRIBUTES (LV.12) DMG Multiplier 1684.7% Daze Multiplier 919.3% DETAILED SKILL DATA (LV.12) Assist Follow-Up: Lighthouse in the Sky SKILL ATTRIBUTES (LV.12) DMG Multiplier 338.4% Daze Multiplier 187% DETAILED SKILL DATA (LV.12) Special Attack Lv.12 Special Attack: Nightburn Press to activate: Switch to Lindverne and launch an attack, dealing Genesis Flare DMG. EX Special Attack: Nightburn - Dawnrise With enough Sharpness, press to activate: Switch to Lindverne and launch a coordinated attack with Eldreda, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and Wishfire has not reached its maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. EX Special Attack: Nightburn - Dawnrise (Modified) With enough Sharpness, after the final attack of Basic Attack: Flagbearer, or after Dodge Counter: Frostflame Edge, Assist Follow-Up: Unwavering Devotion, Ultimate: \"This Wish, Shall Reshape the World\", Chain Attack: \"In the Name of Sunbringer\", or EX Special Attack: Kindled Light - Fading Darkness (Modified), press to activate: Switch Lindverne onto the field and launch a coordinated attack involving all three Sunbringers, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. EX Special Attack: Nightburn - Eternal Darkness's Demise With Chain Teeth, press to activate: Consume Chain Teeth to switch in Lindverne and launch a powerful coordinated attack involving all three Sunbringers, dealing massive Genesis Flare DMG. After using this skill, press to quickly chain into the 4th attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill. Special Attack: Kindled Light Press to activate: Switch to Eldreda and launch an attack, dealing Genesis Flare DMG. EX Special Attack: Kindled Light - Fading Darkness With enough Sharpness, press to activate: Switch to Eldreda and launch a coordinated attack with Lindverne, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and Wishfire has not reached its maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. EX Special Attack: Kindled Light - Fading Darkness (Modified) With enough Sharpness, after the final attack of Basic Attack: Thornbreak, or after Dodge Counter: Rising Embers, Assist Follow-Up: Unfaltering Zeal, Ultimate: \"Face the Road Ahead, Together\", Chain Attack: \"A Dream for All\", or EX Special Attack: Nightburn - Dawnrise (Modified), press to activate: Switch Eldreda onto the field and launch a coordinated attack involving all three Sunbringers, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. EX Special Attack: Kindled Light - Torch of Eternal Day With Flag Order, press to activate: Consume Flag Order to switch in Eldreda and launch a powerful coordinated attack involving all three Sunbringers, dealing massive Genesis Flare DMG. This also removes all Embermark from enemies to trigger 1 instance of Emberburst. After using this skill, press to chain directly into the 4th attack of a Basic Attack: Flagbearer. Character is invulnerable while using this skill. Special Attack: Nightburn SKILL ATTRIBUTES (LV.12) DMG Multiplier 109.7% Daze Multiplier 78.7% DETAILED SKILL DATA (LV.12) EX Special Attack: Nightburn - Dawnrise SKILL ATTRIBUTES (LV.12) DMG Multiplier 1404.8% Daze Multiplier 646.7% Sharpness Cost 30 DETAILED SKILL DATA (LV.12) EX Special Attack: Nightburn - Dawnrise (Modified) SKILL ATTRIBUTES (LV.12) DMG Multiplier 1524.6% Daze Multiplier 683% Sharpness Cost 30 DETAILED SKILL DATA (LV.12) EX Special Attack: Nightburn - Eternal Darkness's Demise SKILL ATTRIBUTES (LV.12) DMG Multiplier 1924% Daze Multiplier 958.2% DETAILED SKILL DATA (LV.12) Special Attack: Kindled Light SKILL ATTRIBUTES (LV.12) DMG Multiplier 111.7% Daze Multiplier 80.7% DETAILED SKILL DATA (LV.12) EX Special Attack: Kindled Light - Fading Darkness SKILL ATTRIBUTES (LV.12) DMG Multiplier 1383% Daze Multiplier 603.9% Sharpness Cost 30 DETAILED SKILL DATA (LV.12) EX Special Attack: Kindled Light - Fading Darkness (Modified) SKILL ATTRIBUTES (LV.12) DMG Multiplier 1423.3% Daze Multiplier 615.9% Sharpness Cost 30 DETAILED SKILL DATA (LV.12) EX Special Attack: Kindled Light - Torch of Eternal Day SKILL ATTRIBUTES (LV.12) DMG Multiplier 1683% Daze Multiplier 927% DETAILED SKILL DATA (LV.12) Chain Attack Lv.12 Chain Attack: \"A Dream for All\" When a Chain Attack is triggered, select the character to activate: Lindverne launches an attack, assisted by Eldreda, dealing Genesis Flare DMG. Lindverne remains on the field afterward. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. When Lindverne triggers a Stun Chain Attack window, Lindverne can be selected to activate this skill. Ultimate: \"Face the Road Ahead, Together\" When Decibel Rating is at Maximum, press to activate: Lindverne launches a Coordinated Attack with Eldreda and Dracaene, dealing massive Genesis Flare DMG, with Lindverne remaining on-field. After using this skill, if Sunbringer already has Flag Order, Flag Order is converted into Wishcore. If Sunbringer has no Flag Order and the skill hits a Stunned enemy, Sunbringer gains the Preparation effect: The next time Sunbringer gains Flag Order, the Preparations effect is consumed, converting Flag Order into Wishcore. This effect does not stack. Character is invulnerable while using this skill. Chain Attack: \"In the Name of Sunbringer\" When a Chain Attack is triggered, select the character to activate: Eldreda launches an attack, assisted by Lindverne, dealing Genesis Flare DMG. Eldreda remains on the field afterward. After using this skill, press to chain directly into the 4th attack of Basic Attack: Flagbearer. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent, and Wishfire is not at maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. When Eldreda triggers a Stun Chain Attack window, Eldreda can be selected to activate this skill. Ultimate: \"This Wish, Shall Reshape the World\" With Wishcore, press to activate: Eldreda attacks using spatial distortion, then delivers a finishing move, dealing Genesis Flare DMG and removing all Embermark from enemies to trigger 1 instance of Emberburst. Upon activating this skill, increase the Stun duration of all Stunned enemies by 1s. When both Wishcore and Decibels are sufficient, this skill takes priority. This skill is not counted as a heavy attack. Character is invulnerable while using this skill. Chain Attack: \"A Dream for All\" SKILL ATTRIBUTES (LV.12) DMG Multiplier 1792% Daze Multiplier 407.7% DETAILED SKILL DATA (LV.12) Ultimate: \"Face the Road Ahead, Together\" SKILL ATTRIBUTES (LV.12) DMG Multiplier 2835.3% Daze Multiplier 476.7% DETAILED SKILL DATA (LV.12) Chain Attack: \"In the Name of Sunbringer\" SKILL ATTRIBUTES (LV.12) DMG Multiplier 1792% Daze Multiplier 407.7% DETAILED SKILL DATA (LV.12) Ultimate: \"This Wish, Shall Reshape the World\" SKILL ATTRIBUTES (LV.12) DMG Multiplier 2307.6% Daze Multiplier 995.9% DETAILED SKILL DATA (LV.12) Core Passive Lv.6 Core Passive: Dream Manifestation = Genesis Reconstruction All DMG dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are based on DEF. Some Sharp DMG builds up Gash. When Gash buildup is full, the enemy suffers Gash state. Gash can stack up to 3 times. When certain heavy attacks from Sunbringer's skills hit an enemy affected by Gash, while Sunbringer is the active Agent and Wishfire has not reached its maximum, all Gash stacks on the target are consumed. When an enemy affected by Gash is defeated, all of its Gash stacks are also consumed. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. When a CRIT is triggered, Sharp DMG doesn't receive the CRIT DMG Bonus and instead uses the Laceration DMG bonus. If CRIT Rate exceeds 100% and a critical hit has already been triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, her initial CRIT Rate increases by 0.35%. Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s. Upon entering combat, Sunbringer gains the Eternal Day effect, increasing CRIT Rate by 40% and ignoring 20% of the target's DEF when dealing DMG. The Eternal Day effect lasts 20s, and the duration of Eternal Day stops decreasing while controlling Dracaene or when another squad member is the active Agent. Sunbringer regains the Eternal Day effect upon using any EX Special Attack or Basic Attack: Flagbearer - Gathering Blades. Daze dealt by Dracaene's Defensive Assist increases by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's Assist Follow-Up increases by 15%, and DMG dealt increases by 20%. When any Agent in the squad triggers Maim, Sunbringer gains 40 Wishfire for each stack of Gash removed, up to a maximum of 160 Wishfire. When Sunbringer has at least 120 Wishfire and has no Chain Teeth, Flag Order, or Wishcore, 120 Wishfire can be consumed to use Basic Attack: Flagbearer - Gathering Blades. When another squad member triggers Maim, if Sunbringer has enough Wishfire, and holds no Chain Teeth, Flag Order, or Wishcore, a Quick Assist is triggered. When Sunbringer switches onto the field through this Quick Assist, 120 Wishfire is consumed to immediately activate Basic Attack: Flagbearer - Gathering Blades. This effect can trigger once every 3s. When Sunbringer hits an enemy and deals DMG with Basic Attack: Flagbearer - Gathering Blades, EX Special Attack: Nightburn - Eternal Darkness's Demise, EX Special Attack: Kindled Light - Torch of Eternal Day, Ultimate: \"Face the Road Ahead, Together\", or Ultimate: \"This Wish, Shall Reshape the World\", the target accumulates Embermark, with the amount of Embermark equal to 60% of the actual DMG dealt by the skill. Embermark can also be accumulated when any Agent in the squad deals Maim DMG, equal to 40% of the actual DMG dealt. When the Finishing Move of Eldreda's EX Special Attack: Kindled Light - Torch of Eternal Day or Ultimate: \"This Wish, Shall Reshape the World\" hits an enemy, all Embermark is removed to trigger 1 instance of Emberburst, directly reducing the target's HP by an equivalent amount. When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an EX Special Attack, Chain Attack, or Ultimate: \"Face the Road Ahead, Together\" hits a Boss enemy, if the target's accumulated Embermark is equal to or greater than its remaining HP, the target is executed. Additional Ability: Mark of a Leader When another character in your squad is a Stun, Defense, or Armorer character: Upon entering combat, or when Sunbringer uses any EX Special Attack, Basic Attack: Flagbearer - Gathering Blades, Chain Attack, or Dash Attack: Expedition - Shadowrealm Assault, all Armorer Agents in the squad enter the All Wishes United state. While in the All Wishes United state, Laceration DMG is increased by 25% for 45s. Entering the All Wishes United state again resets its duration. Mindscape Cinema The Reclusive Void Hunter Mindscape Cinema 1 Upon entering the battlefield, Sunbringer immediately gains 120 Wishfire. This effect can trigger once every 180s in Investigation Zone mode. When an enemy is defeated, Sunbringer gains 80 Wishfire. This effect can trigger once every 60s. Sunbringer's Gash Buildup Rate increases by 10%, and DMG dealt by skills ignores 15% of the enemy's Fire DMG RES. Even soaring to the greatest heights won't bring you any closer to truly reaching the sky. Yet someone must rise above the rest. Even if they glimpse just an inch more of the celestial light than those below, perhaps that sliver of hope could turn the tide against this endless night. And so, in that solitary city hidden amid a sea of clouds, they devoted day after day, night after night, to their vigil. Heir's Rebel Flag Mindscape Cinema 2 When Sunbringer hits enemies with other skills and deals Sharp DMG, the target also accumulates Embermark equal to 30% of the actual DMG dealt. When any Agent in the squad deals Maim DMG or Sunbringer causes enemies to accumulate Embermark, the amount of Embermark additionally accumulated increases by 35%. After performing Basic Attack: Flagbearer - Gathering Blades, Sunbringer recovers an additional 200 Decibels. Sunbringer's maximum Decibels increase by 1,000. This is a world ruled by the survival of the fittest, where slaughter and consumption are its ironclad laws. The weak become sustenance, paving the steps upon which kings ascend their thrones. What emerged first was not fear, but confusion and revulsion toward fate itself. Then, through countless hazy dreams, loneliness and fear followed like shadows... And the only thing left to hold tightly was a flag raised in defiance of the Hollows. Three Glimmers of Hope Mindscape Cinema 3 Basic Attack, Dodge, Assist, Special Attack, and Chain Attack Lv. +2 O children born of the void, may the abundance of this world nourish you... May your confusion become wisdom, your timidity become responsibility, and your loneliness become passion. May the faint starlight find a home within your eyes, transforming into the dappled shadows of trees and the joyous laughter of children. The Devotee's Phantom Mindscape Cinema 4 DMG dealt by Sunbringer increases by 10%. Upon entering the battlefield, Sunbringer immediately gains 1,000 Decibels. This effect can trigger once every 180s in Investigation Zone mode. After Sunbringer performs Basic Attack: Flagbearer - Gathering Blades for the first time, the next time EX Special Attack: Kindled Light - Torch of Eternal Day or Ultimate: \"This Wish, Shall Reshape the World\" causes the target to accumulate Embermark, the bonus to Embermark accumulation from this skill increases by an additional 65%. This effect can instead trigger once every 180s thereafter in Investigation Zone mode. If this world no longer needs her, why does this face still bear such a striking resemblance to hers? Beyond the doors entwined with silver thorns, I sink into the comforting darkness, just as she once did... All of this was made possible by her. As for me, I'm merely the devotee's phantom. Where We Belong Mindscape Cinema 5 Basic Attack, Dodge, Assist, Special Attack, and Chain Attack Lv. +2 Time wears away even the strongest vows, and even the most steadfast souls grow weary. Fortunately, whenever they look back, there's always a familiar face waiting by their side. \"If there's one thing we have that she didn't, it's probably having two people we can trust and turn to for advice. One encourages us to pursue our dreams, while the other reminds us to keep our feet on the ground...\" \"And what's Dracie's job?\" \"Me? Finding a way to get those two to make up, of course~\" The Hope of Day Break Mindscape Cinema 6 DMG dealt by skills used by Sunbringer ignores 15% of the target's DEF. Upon entering the battlefield, Sunbringer gains 1 additional instance of the Preparation effect. This effect can instead trigger once every 180s in Investigation Zone mode. After Sunbringer uses Ultimate: \"This Wish, Shall Reshape the World\" to trigger Emberburst, a special EX Special Attack: Kindled Light - Torch of Eternal Day quickly follows without consuming Flag Order. This EX Special Attack: Kindled Light - Torch of Eternal Day deals no actual DMG but directly applies Embermark to the target equal to 80% of the Embermark accumulated on the target from the current Ultimate: \"This Wish, Shall Reshape the World\". All Embermark on the target is then removed, triggering Emberburst once. This is a long journey, and the path ahead lies beyond even the calculations of Rosetta Data. But one day, the world will no longer need this faint glimmer of light, for dawn will have already arrived. IMAGE VARIANT 1 2 3 Recommended Build 01;08 Triggering Emberburst deals a single burst of massive DMG Genesis Flare, on-field Armorer DMG dealer Three Sunbringers teaming up to unleash a variety of skills Build up Embermark through Maim and various skills 4 CRIT Rate › DEF% › CRIT DMG 5 Fire DMG Bonus › DEF% 6 DEF% RECOMMENDED SUBSTATS CRIT Rate / DEF% / CRIT DMG Monument of the Star 2-Pc:DEF +16% 4-Pc:The equipper's CRIT Rate increases by 12%. When the equipper deals Fire Sharp DMG, they ignore 20% of the enemy's DEF. Woodpecker Electro 2-Pc:CRIT Rate +8% 4-Pc:Landing a critical hit on an enemy with a Basic Attack, Dodge Counter, or EX Special Attack increases the equipper's ATK by 9% for 6s. The buff duration for different skills are calculated separately. Thorned Rose 2-Pc:DEF +16% 4-Pc:The equipper's DMG increases by 15%. When the equipper's initial DEF is at least 1,000/1,800, CRIT Rate increases by 8/16%. SKILL UPGRADE PRIORITY M0–M6 Core Skill = Special Attack = Chain Attack > Basic Attack = Assist > Dodge Move List 01 Basic Attack: Thornbreak (When controlling Lindverne) 02 Basic Attack: Flagbearer (When controlling Eldreda) 03 Basic Attack: Hurled Light (When controlling Dracaene) 04 Basic Attack: Flagbearer - Gathering Blades (Hold with 120 Wishfire) 05 Special Attack: Nightburn (When controlling Eldreda) 06 Special Attack: Kindled Light (When controlling Lindverne) 07 EX Special Attack: Nightburn - Dawnrise (When controlling Eldreda) 08 EX Special Attack: Nightburn - Dawnrise (Modified) (After using certain skills when controlling Eldreda) 09 EX Special Attack: Nightburn - Eternal Darkness's Demise (When controlling Eldreda and with Chain Teeth) 10 EX Special Attack: Kindled Light - Fading Darkness (When controlling Lindverne) 11 EX Special Attack: Kindled Light - Fading Darkness (Modified) (After using certain skills when controlling Lindverne) 12 EX Special Attack: Kindled Light - Torch of Eternal Day (When controlling Lindverne and with Flag Order) 13 Dash Attack: Void Cleave ; (When controlling Lindverne) 14 Dash Attack: Reality Reversal ; (When controlling Eldreda) 15 Dash Attack: Expedition - Shadowrealm Assault (While in the Night Glide state) 16 Dodge Counter: Rising Embers (Perfect) ; (When controlling Lindverne) 17 Dodge Counter: Frostflame Edge (Perfect) ; (When controlling Eldreda) 18 Chain Attack: \"A Dream for All\" (When controlling Lindverne) 19 Chain Attack: \"In the Name of Sunbringer\" (When controlling Eldreda) 20 Ultimate: \"Face the Road Ahead, Together\" 21 Ultimate: \"This Wish, Shall Reshape the World\" (With Wishcore) 22 Quick Assist: Fearless Aid (When Triggering Quick Assist as Lindverne) 23 Quick Assist: Blade's Path (When Triggering Quick Assist as Eldreda) 24 Defensive Assist: Vow of Protection (When Triggering Defensive Assist) 25 Assist Follow-Up: Unfaltering Zeal (After Defensive Assist as Lindverne) 26 Assist Follow-Up: Unwavering Devotion (After Defensive Assist as Eldreda) 27 Counter Assist: Bastion of Hope (When Triggering Counter Assist) 28 Assist Follow-Up: Lighthouse in the Sky (After Counter Assist) Overview Story Gallery nanoka.cc is a fan-made website. All game-related images and assets are copyrighted and trademarked by HoYoverse."
-      ]
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Armorer",
+        "HP": "5,736",
+        "ATK": "626",
+        "DEF": "441",
+        "Impact": "93",
+        "CRIT Rate": "33.8%",
+        "Laceration DMG": "150%",
+        "Anomaly Mastery": "78",
+        "Anomaly Proficiency": "77",
+        "PEN Ratio": "0%",
+        "Energy Regen": "0",
+        "Sharpness Regen": "1.5",
+        "Attribute": "Genesis Flare",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1611",
+      "Agent": "ARMORER • ELECTRIC • SLASH / STRIKE Claret ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1611.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Armorer",
+        "HP": "5,651",
+        "ATK": "626",
+        "DEF": "441",
+        "Impact": "93",
+        "CRIT Rate": "33.8%",
+        "Laceration DMG": "150%",
+        "Anomaly Mastery": "80",
+        "Anomaly Proficiency": "79",
+        "PEN Ratio": "0%",
+        "Energy Regen": "0",
+        "Sharpness Regen": "1.5",
+        "Attribute": "Electric",
+        "Damage Type": "Slash / Strike"
+      }
+    },
+    {
+      "ID": "1621",
+      "Agent": "0% STUN • WIND • STRIKE Roxy ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1621.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
+        "HP": "8,418",
+        "ATK": "741",
+        "DEF": "641",
+        "Impact": "100",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "110",
+        "Anomaly Proficiency": "63",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Wind",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1631",
+      "Agent": "0% ATTACK • WIND • SLASH Severian ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1631.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
+        "HP": "7,826",
+        "ATK": "933",
+        "DEF": "606",
+        "Impact": "94",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "78.8%",
+        "Anomaly Mastery": "91",
+        "Anomaly Proficiency": "90",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Wind",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1641",
+      "Agent": "0% ANOMALY • FIRE • SLASH Phoenix ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1641.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,673",
+        "ATK": "872",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "152",
+        "Anomaly Proficiency": "118",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Fire",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1651",
+      "Agent": "0% ANOMALY • ELECTRIC • SLASH Kafka ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1651.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
+        "HP": "7,788",
+        "ATK": "872",
+        "DEF": "612",
+        "Impact": "86",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "112",
+        "Anomaly Proficiency": "168",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Electric",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1661",
+      "Agent": "0% DEFENSE • ETHER • STRIKE / PIERCE Robin ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1661.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
+        "HP": "8,754",
+        "ATK": "750",
+        "DEF": "706",
+        "Impact": "90",
+        "CRIT Rate": "5%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "96",
+        "Anomaly Proficiency": "95",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1.2",
+        "Attribute": "Ether",
+        "Damage Type": "Strike"
+      }
+    },
+    {
+      "ID": "1671",
+      "Agent": "SUPPORT • WIND • SLASH / PIERCE Secilia ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1671.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
+        "HP": "8,609",
+        "ATK": "758",
+        "DEF": "594",
+        "Impact": "83",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "93",
+        "Anomaly Proficiency": "62",
+        "PEN Ratio": "0%",
+        "Energy Regen": "1",
+        "Attribute": "Wind",
+        "Damage Type": "Slash"
+      }
+    },
+    {
+      "ID": "1691",
+      "Agent": "RUPTURE • ICE • SLASH Hugie ★ ★ ★ ★ ★",
+      "path": "nanoka_crawl_output/agent-1691.txt",
+      "fields": {
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
+        "HP": "8,250",
+        "ATK": "880",
+        "DEF": "437",
+        "Impact": "93",
+        "CRIT Rate": "19.4%",
+        "CRIT DMG": "50%",
+        "Anomaly Mastery": "94",
+        "Anomaly Proficiency": "93",
+        "Decibel Regen": "2",
+        "Attribute": "Ice",
+        "Damage Type": "Slash"
+      }
     }
-  ]
+  ],
+  "csv_comparisons": {
+    "Rank Evaluation": {
+      "matched": 0,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1011",
+          "Agent": "Anby",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1031",
+          "Agent": "Nicole",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1051",
+          "Agent": "Yidhari",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1091",
+          "Agent": "Miyabi",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1101",
+          "Agent": "Koleda",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1121",
+          "Agent": "Ben",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1141",
+          "Agent": "Lycaon",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1151",
+          "Agent": "Lucy",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1161",
+          "Agent": "Lighter",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1171",
+          "Agent": "Burnice",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1181",
+          "Agent": "Grace",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1221",
+          "Agent": "Yanagi",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1251",
+          "Agent": "Qingyi",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1261",
+          "Agent": "Jane",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1281",
+          "Agent": "Piper",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1311",
+          "Agent": "Astra Yao",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1331",
+          "Agent": "Vivian",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1351",
+          "Agent": "Pulchra",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1361",
+          "Agent": "Trigger",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1371",
+          "Agent": "Yixuan",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1401",
+          "Agent": "Alice",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1441",
+          "Agent": "Manato",
+          "text": "A-Rank"
+        },
+        {
+          "ID": "1451",
+          "Agent": "Lucia",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1471",
+          "Agent": "Banyue",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1491",
+          "Agent": "Sunna",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1501",
+          "Agent": "Aria",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1511",
+          "Agent": "Nangong Yu",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1531",
+          "Agent": "Starlight - Billy",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1541",
+          "Agent": "Promeia",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1561",
+          "Agent": "Velina",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1571",
+          "Agent": "Norma",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1641",
+          "Agent": "Phoenix",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1651",
+          "Agent": "Kafka",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1671",
+          "Agent": "Secilia",
+          "text": "S-Rank"
+        },
+        {
+          "ID": "1691",
+          "Agent": "Hugie",
+          "text": "S-Rank"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "Specialty": {
+      "matched": 67,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "Attribute": {
+      "matched": 0,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1011",
+          "Agent": "Anby",
+          "text": "Electric"
+        },
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "text": "Physical"
+        },
+        {
+          "ID": "1031",
+          "Agent": "Nicole",
+          "text": "Ether"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "text": "Fire"
+        },
+        {
+          "ID": "1051",
+          "Agent": "Yidhari",
+          "text": "Ice"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "text": "Physical"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "Physical"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "text": "Physical"
+        },
+        {
+          "ID": "1091",
+          "Agent": "Miyabi",
+          "text": "Frost"
+        },
+        {
+          "ID": "1101",
+          "Agent": "Koleda",
+          "text": "Fire"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "text": "Electric"
+        },
+        {
+          "ID": "1121",
+          "Agent": "Ben",
+          "text": "Fire"
+        },
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "Ice"
+        },
+        {
+          "ID": "1141",
+          "Agent": "Lycaon",
+          "text": "Ice"
+        },
+        {
+          "ID": "1151",
+          "Agent": "Lucy",
+          "text": "Fire"
+        },
+        {
+          "ID": "1161",
+          "Agent": "Lighter",
+          "text": "Fire"
+        },
+        {
+          "ID": "1171",
+          "Agent": "Burnice",
+          "text": "Fire"
+        },
+        {
+          "ID": "1181",
+          "Agent": "Grace",
+          "text": "Electric"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "text": "Ice"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "text": "Electric"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "Electric"
+        },
+        {
+          "ID": "1221",
+          "Agent": "Yanagi",
+          "text": "Electric"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "text": "Ether"
+        },
+        {
+          "ID": "1251",
+          "Agent": "Qingyi",
+          "text": "Electric"
+        },
+        {
+          "ID": "1261",
+          "Agent": "Jane",
+          "text": "Physical"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "text": "Electric"
+        },
+        {
+          "ID": "1281",
+          "Agent": "Piper",
+          "text": "Physical"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "text": "Ice"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "Fire"
+        },
+        {
+          "ID": "1311",
+          "Agent": "Astra Yao",
+          "text": "Ether"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "text": "Fire"
+        },
+        {
+          "ID": "1331",
+          "Agent": "Vivian",
+          "text": "Ether"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "text": "Ice"
+        },
+        {
+          "ID": "1351",
+          "Agent": "Pulchra",
+          "text": "Physical"
+        },
+        {
+          "ID": "1361",
+          "Agent": "Trigger",
+          "text": "Electric"
+        },
+        {
+          "ID": "1371",
+          "Agent": "Yixuan",
+          "text": "Auric Ink"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "text": "Electric"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "Fire"
+        },
+        {
+          "ID": "1401",
+          "Agent": "Alice",
+          "text": "Physical"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "Physical"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "Physical"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "text": "Honed Edge"
+        },
+        {
+          "ID": "1441",
+          "Agent": "Manato",
+          "text": "Fire"
+        },
+        {
+          "ID": "1451",
+          "Agent": "Lucia",
+          "text": "Ether"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "text": "Electric"
+        },
+        {
+          "ID": "1471",
+          "Agent": "Banyue",
+          "text": "Fire"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "Physical"
+        },
+        {
+          "ID": "1491",
+          "Agent": "Sunna",
+          "text": "Physical"
+        },
+        {
+          "ID": "1501",
+          "Agent": "Aria",
+          "text": "Ether"
+        },
+        {
+          "ID": "1511",
+          "Agent": "Nangong Yu",
+          "text": "Ether"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "text": "Electric"
+        },
+        {
+          "ID": "1531",
+          "Agent": "Starlight - Billy",
+          "text": "Physical"
+        },
+        {
+          "ID": "1541",
+          "Agent": "Promeia",
+          "text": "Ice"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "text": "Ether"
+        },
+        {
+          "ID": "1561",
+          "Agent": "Velina",
+          "text": "Wind"
+        },
+        {
+          "ID": "1571",
+          "Agent": "Norma",
+          "text": "Fire"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "Lumiflux"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "Ice"
+        },
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "text": "Genesis Flare"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "Electric"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "Wind"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "Wind"
+        },
+        {
+          "ID": "1641",
+          "Agent": "Phoenix",
+          "text": "Fire"
+        },
+        {
+          "ID": "1651",
+          "Agent": "Kafka",
+          "text": "Electric"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "text": "Ether"
+        },
+        {
+          "ID": "1671",
+          "Agent": "Secilia",
+          "text": "Wind"
+        },
+        {
+          "ID": "1691",
+          "Agent": "Hugie",
+          "text": "Ice"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "Damage Type": {
+      "matched": 0,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1011",
+          "Agent": "Anby",
+          "text": "Slash"
+        },
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "text": "Slash"
+        },
+        {
+          "ID": "1031",
+          "Agent": "Nicole",
+          "text": "Strike"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "text": "Slash"
+        },
+        {
+          "ID": "1051",
+          "Agent": "Yidhari",
+          "text": "Strike"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "text": "Slash"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "Slash / Strike"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1091",
+          "Agent": "Miyabi",
+          "text": "Slash"
+        },
+        {
+          "ID": "1101",
+          "Agent": "Koleda",
+          "text": "Strike"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1121",
+          "Agent": "Ben",
+          "text": "Strike"
+        },
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "Slash"
+        },
+        {
+          "ID": "1141",
+          "Agent": "Lycaon",
+          "text": "Strike"
+        },
+        {
+          "ID": "1151",
+          "Agent": "Lucy",
+          "text": "Strike"
+        },
+        {
+          "ID": "1161",
+          "Agent": "Lighter",
+          "text": "Strike"
+        },
+        {
+          "ID": "1171",
+          "Agent": "Burnice",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1181",
+          "Agent": "Grace",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "text": "Slash"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "text": "Slash"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "Strike"
+        },
+        {
+          "ID": "1221",
+          "Agent": "Yanagi",
+          "text": "Slash"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1251",
+          "Agent": "Qingyi",
+          "text": "Strike"
+        },
+        {
+          "ID": "1261",
+          "Agent": "Jane",
+          "text": "Slash"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "text": "Slash"
+        },
+        {
+          "ID": "1281",
+          "Agent": "Piper",
+          "text": "Slash"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "text": "Slash"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "Slash"
+        },
+        {
+          "ID": "1311",
+          "Agent": "Astra Yao",
+          "text": "Strike"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "text": "Slash"
+        },
+        {
+          "ID": "1331",
+          "Agent": "Vivian",
+          "text": "Slash"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "text": "Slash"
+        },
+        {
+          "ID": "1351",
+          "Agent": "Pulchra",
+          "text": "Slash"
+        },
+        {
+          "ID": "1361",
+          "Agent": "Trigger",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1371",
+          "Agent": "Yixuan",
+          "text": "Strike"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "text": "Slash"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "Strike"
+        },
+        {
+          "ID": "1401",
+          "Agent": "Alice",
+          "text": "Slash"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "Strike"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "Strike"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "text": "Slash"
+        },
+        {
+          "ID": "1441",
+          "Agent": "Manato",
+          "text": "Slash"
+        },
+        {
+          "ID": "1451",
+          "Agent": "Lucia",
+          "text": "Strike"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "text": "Slash / Strike"
+        },
+        {
+          "ID": "1471",
+          "Agent": "Banyue",
+          "text": "Strike"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "Slash"
+        },
+        {
+          "ID": "1491",
+          "Agent": "Sunna",
+          "text": "Strike"
+        },
+        {
+          "ID": "1501",
+          "Agent": "Aria",
+          "text": "Strike"
+        },
+        {
+          "ID": "1511",
+          "Agent": "Nangong Yu",
+          "text": "Strike"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "text": "Slash"
+        },
+        {
+          "ID": "1531",
+          "Agent": "Starlight - Billy",
+          "text": "Slash"
+        },
+        {
+          "ID": "1541",
+          "Agent": "Promeia",
+          "text": "Slash"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "text": "Slash"
+        },
+        {
+          "ID": "1561",
+          "Agent": "Velina",
+          "text": "Slash"
+        },
+        {
+          "ID": "1571",
+          "Agent": "Norma",
+          "text": "Strike"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "Slash"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "Pierce"
+        },
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "text": "Slash"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "Slash / Strike"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "Strike"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "Slash"
+        },
+        {
+          "ID": "1641",
+          "Agent": "Phoenix",
+          "text": "Slash"
+        },
+        {
+          "ID": "1651",
+          "Agent": "Kafka",
+          "text": "Slash"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "text": "Strike"
+        },
+        {
+          "ID": "1671",
+          "Agent": "Secilia",
+          "text": "Slash"
+        },
+        {
+          "ID": "1691",
+          "Agent": "Hugie",
+          "text": "Slash"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "HP": {
+      "matched": 67,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "ATK": {
+      "matched": 67,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "DEF": {
+      "matched": 67,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "Impact": {
+      "matched": 57,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1011",
+          "Agent": "Anby",
+          "text": "136"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "123"
+        },
+        {
+          "ID": "1101",
+          "Agent": "Koleda",
+          "text": "134"
+        },
+        {
+          "ID": "1141",
+          "Agent": "Lycaon",
+          "text": "137"
+        },
+        {
+          "ID": "1161",
+          "Agent": "Lighter",
+          "text": "137"
+        },
+        {
+          "ID": "1251",
+          "Agent": "Qingyi",
+          "text": "136"
+        },
+        {
+          "ID": "1351",
+          "Agent": "Pulchra",
+          "text": "136"
+        },
+        {
+          "ID": "1361",
+          "Agent": "Trigger",
+          "text": "131"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "118"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "110"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "CRIT Rate": {
+      "matched": 19,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1011",
+          "Agent": "Anby",
+          "text": "5%"
+        },
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1031",
+          "Agent": "Nicole",
+          "text": "5%"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1051",
+          "Agent": "Yidhari",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "text": "5%"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "5%"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1091",
+          "Agent": "Miyabi",
+          "text": "5%"
+        },
+        {
+          "ID": "1101",
+          "Agent": "Koleda",
+          "text": "5%"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1141",
+          "Agent": "Lycaon",
+          "text": "5%"
+        },
+        {
+          "ID": "1151",
+          "Agent": "Lucy",
+          "text": "5%"
+        },
+        {
+          "ID": "1161",
+          "Agent": "Lighter",
+          "text": "5%"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "text": "5%"
+        },
+        {
+          "ID": "1251",
+          "Agent": "Qingyi",
+          "text": "5%"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "5%"
+        },
+        {
+          "ID": "1311",
+          "Agent": "Astra Yao",
+          "text": "5%"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1351",
+          "Agent": "Pulchra",
+          "text": "5%"
+        },
+        {
+          "ID": "1361",
+          "Agent": "Trigger",
+          "text": "5%"
+        },
+        {
+          "ID": "1371",
+          "Agent": "Yixuan",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "5%"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1441",
+          "Agent": "Manato",
+          "text": "5%"
+        },
+        {
+          "ID": "1451",
+          "Agent": "Lucia",
+          "text": "5%"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "text": "5%"
+        },
+        {
+          "ID": "1471",
+          "Agent": "Banyue",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1491",
+          "Agent": "Sunna",
+          "text": "5%"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "text": "5%"
+        },
+        {
+          "ID": "1531",
+          "Agent": "Starlight - Billy",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1571",
+          "Agent": "Norma",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "5%"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "text": "33.8%"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "33.8%"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "5%"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "text": "5%"
+        },
+        {
+          "ID": "1671",
+          "Agent": "Secilia",
+          "text": "19.4%"
+        },
+        {
+          "ID": "1691",
+          "Agent": "Hugie",
+          "text": "19.4%"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "CRIT DMG": {
+      "matched": 39,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "text": "50%"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "text": "50%"
+        },
+        {
+          "ID": "1051",
+          "Agent": "Yidhari",
+          "text": "50%"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "text": "78.8%"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "text": "50%"
+        },
+        {
+          "ID": "1091",
+          "Agent": "Miyabi",
+          "text": "50%"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "text": "50%"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "text": "50%"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "text": "50%"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "text": "78.8%"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "text": "50%"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "50%"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "text": "50%"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "text": "50%"
+        },
+        {
+          "ID": "1371",
+          "Agent": "Yixuan",
+          "text": "50%"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "text": "50%"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "50%"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "text": "50%"
+        },
+        {
+          "ID": "1441",
+          "Agent": "Manato",
+          "text": "50%"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "text": "78.8%"
+        },
+        {
+          "ID": "1471",
+          "Agent": "Banyue",
+          "text": "50%"
+        },
+        {
+          "ID": "1531",
+          "Agent": "Starlight - Billy",
+          "text": "50%"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "text": "50%"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "50%"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "78.8%"
+        },
+        {
+          "ID": "1691",
+          "Agent": "Hugie",
+          "text": "50%"
+        }
+      ],
+      "csv_value_but_text_missing": [
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "csv": "4"
+        }
+      ]
+    },
+    "Laceration DMG": {
+      "matched": 1,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "150%"
+        }
+      ],
+      "csv_value_but_text_missing": [
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "csv": "07"
+        }
+      ]
+    },
+    "Anomaly Mastery": {
+      "matched": 56,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "93"
+        },
+        {
+          "ID": "1221",
+          "Agent": "Yanagi",
+          "text": "148"
+        },
+        {
+          "ID": "1261",
+          "Agent": "Jane",
+          "text": "148"
+        },
+        {
+          "ID": "1281",
+          "Agent": "Piper",
+          "text": "116"
+        },
+        {
+          "ID": "1331",
+          "Agent": "Vivian",
+          "text": "144"
+        },
+        {
+          "ID": "1401",
+          "Agent": "Alice",
+          "text": "142"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "124"
+        },
+        {
+          "ID": "1501",
+          "Agent": "Aria",
+          "text": "151"
+        },
+        {
+          "ID": "1511",
+          "Agent": "Nangong Yu",
+          "text": "126"
+        },
+        {
+          "ID": "1541",
+          "Agent": "Promeia",
+          "text": "148"
+        },
+        {
+          "ID": "1641",
+          "Agent": "Phoenix",
+          "text": "152"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "Anomaly Proficiency": {
+      "matched": 49,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "96"
+        },
+        {
+          "ID": "1171",
+          "Agent": "Burnice",
+          "text": "120"
+        },
+        {
+          "ID": "1181",
+          "Agent": "Grace",
+          "text": "116"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "92"
+        },
+        {
+          "ID": "1221",
+          "Agent": "Yanagi",
+          "text": "114"
+        },
+        {
+          "ID": "1261",
+          "Agent": "Jane",
+          "text": "114"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "text": "90"
+        },
+        {
+          "ID": "1281",
+          "Agent": "Piper",
+          "text": "118"
+        },
+        {
+          "ID": "1331",
+          "Agent": "Vivian",
+          "text": "118"
+        },
+        {
+          "ID": "1401",
+          "Agent": "Alice",
+          "text": "118"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "93"
+        },
+        {
+          "ID": "1501",
+          "Agent": "Aria",
+          "text": "116"
+        },
+        {
+          "ID": "1511",
+          "Agent": "Nangong Yu",
+          "text": "93"
+        },
+        {
+          "ID": "1541",
+          "Agent": "Promeia",
+          "text": "114"
+        },
+        {
+          "ID": "1561",
+          "Agent": "Velina",
+          "text": "165"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "170"
+        },
+        {
+          "ID": "1641",
+          "Agent": "Phoenix",
+          "text": "118"
+        },
+        {
+          "ID": "1651",
+          "Agent": "Kafka",
+          "text": "168"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "PEN Ratio": {
+      "matched": 55,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1181",
+          "Agent": "Grace",
+          "text": "0%"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "14.4%"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "text": "0%"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "0%"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "0%"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "text": "0%"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "PEN": {
+      "matched": 0,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "Energy Regen": {
+      "matched": 36,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1031",
+          "Agent": "Nicole",
+          "text": "1.56"
+        },
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "text": "1.2"
+        },
+        {
+          "ID": "1121",
+          "Agent": "Ben",
+          "text": "1.56"
+        },
+        {
+          "ID": "1131",
+          "Agent": "Soukaku",
+          "text": "1.56"
+        },
+        {
+          "ID": "1151",
+          "Agent": "Lucy",
+          "text": "1.56"
+        },
+        {
+          "ID": "1171",
+          "Agent": "Burnice",
+          "text": "1.56"
+        },
+        {
+          "ID": "1211",
+          "Agent": "Rina",
+          "text": "1.2"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "text": "1.56"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "text": "1.56"
+        },
+        {
+          "ID": "1311",
+          "Agent": "Astra Yao",
+          "text": "1.56"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "text": "1.2"
+        },
+        {
+          "ID": "1391",
+          "Agent": "Ju Fufu",
+          "text": "1.2"
+        },
+        {
+          "ID": "1411",
+          "Agent": "Yuzuha",
+          "text": "1.2"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "text": "1.56"
+        },
+        {
+          "ID": "1451",
+          "Agent": "Lucia",
+          "text": "1.56"
+        },
+        {
+          "ID": "1481",
+          "Agent": "Dialyn",
+          "text": "1.2"
+        },
+        {
+          "ID": "1491",
+          "Agent": "Sunna",
+          "text": "1"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "text": "1.56"
+        },
+        {
+          "ID": "1561",
+          "Agent": "Velina",
+          "text": "1.2"
+        },
+        {
+          "ID": "1571",
+          "Agent": "Norma",
+          "text": "1.2"
+        },
+        {
+          "ID": "1581",
+          "Agent": "Remielle",
+          "text": "1.2"
+        },
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "text": "1.2"
+        },
+        {
+          "ID": "1651",
+          "Agent": "Kafka",
+          "text": "1.2"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "text": "1.2"
+        },
+        {
+          "ID": "1671",
+          "Agent": "Secilia",
+          "text": "1"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    },
+    "Decibel Regen": {
+      "matched": 6,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [],
+      "csv_value_but_text_missing": []
+    },
+    "Sharpness Regen": {
+      "matched": 0,
+      "mismatch": [],
+      "csv_blank_but_text_has_value": [
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "text": "1.5"
+        },
+        {
+          "ID": "1611",
+          "Agent": "Claret",
+          "text": "1.5"
+        }
+      ],
+      "csv_value_but_text_missing": []
+    }
+  }
 }

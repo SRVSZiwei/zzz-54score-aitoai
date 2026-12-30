@@ -21,6 +21,27 @@
 - Energy Regen value counts: `{"1.2": 32, "": 31, "1.56": 1, "1": 1, "0": 2}`
 
 
+## CSV vs captured text panel
+
+- Rank Evaluation: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
+- Specialty: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- Attribute: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
+- Damage Type: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
+- HP: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- ATK: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- DEF: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- Impact: matched 57, mismatch 0, CSV blank but text has value 10, CSV has value but text missing 0
+- CRIT Rate: matched 19, mismatch 0, CSV blank but text has value 48, CSV has value but text missing 0
+- CRIT DMG: matched 39, mismatch 0, CSV blank but text has value 26, CSV has value but text missing 1
+- Laceration DMG: matched 1, mismatch 0, CSV blank but text has value 1, CSV has value but text missing 1
+- Anomaly Mastery: matched 56, mismatch 0, CSV blank but text has value 11, CSV has value but text missing 0
+- Anomaly Proficiency: matched 49, mismatch 0, CSV blank but text has value 18, CSV has value but text missing 0
+- PEN Ratio: matched 55, mismatch 0, CSV blank but text has value 6, CSV has value but text missing 0
+- PEN: matched 0, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- Energy Regen: matched 36, mismatch 0, CSV blank but text has value 25, CSV has value but text missing 0
+- Decibel Regen: matched 6, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- Sharpness Regen: matched 0, mismatch 0, CSV blank but text has value 2, CSV has value but text missing 0
+
 ## Errors
 
 - None
