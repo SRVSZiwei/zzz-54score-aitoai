@@ -31,13 +31,13 @@ def safe_archive_listing(names: list[str]) -> list[str]:
     return unsafe
 
 
-def scan_csv(path: Path) -> dict:
+def scan_csv(path: Path, display_path: str) -> dict:
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
         columns = reader.fieldnames or []
     result = {
-        "path": str(path),
+        "path": display_path,
         "row_count": len(rows),
         "columns": columns,
         "blank_counts": {
@@ -158,7 +158,7 @@ def main() -> int:
                                 "agents.csv", "zzz_agents_lv60_fixed.csv"
                             }:
                                 try:
-                                    result["csv_scans"].append(scan_csv(path))
+                                    result["csv_scans"].append(scan_csv(path, path.relative_to(extract_dir).as_posix()))
                                 except Exception as exc:
                                     result["errors"].append(
                                         f"CSV parse failed ({path.name}): {type(exc).__name__}: {exc}"
