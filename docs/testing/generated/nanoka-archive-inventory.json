@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T09:47:33.066972+00:00",
+  "generated_at_utc": "2026-12-30T09:48:42.522610+00:00",
   "archive": "mailbox/00-Shared/未整理/nanoka_crawl_output.rar",
   "status": "ok",
   "errors": [],
@@ -1203,7 +1203,7 @@
       "path": "nanoka_crawl_output/agent-1021.txt",
       "fields": {
         "HP": "7560",
-        "ATK": "7560",
+        "ATK": "910",
         "DEF": "587",
         "Impact": "92",
         "CRIT Rate": "19.4%",
@@ -1275,7 +1275,7 @@
       "path": "nanoka_crawl_output/agent-1041.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "888",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
@@ -1345,7 +1345,7 @@
       "path": "nanoka_crawl_output/agent-1061.txt",
       "fields": {
         "HP": "6976",
-        "ATK": "6976",
+        "ATK": "807",
         "DEF": "604",
         "Impact": "93",
         "CRIT Rate": "5%",
@@ -1382,7 +1382,7 @@
       "fields": {
         "HP": "9526",
         "ATK": "711",
-        "DEF": "9526",
+        "DEF": "753",
         "Impact": "123",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -1417,7 +1417,7 @@
       "path": "nanoka_crawl_output/agent-1081.txt",
       "fields": {
         "HP": "6907",
-        "ATK": "6907",
+        "ATK": "787",
         "DEF": "606",
         "Impact": "91",
         "CRIT Rate": "19.4%",
@@ -1525,7 +1525,7 @@
       "path": "nanoka_crawl_output/agent-1111.txt",
       "fields": {
         "HP": "7219",
-        "ATK": "7219",
+        "ATK": "791",
         "DEF": "622",
         "Impact": "95",
         "CRIT Rate": "19.4%",
@@ -1562,7 +1562,7 @@
       "fields": {
         "HP": "8577",
         "ATK": "1232",
-        "DEF": "8577",
+        "DEF": "724",
         "Impact": "95",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -1813,7 +1813,7 @@
       "path": "nanoka_crawl_output/agent-1191.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "938",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "19.4%",
@@ -1849,7 +1849,7 @@
       "path": "nanoka_crawl_output/agent-1201.txt",
       "fields": {
         "HP": "7405",
-        "ATK": "7405",
+        "ATK": "915",
         "DEF": "600",
         "Impact": "90",
         "CRIT Rate": "19.4%",
@@ -1957,7 +1957,7 @@
       "path": "nanoka_crawl_output/agent-1241.txt",
       "fields": {
         "HP": "7482",
-        "ATK": "7482",
+        "ATK": "919",
         "DEF": "600",
         "Impact": "90",
         "CRIT Rate": "5%",
@@ -2066,7 +2066,7 @@
       "fields": {
         "HP": "8701",
         "ATK": "643",
-        "DEF": "8701",
+        "DEF": "746",
         "Impact": "94",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -2137,7 +2137,7 @@
       "path": "nanoka_crawl_output/agent-1291.txt",
       "fields": {
         "HP": "7940",
-        "ATK": "7940",
+        "ATK": "919",
         "DEF": "616",
         "Impact": "95",
         "CRIT Rate": "19.4%",
@@ -2173,7 +2173,7 @@
       "path": "nanoka_crawl_output/agent-1301.txt",
       "fields": {
         "HP": "7788",
-        "ATK": "7788",
+        "ATK": "929",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "5%",
@@ -2245,7 +2245,7 @@
       "path": "nanoka_crawl_output/agent-1321.txt",
       "fields": {
         "HP": "7788",
-        "ATK": "7788",
+        "ATK": "929",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
@@ -2318,7 +2318,7 @@
       "fields": {
         "HP": "9117",
         "ATK": "765",
-        "DEF": "9117",
+        "DEF": "701",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -2459,7 +2459,7 @@
       "path": "nanoka_crawl_output/agent-1381.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "929",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
@@ -2604,7 +2604,7 @@
       "fields": {
         "HP": "8453",
         "ATK": "661",
-        "DEF": "8453",
+        "DEF": "712",
         "Impact": "94",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -2639,7 +2639,7 @@
       "path": "nanoka_crawl_output/agent-1431.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "938",
         "DEF": "606",
         "Impact": "83",
         "CRIT Rate": "19.4%",
@@ -2745,7 +2745,7 @@
       "path": "nanoka_crawl_output/agent-1461.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "929",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "5%",
@@ -2959,7 +2959,7 @@
       "path": "nanoka_crawl_output/agent-1521.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "938",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "5%",
@@ -3065,7 +3065,7 @@
       "path": "nanoka_crawl_output/agent-1551.txt",
       "fields": {
         "HP": "7673",
-        "ATK": "7673",
+        "ATK": "924",
         "DEF": "612",
         "Impact": "94",
         "CRIT Rate": "19.4%",
@@ -3209,7 +3209,7 @@
       "path": "nanoka_crawl_output/agent-1591.txt",
       "fields": {
         "HP": "7788",
-        "ATK": "7788",
+        "ATK": "938",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "19.4%",
@@ -3357,7 +3357,7 @@
       "path": "nanoka_crawl_output/agent-1631.txt",
       "fields": {
         "HP": "7826",
-        "ATK": "7826",
+        "ATK": "933",
         "DEF": "606",
         "Impact": "94",
         "CRIT Rate": "5%",
@@ -3466,7 +3466,7 @@
       "fields": {
         "HP": "8754",
         "ATK": "750",
-        "DEF": "8754",
+        "DEF": "706",
         "Impact": "90",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
@@ -4606,160 +4606,14 @@
       "csv_value_but_text_missing": []
     },
     "ATK": {
-      "matched": 49,
-      "mismatch": [
-        {
-          "ID": "1021",
-          "Agent": "Nekomata",
-          "csv": "910",
-          "text": "7560"
-        },
-        {
-          "ID": "1041",
-          "Agent": "Soldier 11",
-          "csv": "888",
-          "text": "7673"
-        },
-        {
-          "ID": "1061",
-          "Agent": "Corin",
-          "csv": "807",
-          "text": "6976"
-        },
-        {
-          "ID": "1081",
-          "Agent": "Billy",
-          "csv": "787",
-          "text": "6907"
-        },
-        {
-          "ID": "1111",
-          "Agent": "Anton",
-          "csv": "791",
-          "text": "7219"
-        },
-        {
-          "ID": "1191",
-          "Agent": "Ellen",
-          "csv": "938",
-          "text": "7673"
-        },
-        {
-          "ID": "1201",
-          "Agent": "Harumasa",
-          "csv": "915",
-          "text": "7405"
-        },
-        {
-          "ID": "1241",
-          "Agent": "Zhu Yuan",
-          "csv": "919",
-          "text": "7482"
-        },
-        {
-          "ID": "1291",
-          "Agent": "Hugo",
-          "csv": "919",
-          "text": "7940"
-        },
-        {
-          "ID": "1301",
-          "Agent": "Orphie & Magus",
-          "csv": "929",
-          "text": "7788"
-        },
-        {
-          "ID": "1321",
-          "Agent": "Evelyn",
-          "csv": "929",
-          "text": "7788"
-        },
-        {
-          "ID": "1381",
-          "Agent": "Soldier 0 - Anby",
-          "csv": "929",
-          "text": "7673"
-        },
-        {
-          "ID": "1431",
-          "Agent": "Ye Shunguang",
-          "csv": "938",
-          "text": "7673"
-        },
-        {
-          "ID": "1461",
-          "Agent": "Seed",
-          "csv": "929",
-          "text": "7673"
-        },
-        {
-          "ID": "1521",
-          "Agent": "Cissia",
-          "csv": "938",
-          "text": "7673"
-        },
-        {
-          "ID": "1551",
-          "Agent": "Pyrois",
-          "csv": "924",
-          "text": "7673"
-        },
-        {
-          "ID": "1591",
-          "Agent": "Sigrid",
-          "csv": "938",
-          "text": "7788"
-        },
-        {
-          "ID": "1631",
-          "Agent": "Severian",
-          "csv": "933",
-          "text": "7826"
-        }
-      ],
+      "matched": 67,
+      "mismatch": [],
       "csv_blank_but_text_has_value": [],
       "csv_value_but_text_missing": []
     },
     "DEF": {
-      "matched": 61,
-      "mismatch": [
-        {
-          "ID": "1071",
-          "Agent": "Caesar",
-          "csv": "753",
-          "text": "9526"
-        },
-        {
-          "ID": "1121",
-          "Agent": "Ben",
-          "csv": "724",
-          "text": "8577"
-        },
-        {
-          "ID": "1271",
-          "Agent": "Seth",
-          "csv": "746",
-          "text": "8701"
-        },
-        {
-          "ID": "1341",
-          "Agent": "Zhao",
-          "csv": "701",
-          "text": "9117"
-        },
-        {
-          "ID": "1421",
-          "Agent": "Pan Yinhu",
-          "csv": "712",
-          "text": "8453"
-        },
-        {
-          "ID": "1661",
-          "Agent": "Robin",
-          "csv": "706",
-          "text": "8754"
-        }
-      ],
+      "matched": 67,
+      "mismatch": [],
       "csv_blank_but_text_has_value": [],
       "csv_value_but_text_missing": []
     },
@@ -5636,7 +5490,7 @@
       "_status_Decibel Regen",
       "_status_Sharpness Regen"
     ],
-    "sha256": "a502a75501875139734cd447e739ae032af42f2792c5de6070724213b351cd06",
+    "sha256": "da2c7baebfb7292498e87fbc7139770cc6d4f059b06f8a396a850c6b6e10e5df",
     "note": "Candidate only; derived from captured Nanoka top-panel text. Original archive CSV is unchanged."
   }
 }
