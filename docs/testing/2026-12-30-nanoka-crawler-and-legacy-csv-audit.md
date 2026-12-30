@@ -24,6 +24,8 @@
 
 ## 已確認的舊 CSV 問題
 
+本節只針對 `mailbox/00-Shared/未整理/zzz_agents_lv60_fixed.csv`；RAR 內的 `nanoka_crawl_output/agents.csv` 是另一份 67 筆資料，兩份 CSV 不可混為一談。
+
 ### 1. Rank 欄位完全空白
 
 67 筆資料的 `Rank` 欄全部為空。這代表舊 CSV 沒有提供可用的 Rank 資料，不能把空白當成同一種稀有度或預設值。
