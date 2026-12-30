@@ -248,7 +248,7 @@ def main() -> int:
                                 pass
                         panel_by_id = {item["ID"]: item["fields"] for item in result["text_panels"]}
                         compared_fields = [
-                            "Specialty", "Attribute", "Damage Type", "HP", "ATK", "DEF",
+                            "Rank Evaluation", "Specialty", "Attribute", "Damage Type", "HP", "ATK", "DEF",
                             "Impact", "CRIT Rate", "CRIT DMG", "Laceration DMG",
                             "Anomaly Mastery", "Anomaly Proficiency", "PEN Ratio", "PEN",
                             "Energy Regen", "Decibel Regen", "Sharpness Regen",
@@ -313,6 +313,14 @@ def main() -> int:
             ]
     else:
         lines.append("- No recognized character CSV found.")
+    lines += ["", "## CSV vs captured text panel", ""]
+    for field, comparison in result["csv_comparisons"].items():
+        lines.append(
+            f"- {field}: matched {comparison['matched']}, "
+            f"mismatch {len(comparison['mismatch'])}, "
+            f"CSV blank but text has value {len(comparison['csv_blank_but_text_has_value'])}, "
+            f"CSV has value but text missing {len(comparison['csv_value_but_text_missing'])}"
+        )
     lines += ["", "## Errors", ""]
     lines.extend([f"- {error}" for error in result["errors"]] or ["- None"])
     lines += ["", "## File inventory", ""]
