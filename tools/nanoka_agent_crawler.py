@@ -40,11 +40,13 @@ FIELDS = {
     "Energy Regen": ["Energy Regen", "能量自动回复", "能量自動回復"],
     "Decibel Regen": ["Decibel Regen", "分贝回复", "分貝回復"],
     "Laceration DMG": ["Laceration DMG", "裂傷傷害", "裂伤伤害"],
+    "Rank Evaluation": ["Rank Evaluation", "Rank", "Rarity", "评级", "評級"],
     "Specialty": ["Specialty", "特性", "職業", "职业"],
     "Attribute": ["Attribute", "属性", "屬性"],
     "Damage Type": ["Damage Type", "伤害类型", "傷害類型"],
+    "Sharpness Regen": ["Sharpness Regen", "锐能自动累积", "銳能自動累積"],
 }
-NUMERIC = set(FIELDS) - {"Specialty", "Attribute", "Damage Type"}
+NUMERIC = set(FIELDS) - {"Rank Evaluation", "Specialty", "Attribute", "Damage Type"}
 NUMBER_RE = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?\s*%?")
 ID_RE = re.compile(r"^/character/(\d+)/?$")
 
@@ -57,6 +59,21 @@ def parse_number(text: str):
     vals = NUMBER_RE.findall(text.replace("\u00a0", " "))
     vals = [norm(v).replace(",", "").replace(" ", "") for v in vals]
     return vals
+
+
+def extract_header_summary(body_text: str) -> dict:
+    """Parse Nanoka's compact 'Specialty • Attribute • Damage Type' header."""
+    for raw_line in body_text.splitlines()[:30]:
+        line = norm(raw_line)
+        parts = [norm(part) for part in line.split("•")]
+        if len(parts) == 3 and all(parts) and len(line) <= 120:
+            return {
+                "Specialty": parts[0],
+                "Attribute": parts[1],
+                "Damage Type": parts[2],
+                "raw": line,
+            }
+    return {}
 
 
 async def visible_text(locator) -> str:
@@ -193,6 +210,20 @@ async def main():
                         result[f"_status_{field}"] = diag["status"]
                         result[f"_evidence_{field}"] = diag
 
+                    # Nanoka places Specialty, Attribute and Damage Type in a
+                    # compact header line rather than three separate stat rows.
+                    header_summary = extract_header_summary(body_text)
+                    for field_name in ("Specialty", "Attribute", "Damage Type"):
+                        if header_summary.get(field_name) and not result.get(field_name):
+                            result[field_name] = header_summary[field_name]
+                            result[f"_status_{field_name}"] = "ok"
+                            result[f"_evidence_{field_name}"] = {
+                                "status": "ok",
+                                "method": "header_summary",
+                                "raw": header_summary["raw"],
+                                "value": header_summary[field_name],
+                            }
+
                     # Persist per-field extraction evidence; CSV intentionally
                     # contains compact values/status only and is not the audit record.
                     extraction_details = {
@@ -234,9 +265,10 @@ async def main():
     # CSV keeps extraction status columns so blank values are never mistaken
     # for verified zeroes. Detailed evidence remains in JSON sidecars.
     fields = ["ID", "Agent", "URL", "page_title", "http_status", "crawl_status",
-              "HP", "ATK", "DEF", "Impact", "CRIT Rate", "CRIT DMG", "PEN Ratio",
-              "PEN", "Anomaly Mastery", "Anomaly Proficiency", "Energy Regen",
-              "Decibel Regen", "Laceration DMG", "Specialty", "Attribute",
+              "Rank Evaluation", "HP", "ATK", "DEF", "Impact", "CRIT Rate",
+              "CRIT DMG", "PEN Ratio", "PEN", "Anomaly Mastery",
+              "Anomaly Proficiency", "Energy Regen", "Decibel Regen",
+              "Sharpness Regen", "Laceration DMG", "Specialty", "Attribute",
               "Damage Type", "html_sha256", "captured_at_utc"]
     status_fields = [f"_status_{k}" for k in FIELDS]
     with (OUT / "agents.csv").open("w", newline="", encoding="utf-8-sig") as f:
