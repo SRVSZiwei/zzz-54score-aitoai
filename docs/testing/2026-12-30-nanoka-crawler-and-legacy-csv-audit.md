@@ -12,7 +12,9 @@
 - 原始壓縮檔：`mailbox/00-Shared/未整理/nanoka_crawl_output.rar`
   - Blob SHA：`61f6a41ccd442c89b876451901cf9f42cd4efa45`
   - 大小：2,841,263 bytes
-  - **已確認 Repository 檔案存在；尚未取得本機可讀副本、解壓或盤點內部檔案。**
+  - SHA256：`b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009`
+  - **已成功解壓與盤點：204 個檔案、16,327,048 bytes（68 HTML、68 JSON、67 TXT、1 CSV）。**
+  - Manifest：67 個角色 ID、67 頁成功、0 review、0 failed；來源 `https://zzz.nanoka.cc/character`。
 - 新爬蟲：`tools/nanoka_agent_crawler.py`
   - 本紀錄對應分支：`work/v71.14-nanoka-crawler-2026-12-30`
   - 本紀錄前最新已驗證 commit：`a6b6ea93da35bfcaca73d3ec7d98f05da0bc4507`
@@ -105,6 +107,53 @@ Nanoka 角色頁目前顯示兩者皆有 `Laceration DMG 150%`，而沒有顯示
 
 Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒有此欄，舊爬蟲卻把「锐能自动累积／銳能自動累積」混入 Energy Regen aliases，無法保留資源機制的獨立語義。
 
+## RAR 批次交叉核對結果（67 角色）
+
+原始壓縮檔中的 `nanoka_crawl_output/agents.csv` 與同批 67 份 `agent-{id}.txt` 頂層面板逐欄比對。比對只採用 TXT 明確標籤和值，不以推測補值。
+
+### 與原始頁文字一致的欄位
+
+- HP、ATK、DEF：各 67/67 完全一致。
+- Specialty：67/67 一致。
+- Decibel Regen：有值的 6/6 一致。
+- 其他有值且兩邊都存在的欄位，沒有發現數值不一致；問題主要是 CSV 漏抓或錯放欄位。
+
+### CSV 漏抓與錯置
+
+| 欄位 | 原始頁有值 | CSV 有值且相符 | CSV 漏抓 |
+|---|---:|---:|---:|
+| Rank Evaluation | 67 | 0 | 67 |
+| Attribute | 67 | 0 | 67 |
+| Damage Type | 67 | 0 | 67 |
+| Impact | 67 | 57 | 10 |
+| CRIT Rate | 67 | 19 | 48 |
+| CRIT DMG | 65 | 39 | 26 |
+| Anomaly Mastery | 67 | 56 | 11 |
+| Anomaly Proficiency | 67 | 49 | 18 |
+| PEN Ratio | 61 | 55 | 6 |
+| Energy Regen | 61 | 36 | 25 |
+| Decibel Regen | 6 | 6 | 0 |
+| Sharpness Regen | 2 | 0 | 2 |
+| Laceration DMG | 2 | 1 | 1 |
+
+另外發現兩筆 CSV 值不受原始頂層面板支持：
+- Sunbringer 的 CSV `CRIT DMG = 4`，但原始頁沒有 CRIT DMG 欄位。
+- Roxy 的 CSV `Laceration DMG = 07`，但原始頁沒有 Laceration DMG 欄位。
+- Claret 的原始頁有 `Laceration DMG 150%`，CSV 漏抓；Sunbringer 的 `Laceration DMG 150%` 有抓到。
+
+### 已產生獨立候選 CSV
+
+- 路徑：`docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
+- 67 筆角色資料、44 欄（含每個屬性的 `_status_` 欄）。
+- SHA256：`add654fb282a73a8f0631ccdcca692910341d618cba28957e08ec4d9a20ce5b7`
+- 資料值取自壓縮檔內的角色 TXT 頂層面板，並保留原 CSV 的 ID、名稱、URL、HTML SHA、抓取時間。
+- 原始 RAR 與原始 `agents.csv` 均未覆寫。
+- **此 CSV 是候選資料，不代表已核定或已匯入產品／試算表。**
+
+自動盤點與逐欄比對報告：
+- `docs/testing/generated/nanoka-archive-inventory.md`
+- `docs/testing/generated/nanoka-archive-inventory.json`
+
 ## 新爬蟲已修改項目
 
 1. 每名角色新增 `agent-{id}-extraction.json`，保存每個欄位的 value、status、候選值與原始容器 evidence；CSV 保持精簡。
@@ -124,8 +173,7 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 
 ## 後續順序
 
-1. 取得並解壓原始 RAR，保留原檔，先列檔案清單、數量、大小與 SHA256。
-2. 讀取 manifest，確認抓取時間、Nanoka 版本、角色 ID 完整性。
-3. 逐角色核對原始 HTML／JSON 與 CSV；優先處理上述 24 筆 HP/ATK/DEF 同值疑點及 8 筆特殊資源角色。
-4. 修正新爬蟲後，在真實 Playwright 環境跑小批測試，再跑全量。
-5. 只有在來源、欄位語義與數值均有證據後，才建立可供面板核算工具使用的清洗資料；不直接覆蓋舊 CSV。
+1. 以 67 筆候選 CSV 作為比對基準，檢查新爬蟲逐欄結果與原始 HTML／JSON response 是否一致。
+2. 在真實 Python + Playwright + Chromium 環境執行新爬蟲小批測試，再跑全量。
+3. 確認 Rank Evaluation、Attribute、Damage Type、Sharpness Regen 與各屬性缺值狀態。
+4. 完成來源、欄位語義、數值與測試紀錄後，再評估是否匯入面板核算工具；不直接覆蓋舊 CSV。
