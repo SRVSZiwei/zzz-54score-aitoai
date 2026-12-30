@@ -20,8 +20,8 @@ ANCHOR = {"def_pct": 25, "def_flat": 5, "crit_rate": 15,
 ANCHOR_PANEL = {"def": 3023.0, "cr": 129.3, "pen": 27.0}
 
 SCENARIOS = {
-    "IV_CR_V_Fire_VI_DEF": ("crit_rate", "fire_dmg"),
-    "IV_CR_V_DEF_VI_DEF": ("crit_rate", "def_pct"),
+    "IV_CR_V_Fire_VI_DEF": ("cr", "fire_dmg"),
+    "IV_CR_V_DEF_VI_DEF": ("cr", "def_pct"),
     "IV_DEF_V_DEF_VI_DEF": ("def_pct", "def_pct"),
     "IV_DEF_V_Fire_VI_DEF": ("def_pct", "fire_dmg"),
 }
