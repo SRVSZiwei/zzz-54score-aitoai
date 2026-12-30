@@ -7,6 +7,7 @@ on:
       - 'mailbox/00-Shared/未整理/nanoka_crawl_output.rar'
       - '.github/workflows/nanoka-archive-inventory.yml'
       - 'tools/inspect_nanoka_archive.py'
+      - 'tools/nanoka_agent_crawler.py'
 permissions:
   contents: write
 jobs:
@@ -17,6 +18,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+      - name: Compile crawler and audit scripts
+        run: |
+          python -m py_compile tools/nanoka_agent_crawler.py tools/inspect_nanoka_archive.py
       - name: Install libarchive tools
         run: |
           sudo apt-get update
