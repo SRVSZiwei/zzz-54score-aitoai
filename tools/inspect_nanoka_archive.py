@@ -128,13 +128,16 @@ def main() -> int:
     parser.add_argument("--archive", required=True)
     parser.add_argument("--report-json", required=True)
     parser.add_argument("--report-md", required=True)
+    parser.add_argument("--report-csv", required=True)
     args = parser.parse_args()
 
     archive = Path(args.archive)
     report_json = Path(args.report_json)
     report_md = Path(args.report_md)
+    report_csv = Path(args.report_csv)
     report_json.parent.mkdir(parents=True, exist_ok=True)
     report_md.parent.mkdir(parents=True, exist_ok=True)
+    report_csv.parent.mkdir(parents=True, exist_ok=True)
 
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -247,6 +250,42 @@ def main() -> int:
                             except Exception:
                                 pass
                         panel_by_id = {item["ID"]: item["fields"] for item in result["text_panels"]}
+                        stat_fields = [
+                            "Rank Evaluation", "Specialty", "Attribute", "Damage Type",
+                            "HP", "ATK", "DEF", "Impact", "CRIT Rate", "CRIT DMG",
+                            "Laceration DMG", "Anomaly Mastery", "Anomaly Proficiency",
+                            "PEN Ratio", "PEN", "Energy Regen", "Decibel Regen",
+                            "Sharpness Regen",
+                        ]
+                        metadata_fields = [
+                            "ID", "Agent", "URL", "page_title", "http_status",
+                            "crawl_status", "html_sha256", "captured_at_utc",
+                        ]
+                        candidate_fields = metadata_fields + stat_fields + [
+                            f"_status_{field}" for field in stat_fields
+                        ]
+                        candidate_rows = []
+                        for row in csv_rows:
+                            panel = panel_by_id.get(str(row.get("ID", "")), {})
+                            candidate = {field: row.get(field, "") for field in metadata_fields}
+                            for field in stat_fields:
+                                value = panel.get(field, "")
+                                candidate[field] = value
+                                candidate[f"_status_{field}"] = (
+                                    "ok" if value else "not_present_in_top_panel"
+                                )
+                            candidate_rows.append(candidate)
+                        with report_csv.open("w", encoding="utf-8-sig", newline="") as stream:
+                            writer = csv.DictWriter(stream, fieldnames=candidate_fields)
+                            writer.writeheader()
+                            writer.writerows(candidate_rows)
+                        result["reconciled_csv"] = {
+                            "path": report_csv.as_posix(),
+                            "rows": len(candidate_rows),
+                            "columns": candidate_fields,
+                            "sha256": sha256_file(report_csv),
+                            "note": "Candidate only; derived from captured Nanoka top-panel text. Original archive CSV is unchanged.",
+                        }
                         compared_fields = [
                             "Rank Evaluation", "Specialty", "Attribute", "Damage Type", "HP", "ATK", "DEF",
                             "Impact", "CRIT Rate", "CRIT DMG", "Laceration DMG",
@@ -313,6 +352,16 @@ def main() -> int:
             ]
     else:
         lines.append("- No recognized character CSV found.")
+    if result.get("reconciled_csv"):
+        lines += [
+            "",
+            "## Reconciled candidate CSV",
+            "",
+            f"- Path: `{result['reconciled_csv']['path']}`",
+            f"- Rows: {result['reconciled_csv']['rows']}",
+            f"- SHA256: `{result['reconciled_csv']['sha256']}`",
+            "- Candidate only; not approved for product import.",
+        ]
     lines += ["", "## CSV vs captured text panel", ""]
     for field, comparison in result["csv_comparisons"].items():
         lines.append(
