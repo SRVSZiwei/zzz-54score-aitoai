@@ -35,7 +35,41 @@ Nekomata、Soldier 11、Corin、Billy、Anton、Ellen、Harumasa、Zhu Yuan、Hu
 DEF=HP 名單：
 Caesar、Ben、Seth、Zhao、Pan Yinhu、Robin。
 
-這是高風險欄位錯位訊號。**目前只列為待逐角色回查，不在沒有來源證據時自行替換數值。**
+這 24 筆已全部逐一開啟 Nanoka 對應角色頁，確認為舊 CSV 欄位錯誤，並取得可回填的來源數值：
+
+ATK（舊 CSV → Nanoka）：
+| 角色 | ID | 舊 ATK | Nanoka ATK |
+|---|---:|---:|---:|
+| Nekomata | 1021 | 7,560 | 910 |
+| Soldier 11 | 1041 | 7,673 | 888 |
+| Corin | 1061 | 6,976 | 807 |
+| Billy | 1081 | 6,907 | 787 |
+| Anton | 1111 | 7,219 | 791 |
+| Ellen | 1191 | 7,673 | 938 |
+| Harumasa | 1201 | 7,405 | 915 |
+| Zhu Yuan | 1241 | 7,482 | 919 |
+| Hugo | 1291 | 7,940 | 919 |
+| Orphie & Magus | 1301 | 7,788 | 929 |
+| Evelyn | 1321 | 7,788 | 929 |
+| Soldier 0 - Anby | 1381 | 7,673 | 929 |
+| Ye Shunguang | 1431 | 7,673 | 938 |
+| Seed | 1461 | 7,673 | 929 |
+| Cissia | 1521 | 7,673 | 938 |
+| Pyrois | 1551 | 7,673 | 924 |
+| Sigrid | 1591 | 7,788 | 938 |
+| Severian | 1631 | 7,826 | 933 |
+
+DEF（舊 CSV → Nanoka）：
+| 角色 | ID | 舊 DEF | Nanoka DEF |
+|---|---:|---:|---:|
+| Caesar | 1071 | 9,526 | 753 |
+| Ben | 1121 | 8,577 | 724 |
+| Seth | 1271 | 8,701 | 746 |
+| Zhao | 1341 | 9,117 | 701 |
+| Pan Yinhu | 1421 | 8,453 | 712 |
+| Robin | 1661 | 8,754 | 706 |
+
+**結論：24/24 筆已由對應角色頁逐筆確認；舊 CSV 的 ATK／DEF 不能沿用。** 這些值目前是來源交叉核對結果，尚未覆寫舊 CSV 或匯入面板工具。
 
 ### 3. CRIT DMG 欄位不符合 Nanoka 當前角色面板
 
