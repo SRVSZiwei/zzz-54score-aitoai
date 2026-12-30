@@ -16,9 +16,11 @@
   - **已成功解壓與盤點：204 個檔案、16,327,048 bytes（68 HTML、68 JSON、67 TXT、1 CSV）。**
   - Manifest：67 個角色 ID、67 頁成功、0 review、0 failed；來源 `https://zzz.nanoka.cc/character`。
 - 新爬蟲：`tools/nanoka_agent_crawler.py`
-  - 本紀錄對應分支：`work/v71.14-nanoka-crawler-2026-12-30`
-  - 本紀錄前最新已驗證 commit：`a6b6ea93da35bfcaca73d3ec7d98f05da0bc4507`
-  - Blob SHA：`76ed8a564603da9b15366ed25c79ffee5115df84`
+  - 本紀錄對應分支：`work/v71.15-nanoka-crawl-audit-2026-12-30`
+  - 資料盤點產出基準 commit：`5e9705ce2f129a5e0c69486061a34d3986189c02`
+  - 爬蟲 Blob SHA：`33fdba44626462fead56fadb6c50e5b654d03a60`
+  - 共用解析器：`tools/nanoka_text_parser.py`，Blob SHA `68fc50b1cb90805cd39653454d8dfd10a9a97879`
+  - 回歸測試：`tools/test_nanoka_text_parser.py`，Blob SHA `32bca6a1a1e8d837072250d6348dbede9bdcacd2`
 
 ## 已確認的舊 CSV 問題
 
@@ -173,8 +175,8 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 - 使用與新爬蟲共用的解析器重解析壓縮檔內 67 份 TXT；HP／ATK／DEF、Impact、CRIT Rate、Anomaly Mastery、Anomaly Proficiency 等可見欄位全部成功解析，沒有 ambiguous；CRIT DMG 65、PEN Ratio 61、Energy Regen 61、Decibel Regen 6、Laceration DMG 2、Sharpness Regen 2，缺少的欄位維持空白。
 - **新爬蟲尚未在實際 Python + Playwright + Chromium 環境執行完整 live crawl**；上述成功是語法編譯與既有 TXT 重解析，不是瀏覽器端到端驗收。
 - 尚未用新爬蟲對全部角色重爬，也尚未比對 67 筆舊 CSV 的逐欄差異。
-- `nanoka_crawl_output.rar` 尚未解壓；因此尚不知道內含 HTML、JSON、CSV、manifest 的實際數量、完整性與涵蓋角色。
-- 曾嘗試瀏覽器下載，但第一次提供的 raw URL 漏掉 `未整理/` 路徑層級；該次 404 不代表檔案不存在。正確檔案路徑與 Blob SHA 已由 Repository 目錄查核確認。
+- 原始 RAR 已成功解壓與盤點；檔案數量、manifest 與 SHA256 已記錄在本報告及 generated inventory。
+- 尚未用新爬蟲執行 live crawl；也尚未對另一份舊檔 `zzz_agents_lv60_fixed.csv` 全 67 筆逐欄重建。
 - 本紀錄是資料稽核與程式修改紀錄，不代表面板資料已被正式核定或可直接匯入產品。
 
 ## 後續順序
