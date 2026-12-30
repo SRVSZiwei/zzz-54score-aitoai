@@ -192,6 +192,28 @@ async def main():
                         result[field] = value
                         result[f"_status_{field}"] = diag["status"]
                         result[f"_evidence_{field}"] = diag
+
+                    # Persist per-field extraction evidence; CSV intentionally
+                    # contains compact values/status only and is not the audit record.
+                    extraction_details = {
+                        "ID": char_id,
+                        "Agent": result.get("Agent", ""),
+                        "URL": url,
+                        "captured_at_utc": result.get("captured_at_utc"),
+                        "fields": {
+                            field_name: {
+                                "value": result.get(field_name, ""),
+                                "status": result.get(f"_status_{field_name}", "missing"),
+                                "evidence": result.get(f"_evidence_{field_name}", {}),
+                            }
+                            for field_name in FIELDS
+                        },
+                    }
+                    (OUT / f"agent-{char_id}-extraction.json").write_text(
+                        json.dumps(extraction_details, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+
                     result["_json_responses"] = [x["url"] for x in page_json]
                     (OUT / f"agent-{char_id}-responses.json").write_text(
                         json.dumps(page_json, ensure_ascii=False, indent=2), encoding="utf-8"
