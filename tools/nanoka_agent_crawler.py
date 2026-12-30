@@ -67,7 +67,7 @@ def extract_header_summary(body_text: str) -> dict:
     parts = [norm(part) for part in prefix.split("•")]
     if len(parts) < 3:
         return {}
-    specialty = re.sub(r"^\\s*\\d+(?:\\.\\d+)?%\\s*", "", parts[0]).strip()
+    specialty = re.sub(r"^\s*\d+(?:\.\d+)?%\s*", "", parts[0]).strip()
     attribute = parts[1]
     damage_raw = parts[2]
     damage_types = ["Slash / Strike", "Slash/Strike", "Slash", "Strike", "Pierce"]
