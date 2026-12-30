@@ -16,10 +16,8 @@ import csv
 import hashlib
 import json
 import re
-import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
 
 from playwright.async_api import async_playwright
 
@@ -108,8 +106,6 @@ async def extract_field(page, field: str, labels: list[str]):
                         if remainder and len(remainder) <= 60 and not parse_number(remainder):
                             candidates.append(remainder)
                             evidence.append({"label": label, "container": raw, "value": remainder})
-                    if candidates:
-                        break
             except Exception:
                 continue
     unique = sorted(set(candidates))
@@ -138,7 +134,6 @@ async def main():
         context = await browser.new_context(locale=args.locale)
         index = await context.new_page()
         await index.goto(INDEX_URL, wait_until="domcontentloaded", timeout=45000)
-        await index.wait_for_load_state("networkidle", timeout=20000).catch if False else asyncio.sleep(0)
         await index.wait_for_timeout(2500)
 
         index_html = await index.content()
