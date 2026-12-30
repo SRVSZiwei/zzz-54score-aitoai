@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T09:45:30.969069+00:00",
+  "generated_at_utc": "2026-12-30T09:47:10.148600+00:00",
   "archive": "mailbox/00-Shared/未整理/nanoka_crawl_output.rar",
   "status": "ok",
   "errors": [],
@@ -1166,20 +1166,35 @@
       "Agent": "STUN • ELECTRIC • SLASH Anby ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1011.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Stun",
-        "HP": "7,500",
+        "HP": "7500",
         "ATK": "658",
         "DEF": "612",
         "Impact": "136",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Stun",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "STUN • ELECTRIC • SLASH Anby ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1187,20 +1202,35 @@
       "Agent": "ATTACK • PHYSICAL • SLASH Nekomata ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1021.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,560",
-        "ATK": "910",
+        "HP": "7560",
+        "ATK": "7560",
         "DEF": "587",
         "Impact": "92",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "97",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ATTACK • PHYSICAL • SLASH Nekomata ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1208,20 +1238,35 @@
       "Agent": "SUPPORT • ETHER • STRIKE Nicole ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1031.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Support",
-        "HP": "8,145",
+        "HP": "8145",
         "ATK": "649",
         "DEF": "622",
         "Impact": "88",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "90",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "SUPPORT • ETHER • STRIKE Nicole ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1229,20 +1274,35 @@
       "Agent": "ATTACK • FIRE • SLASH Soldier 11 ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1041.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "888",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Fire",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ATTACK • FIRE • SLASH Soldier 11 ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1250,9 +1310,7 @@
       "Agent": "0% RUPTURE • ICE • STRIKE Yidhari ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1051.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Rupture",
-        "HP": "8,497",
+        "HP": "8497",
         "ATK": "859",
         "DEF": "448",
         "Impact": "95",
@@ -1261,8 +1319,24 @@
         "Anomaly Mastery": "87",
         "Anomaly Proficiency": "90",
         "Decibel Regen": "2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Ice",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% RUPTURE • ICE • STRIKE Yidhari ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1270,20 +1344,35 @@
       "Agent": "ATTACK • PHYSICAL • SLASH Corin ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1061.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Attack",
-        "HP": "6,976",
-        "ATK": "807",
+        "HP": "6976",
+        "ATK": "6976",
         "DEF": "604",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "78.8%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ATTACK • PHYSICAL • SLASH Corin ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1291,20 +1380,35 @@
       "Agent": "DEFENSE • PHYSICAL • SLASH / STRIKE Caesar ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1071.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Defense",
-        "HP": "9,526",
+        "HP": "9526",
         "ATK": "711",
-        "DEF": "753",
+        "DEF": "9526",
         "Impact": "123",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "87",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
         "Attribute": "Physical",
-        "Damage Type": "Slash / Strike"
+        "Damage Type": "Slash / Strike",
+        "raw": "DEFENSE • PHYSICAL • SLASH / STRIKE Caesar ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1312,20 +1416,35 @@
       "Agent": "ATTACK • PHYSICAL • PIERCE Billy ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1081.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Attack",
-        "HP": "6,907",
-        "ATK": "787",
+        "HP": "6907",
+        "ATK": "6907",
         "DEF": "606",
         "Impact": "91",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "91",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
         "Attribute": "Physical",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "ATTACK • PHYSICAL • PIERCE Billy ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1333,20 +1452,35 @@
       "Agent": "0% ANOMALY • FROST • SLASH Miyabi ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1091.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,673",
+        "HP": "7673",
         "ATK": "880",
         "DEF": "606",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "116",
         "Anomaly Proficiency": "238",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Frost",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • FROST • SLASH Miyabi ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1354,20 +1488,35 @@
       "Agent": "STUN • FIRE • STRIKE Koleda ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1101.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,127",
+        "HP": "8127",
         "ATK": "735",
         "DEF": "594",
         "Impact": "134",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "97",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "STUN • FIRE • STRIKE Koleda ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1375,20 +1524,35 @@
       "Agent": "ATTACK • ELECTRIC • PIERCE Anton ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1111.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Attack",
-        "HP": "7,219",
-        "ATK": "791",
+        "HP": "7219",
+        "ATK": "7219",
         "DEF": "622",
         "Impact": "95",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "86",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Attack",
         "Attribute": "Electric",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "ATTACK • ELECTRIC • PIERCE Anton ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1396,20 +1560,35 @@
       "Agent": "DEFENSE • FIRE • STRIKE Ben ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1121.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Defense",
-        "HP": "8,577",
-        "ATK": "1,232",
-        "DEF": "724",
+        "HP": "8577",
+        "ATK": "1232",
+        "DEF": "8577",
         "Impact": "95",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "86",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "DEFENSE • FIRE • STRIKE Ben ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1417,20 +1596,35 @@
       "Agent": "SUPPORT • ICE • SLASH Soukaku ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1131.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Support",
-        "HP": "8,025",
+        "HP": "8025",
         "ATK": "665",
         "DEF": "597",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "SUPPORT • ICE • SLASH Soukaku ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1438,20 +1632,35 @@
       "Agent": "STUN • ICE • STRIKE Lycaon ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1141.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,416",
+        "HP": "8416",
         "ATK": "728",
         "DEF": "606",
         "Impact": "137",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "91",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Ice",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "STUN • ICE • STRIKE Lycaon ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1459,20 +1668,35 @@
       "Agent": "SUPPORT • FIRE • STRIKE Lucy ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1151.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Support",
-        "HP": "8,025",
+        "HP": "8025",
         "ATK": "658",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Support",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "SUPPORT • FIRE • STRIKE Lucy ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1480,20 +1704,35 @@
       "Agent": "STUN • FIRE • STRIKE Lighter ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1161.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,253",
+        "HP": "8253",
         "ATK": "797",
         "DEF": "612",
         "Impact": "137",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "91",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "STUN • FIRE • STRIKE Lighter ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1501,20 +1740,35 @@
       "Agent": "0% ANOMALY • FIRE • PIERCE Burnice ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1171.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,368",
+        "HP": "7368",
         "ATK": "863",
         "DEF": "600",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "118",
         "Anomaly Proficiency": "120",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Fire",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "0% ANOMALY • FIRE • PIERCE Burnice ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1522,20 +1776,35 @@
       "Agent": "ANOMALY • ELECTRIC • PIERCE Grace ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1181.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,482",
+        "HP": "7482",
         "ATK": "825",
         "DEF": "600",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "151",
         "Anomaly Proficiency": "116",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Electric",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "ANOMALY • ELECTRIC • PIERCE Grace ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1543,20 +1812,35 @@
       "Agent": "0% ATTACK • ICE • SLASH Ellen ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1191.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "938",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • ICE • SLASH Ellen ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1564,20 +1848,35 @@
       "Agent": "0% ATTACK • ELECTRIC • SLASH / PIERCE Harumasa ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1201.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,405",
-        "ATK": "915",
+        "HP": "7405",
+        "ATK": "7405",
         "DEF": "600",
         "Impact": "90",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "80",
         "Anomaly Proficiency": "95",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • ELECTRIC • SLASH / PIERCE Harumasa ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1585,20 +1884,35 @@
       "Agent": "SUPPORT • ELECTRIC • STRIKE Rina ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1211.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,609",
+        "HP": "8609",
         "ATK": "717",
         "DEF": "600",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "14.4%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "92",
-        "PEN Ratio": "14.4%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Electric",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "SUPPORT • ELECTRIC • STRIKE Rina ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1606,20 +1920,35 @@
       "Agent": "0% ANOMALY • ELECTRIC • SLASH Yanagi ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1221.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,788",
+        "HP": "7788",
         "ATK": "872",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "148",
         "Anomaly Proficiency": "114",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • ELECTRIC • SLASH Yanagi ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1627,20 +1956,35 @@
       "Agent": "ATTACK • ETHER • PIERCE Zhu Yuan ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1241.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,482",
-        "ATK": "919",
+        "HP": "7482",
+        "ATK": "7482",
         "DEF": "600",
         "Impact": "90",
         "CRIT Rate": "5%",
         "CRIT DMG": "78.8%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "92",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Ether",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "ATTACK • ETHER • PIERCE Zhu Yuan ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1648,20 +1992,35 @@
       "Agent": "0% STUN • ELECTRIC • STRIKE Qingyi ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1251.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,250",
+        "HP": "8250",
         "ATK": "758",
         "DEF": "612",
         "Impact": "136",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Electric",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% STUN • ELECTRIC • STRIKE Qingyi ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1669,20 +2028,35 @@
       "Agent": "0% ANOMALY • PHYSICAL • SLASH Jane ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1261.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,788",
+        "HP": "7788",
         "ATK": "880",
         "DEF": "606",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "148",
         "Anomaly Proficiency": "114",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • PHYSICAL • SLASH Jane ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1690,20 +2064,35 @@
       "Agent": "DEFENSE • ELECTRIC • SLASH Seth ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1271.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Defense",
-        "HP": "8,701",
+        "HP": "8701",
         "ATK": "643",
-        "DEF": "746",
+        "DEF": "8701",
         "Impact": "94",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "86",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "DEFENSE • ELECTRIC • SLASH Seth ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1711,20 +2100,35 @@
       "Agent": "ANOMALY • PHYSICAL • SLASH Piper ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1281.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Anomaly",
-        "HP": "6,976",
+        "HP": "6976",
         "ATK": "758",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "116",
         "Anomaly Proficiency": "118",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ANOMALY • PHYSICAL • SLASH Piper ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1732,20 +2136,35 @@
       "Agent": "0% ATTACK • ICE • SLASH Hugo ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1291.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,940",
-        "ATK": "919",
+        "HP": "7940",
+        "ATK": "7940",
         "DEF": "616",
         "Impact": "95",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "86",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • ICE • SLASH Hugo ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1753,20 +2172,35 @@
       "Agent": "0% ATTACK • FIRE • SLASH / PIERCE Orphie & Magus ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1301.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,788",
-        "ATK": "929",
+        "HP": "7788",
+        "ATK": "7788",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Fire",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • FIRE • SLASH / PIERCE Orphie & Magus ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1774,20 +2208,35 @@
       "Agent": "0% SUPPORT • ETHER • STRIKE Astra Yao ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1311.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,609",
+        "HP": "8609",
         "ATK": "715",
         "DEF": "600",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "92",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% SUPPORT • ETHER • STRIKE Astra Yao ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1795,20 +2244,35 @@
       "Agent": "0% ATTACK • FIRE • SLASH Evelyn ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1321.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,788",
-        "ATK": "929",
+        "HP": "7788",
+        "ATK": "7788",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Fire",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • FIRE • SLASH Evelyn ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1816,20 +2280,35 @@
       "Agent": "0% ANOMALY • ETHER • SLASH Vivian ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1331.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,673",
+        "HP": "7673",
         "ATK": "880",
         "DEF": "606",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "144",
         "Anomaly Proficiency": "118",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Ether",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • ETHER • SLASH Vivian ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1837,20 +2316,35 @@
       "Agent": "0% DEFENSE • ICE • SLASH Zhao ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1341.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Defense",
-        "HP": "9,117",
+        "HP": "9117",
         "ATK": "765",
-        "DEF": "701",
+        "DEF": "9117",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% DEFENSE • ICE • SLASH Zhao ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1858,20 +2352,35 @@
       "Agent": "STUN • PHYSICAL • SLASH Pulchra ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1351.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Stun",
-        "HP": "7,612",
+        "HP": "7612",
         "ATK": "665",
         "DEF": "606",
         "Impact": "136",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Stun",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "STUN • PHYSICAL • SLASH Pulchra ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1879,20 +2388,35 @@
       "Agent": "STUN • ELECTRIC • PIERCE Trigger ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1361.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "7,923",
+        "HP": "7923",
         "ATK": "750",
         "DEF": "600",
         "Impact": "131",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "96",
         "Anomaly Proficiency": "95",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Electric",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "STUN • ELECTRIC • PIERCE Trigger ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1900,9 +2424,7 @@
       "Agent": "RUPTURE • AURIC INK • STRIKE Yixuan ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1371.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Rupture",
-        "HP": "8,373",
+        "HP": "8373",
         "ATK": "872",
         "DEF": "441",
         "Impact": "93",
@@ -1911,8 +2433,24 @@
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "90",
         "Decibel Regen": "2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Auric Ink",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "RUPTURE • AURIC INK • STRIKE Yixuan ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1920,20 +2458,35 @@
       "Agent": "0% ATTACK • ELECTRIC • SLASH Soldier 0 - Anby ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1381.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "929",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • ELECTRIC • SLASH Soldier 0 - Anby ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1941,20 +2494,35 @@
       "Agent": "0% STUN • FIRE • STRIKE Ju Fufu ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1391.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,250",
+        "HP": "8250",
         "ATK": "765",
         "DEF": "597",
         "Impact": "118",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "96",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% STUN • FIRE • STRIKE Ju Fufu ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1962,20 +2530,35 @@
       "Agent": "ANOMALY • PHYSICAL • SLASH Alice ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1401.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,673",
+        "HP": "7673",
         "ATK": "880",
         "DEF": "606",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "142",
         "Anomaly Proficiency": "118",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ANOMALY • PHYSICAL • SLASH Alice ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -1983,20 +2566,35 @@
       "Agent": "0% SUPPORT • PHYSICAL • STRIKE Yuzuha ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1411.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,829",
+        "HP": "8829",
         "ATK": "758",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "124",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Physical",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% SUPPORT • PHYSICAL • STRIKE Yuzuha ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2004,20 +2602,35 @@
       "Agent": "DEFENSE • PHYSICAL • STRIKE Pan Yinhu ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1421.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Defense",
-        "HP": "8,453",
+        "HP": "8453",
         "ATK": "661",
-        "DEF": "712",
+        "DEF": "8453",
         "Impact": "94",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "91",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Defense",
         "Attribute": "Physical",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "DEFENSE • PHYSICAL • STRIKE Pan Yinhu ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2025,20 +2638,35 @@
       "Agent": "0% ATTACK • HONED EDGE • SLASH Ye Shunguang ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1431.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "938",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "606",
         "Impact": "83",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Honed Edge",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • HONED EDGE • SLASH Ye Shunguang ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2046,9 +2674,7 @@
       "Agent": "RUPTURE • FIRE • SLASH Manato ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1441.txt",
       "fields": {
-        "Rank Evaluation": "A-Rank",
-        "Specialty": "Rupture",
-        "HP": "7,724",
+        "HP": "7724",
         "ATK": "755",
         "DEF": "443",
         "Impact": "95",
@@ -2057,8 +2683,24 @@
         "Anomaly Mastery": "87",
         "Anomaly Proficiency": "90",
         "Decibel Regen": "0",
+        "Rank Evaluation": "A-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Fire",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "RUPTURE • FIRE • SLASH Manato ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2066,20 +2708,35 @@
       "Agent": "SUPPORT • ETHER • STRIKE Lucia ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1451.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,477",
+        "HP": "8477",
         "ATK": "758",
         "DEF": "594",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "96",
         "Anomaly Proficiency": "95",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "SUPPORT • ETHER • STRIKE Lucia ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2087,20 +2744,35 @@
       "Agent": "0% ATTACK • ELECTRIC • SLASH / STRIKE Seed ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1461.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "929",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "612",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "78.8%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Electric",
-        "Damage Type": "Slash / Strike"
+        "Damage Type": "Slash / Strike",
+        "raw": "0% ATTACK • ELECTRIC • SLASH / STRIKE Seed ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2108,9 +2780,7 @@
       "Agent": "0% RUPTURE • FIRE • STRIKE Banyue ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1471.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Rupture",
-        "HP": "8,497",
+        "HP": "8497",
         "ATK": "859",
         "DEF": "445",
         "Impact": "95",
@@ -2119,8 +2789,24 @@
         "Anomaly Mastery": "90",
         "Anomaly Proficiency": "89",
         "Decibel Regen": "2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% RUPTURE • FIRE • STRIKE Banyue ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2128,20 +2814,35 @@
       "Agent": "0% STUN • PHYSICAL • SLASH Dialyn ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1481.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,250",
+        "HP": "8250",
         "ATK": "758",
         "DEF": "612",
         "Impact": "110",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% STUN • PHYSICAL • SLASH Dialyn ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2149,20 +2850,35 @@
       "Agent": "0% SUPPORT • PHYSICAL • STRIKE Sunna ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1491.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,477",
+        "HP": "8477",
         "ATK": "750",
         "DEF": "600",
         "Impact": "98",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "96",
         "Anomaly Proficiency": "95",
-        "PEN Ratio": "0%",
         "Energy Regen": "1",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Physical",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% SUPPORT • PHYSICAL • STRIKE Sunna ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2170,20 +2886,35 @@
       "Agent": "0% ANOMALY • ETHER • STRIKE Aria ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1501.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,749",
+        "HP": "7749",
         "ATK": "863",
         "DEF": "619",
         "Impact": "87",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "151",
         "Anomaly Proficiency": "116",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% ANOMALY • ETHER • STRIKE Aria ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2191,20 +2922,35 @@
       "Agent": "0% STUN • ETHER • STRIKE Nangong Yu ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1511.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,373",
+        "HP": "8373",
         "ATK": "746",
         "DEF": "622",
         "Impact": "120",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "126",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% STUN • ETHER • STRIKE Nangong Yu ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2212,20 +2958,35 @@
       "Agent": "0% ATTACK • ELECTRIC • SLASH Cissia ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1521.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "938",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.56",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • ELECTRIC • SLASH Cissia ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2233,9 +2994,7 @@
       "Agent": "0% RUPTURE • PHYSICAL • SLASH Starlight - Billy ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1531.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Rupture",
-        "HP": "8,497",
+        "HP": "8497",
         "ATK": "859",
         "DEF": "445",
         "Impact": "95",
@@ -2244,8 +3003,24 @@
         "Anomaly Mastery": "90",
         "Anomaly Proficiency": "89",
         "Decibel Regen": "2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Physical",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% RUPTURE • PHYSICAL • SLASH Starlight - Billy ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2253,20 +3028,35 @@
       "Agent": "0% ANOMALY • ICE • SLASH Promeia ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1541.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,788",
+        "HP": "7788",
         "ATK": "872",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "148",
         "Anomaly Proficiency": "114",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • ICE • SLASH Promeia ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2274,20 +3064,35 @@
       "Agent": "ATTACK • ETHER • SLASH Pyrois ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1551.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,673",
-        "ATK": "924",
+        "HP": "7673",
+        "ATK": "7673",
         "DEF": "612",
         "Impact": "94",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
-        "PEN Ratio": "0%",
         "Energy Regen": "1",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Ether",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ATTACK • ETHER • SLASH Pyrois ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2295,20 +3100,35 @@
       "Agent": "ANOMALY • WIND • SLASH Velina ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1561.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,788",
+        "HP": "7788",
         "ATK": "872",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "112",
         "Anomaly Proficiency": "165",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Wind",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "ANOMALY • WIND • SLASH Velina ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2316,20 +3136,35 @@
       "Agent": "0% STUN • FIRE • STRIKE Norma ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1571.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "7,799",
+        "HP": "7799",
         "ATK": "762",
         "DEF": "582",
         "Impact": "106",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "99",
         "Anomaly Proficiency": "98",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Fire",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% STUN • FIRE • STRIKE Norma ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2337,20 +3172,35 @@
       "Agent": "0% ANOMALY • LUMIFLUX • SLASH Remielle ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1581.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,482",
+        "HP": "7482",
         "ATK": "823",
         "DEF": "600",
         "Impact": "83",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "115",
         "Anomaly Proficiency": "170",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Lumiflux",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • LUMIFLUX • SLASH Remielle ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2358,20 +3208,35 @@
       "Agent": "0% ATTACK • ICE • PIERCE Sigrid ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1591.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,788",
-        "ATK": "938",
+        "HP": "7788",
+        "ATK": "7788",
         "DEF": "606",
         "Impact": "93",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "92",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Ice",
-        "Damage Type": "Pierce"
+        "Damage Type": "Pierce",
+        "raw": "0% ATTACK • ICE • PIERCE Sigrid ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2379,21 +3244,37 @@
       "Agent": "0% ARMORER • GENESIS FLARE • SLASH Sunbringer ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1601.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Armorer",
-        "HP": "5,736",
+        "HP": "5736",
         "ATK": "626",
         "DEF": "441",
         "Impact": "93",
         "CRIT Rate": "33.8%",
-        "Laceration DMG": "150%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "78",
         "Anomaly Proficiency": "77",
-        "PEN Ratio": "0%",
         "Energy Regen": "0",
+        "Laceration DMG": "150%",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Armorer",
         "Sharpness Regen": "1.5",
         "Attribute": "Genesis Flare",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ARMORER • GENESIS FLARE • SLASH Sunbringer ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Laceration DMG": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok",
+        "Sharpness Regen": "ok"
       }
     },
     {
@@ -2401,21 +3282,37 @@
       "Agent": "ARMORER • ELECTRIC • SLASH / STRIKE Claret ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1611.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Armorer",
-        "HP": "5,651",
+        "HP": "5651",
         "ATK": "626",
         "DEF": "441",
         "Impact": "93",
         "CRIT Rate": "33.8%",
-        "Laceration DMG": "150%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "80",
         "Anomaly Proficiency": "79",
-        "PEN Ratio": "0%",
         "Energy Regen": "0",
+        "Laceration DMG": "150%",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Armorer",
         "Sharpness Regen": "1.5",
         "Attribute": "Electric",
-        "Damage Type": "Slash / Strike"
+        "Damage Type": "Slash / Strike",
+        "raw": "ARMORER • ELECTRIC • SLASH / STRIKE Claret ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Laceration DMG": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok",
+        "Sharpness Regen": "ok"
       }
     },
     {
@@ -2423,20 +3320,35 @@
       "Agent": "0% STUN • WIND • STRIKE Roxy ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1621.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Stun",
-        "HP": "8,418",
+        "HP": "8418",
         "ATK": "741",
         "DEF": "641",
         "Impact": "100",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "110",
         "Anomaly Proficiency": "63",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Stun",
         "Attribute": "Wind",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% STUN • WIND • STRIKE Roxy ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2444,20 +3356,35 @@
       "Agent": "0% ATTACK • WIND • SLASH Severian ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1631.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Attack",
-        "HP": "7,826",
-        "ATK": "933",
+        "HP": "7826",
+        "ATK": "7826",
         "DEF": "606",
         "Impact": "94",
         "CRIT Rate": "5%",
         "CRIT DMG": "78.8%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "91",
         "Anomaly Proficiency": "90",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Attack",
         "Attribute": "Wind",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ATTACK • WIND • SLASH Severian ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2465,20 +3392,35 @@
       "Agent": "0% ANOMALY • FIRE • SLASH Phoenix ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1641.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,673",
+        "HP": "7673",
         "ATK": "872",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "152",
         "Anomaly Proficiency": "118",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Fire",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • FIRE • SLASH Phoenix ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2486,20 +3428,35 @@
       "Agent": "0% ANOMALY • ELECTRIC • SLASH Kafka ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1651.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Anomaly",
-        "HP": "7,788",
+        "HP": "7788",
         "ATK": "872",
         "DEF": "612",
         "Impact": "86",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "112",
         "Anomaly Proficiency": "168",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Anomaly",
         "Attribute": "Electric",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "0% ANOMALY • ELECTRIC • SLASH Kafka ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2507,20 +3464,35 @@
       "Agent": "0% DEFENSE • ETHER • STRIKE / PIERCE Robin ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1661.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Defense",
-        "HP": "8,754",
+        "HP": "8754",
         "ATK": "750",
-        "DEF": "706",
+        "DEF": "8754",
         "Impact": "90",
         "CRIT Rate": "5%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "96",
         "Anomaly Proficiency": "95",
-        "PEN Ratio": "0%",
         "Energy Regen": "1.2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Defense",
         "Attribute": "Ether",
-        "Damage Type": "Strike"
+        "Damage Type": "Strike",
+        "raw": "0% DEFENSE • ETHER • STRIKE / PIERCE Robin ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2528,20 +3500,35 @@
       "Agent": "SUPPORT • WIND • SLASH / PIERCE Secilia ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1671.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Support",
-        "HP": "8,609",
+        "HP": "8609",
         "ATK": "758",
         "DEF": "594",
         "Impact": "83",
         "CRIT Rate": "19.4%",
         "CRIT DMG": "50%",
+        "PEN Ratio": "0%",
         "Anomaly Mastery": "93",
         "Anomaly Proficiency": "62",
-        "PEN Ratio": "0%",
         "Energy Regen": "1",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Support",
         "Attribute": "Wind",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "SUPPORT • WIND • SLASH / PIERCE Secilia ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "PEN Ratio": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Energy Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     },
     {
@@ -2549,9 +3536,7 @@
       "Agent": "RUPTURE • ICE • SLASH Hugie ★ ★ ★ ★ ★",
       "path": "nanoka_crawl_output/agent-1691.txt",
       "fields": {
-        "Rank Evaluation": "S-Rank",
-        "Specialty": "Rupture",
-        "HP": "8,250",
+        "HP": "8250",
         "ATK": "880",
         "DEF": "437",
         "Impact": "93",
@@ -2560,8 +3545,24 @@
         "Anomaly Mastery": "94",
         "Anomaly Proficiency": "93",
         "Decibel Regen": "2",
+        "Rank Evaluation": "S-Rank",
+        "Specialty": "Rupture",
         "Attribute": "Ice",
-        "Damage Type": "Slash"
+        "Damage Type": "Slash",
+        "raw": "RUPTURE • ICE • SLASH Hugie ★ ★ ★ ★ ★"
+      },
+      "parse_status": {
+        "HP": "ok",
+        "ATK": "ok",
+        "DEF": "ok",
+        "Impact": "ok",
+        "CRIT Rate": "ok",
+        "CRIT DMG": "ok",
+        "Anomaly Mastery": "ok",
+        "Anomaly Proficiency": "ok",
+        "Decibel Regen": "ok",
+        "Rank Evaluation": "ok",
+        "Specialty": "ok"
       }
     }
   ],
@@ -3605,14 +4606,160 @@
       "csv_value_but_text_missing": []
     },
     "ATK": {
-      "matched": 67,
-      "mismatch": [],
+      "matched": 49,
+      "mismatch": [
+        {
+          "ID": "1021",
+          "Agent": "Nekomata",
+          "csv": "910",
+          "text": "7560"
+        },
+        {
+          "ID": "1041",
+          "Agent": "Soldier 11",
+          "csv": "888",
+          "text": "7673"
+        },
+        {
+          "ID": "1061",
+          "Agent": "Corin",
+          "csv": "807",
+          "text": "6976"
+        },
+        {
+          "ID": "1081",
+          "Agent": "Billy",
+          "csv": "787",
+          "text": "6907"
+        },
+        {
+          "ID": "1111",
+          "Agent": "Anton",
+          "csv": "791",
+          "text": "7219"
+        },
+        {
+          "ID": "1191",
+          "Agent": "Ellen",
+          "csv": "938",
+          "text": "7673"
+        },
+        {
+          "ID": "1201",
+          "Agent": "Harumasa",
+          "csv": "915",
+          "text": "7405"
+        },
+        {
+          "ID": "1241",
+          "Agent": "Zhu Yuan",
+          "csv": "919",
+          "text": "7482"
+        },
+        {
+          "ID": "1291",
+          "Agent": "Hugo",
+          "csv": "919",
+          "text": "7940"
+        },
+        {
+          "ID": "1301",
+          "Agent": "Orphie & Magus",
+          "csv": "929",
+          "text": "7788"
+        },
+        {
+          "ID": "1321",
+          "Agent": "Evelyn",
+          "csv": "929",
+          "text": "7788"
+        },
+        {
+          "ID": "1381",
+          "Agent": "Soldier 0 - Anby",
+          "csv": "929",
+          "text": "7673"
+        },
+        {
+          "ID": "1431",
+          "Agent": "Ye Shunguang",
+          "csv": "938",
+          "text": "7673"
+        },
+        {
+          "ID": "1461",
+          "Agent": "Seed",
+          "csv": "929",
+          "text": "7673"
+        },
+        {
+          "ID": "1521",
+          "Agent": "Cissia",
+          "csv": "938",
+          "text": "7673"
+        },
+        {
+          "ID": "1551",
+          "Agent": "Pyrois",
+          "csv": "924",
+          "text": "7673"
+        },
+        {
+          "ID": "1591",
+          "Agent": "Sigrid",
+          "csv": "938",
+          "text": "7788"
+        },
+        {
+          "ID": "1631",
+          "Agent": "Severian",
+          "csv": "933",
+          "text": "7826"
+        }
+      ],
       "csv_blank_but_text_has_value": [],
       "csv_value_but_text_missing": []
     },
     "DEF": {
-      "matched": 67,
-      "mismatch": [],
+      "matched": 61,
+      "mismatch": [
+        {
+          "ID": "1071",
+          "Agent": "Caesar",
+          "csv": "753",
+          "text": "9526"
+        },
+        {
+          "ID": "1121",
+          "Agent": "Ben",
+          "csv": "724",
+          "text": "8577"
+        },
+        {
+          "ID": "1271",
+          "Agent": "Seth",
+          "csv": "746",
+          "text": "8701"
+        },
+        {
+          "ID": "1341",
+          "Agent": "Zhao",
+          "csv": "701",
+          "text": "9117"
+        },
+        {
+          "ID": "1421",
+          "Agent": "Pan Yinhu",
+          "csv": "712",
+          "text": "8453"
+        },
+        {
+          "ID": "1661",
+          "Agent": "Robin",
+          "csv": "706",
+          "text": "8754"
+        }
+      ],
       "csv_blank_but_text_has_value": [],
       "csv_value_but_text_missing": []
     },
@@ -4488,7 +5635,7 @@
       "_status_Decibel Regen",
       "_status_Sharpness Regen"
     ],
-    "sha256": "add654fb282a73a8f0631ccdcca692910341d618cba28957e08ec4d9a20ce5b7",
+    "sha256": "1721f6ced0fb0671ac800f8ef691d77d7662af5c8ceb21b65b0cb7e3462554dd",
     "note": "Candidate only; derived from captured Nanoka top-panel text. Original archive CSV is unchanged."
   }
 }

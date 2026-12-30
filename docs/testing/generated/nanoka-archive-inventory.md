@@ -25,7 +25,7 @@
 
 - Path: `docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
 - Rows: 67
-- SHA256: `add654fb282a73a8f0631ccdcca692910341d618cba28957e08ec4d9a20ce5b7`
+- SHA256: `1721f6ced0fb0671ac800f8ef691d77d7662af5c8ceb21b65b0cb7e3462554dd`
 - Candidate only; not approved for product import.
 
 ## CSV vs captured text panel
@@ -35,8 +35,8 @@
 - Attribute: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
 - Damage Type: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
 - HP: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
-- ATK: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
-- DEF: matched 67, mismatch 0, CSV blank but text has value 0, CSV has value but text missing 0
+- ATK: matched 49, mismatch 18, CSV blank but text has value 0, CSV has value but text missing 0
+- DEF: matched 61, mismatch 6, CSV blank but text has value 0, CSV has value but text missing 0
 - Impact: matched 57, mismatch 0, CSV blank but text has value 10, CSV has value but text missing 0
 - CRIT Rate: matched 19, mismatch 0, CSV blank but text has value 48, CSV has value but text missing 0
 - CRIT DMG: matched 39, mismatch 0, CSV blank but text has value 26, CSV has value but text missing 1
