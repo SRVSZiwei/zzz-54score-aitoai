@@ -204,6 +204,10 @@ def main() -> int:
                             except Exception:
                                 pass
                         panel_by_id = {item["ID"]: item["fields"] for item in result["text_panels"]}
+                        panel_status_by_id = {
+                            item["ID"]: item.get("parse_status", {})
+                            for item in result["text_panels"]
+                        }
                         stat_fields = [
                             "Rank Evaluation", "Specialty", "Attribute", "Damage Type",
                             "HP", "ATK", "DEF", "Impact", "CRIT Rate", "CRIT DMG",
@@ -212,21 +216,26 @@ def main() -> int:
                             "Sharpness Regen",
                         ]
                         metadata_fields = [
-                            "ID", "Agent", "URL", "page_title", "http_status",
-                            "crawl_status", "html_sha256", "captured_at_utc",
+                            "ID", "Agent", "URL", "source_capture_file", "page_title",
+                            "http_status", "crawl_status", "html_sha256", "captured_at_utc",
                         ]
                         candidate_fields = metadata_fields + stat_fields + [
                             f"_status_{field}" for field in stat_fields
                         ]
                         candidate_rows = []
                         for row in csv_rows:
-                            panel = panel_by_id.get(str(row.get("ID", "")), {})
+                            char_id = str(row.get("ID", ""))
+                            panel = panel_by_id.get(char_id, {})
+                            parse_status = panel_status_by_id.get(char_id, {})
                             candidate = {field: row.get(field, "") for field in metadata_fields}
+                            candidate["source_capture_file"] = f"nanoka_crawl_output/agent-{char_id}.txt"
                             for field in stat_fields:
                                 value = panel.get(field, "")
                                 candidate[field] = value
                                 candidate[f"_status_{field}"] = (
-                                    "ok" if value else "not_present_in_top_panel"
+                                    "ok" if value else
+                                    "ambiguous" if parse_status.get(field) == "ambiguous" else
+                                    "not_present_in_top_panel"
                                 )
                             candidate_rows.append(candidate)
                         with report_csv.open("w", encoding="utf-8-sig", newline="") as stream:
