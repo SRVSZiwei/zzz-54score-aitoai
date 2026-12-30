@@ -1,0 +1,233 @@
+# Nanoka RAR archive inventory
+
+- Status: **ok**
+- Archive bytes: 2841263
+- Archive SHA256: `b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009`
+- Files: 204
+- Total uncompressed bytes: 16327048
+- Extensions: `{".csv": 1, ".html": 68, ".json": 68, ".txt": 67}`
+
+## Manifests
+
+- `nanoka_crawl_output/run-manifest.json`: {"path": "nanoka_crawl_output/run-manifest.json", "keys": ["discovered_count", "discovered_ids", "failed_pages", "failures", "index_url", "note", "review_pages", "run_stamp", "source", "successful_pages"], "source": "https://zzz.nanoka.cc", "index_url": "https://zzz.nanoka.cc/character", "run_stamp": "20261230T091819Z", "discovered_count": 67, "successful_pages": 67, "review_pages": 0, "failed_pages": 0}
+
+## CSV scans
+
+### nanoka_crawl_output/agents.csv
+- Rows: 67
+- Blank Rank/Rank Evaluation: 67
+- HP equals ATK: 0
+- HP equals DEF: 0
+- Energy Regen value counts: `{"1.2": 32, "": 31, "1.56": 1, "1": 1, "0": 2}`
+
+
+## Errors
+
+- None
+
+## File inventory
+
+- `nanoka_crawl_output/agent-1011-responses.json` — 38909 bytes — SHA256 `120d4c0c8211fa68897f9fe7ff6c7b4e1a6d94fb045e89eb98e4e4af2319ec62`
+- `nanoka_crawl_output/agent-1011.html` — 157290 bytes — SHA256 `499439d2566fb46f2091c3b60030c9d41bab2d44d632b52c779fea10101f4dc6`
+- `nanoka_crawl_output/agent-1011.txt` — 9251 bytes — SHA256 `9a3c2c6b6d2433e14d459d4e7992e92b7bfc2d9ef4c3c96c18ee95a8234b0d95`
+- `nanoka_crawl_output/agent-1021-responses.json` — 38469 bytes — SHA256 `7340f87bc4595c22c2e72134608f9901323b7d9902ba4ce39a5a4740254f0496`
+- `nanoka_crawl_output/agent-1021.html` — 190242 bytes — SHA256 `83f73568b1f56d6a7041185d4d4fb0659ecc5433306eea9d793701feebc411c3`
+- `nanoka_crawl_output/agent-1021.txt` — 12190 bytes — SHA256 `47b9832eae7ebff34fc197cc391b3cf5f9a6276f91bc4ae8810a82449780f675`
+- `nanoka_crawl_output/agent-1031-responses.json` — 38665 bytes — SHA256 `d21d87a956e984f23339aa729eeae1fa90be9c85aa05227c32f68cdeb85e0f0d`
+- `nanoka_crawl_output/agent-1031.html` — 182758 bytes — SHA256 `cf053f001cce3d4214ca1485fd33ff36e5c4e43c87026d8b0d604e2c10b935ac`
+- `nanoka_crawl_output/agent-1031.txt` — 11887 bytes — SHA256 `fc05fb332ee3eedc636ab7a5e21fe0ebc51a89f357bccfa7b35e6164bab00a7e`
+- `nanoka_crawl_output/agent-1041-responses.json` — 38745 bytes — SHA256 `8071b3c9803be7ae717d8466da2b2ee25b61230bad9eaaaacf0efc3bdce3f5c1`
+- `nanoka_crawl_output/agent-1041.html` — 206218 bytes — SHA256 `214d115f71e4debd4edd95e7603406d0430b9deec2cc5769b84d08a86e73a22e`
+- `nanoka_crawl_output/agent-1041.txt` — 13495 bytes — SHA256 `53caea0bd52a399dd4442998bde72a494e6e249e31c2ac6ba7394f305696d33f`
+- `nanoka_crawl_output/agent-1051-responses.json` — 38721 bytes — SHA256 `4e03650d09a9e54d2fb5b6e84afdf49aadd69f67a336e21c5477b34fb34c5a77`
+- `nanoka_crawl_output/agent-1051.html` — 195234 bytes — SHA256 `d24e86098fd0fd3de959538cf591e109ea37c68ee95fa61485a57f0686345961`
+- `nanoka_crawl_output/agent-1051.txt` — 18055 bytes — SHA256 `d5db3b9942d6b771f75c52e823270b5961c57c7eeb7ea04b7a59595b26aa08d2`
+- `nanoka_crawl_output/agent-1061-responses.json` — 38789 bytes — SHA256 `b64de62bc2cfee5b226eccce17c6d02b277b35975f17eb290142e3550f353461`
+- `nanoka_crawl_output/agent-1061.html` — 158793 bytes — SHA256 `9321d4bcd29968330393c9f2dbb45a3216c61072e8740506e41b98f431ea57da`
+- `nanoka_crawl_output/agent-1061.txt` — 10198 bytes — SHA256 `d070113aa8956df79aea73903b9a98e7e39e723342643a954000313c2d8e8876`
+- `nanoka_crawl_output/agent-1071-responses.json` — 38512 bytes — SHA256 `77fb30ec5f4357ffce78c6bba695b478c5704f16ffcfc00398b43e68bbb83858`
+- `nanoka_crawl_output/agent-1071.html` — 195387 bytes — SHA256 `92621054fa384190aea23d627a8f31f52eaa5e83c139e5b7e435e534521e1d8f`
+- `nanoka_crawl_output/agent-1071.txt` — 15110 bytes — SHA256 `0596e67e3920293f9a5716b0a94675ada228c0656ceba1b08f341eb2a51c8976`
+- `nanoka_crawl_output/agent-1081-responses.json` — 38712 bytes — SHA256 `e14e8bdf085334189fd680755f001a8ccceab9d0c307b2c2fe8dca2dd8587493`
+- `nanoka_crawl_output/agent-1081.html` — 148938 bytes — SHA256 `2a2c47fe99e96aa01dbf181ae92c8a1ade679d118475164ebc28e545bf9c03be`
+- `nanoka_crawl_output/agent-1081.txt` — 9559 bytes — SHA256 `32ed0ee2569c9f50cc6f4b2143caaeb5283b4d0b3fb47fe3ce66c87f56cc24f7`
+- `nanoka_crawl_output/agent-1091-responses.json` — 38585 bytes — SHA256 `d11c0acad842d08b95ccf4ab964879e09442daf647cff3f730e3e1e00e53c94b`
+- `nanoka_crawl_output/agent-1091.html` — 173572 bytes — SHA256 `b4a0239e7b00886412ee3e4fd26192cc842db0c21ada335d02dfef6a0771bab1`
+- `nanoka_crawl_output/agent-1091.txt` — 12886 bytes — SHA256 `88ba9303f2f609fcd4d0da41389622becebc99c795990f708ceda1561496a651`
+- `nanoka_crawl_output/agent-1101-responses.json` — 38445 bytes — SHA256 `daef60228aa1e20992f89679628bbf1424816eff07f1fd970a50b84bcabeab0a`
+- `nanoka_crawl_output/agent-1101.html` — 198394 bytes — SHA256 `a0551a23036dd320c727c14381cd370339ca40215960e796b8e7764a8352f0b1`
+- `nanoka_crawl_output/agent-1101.txt` — 13588 bytes — SHA256 `3dd151af3ad2a156dbdcd1570cb087234d16d7e0925519e1c02b7556716e6f61`
+- `nanoka_crawl_output/agent-1111-responses.json` — 38613 bytes — SHA256 `52c9985dd13526e7e91d5ae1486efac3f6f060bcbb89716c6c29c4b1470cf46b`
+- `nanoka_crawl_output/agent-1111.html` — 177011 bytes — SHA256 `19934d6bfc5bece8b367cf1743538748cf3a54c400fe77330dd9e132bce13907`
+- `nanoka_crawl_output/agent-1111.txt` — 11656 bytes — SHA256 `da6c3e360bcb6cbd1532798f7ef2704afac028ae8ea185e50f0c5e940c1ab033`
+- `nanoka_crawl_output/agent-1121-responses.json` — 38561 bytes — SHA256 `27fced8e6628a2a85afa58f3a301a617cb7ba8af3841b2a7bdcfefb114746e45`
+- `nanoka_crawl_output/agent-1121.html` — 159377 bytes — SHA256 `4688939c0235cbebdfc6644d2336d4a93bc3587c2c2128d9e94245ba7cf13bce`
+- `nanoka_crawl_output/agent-1121.txt` — 10460 bytes — SHA256 `06edab65ec4a3669b65d778d128875de0f088ccda9b5542cd72f6183e81f1add`
+- `nanoka_crawl_output/agent-1131-responses.json` — 38813 bytes — SHA256 `089000f8cc99407d944b247ebfd9c3b68ab6c72fb9015651a8603a293825c09d`
+- `nanoka_crawl_output/agent-1131.html` — 180387 bytes — SHA256 `c0df9f9cb64176479dbb207876a4a8920034d6ca985006bbeb2b95ff1a975e48`
+- `nanoka_crawl_output/agent-1131.txt` — 12137 bytes — SHA256 `5cb280310a3021f6462b945894e80d08f0f93263be490c02b2bd5bb5b751b908`
+- `nanoka_crawl_output/agent-1141-responses.json` — 38721 bytes — SHA256 `2b7b93fcd8f3c1dde45d698bbd2add17e4d91a5891c47a587e3e84b6b3540e9f`
+- `nanoka_crawl_output/agent-1141.html` — 197177 bytes — SHA256 `6ce32b95beabc51caa008e78726c1b7c5ff66c100e2bfa81ac5c52b6c1f3403e`
+- `nanoka_crawl_output/agent-1141.txt` — 13513 bytes — SHA256 `05b981bce03afa74c9d7cd02829125451a545c236ac1ac6054341180fb80b943`
+- `nanoka_crawl_output/agent-1151-responses.json` — 38732 bytes — SHA256 `fd73318b1fa919f18a2f89ade458fa288290db63367d9457c45c63e489c71cd6`
+- `nanoka_crawl_output/agent-1151.html` — 177194 bytes — SHA256 `cdd6eb921970d000685c182d04ddff4c41893d33307b2ad668f44ede3a8e803d`
+- `nanoka_crawl_output/agent-1151.txt` — 11794 bytes — SHA256 `340953ae2cd76b62e7519d3dfe73157327ea2da9b46b44e464e81288150af4de`
+- `nanoka_crawl_output/agent-1161-responses.json` — 38833 bytes — SHA256 `01e08ccc94f1b4055fce74c405e41a67663223757b5c888d4fd4b4a4fcdce71b`
+- `nanoka_crawl_output/agent-1161.html` — 182897 bytes — SHA256 `f3ed862f5ed43916532b5fe8d1f5d564868e2580fc4ec8ab62c88eeaf1a07b33`
+- `nanoka_crawl_output/agent-1161.txt` — 15458 bytes — SHA256 `e8ffc35406698f16e87c8ff86d0f60a4798a5ee7a255702fdf4e59020ff3bb04`
+- `nanoka_crawl_output/agent-1171-responses.json` — 38485 bytes — SHA256 `46098238bf35594ed58d7054b90e0f3d4d016544de8d7f1285bf7acb05b7e36a`
+- `nanoka_crawl_output/agent-1171.html` — 204446 bytes — SHA256 `1f57caf00c74c33eca69e10988afffdb1834d212fc566faed34b50364692b9f9`
+- `nanoka_crawl_output/agent-1171.txt` — 17059 bytes — SHA256 `6c572496435c57c05e22cf039b3fc2b23c5729e6b2802bf4a0b9a916a744d777`
+- `nanoka_crawl_output/agent-1181-responses.json` — 38677 bytes — SHA256 `929b193e62a066037e027f8cb09b397aa4c93acb72e31542f230a0a9f434f3f9`
+- `nanoka_crawl_output/agent-1181.html` — 186282 bytes — SHA256 `ec550cab2ed815911838e009790a77e75d57a9acef2e124c4bfcfa6d753d02b8`
+- `nanoka_crawl_output/agent-1181.txt` — 12310 bytes — SHA256 `551f10bc3ae5c63d08f91a202be6e5bcdddcdbfdd3df97217f92a1b6ecddf245`
+- `nanoka_crawl_output/agent-1191-responses.json` — 38617 bytes — SHA256 `01ac0fdfd81b0ce1c27406e8e20bc9688a52de0cd8e454baaf7d477b68e82d6d`
+- `nanoka_crawl_output/agent-1191.html` — 228631 bytes — SHA256 `a742029bee1a569a33e5ee44961b1142251e77a568003cc58be6073a81624494`
+- `nanoka_crawl_output/agent-1191.txt` — 16213 bytes — SHA256 `81482630792875581d0cabc8cbfa676e38d8960f1a165017d7f6c359e2b9ba4f`
+- `nanoka_crawl_output/agent-1201-responses.json` — 39105 bytes — SHA256 `0788c7801e3bb6c51acbe1f1ea0ee4f7df208987831f2c928bd5fdb0be7a39ff`
+- `nanoka_crawl_output/agent-1201.html` — 217983 bytes — SHA256 `effd2bec8f4338e2604d420635367ef59a6eb2d5fbc1bc807bf9109e11961cfc`
+- `nanoka_crawl_output/agent-1201.txt` — 16058 bytes — SHA256 `cebbf678537eb90b39d2fc493f376521a210279bea00d127f73af31e0caeffe3`
+- `nanoka_crawl_output/agent-1211-responses.json` — 38449 bytes — SHA256 `99e4b70d38ad253e9394038aa0bee92a14b54e561268a2e4c5c57b30155b55f9`
+- `nanoka_crawl_output/agent-1211.html` — 173369 bytes — SHA256 `26fb331dc8425fe662c04b0defa0b8e3ce0f4e1c66bcbb640f5269a38dddb55c`
+- `nanoka_crawl_output/agent-1211.txt` — 12086 bytes — SHA256 `b5a1089e8de7dcd4121bc11afbe551c1543ca01ae542ac015e305fdc04bc675f`
+- `nanoka_crawl_output/agent-1221-responses.json` — 38732 bytes — SHA256 `6a009edade48bd468c8ddba95906af4f0715d232718ae8489bc5c9cfa852a9d1`
+- `nanoka_crawl_output/agent-1221.html` — 173822 bytes — SHA256 `f8bd83a200479dc1714f99dba8c5112728503ae9b4f65eff376b95f2b0692d75`
+- `nanoka_crawl_output/agent-1221.txt` — 13198 bytes — SHA256 `acf5a64925fdf97c76ebc4da0d278e3e55d35de25a4f5773979bbe9e4b0f2069`
+- `nanoka_crawl_output/agent-1241-responses.json` — 38597 bytes — SHA256 `ee2a2de1501641f1b0f0ce0d123979bae61ee2adbbcee209d88b2b3bd151de6a`
+- `nanoka_crawl_output/agent-1241.html` — 170217 bytes — SHA256 `6a611b9c91b5a3721b985056c59fa7a8327a519dd0329c7025b0819f3e0bd9cc`
+- `nanoka_crawl_output/agent-1241.txt` — 12110 bytes — SHA256 `7832607955978bb7b0d29def2a9c6ae9c546f69c33c1df066c7455016c0806e0`
+- `nanoka_crawl_output/agent-1251-responses.json` — 38461 bytes — SHA256 `24f17fb750f79e1e4065f0fbabdda2cf0bafc0d522c61e1038ea741414e1168f`
+- `nanoka_crawl_output/agent-1251.html` — 173480 bytes — SHA256 `d3f202c01e017be8a733f256285bbe146a3741aba5dd2827aefbf6b67b7ce07d`
+- `nanoka_crawl_output/agent-1251.txt` — 13839 bytes — SHA256 `d2133b76d3c8bce0c0b883b8830df4d84cdf548152e03a925f169281f4ea9d08`
+- `nanoka_crawl_output/agent-1261-responses.json` — 38609 bytes — SHA256 `82396a4a54f403e05d80a22607aadccf46a60150f18de7ba5ba2fab3aa22d9d4`
+- `nanoka_crawl_output/agent-1261.html` — 208632 bytes — SHA256 `00fc6531d134ecc42df762823e81d7607634b84d6c22578db5738010b5e90cd0`
+- `nanoka_crawl_output/agent-1261.txt` — 14841 bytes — SHA256 `522dabccbd481ed2d518e201b1e05d3afe5ef4e07748c2dbdabd03f1017c3567`
+- `nanoka_crawl_output/agent-1271-responses.json` — 38589 bytes — SHA256 `e9211363f460c9922ea43afe95e10d5593d97d888c32df5ed19608265cef794e`
+- `nanoka_crawl_output/agent-1271.html` — 168054 bytes — SHA256 `53cc35841c254e3f52a54bdc6d98d2d09587ed41009ad0692a13a7b6847ea8de`
+- `nanoka_crawl_output/agent-1271.txt` — 12778 bytes — SHA256 `826ba40984a27015ab4d23271ec8bb528bc10e0a54d058ee6d089008641d4589`
+- `nanoka_crawl_output/agent-1281-responses.json` — 38741 bytes — SHA256 `0dbeb771a76dbbb0d32cc7603b71a499ea23bccc0c2f53966a14279ab5b9f9c8`
+- `nanoka_crawl_output/agent-1281.html` — 168625 bytes — SHA256 `8bb669eb7d0c12082d6eb70cd64e97fcd10e0e6f187b481d48549a65dc43b8ef`
+- `nanoka_crawl_output/agent-1281.txt` — 11436 bytes — SHA256 `4a63856096e36a4e978ed94be7e6324fdd425bb76cd184d2526a5db75d3fc35b`
+- `nanoka_crawl_output/agent-1291-responses.json` — 38609 bytes — SHA256 `cc30d462d907a4874e2befa28b40f6664a589cfe8b654e916e362bc489cc18e3`
+- `nanoka_crawl_output/agent-1291.html` — 181967 bytes — SHA256 `49c37444c710c33293fc8885e26f5017e4e0a66056b00425523d02cd0c5f5f8f`
+- `nanoka_crawl_output/agent-1291.txt` — 14470 bytes — SHA256 `11e3150f43e7d14b6376be27a73009e1931cefb7cb26996b8a59749d82b8f3c7`
+- `nanoka_crawl_output/agent-1301-responses.json` — 38665 bytes — SHA256 `c1e68e1d00776784f5289ab56e3bcb98a6074c16482690223d6fa4d75e90a002`
+- `nanoka_crawl_output/agent-1301.html` — 183008 bytes — SHA256 `e93ad2035964fadb97892b46847805300929ff4a26cd78c1cf735d4ede0dedfc`
+- `nanoka_crawl_output/agent-1301.txt` — 15550 bytes — SHA256 `b0db6e6ddffd7075fe2d9f3dcf21a602f09153f742fe07c912bc789707ebc2ca`
+- `nanoka_crawl_output/agent-1311-responses.json` — 38749 bytes — SHA256 `11e58c7cc2a30b60e334805fa9271cc1e82f77164e893ebfbc3bc01b50542965`
+- `nanoka_crawl_output/agent-1311.html` — 181728 bytes — SHA256 `1a01c0dabfc72e87fd6a23ceabcf1480195cdb3473e69437ec75827b1ea3ee6c`
+- `nanoka_crawl_output/agent-1311.txt` — 15510 bytes — SHA256 `d9d5a1465ee9da21880bd49663e61fae9113d7e745cd84fe2233476699600181`
+- `nanoka_crawl_output/agent-1321-responses.json` — 38497 bytes — SHA256 `e87891876b89435d0ff1bf96c1abdd874a92be10d67810695da57314e67fd04e`
+- `nanoka_crawl_output/agent-1321.html` — 191105 bytes — SHA256 `c3de46471fa029afef85c04397974e3bb7a6ecce7448ef94e5a1f2574cea42ac`
+- `nanoka_crawl_output/agent-1321.txt` — 15994 bytes — SHA256 `85f448764bf4cf80320462faa625455ee15c941966be41e691387836bed3cc5d`
+- `nanoka_crawl_output/agent-1331-responses.json` — 38780 bytes — SHA256 `8fad75775484e810ebe365606b2790398f27793449df775e7721654c5682f4a3`
+- `nanoka_crawl_output/agent-1331.html` — 214207 bytes — SHA256 `e8850847437166b0f83c55797c29503c14361d59d69507e51a239520ec81edd6`
+- `nanoka_crawl_output/agent-1331.txt` — 17946 bytes — SHA256 `5c81d86045329c4f9a07be883e218f3dc1213facca6e44d22f72aea3193bbe0f`
+- `nanoka_crawl_output/agent-1341-responses.json` — 38669 bytes — SHA256 `1363a5a1652dca9294390d93ff85c3ea10153579c605a4aa4e6ecacda5f6401c`
+- `nanoka_crawl_output/agent-1341.html` — 176751 bytes — SHA256 `7c27cebab0e891413a123dfb46f736747aece8d632ccf1f40f27017f89a593eb`
+- `nanoka_crawl_output/agent-1341.txt` — 15116 bytes — SHA256 `3aeefcb19eb9ab09bc060362946a3fec6e2f1fa0bf16f72bb5f442909fe04ba0`
+- `nanoka_crawl_output/agent-1351-responses.json` — 38671 bytes — SHA256 `ce965ee3d018f74cec613d180c65d28007bed5c3b9c92f984754925d950ab30c`
+- `nanoka_crawl_output/agent-1351.html` — 157210 bytes — SHA256 `23570dc4cceb70029d43456fd38b0befeb94fefd9178e63bc3a7c91468901cb6`
+- `nanoka_crawl_output/agent-1351.txt` — 11569 bytes — SHA256 `368a2e2f33bfa51716693761206f43b449e7e0e5e97ac4bd7cb21d3d0ed73a0a`
+- `nanoka_crawl_output/agent-1361-responses.json` — 38421 bytes — SHA256 `3df6746eed94222bbbe2e0e576670b5b4c3038cd4e492b43a2750f58c083acb0`
+- `nanoka_crawl_output/agent-1361.html` — 178515 bytes — SHA256 `5ac8d5c340315585bd426abb8e05ce03b917b17cafb40cb1f0170c5b02afe50e`
+- `nanoka_crawl_output/agent-1361.txt` — 15119 bytes — SHA256 `ab584038501cabc91fdd5ff10e9d2ae98f8bc9da46cc08db48e52cabc556b2db`
+- `nanoka_crawl_output/agent-1371-responses.json` — 38669 bytes — SHA256 `0c71efb65e8ee6e4bf855d5d180dbb6e9ead47363700f3c7f3ed0495c13e8998`
+- `nanoka_crawl_output/agent-1371.html` — 203107 bytes — SHA256 `10be959c28cf61ae4c9fa9e0f93c1515d872b9c4dc7ab3ef6f8f7d6d7687c230`
+- `nanoka_crawl_output/agent-1371.txt` — 18875 bytes — SHA256 `9a6f74ecc7c97a8f17a3f2039a51e548deb77ff8d7db5adc89ebbd93055102c5`
+- `nanoka_crawl_output/agent-1381-responses.json` — 38493 bytes — SHA256 `9168a7186d29a9a61620f4307dbb1fa273c7671f5ba80a961dd38a92c1cd809f`
+- `nanoka_crawl_output/agent-1381.html` — 188863 bytes — SHA256 `f16527879b39e29f014a8ff5f52c38806a438379dd6e7bac58f037fcc60e4f7e`
+- `nanoka_crawl_output/agent-1381.txt` — 13913 bytes — SHA256 `5f732aca3ca74e2fef67bcabe7f1cbf369a03c5fa8d58c4d920cdc66a5f417af`
+- `nanoka_crawl_output/agent-1391-responses.json` — 38869 bytes — SHA256 `383ad9e72ae5d892f28e9eaad6baf8de7acc32a588c47431fa7b0ee59950fde0`
+- `nanoka_crawl_output/agent-1391.html` — 191166 bytes — SHA256 `e40c262346e7380929ab943fc5cfad37ecf1f2c11a30c3b730e7e663aadd5c4b`
+- `nanoka_crawl_output/agent-1391.txt` — 15981 bytes — SHA256 `672bc2e4ed26ef828bc68571098d3380d79c9d468b920591241acb47919e48a3`
+- `nanoka_crawl_output/agent-1401-responses.json` — 38597 bytes — SHA256 `9c42e1e28d73eeff00c447219ab039b0a96390aecb08aba98a74e7f0db882ece`
+- `nanoka_crawl_output/agent-1401.html` — 176516 bytes — SHA256 `16a3d5e0aa08c595b4e61cbb236923ee8b5252fc2dd23aae66a65172232071cb`
+- `nanoka_crawl_output/agent-1401.txt` — 13927 bytes — SHA256 `01162b33ecd94f75c2af713952af7be77dd66744f861cdc9ed1cf5a3b67cde83`
+- `nanoka_crawl_output/agent-1411-responses.json` — 38697 bytes — SHA256 `0b47bc18c90f01ab47ee07f6506106e061c643f38d881aa70bd21959006621d7`
+- `nanoka_crawl_output/agent-1411.html` — 204311 bytes — SHA256 `f39e248317edcdd8d4aab9f3ec6569bce5537d629de85de8ae6124400d4fd12a`
+- `nanoka_crawl_output/agent-1411.txt` — 19139 bytes — SHA256 `7b674296a75920a1b994310f0abdc7b086f383977d532f3ae4ed453275d3375c`
+- `nanoka_crawl_output/agent-1421-responses.json` — 38645 bytes — SHA256 `cddde14089c0fb9963873f1b949ab5bfca2448cfb634aedbe6adfae12698282f`
+- `nanoka_crawl_output/agent-1421.html` — 162072 bytes — SHA256 `2575b94f26f09e426ecef48bd5b75a441f791070282223206f9fcd8581141cec`
+- `nanoka_crawl_output/agent-1421.txt` — 13022 bytes — SHA256 `1d6b50ae4e91f83a42e490269291e8f51fe0a3a774a17e319e938fe810308f91`
+- `nanoka_crawl_output/agent-1431-responses.json` — 38761 bytes — SHA256 `4fa09699f4a7f2c63e0b2cb77268b2b0a24973c169f17a469c748c0846c13631`
+- `nanoka_crawl_output/agent-1431.html` — 254705 bytes — SHA256 `86a06311e6f1091de73f0e73552aa19cf3956cfa3d030f84eafad917a72edf7d`
+- `nanoka_crawl_output/agent-1431.txt` — 24131 bytes — SHA256 `90db702525f98872fcc89c25d96bf4d078addc22abac6ab7a69b2b06d1309cbd`
+- `nanoka_crawl_output/agent-1441-responses.json` — 38561 bytes — SHA256 `f08ab5d9bf82145f6e4eeb7f8eb0cfda93642b0b387fa038e6aef1ed0f57ee9d`
+- `nanoka_crawl_output/agent-1441.html` — 179910 bytes — SHA256 `3813b66b7cfdd51aed0ce09baebb32966d685ed39b8d17e0c99c24cb0d4311f1`
+- `nanoka_crawl_output/agent-1441.txt` — 14737 bytes — SHA256 `9c15e3b4d7721fe80a3399d3a9d3584264432c9c75be751a302066267b6743ce`
+- `nanoka_crawl_output/agent-1451-responses.json` — 38773 bytes — SHA256 `685363b94081f39c42a709aa3d028de984c99398e99597f902c26658e5379e98`
+- `nanoka_crawl_output/agent-1451.html` — 178906 bytes — SHA256 `086114c16a35267816ad2ac531fc9e7abfe324db1edb69ca01ab6cc8bf8272b1`
+- `nanoka_crawl_output/agent-1451.txt` — 16145 bytes — SHA256 `435b12d699703e19353cab005a677b19ebd7fbc18779cbc1ca81741242ffcbfa`
+- `nanoka_crawl_output/agent-1461-responses.json` — 38576 bytes — SHA256 `974f66f0a200ee6e7b1290976d3f0ef2dd329562d07d60367343f33df4d0833a`
+- `nanoka_crawl_output/agent-1461.html` — 188666 bytes — SHA256 `fd340b3fd24860ecc34fca1340e563134524a72aa614555393b8788a4e430b8a`
+- `nanoka_crawl_output/agent-1461.txt` — 15767 bytes — SHA256 `eb2ad21b229d80f65ce43db4f04bed92b9a0d0e88e3f1611c7947a19e8dba392`
+- `nanoka_crawl_output/agent-1471-responses.json` — 38749 bytes — SHA256 `bff17d315fe351f2ac44328a8c9e023eab2dda3589972d7ecf518b5ca0fdb92f`
+- `nanoka_crawl_output/agent-1471.html` — 243139 bytes — SHA256 `5098fd9ae49141c90dca261d20464761effd7844d38267c6477195b28d7e29aa`
+- `nanoka_crawl_output/agent-1471.txt` — 23004 bytes — SHA256 `c00ca7d0c20ba5213648f008aa5e1856d64a544ccac9402012acfb55082477d3`
+- `nanoka_crawl_output/agent-1481-responses.json` — 38653 bytes — SHA256 `30603a6cb78d9472ed417eeb49b9f5e07c8c11654fd5506e264f47824cfc5acd`
+- `nanoka_crawl_output/agent-1481.html` — 185278 bytes — SHA256 `f05a87cb33d4d4224dc4ce74badda42d363c8ddb65ac350e174920e7180ffd74`
+- `nanoka_crawl_output/agent-1481.txt` — 16017 bytes — SHA256 `c7e2ef52ce63e9d21a47a606a557c5e0d63a1e3c50484c1f4c28ccbed24ccffb`
+- `nanoka_crawl_output/agent-1491-responses.json` — 38625 bytes — SHA256 `f1b44f0f768db3ea0cd50aa325ef5f7d1b70eccf6483166bf0879264c2cea4f9`
+- `nanoka_crawl_output/agent-1491.html` — 178929 bytes — SHA256 `e4551c7a266ae0dc890a3831a89c66cafd1a9b695af7972082f90c1746e8175e`
+- `nanoka_crawl_output/agent-1491.txt` — 16786 bytes — SHA256 `dbb5ca3cf3ac5517fe9cd8f7fdd39ef672340cb607a511f45e8edeb79a354057`
+- `nanoka_crawl_output/agent-1501-responses.json` — 38869 bytes — SHA256 `d8a89db1ffff21c82fa30ac623148bdfab5246cd269716f8d765b5fe16fc18f1`
+- `nanoka_crawl_output/agent-1501.html` — 182008 bytes — SHA256 `f27c6212e75170e18f5c0cf3f6c577e859ab1f47421e67647fe38f4144d3aa4a`
+- `nanoka_crawl_output/agent-1501.txt` — 15087 bytes — SHA256 `533e9627410fccbdf16510ec6bd138de6dbef3784e4f834975415709478a36bb`
+- `nanoka_crawl_output/agent-1511-responses.json` — 38389 bytes — SHA256 `bc6a98b9316d68c223d1835be4d8b807b889acdac87870df05f6eae6234b0224`
+- `nanoka_crawl_output/agent-1511.html` — 171522 bytes — SHA256 `a68646cf4554c7a259fac073aa3b7bffe8f836dfb605b78babcabd94d2cc35da`
+- `nanoka_crawl_output/agent-1511.txt` — 16602 bytes — SHA256 `22328c7e334a2c4f9b7cdde7823d9e5d637d1b3cbcfc7681f733eb387c8615ff`
+- `nanoka_crawl_output/agent-1521-responses.json` — 38901 bytes — SHA256 `69073945fbdf767e1a757cc1207ee92d7ef6abe4a48711a9c1c40870b36faf1d`
+- `nanoka_crawl_output/agent-1521.html` — 169946 bytes — SHA256 `b7bc5ca69a11a7b775dd6ac3d78c665f68b3c6da26ce68ffdd60004c24b29444`
+- `nanoka_crawl_output/agent-1521.txt` — 13192 bytes — SHA256 `46a560891671c5817d4f36838ee3858ca0ca1106f0bd9cc7d165e087e4084f2b`
+- `nanoka_crawl_output/agent-1531-responses.json` — 38673 bytes — SHA256 `4d04c75756316978f99bf7157822f8e0a01b17e123311310003fe3fc737b05de`
+- `nanoka_crawl_output/agent-1531.html` — 182069 bytes — SHA256 `2423b0ab0337e9cf8b250f2cc95908a6d53959af00480e8af1f05d1611abd11d`
+- `nanoka_crawl_output/agent-1531.txt` — 16599 bytes — SHA256 `7cf69e86ccd5893f2662a1c2f75255985d753ee7c9abc8ee71a37e167c1ab6d3`
+- `nanoka_crawl_output/agent-1541-responses.json` — 38621 bytes — SHA256 `3c1c55798393d0ae9fff06c0f7fe811c678f0635e39e57a0c0dd9196c68c8311`
+- `nanoka_crawl_output/agent-1541.html` — 191868 bytes — SHA256 `5af5407fadca6fcf08249369ec7ca073cc3abd5ba3c4e931c19678dd2af8ad31`
+- `nanoka_crawl_output/agent-1541.txt` — 17387 bytes — SHA256 `755e67176033180575247375add4395022333f6244ce3d4cbf0b4fbdfd82fd52`
+- `nanoka_crawl_output/agent-1551-responses.json` — 38813 bytes — SHA256 `21e0bdbbbd782cdb559419a06e9d6fdfe8aaadfe84f6dc377e4b333f6a4288bc`
+- `nanoka_crawl_output/agent-1551.html` — 181983 bytes — SHA256 `cbbdc22214782bbc05e02f180efbdc56cf8c1cb0c61f70e1c381faee242d1ddf`
+- `nanoka_crawl_output/agent-1551.txt` — 15028 bytes — SHA256 `46e9f529dcc5a94a437a23f1d5cc4c074b61f93be25c95b0fa7a27c835b2e4fb`
+- `nanoka_crawl_output/agent-1561-responses.json` — 38492 bytes — SHA256 `61660b1ea9f3811cc03c462104eb722f7a5256497eaf004ceb5247d2bee66c41`
+- `nanoka_crawl_output/agent-1561.html` — 183915 bytes — SHA256 `df2694c26bb555be9507153d898ccfa74a1d014f2127215f75d01c17a55171a3`
+- `nanoka_crawl_output/agent-1561.txt` — 14432 bytes — SHA256 `8ad4b70da8bf6c9c78e9d252416cf60bb892331a3c49b14eb987e90c7587f33d`
+- `nanoka_crawl_output/agent-1571-responses.json` — 38829 bytes — SHA256 `562883475c2a003dbd5aa9a6675577a6934e644c12c975b0d3204fd187e86ec0`
+- `nanoka_crawl_output/agent-1571.html` — 185721 bytes — SHA256 `5056bb2ffa9079caeac50af0c6710e3cc2802cdd363b8107f9bcf5712f1d687d`
+- `nanoka_crawl_output/agent-1571.txt` — 16104 bytes — SHA256 `3c1743b246b687f15836c3033e549bb0fbf3d7c8c9310c893ca1acae7bd3858f`
+- `nanoka_crawl_output/agent-1581-responses.json` — 38800 bytes — SHA256 `3f519225bd2eec5c0fe28e7ffbf7bf7131445c598f5984a46b84a0d701c3ec5e`
+- `nanoka_crawl_output/agent-1581.html` — 201449 bytes — SHA256 `c8a8051a389246a7c70e22bb2785d8a932b43a5c9dd365335c73716e1651b9c5`
+- `nanoka_crawl_output/agent-1581.txt` — 18909 bytes — SHA256 `7a52721f701da9d2d0e05b18fe9533ed693f0fe4d06aa75ebec66bbb61ac0650`
+- `nanoka_crawl_output/agent-1591-responses.json` — 38485 bytes — SHA256 `c20aa6cb5a41d6cf7e402eeba528133e7525bf6226fa2dd146829136c846a004`
+- `nanoka_crawl_output/agent-1591.html` — 184116 bytes — SHA256 `357a45294d13fd85799fa0572ab82cb59e74f6b6f99b1d9a15ed3fa3e38960a1`
+- `nanoka_crawl_output/agent-1591.txt` — 15759 bytes — SHA256 `eb6898831b7a4dd780fb5cbc0e5923ee72e5f6ecd7f85b36cddb661300172178`
+- `nanoka_crawl_output/agent-1601-responses.json` — 38940 bytes — SHA256 `0c440577929d8c703ea2bbb08e9ede4bad371c9d10c0653ee2e54bd1eb6ab0ae`
+- `nanoka_crawl_output/agent-1601.html` — 287051 bytes — SHA256 `d5bb52b261c6fd42deef8f092478527d6dc17ca79ef7de0c7f395734e337022c`
+- `nanoka_crawl_output/agent-1601.txt` — 31265 bytes — SHA256 `b0bc36da31a6632b0aa103b2b53a2bee4a4bcb9c30304b4946b591fb8c348929`
+- `nanoka_crawl_output/agent-1611-responses.json` — 38593 bytes — SHA256 `fe9e47fc4372646717a5be3d0085bbf7763a2c720bad53e9d1ea16d66e051a7a`
+- `nanoka_crawl_output/agent-1611.html` — 212838 bytes — SHA256 `caf027a45841acf207e773e46e7461dbf5c44628bd3e72fd69d40d2b023bc220`
+- `nanoka_crawl_output/agent-1611.txt` — 18935 bytes — SHA256 `be6f893820161a7bc12f120794bb0396669b552bc4920b07dc9bab891025076d`
+- `nanoka_crawl_output/agent-1621-responses.json` — 38764 bytes — SHA256 `77aa3f6aad77d0a4e7a03be2db2d40295031cb9ffd324191c0d863be9b616b28`
+- `nanoka_crawl_output/agent-1621.html` — 187765 bytes — SHA256 `e76a2f36c325a1125967e29251d29e3cb6652af4de0f5019c97242917e06ba66`
+- `nanoka_crawl_output/agent-1621.txt` — 17184 bytes — SHA256 `7ea2358e38b13434a2074213f24f1b0b0e998c74e7a59e041b56a0c1920a6fb8`
+- `nanoka_crawl_output/agent-1631-responses.json` — 38628 bytes — SHA256 `58715ba3ed17374579f28fe2c5c16c460a52dd409e1c6ec02610b0e5bf6aef74`
+- `nanoka_crawl_output/agent-1631.html` — 183083 bytes — SHA256 `12858cac6a8d519ca5934240bc1ee6e5ebf17468f036fa514e3b2bbc32ac9719`
+- `nanoka_crawl_output/agent-1631.txt` — 16154 bytes — SHA256 `c212bcb55d3c2651a2b495ceade7e184905543b5430d9407be5ba5c5f35522e0`
+- `nanoka_crawl_output/agent-1641-responses.json` — 38693 bytes — SHA256 `e075c0c7b10ef28a3539587ea6173c9d135b4d03dd1a702834617e96080c85b4`
+- `nanoka_crawl_output/agent-1641.html` — 192757 bytes — SHA256 `aa3df0de6844cefd9141ef7955febf900cd4dc2ecbcae1fc3d941213c38968ab`
+- `nanoka_crawl_output/agent-1641.txt` — 18510 bytes — SHA256 `7c7ff04340fd5f27a3f1cec66eee8868802e982c6f80ceb7defc7562f4eb79e2`
+- `nanoka_crawl_output/agent-1651-responses.json` — 38921 bytes — SHA256 `031c90463052b0e8bd70827e91bb1bd2abe3590eddd06280aaeebdfceb914009`
+- `nanoka_crawl_output/agent-1651.html` — 176099 bytes — SHA256 `7a1a5d460c4f2e8532973793f3945e552bb41ab94f5f43d4cc43f84a5891d2db`
+- `nanoka_crawl_output/agent-1651.txt` — 16246 bytes — SHA256 `a5f37b1b91ddfd18313a150096099461025667438e86b9ea74b4e8d81c02cb16`
+- `nanoka_crawl_output/agent-1661-responses.json` — 38749 bytes — SHA256 `0685f91cbce49c6e272f2c6416ea3f3d6e5ac170e4e766c6578a429a1fc7fd99`
+- `nanoka_crawl_output/agent-1661.html` — 175793 bytes — SHA256 `35e2b78b0d840525663016ac0d8f1abe35eb7097b74a11ee35e61e2be859e19b`
+- `nanoka_crawl_output/agent-1661.txt` — 18903 bytes — SHA256 `07a81e12c59f52107dfc87f1f048989bd090bb94ff3b08cd3b31984838abbce1`
+- `nanoka_crawl_output/agent-1671-responses.json` — 38569 bytes — SHA256 `40ebaf09b21a63d5fc20d4c997bb175281595a490fd11a84d832d002a383fdd1`
+- `nanoka_crawl_output/agent-1671.html` — 160597 bytes — SHA256 `4a1b5b36202d406760c71aba681245a4a7f6f8e06d32b937f9332e57c818b0f2`
+- `nanoka_crawl_output/agent-1671.txt` — 11818 bytes — SHA256 `908b46430413729f93d261e7408fd661f787704f17f0c26a58dc0b4eab0e07c7`
+- `nanoka_crawl_output/agent-1691-responses.json` — 38405 bytes — SHA256 `a4c15ebefe7d11e1e7fade1cbe8e70e4282bffa8205c5f159d56a1b6f37ef203`
+- `nanoka_crawl_output/agent-1691.html` — 190026 bytes — SHA256 `89ae3485082c5149961b16de70feb5f02dfd0a667c3b36de53cb9e8c3cdf3bd4`
+- `nanoka_crawl_output/agent-1691.txt` — 16097 bytes — SHA256 `1430dacb913ea17801f390def9ec2c419c3f46f187fac49b1345a3b8020a24b8`
+- `nanoka_crawl_output/agents.csv` — 21197 bytes — SHA256 `83dcb8bc7c6a40be95c8eb002fabd84d20da277cc4f8ccd03661118786e67198`
+- `nanoka_crawl_output/character-index-20261230T091819Z.html` — 138809 bytes — SHA256 `511041fb118e6092ccad6f7705be675149a6a6c0c3d48869373b184e051dc888`
+- `nanoka_crawl_output/run-manifest.json` — 1123 bytes — SHA256 `a890255cd84460572f4bddf12f5628e7e116d0974750ede978e6f2ee2f64f1c9`
