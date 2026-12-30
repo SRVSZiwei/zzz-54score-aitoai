@@ -1,0 +1,232 @@
+{
+  "generated_at_utc": "2026-12-30T09:59:21.902637+00:00",
+  "status": "partial",
+  "live_dir": "nanoka_crawl_output",
+  "candidate_csv": "docs/testing/generated/nanoka-agents-reconciled-candidate.csv",
+  "manifest": {
+    "source": "https://zzz.nanoka.cc",
+    "index_url": "https://zzz.nanoka.cc/character",
+    "run_stamp": "20261230T095254Z",
+    "discovered_ids": [
+      1011,
+      1021,
+      1031,
+      1041,
+      1051,
+      1061,
+      1071,
+      1081,
+      1091,
+      1101,
+      1111,
+      1121,
+      1131,
+      1141,
+      1151,
+      1161,
+      1171,
+      1181,
+      1191,
+      1201,
+      1211,
+      1221,
+      1241,
+      1251,
+      1261,
+      1271,
+      1281,
+      1291,
+      1301,
+      1311,
+      1321,
+      1331,
+      1341,
+      1351,
+      1361,
+      1371,
+      1381,
+      1391,
+      1401,
+      1411,
+      1421,
+      1431,
+      1441,
+      1451,
+      1461,
+      1471,
+      1481,
+      1491,
+      1501,
+      1511,
+      1521,
+      1531,
+      1541,
+      1551,
+      1561,
+      1571,
+      1581,
+      1591,
+      1601,
+      1611,
+      1621,
+      1631,
+      1641,
+      1651,
+      1661,
+      1671,
+      1691
+    ],
+    "discovered_count": 67,
+    "successful_pages": 67,
+    "review_pages": 0,
+    "failed_pages": 0,
+    "failures": [],
+    "note": "No guessed IDs; empty values are not treated as zero; inspect evidence JSON before accepting data."
+  },
+  "live_rows": 67,
+  "candidate_rows": 67,
+  "field_comparisons": {
+    "Rank Evaluation": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Specialty": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Attribute": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Damage Type": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "HP": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "ATK": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "DEF": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Impact": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "CRIT Rate": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "CRIT DMG": {
+      "matched": 65,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [
+        {
+          "ID": "1601",
+          "Agent": "Sunbringer",
+          "live": "4"
+        }
+      ],
+      "ambiguous_live": []
+    },
+    "Laceration DMG": {
+      "matched": 2,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [
+        {
+          "ID": "1621",
+          "Agent": "Roxy",
+          "live": "07"
+        }
+      ],
+      "ambiguous_live": []
+    },
+    "Anomaly Mastery": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Anomaly Proficiency": {
+      "matched": 67,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "PEN Ratio": {
+      "matched": 61,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "PEN": {
+      "matched": 0,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Energy Regen": {
+      "matched": 61,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Decibel Regen": {
+      "matched": 6,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    },
+    "Sharpness Regen": {
+      "matched": 2,
+      "mismatch": [],
+      "candidate_value_live_blank": [],
+      "candidate_blank_live_value": [],
+      "ambiguous_live": []
+    }
+  },
+  "missing_live_rows": [],
+  "extra_live_rows": [],
+  "ambiguous_live": [],
+  "errors": []
+}
