@@ -17,13 +17,10 @@ ROLL = {"def_pct": 4.8, "def_flat": 15.0, "crit_rate": 2.4,
 BASE_DEF = 887.0
 ANCHOR = {"def_pct": 25, "def_flat": 5, "crit_rate": 15,
           "crit_dmg": 6, "pen_flat": 3}
-ANCHOR_PANEL = {"def": 3023.0, "cr": 129.3, "pen": 27.0}
+ANCHOR_PANEL = {"def": 3203.0, "cr": 129.4, "cd": 78.8, "pen": 27.0}
 
 SCENARIOS = {
     "IV_CR_V_Fire_VI_DEF": ("cr", "fire_dmg"),
-    "IV_CR_V_DEF_VI_DEF": ("cr", "def_pct"),
-    "IV_DEF_V_DEF_VI_DEF": ("def_pct", "def_pct"),
-    "IV_DEF_V_Fire_VI_DEF": ("def_pct", "fire_dmg"),
 }
 
 
@@ -129,7 +126,7 @@ def solve_scenario(main4, main5):
             "each_disc": "four distinct substats; each starts at one roll; nine total; max six per stat",
             "all_54_rolls_in_five_scored_categories": True,
             "unscored_substats_not_included": True,
-            "score": "v71.12 Sunbringer calcP formula with benchmark-anchored panel deltas"
+            "score": "v71.12 Sunbringer calcP formula; corrected benchmark anchor DEF 3203, CR 129.4, CD 78.8, PEN 27; benchmark roll vector 25/5/15/6/3"
         }
     }
 
