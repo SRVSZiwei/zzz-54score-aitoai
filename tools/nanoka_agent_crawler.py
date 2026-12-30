@@ -62,18 +62,27 @@ def parse_number(text: str):
 
 
 def extract_header_summary(body_text: str) -> dict:
-    """Parse Nanoka's compact 'Specialty • Attribute • Damage Type' header."""
-    for raw_line in body_text.splitlines()[:30]:
-        line = norm(raw_line)
-        parts = [norm(part) for part in line.split("•")]
-        if len(parts) == 3 and all(parts) and len(line) <= 120:
-            return {
-                "Specialty": parts[0],
-                "Attribute": parts[1],
-                "Damage Type": parts[2],
-                "raw": line,
-            }
-    return {}
+    """Parse Nanoka's compact header even when body inner_text is one long line."""
+    prefix = body_text.split("Faction:", 1)[0]
+    parts = [norm(part) for part in prefix.split("•")]
+    if len(parts) < 3:
+        return {}
+    specialty = re.sub(r"^\\s*\\d+(?:\\.\\d+)?%\\s*", "", parts[0]).strip()
+    attribute = parts[1]
+    damage_raw = parts[2]
+    damage_types = ["Slash / Strike", "Slash/Strike", "Slash", "Strike", "Pierce"]
+    damage_type = next(
+        (item for item in damage_types if damage_raw.lower().startswith(item.lower())),
+        "",
+    )
+    if not specialty or not attribute or not damage_type:
+        return {}
+    return {
+        "Specialty": specialty.title(),
+        "Attribute": attribute.title(),
+        "Damage Type": damage_type.title(),
+        "raw": " • ".join(parts[:3]),
+    }
 
 
 async def visible_text(locator) -> str:
