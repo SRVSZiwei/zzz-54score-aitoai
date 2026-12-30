@@ -85,6 +85,59 @@ def extract_header_summary(body_text: str) -> dict:
     }
 
 
+def parse_body_panel(body_text: str) -> dict:
+    """Parse the compact top-level stat panel from collapsed Nanoka body text."""
+    start = body_text.find("Rank Evaluation")
+    if start < 0:
+        return {}
+    end = body_text.find("Promotion Materials", start)
+    panel = body_text[start:end] if end >= 0 else body_text[start:start + 1200]
+    all_labels = sorted(
+        {alias for aliases in FIELDS.values() for alias in aliases},
+        key=len,
+        reverse=True,
+    )
+    next_label_pattern = "|".join(re.escape(alias) for alias in all_labels)
+    parsed = {}
+    for field, aliases in FIELDS.items():
+        for label in sorted(aliases, key=len, reverse=True):
+            label_expr = r"PEN(?!\\s+Ratio)" if label.lower() == "pen" else re.escape(label)
+            pattern = re.compile(
+                rf"(?<!\\w){label_expr}(?!\\w)\\s+(.+?)(?=\\s+(?:{next_label_pattern})(?!\\w)\\s+|$)",
+                re.IGNORECASE,
+            )
+            match = pattern.search(panel)
+            if not match:
+                continue
+            raw = match.group(1).strip()
+            if field in NUMERIC:
+                values = parse_number(raw)
+                if len(values) != 1:
+                    parsed[field] = {
+                        "value": "",
+                        "status": "ambiguous" if len(values) > 1 else "missing",
+                        "evidence": {"method": "body_text", "label": label, "raw": raw, "candidates": values},
+                    }
+                else:
+                    parsed[field] = {
+                        "value": values[0],
+                        "status": "ok",
+                        "evidence": {"method": "body_text", "label": label, "raw": raw},
+                    }
+            else:
+                parsed[field] = {
+                    "value": raw,
+                    "status": "ok",
+                    "evidence": {"method": "body_text", "label": label, "raw": raw},
+                }
+            break
+    return parsed
+
+
+def norm_value(value: str) -> str:
+    return re.sub(r"\\s+", "", (value or "").replace(",", "")).casefold()
+
+
 async def visible_text(locator) -> str:
     try:
         if await locator.count():
@@ -219,18 +272,55 @@ async def main():
                         result[f"_status_{field}"] = diag["status"]
                         result[f"_evidence_{field}"] = diag
 
-                    # Nanoka places Specialty, Attribute and Damage Type in a
-                    # compact header line rather than three separate stat rows.
+                    # Cross-check the DOM extractor against the page's compact
+                    # top-level text panel. Missing DOM values can be recovered;
+                    # disagreements are marked ambiguous rather than silently accepted.
+                    body_panel = parse_body_panel(body_text)
                     header_summary = extract_header_summary(body_text)
-                    for field_name in ("Specialty", "Attribute", "Damage Type"):
-                        if header_summary.get(field_name) and not result.get(field_name):
-                            result[field_name] = header_summary[field_name]
+                    for field_name in FIELDS:
+                        fallback = None
+                        if field_name in header_summary:
+                            fallback = {
+                                "value": header_summary[field_name],
+                                "status": "ok",
+                                "evidence": {
+                                    "method": "header_summary",
+                                    "raw": header_summary["raw"],
+                                },
+                            }
+                        elif field_name in body_panel:
+                            fallback = body_panel[field_name]
+                        if not fallback or fallback["status"] != "ok":
+                            if fallback and fallback["status"] == "ambiguous":
+                                result[f"_status_{field_name}"] = "ambiguous"
+                                result[f"_evidence_{field_name}"] = {
+                                    "status": "ambiguous",
+                                    "dom_evidence": result.get(f"_evidence_{field_name}", {}),
+                                    "body_text_evidence": fallback["evidence"],
+                                }
+                            continue
+                        dom_value = result.get(field_name, "")
+                        if not dom_value:
+                            result[field_name] = fallback["value"]
                             result[f"_status_{field_name}"] = "ok"
                             result[f"_evidence_{field_name}"] = {
                                 "status": "ok",
-                                "method": "header_summary",
-                                "raw": header_summary["raw"],
-                                "value": header_summary[field_name],
+                                **fallback["evidence"],
+                            }
+                        elif norm_value(dom_value) == norm_value(fallback["value"]):
+                            evidence = result.get(f"_evidence_{field_name}", {})
+                            evidence["body_text_crosscheck"] = fallback["evidence"]
+                            result[f"_evidence_{field_name}"] = evidence
+                        else:
+                            result[field_name] = ""
+                            result[f"_status_{field_name}"] = "ambiguous"
+                            result[f"_evidence_{field_name}"] = {
+                                "status": "ambiguous",
+                                "method": "dom_body_text_disagreement",
+                                "dom_value": dom_value,
+                                "body_text_value": fallback["value"],
+                                "dom_evidence": result.get(f"_evidence_{field_name}", {}),
+                                "body_text_evidence": fallback["evidence"],
                             }
 
                     # Persist per-field extraction evidence; CSV intentionally
