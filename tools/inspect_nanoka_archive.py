@@ -50,11 +50,11 @@ def parse_text_panel(text: str) -> dict:
     parsed = {}
     for label in PANEL_LABELS:
         if label == "PEN":
-            label_expr = r"PEN(?!\\s+Ratio)"
+            label_expr = r"PEN(?!\s+Ratio)"
         else:
             label_expr = re.escape(label)
         pattern = re.compile(
-            rf"(?<!\\w){label_expr}(?!\\w)\\s+(.+?)(?=\\s+(?:{PANEL_LABEL_RE})(?!\\w)\\s+|$)",
+            rf"(?<!\w){label_expr}(?!\w)\s+(.+?)(?=\s+(?:{PANEL_LABEL_RE})(?!\w)\s+|$)",
             re.IGNORECASE,
         )
         match = pattern.search(panel)
@@ -68,7 +68,7 @@ def parse_header_traits(text: str) -> dict:
     parts = prefix.split("•")
     if len(parts) < 3:
         return {}
-    specialty = re.sub(r"^\\s*\\d+(?:\\.\\d+)?%\\s*", "", parts[0]).strip()
+    specialty = re.sub(r"^\s*\d+(?:\.\d+)?%\s*", "", parts[0]).strip()
     attribute = parts[1].strip()
     damage_raw = parts[2].strip()
     damage = next(
@@ -85,7 +85,7 @@ def parse_header_traits(text: str) -> dict:
 
 
 def norm_value(value: str) -> str:
-    return re.sub(r"\\s+", "", (value or "").replace(",", "")).casefold()
+    return re.sub(r"\s+", "", (value or "").replace(",", "")).casefold()
 
 
 def scan_csv(path: Path, display_path: str) -> dict:
@@ -225,11 +225,11 @@ def main() -> int:
                                     )
                         text_files = sorted(
                             p for p in files
-                            if p.suffix.lower() == ".txt" and re.fullmatch(r"agent-\\d+\\.txt", p.name)
+                            if p.suffix.lower() == ".txt" and re.fullmatch(r"agent-\d+\.txt", p.name)
                         )
                         for text_path in text_files:
                             text_value = text_path.read_text(encoding="utf-8", errors="replace")
-                            char_id = re.search(r"agent-(\\d+)\\.txt$", text_path.name).group(1)
+                            char_id = re.search(r"agent-(\d+)\.txt$", text_path.name).group(1)
                             panel = parse_text_panel(text_value)
                             panel.update(parse_header_traits(text_value))
                             result["text_panels"].append({
