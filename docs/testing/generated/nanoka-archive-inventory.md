@@ -21,6 +21,13 @@
 - Energy Regen value counts: `{"1.2": 32, "": 31, "1.56": 1, "1": 1, "0": 2}`
 
 
+## Reconciled candidate CSV
+
+- Path: `docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
+- Rows: 67
+- SHA256: `add654fb282a73a8f0631ccdcca692910341d618cba28957e08ec4d9a20ce5b7`
+- Candidate only; not approved for product import.
+
 ## CSV vs captured text panel
 
 - Rank Evaluation: matched 0, mismatch 0, CSV blank but text has value 67, CSV has value but text missing 0
