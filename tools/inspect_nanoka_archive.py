@@ -32,61 +32,7 @@ def safe_archive_listing(names: list[str]) -> list[str]:
     return unsafe
 
 
-PANEL_LABELS = [
-    "Rank Evaluation", "Specialty", "HP", "ATK", "DEF", "Impact",
-    "CRIT Rate", "CRIT DMG", "Laceration DMG", "Anomaly Mastery",
-    "Anomaly Proficiency", "PEN Ratio", "PEN", "Energy Regen",
-    "Decibel Regen", "Sharpness Regen",
-]
-PANEL_LABEL_RE = "|".join(re.escape(label) for label in sorted(PANEL_LABELS, key=len, reverse=True))
-DAMAGE_TYPES = ["Slash / Strike", "Slash/Strike", "Slash", "Strike", "Pierce"]
-
-
-def parse_text_panel(text: str) -> dict:
-    start = text.find("Rank Evaluation")
-    if start < 0:
-        return {}
-    end = text.find("Promotion Materials", start)
-    panel = text[start:end] if end >= 0 else text[start:start + 1200]
-    parsed = {}
-    for label in PANEL_LABELS:
-        if label == "PEN":
-            label_expr = r"PEN(?!\s+Ratio)"
-        else:
-            label_expr = re.escape(label)
-        pattern = re.compile(
-            rf"(?<!\w){label_expr}(?!\w)\s+(.+?)(?=\s+(?:{PANEL_LABEL_RE})(?!\w)\s+|$)",
-            re.IGNORECASE,
-        )
-        match = pattern.search(panel)
-        if match:
-            parsed[label] = match.group(1).strip()
-    return parsed
-
-
-def parse_header_traits(text: str) -> dict:
-    prefix = text.split("Faction:", 1)[0]
-    parts = prefix.split("•")
-    if len(parts) < 3:
-        return {}
-    specialty = re.sub(r"^\s*\d+(?:\.\d+)?%\s*", "", parts[0]).strip()
-    attribute = parts[1].strip()
-    damage_raw = parts[2].strip()
-    damage = next(
-        (item for item in DAMAGE_TYPES if damage_raw.lower().startswith(item.lower())),
-        "",
-    )
-    if not specialty or not attribute or not damage:
-        return {}
-    return {
-        "Specialty": specialty.title(),
-        "Attribute": attribute.title(),
-        "Damage Type": damage.title(),
-    }
-
-
-def norm_value(value: str) -> str:
-    return re.sub(r"\s+", "", (value or "").replace(",", "")).casefold()
+from nanoka_text_parser import extract_header_summary, norm_value, parse_body_panel
 
 
 def scan_csv(path: Path, display_path: str) -> dict:
@@ -234,13 +180,21 @@ def main() -> int:
                         for text_path in text_files:
                             text_value = text_path.read_text(encoding="utf-8", errors="replace")
                             char_id = re.search(r"agent-(\d+)\.txt$", text_path.name).group(1)
-                            panel = parse_text_panel(text_value)
-                            panel.update(parse_header_traits(text_value))
+                            parsed_panel = parse_body_panel(text_value)
+                            panel = {
+                                field: item["value"]
+                                for field, item in parsed_panel.items()
+                                if item["status"] == "ok" and item["value"]
+                            }
+                            panel.update(extract_header_summary(text_value))
                             result["text_panels"].append({
                                 "ID": char_id,
                                 "Agent": text_value.split("Faction:", 1)[0][-100:].split("Rank Evaluation", 1)[0].strip(),
                                 "path": text_path.relative_to(extract_dir).as_posix(),
                                 "fields": panel,
+                                "parse_status": {
+                                    field: item["status"] for field, item in parsed_panel.items()
+                                },
                             })
                         csv_rows = []
                         for csv_path in (p for p in files if p.suffix.lower() == ".csv" and p.name.lower() in {"agents.csv", "zzz_agents_lv60_fixed.csv"}):
