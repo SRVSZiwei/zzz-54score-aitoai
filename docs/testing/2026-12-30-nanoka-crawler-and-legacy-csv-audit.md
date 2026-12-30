@@ -168,7 +168,9 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 
 ## 尚未完成／驗證限制
 
-- GitHub Actions 已成功執行 `python -m py_compile`，確認爬蟲、共用解析器、RAR 稽核工具語法可編譯；並使用共用解析器解析壓縮檔內 67 份 TXT，已解析欄位沒有 ambiguous。
+- GitHub Actions 已成功執行 `python -m py_compile`，確認爬蟲、共用解析器、RAR 稽核工具與測試檔語法可編譯。
+- GitHub Actions 的 4 項 parser regression tests 已全數通過：Attack Specialty 不誤判 ATK、Defense Specialty 不誤判 DEF、Armorer 的 Laceration／Sharpness／Energy Regen 分離、Decibel Regen 不誤判 Energy Regen。
+- 使用與新爬蟲共用的解析器重解析壓縮檔內 67 份 TXT；HP／ATK／DEF、Impact、CRIT Rate、Anomaly Mastery、Anomaly Proficiency 等可見欄位全部成功解析，沒有 ambiguous；CRIT DMG 65、PEN Ratio 61、Energy Regen 61、Decibel Regen 6、Laceration DMG 2、Sharpness Regen 2，缺少的欄位維持空白。
 - **新爬蟲尚未在實際 Python + Playwright + Chromium 環境執行完整 live crawl**；上述成功是語法編譯與既有 TXT 重解析，不是瀏覽器端到端驗收。
 - 尚未用新爬蟲對全部角色重爬，也尚未比對 67 筆舊 CSV 的逐欄差異。
 - `nanoka_crawl_output.rar` 尚未解壓；因此尚不知道內含 HTML、JSON、CSV、manifest 的實際數量、完整性與涵蓋角色。
