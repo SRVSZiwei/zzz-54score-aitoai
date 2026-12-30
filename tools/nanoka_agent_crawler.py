@@ -101,9 +101,9 @@ def parse_body_panel(body_text: str) -> dict:
     parsed = {}
     for field, aliases in FIELDS.items():
         for label in sorted(aliases, key=len, reverse=True):
-            label_expr = r"PEN(?!\\s+Ratio)" if label.lower() == "pen" else re.escape(label)
+            label_expr = r"PEN(?!\s+Ratio)" if label.lower() == "pen" else re.escape(label)
             pattern = re.compile(
-                rf"(?<!\\w){label_expr}(?!\\w)\\s+(.+?)(?=\\s+(?:{next_label_pattern})(?!\\w)\\s+|$)",
+                rf"(?<!\w){label_expr}(?!\w)\s+(.+?)(?=\s+(?:{next_label_pattern})(?!\w)\s+|$)",
                 re.IGNORECASE,
             )
             match = pattern.search(panel)
@@ -135,7 +135,7 @@ def parse_body_panel(body_text: str) -> dict:
 
 
 def norm_value(value: str) -> str:
-    return re.sub(r"\\s+", "", (value or "").replace(",", "")).casefold()
+    return re.sub(r"\s+", "", (value or "").replace(",", "")).casefold()
 
 
 async def visible_text(locator) -> str:
