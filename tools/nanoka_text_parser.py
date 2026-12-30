@@ -7,8 +7,8 @@ import re
 
 FIELDS = {
     "HP": ["HP", "Max HP", "生命值", "最大生命值"],
-    "ATK": ["ATK", "Attack", "攻击力", "攻擊力"],
-    "DEF": ["DEF", "Defense", "防御力", "防禦力"],
+    "ATK": ["ATK", "攻击力", "攻擊力"],
+    "DEF": ["DEF", "防御力", "防禦力"],
     "Impact": ["Impact", "冲击力", "衝擊力"],
     "CRIT Rate": ["CRIT Rate", "Crit Rate", "暴击率", "暴擊率"],
     "CRIT DMG": ["CRIT DMG", "Crit DMG", "暴击伤害", "暴擊傷害"],
