@@ -41,13 +41,20 @@
     "repository_branch": "work/v71.15-nanoka-crawl-audit-2026-12-30",
     "nanoka_archive_inventory": "67 TXT role panels; candidate-only third-party data",
     "live_crawl_validation_run_id": 52999291506,
-    "live_crawl_validation_status": "in_progress at manifest creation; do not treat as passed",
+    "live_crawl_validation_status": "partial; completed in GitHub Actions Run 52999291506 at 2026-12-31T16:32:10Z; 67/67 pages successful, 0 failed/review, 0 ID or value mismatches; two DOM-only fields (Sunbringer CRIT DMG and Roxy Laceration DMG) were safely rejected and remain blank+ambiguous; validation gate correctly did not pass.",
     "parser_regression_tests": 9,
     "parser_test_status": "passed in GitHub Actions Run 52999291506 compile/test step",
     "product_browser_acceptance": "not performed",
     "google_sites_acceptance": "not performed",
     "windows_webview2_acceptance": "not performed",
-    "in_game_acceptance": "not performed"
+    "in_game_acceptance": "not performed",
+    "raw_live_artifact": {
+      "artifact_id": 18343363799,
+      "file_count": 271,
+      "zip_bytes": 29804475,
+      "sha256": "7048c74ecbe6fb3c388e2388033e9290ee614be555ebc679dc3ee0e879d09449",
+      "retention_days": 14
+    }
   },
   "protected_reference": {
     "v70_fix8": "read-only; not modified",
