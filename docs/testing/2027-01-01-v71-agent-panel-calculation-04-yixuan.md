@@ -156,7 +156,8 @@ score% = max(0, calcP(input) / calcP(benchmark) × 100)
 
 - 原有 Yixuan 測試已覆蓋 M0／M1 公式、基準、CR 封頂與敏感度。
 - 本輪新增：M0／M1 54 詞向量、兩組條件式六槽 witness、產品 validator missing-data 覆蓋缺口。
-- CI 執行結果待本輪新增測試提交後取得；尚未標 PASS。
+- 將完整 Yixuan Node test 檔內容在隔離 JavaScript 執行環境實際執行：11 項／11 PASS／0 FAIL（使用輕量 assert shim；不是 Node `node:test` runner）。
+- GitHub Actions Node 22 workflow 尚未出現本輪新增測試的對應 run；因此 Node 22 CI 狀態仍是 pending，不把隔離 JS 執行冒充 CI。
 
 ## 七、驗收狀態
 
