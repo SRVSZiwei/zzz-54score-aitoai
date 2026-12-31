@@ -1169,3 +1169,19 @@
 - [ ] 下一位：第 12／60 位希格莉德（sigrid）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-11-claret.md`、`docs/testing/2027-01-01 Auto 0041.md`。
+
+
+### 2027-01-01｜第 12／60 位希格莉德 M0 scorer 勘誤與六槽驗證（Auto 0042）
+
+- [x] 依 ORDER_KEYS 確認希格莉德（sigrid）第 12／60 位。
+- [x] 更正舊報告錯誤：ATTACK_CONFIGS 包含 Sigrid，後續 forEach 動態建立 AGENTS.sigrid，並非 BLOCKED。
+- [x] 以 makeAttackAgent 實際重算 M0 calcP 9,196.431431157129／100%。
+- [x] 確認進戰CR99.8%，局外滿百暴目標34.0%；bar max33.8與目標34.0不一致。
+- [x] 建立54詞六槽 witness，實際產品 validateRollBreakdown 回傳 feasible。
+- [x] 比較13CR／19CD替代向量合法但只得98.9813213%，低於12／20分配。
+- [x] 更正 Sigrid／Promeia 測試：Sigrid executable；Promeia 仍 preview-only。
+- [x] GitHub Actions Run 53005188028：Node 22，130／130 PASS／0 FAIL。
+- [ ] 官方技能／核心被動／專武／冰傷倍率與實戰驗證；修正CR bar benchmark max與有效目標不同步。
+- [ ] 下一位：第 13／60 位普羅米婭（promeia）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-12-sigrid.md`、`docs/testing/2027-01-01 Auto 0042.md`。
