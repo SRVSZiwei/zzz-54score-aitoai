@@ -193,3 +193,28 @@ test('Phoenix 52-roll six-slot witness respects main/substat exclusions and per-
   assert.deepEqual(totals, { AP: 30, ATKp: 11, ATK: 5, PEN: 6 });
   assert.equal(Object.values(totals).reduce((a, b) => a + b, 0), 52);
 });
+
+test('Severian is accepted by the actual product six-slot validator', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const configs = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function(
+    'return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6)
+  )();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, rollBreakdowns, solve);
+  const result = validate('severian', 'm0');
+  assert.equal(result.status, 'feasible');
+  assert.equal(result.witness.length, 6);
+});
