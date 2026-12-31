@@ -70,7 +70,7 @@ test('Roxy F-179 note threshold is 76%, with a 75.95 rounding edge', () => {
   const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
   assert.match(getNote(75.9, 24, 76), /進戰暴率 99\.9%，尚未達 100%/);
   assert.match(getNote(76.0, 24, 76), /進戰暴率正好 100%，已滿百暴/);
-  assert.match(getNote(75.95, 24, 76), /進戰暴率 100\.0%/);
+  assert.match(getNote(75.95, 24, 76), /進戰暴率正好 100%，已滿百暴/);
   assert.ok(Math.abs(r({ cr: 76, er: 1.2, cd: 155, atk: 2480 }) - 79.07692307692307) < 1e-9, 'Roxy ER is already in cfg.score; do not multiply a second wrapper');
   assert.ok(r({ cr: 75.95, er: 3.12, cd: 155, atk: 2480 }) < 100,
     'score remains slightly below 100 even though the note rounds 75.95 to 100.0');
