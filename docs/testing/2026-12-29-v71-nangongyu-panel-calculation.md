@@ -11,3 +11,14 @@
 本次逐項核對生命、攻擊、防禦、暴率、暴傷、穿透值／穿透率、異常精通、異常掌控、回能、衝擊、屬性傷害／抗性、減防／無視防禦、失衡傷害、技能倍率、追加／連攜攻擊、音擎、驅動盤、影畫、層數與持續時間、隊伍增益。只有下列列明的欄位實際進入現行 scorer；未列入者不得宣稱已被分數涵蓋。技能倍率、隊伍循環及條件式效果沒有可供此公式直接運算的完整參數時，列為「實戰價值／未計分」，不是默認為零。
 
 六槽合法性必須有每槽主詞條與副詞條配置 witness；僅有總詞數加總不等於合法配置證明。官方技能數據、遊戲內面板與實機測試另列，不以靜態程式碼取代。
+
+
+## 2027-01-01｜第18位完整重核算勘誤
+
+- 實際抽取並執行AGENTS.nangongyu的makeSupportDefenseAgent scorer；AM211／AP410／ATK2259／PEN54＝100%。
+- AM173直接對0+1 benchmark為92.43601896%；W0 UI以AM173調整欄位並映射0+1等效benchmark，不能把等效100%誤認成局外實際有211 AM。
+- AP／ATK／PEN各105%時，總分102.9%；AM於211封頂。
+- 新增52計分roll＋2 HP% filler六槽witness（2號ATK flat、4號AP、6號AM假設）。
+- 產品validator只支援ATTACK_CONFIGS，對南宮羽回傳missing-data；本輪witness為獨立條件式數學證明。
+- Node22 Run 53017490993：155／155 PASS／0 FAIL。
+- 詳細報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-18-nangongyu.md`。
