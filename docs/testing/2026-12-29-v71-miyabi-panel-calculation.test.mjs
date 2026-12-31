@@ -80,3 +80,112 @@ test('one-step sensitivities match independent M0/M2 calculations', () => {
   assert.ok(Math.abs(calcP({ ...variants.m2.input, atk: 3047 }, 27) / variants.m2.expected * 100 - 99.97529644268775) < 1e-9);
   assert.ok(Math.abs(calcP({ ...variants.m2.input, cd: 214.7 }, 27) / variants.m2.expected * 100 - 99.9746707193516) < 1e-9);
 });
+
+const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const rollEnd = source.indexOf('\n    };', rollStart);
+assert.ok(rollStart >= 0 && rollEnd > rollStart, 'agent roll breakdown registry must exist');
+const rollBlock = source.slice(rollStart, rollEnd);
+
+const miyabiWitnesses = {
+  m0: {
+    target: [16, 20, 10, 6, 2],
+    rows: [
+      [1, 1, 6, 1, 0],
+      [1, 6, 1, 1, 0],
+      [1, 6, 1, 1, 0],
+      [6, 0, 1, 1, 1],
+      [1, 6, 1, 1, 0],
+      [6, 1, 0, 1, 1]
+    ]
+  },
+  m2Subtitle: {
+    target: [13, 21, 12, 6, 2],
+    rows: [
+      [1, 1, 6, 1, 0],
+      [1, 4, 3, 1, 0],
+      [1, 6, 1, 1, 0],
+      [6, 0, 1, 1, 1],
+      [1, 6, 1, 1, 0],
+      [3, 4, 0, 1, 1]
+    ]
+  },
+  m2Breakdown: {
+    target: [10, 21, 15, 6, 2],
+    rows: [
+      [1, 1, 6, 1, 0],
+      [1, 2, 5, 1, 0],
+      [1, 6, 1, 1, 0],
+      [5, 0, 2, 1, 1],
+      [1, 6, 1, 1, 0],
+      [1, 6, 0, 1, 1]
+    ]
+  }
+};
+
+function validateConditionalMiyabiWitness(rows, target) {
+  const totals = [0, 0, 0, 0, 0];
+  assert.equal(rows.length, 6);
+  rows.forEach((row, index) => {
+    assert.equal(row.length, 5);
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[4], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[1], 0, 'slot 4 CD main excludes CD');
+    if (index === 5) assert.equal(row[2], 0, 'slot 6 ATK% main excludes ATK%');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, target);
+}
+
+test('Miyabi M0 and M2 roll sources expose a conflicting M2 vector', () => {
+  assert.match(rollBlock, /miyabi: \{ total: 54, text: '16暴率 20暴傷 10大攻 2小攻 6精通' \}/);
+  assert.match(rollBlock, /miyabi_m2: \{ total: 54, text: '10暴率 21暴傷 15大攻 2小攻 6精通' \}/);
+  assert.match(block, /54 詞極限：13暴率 21暴傷 12大攻 6精通 2小攻/);
+  assert.ok(JSON.stringify(miyabiWitnesses.m2Subtitle.target) !== JSON.stringify(miyabiWitnesses.m2Breakdown.target),
+    'M2 subtitle and AGENT_ROLL_BREAKDOWNS must remain visibly distinct pending owner decision');
+});
+
+test('Miyabi M0 and both conflicting M2 vectors have conditional six-slot witnesses', () => {
+  for (const witness of Object.values(miyabiWitnesses)) {
+    assert.equal(witness.target.reduce((a, b) => a + b, 0), 54);
+    validateConditionalMiyabiWitness(witness.rows, witness.target);
+  }
+});
+
+test('Miyabi dynamic M2 shift differs from static M2 variant and score CR cap', () => {
+  assert.match(source, /miyabi: \{ minM: 2, changes: \{ cr: -15\.0, cd: \+28\.8 \}/);
+  assert.match(source, /局外暴率上限降為 74\.8%/);
+  assert.match(block, /攻 3,048｜暴率 74\.6%（進戰 101\.6%）｜暴傷 214\.8%/);
+  assert.match(block, /s\.cr \+ 27/);
+  assert.match(source, /alreadyBakedM = \(baseV\.id === 'm2' && agentId === 'miyabi'\)/);
+  assert.equal(100 - 27, 73, 'M2 score() full-crit cap is 73% out of combat, not 74.8%');
+});
+
+test('Miyabi AP factor is uncapped above 292 in both M0 and M2 score functions', () => {
+  for (const [id, v] of Object.entries(variants)) {
+    const above = calcP({ ...v.input, ap: 293 }, v.bonus) / v.expected * 100;
+    assert.ok(Math.abs(above - 100.05479452054796) < 1e-9, id + ' AP293 should exceed its 100% benchmark');
+  }
+});
+
+test('Miyabi remains missing-data in the product six-slot validator because it is not an ATTACK_CONFIG', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  assert.ok(attackStart >= 0 && attackEnd > attackStart);
+  const configs = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  assert.equal(configs.some(item => item.id === 'miyabi'), false);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  assert.ok(solveStart >= 0 && solveEnd > solveStart && validateStart >= 0 && validateEnd > validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, {}, solve);
+  assert.equal(validate('miyabi', 'm0').status, 'missing-data');
+});
