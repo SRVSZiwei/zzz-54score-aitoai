@@ -1,17 +1,8 @@
-name: Nanoka archive inventory
+name: Nanoka archive inventory (manual)
 on:
-  push:
-    branches:
-      - work/v71.15-nanoka-crawl-audit-2026-12-30
-    paths:
-      - 'mailbox/00-Shared/未整理/nanoka_crawl_output.rar'
-      - '.github/workflows/nanoka-archive-inventory.yml'
-      - 'tools/inspect_nanoka_archive.py'
-      - 'tools/nanoka_agent_crawler.py'
-      - 'tools/nanoka_text_parser.py'
-      - 'tools/test_nanoka_text_parser.py'
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: nanoka-archive-inventory-${{ github.ref }}
   cancel-in-progress: false
@@ -23,13 +14,17 @@ jobs:
       - name: Checkout audit branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: work/v71.15-nanoka-crawl-audit-2026-12-30
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Compile crawler and audit scripts
         run: |
           python -m py_compile tools/nanoka_agent_crawler.py tools/nanoka_text_parser.py tools/inspect_nanoka_archive.py tools/test_nanoka_text_parser.py
       - name: Run parser regression tests
         run: |
-          python -m unittest discover -s tools -p 'test_nanoka_text_parser.py'
+          python -m unittest discover -s tools -p 'test_nanoka_text_parser.py' -v
       - name: Install libarchive tools
         run: |
           sudo apt-get update
@@ -41,16 +36,13 @@ jobs:
             --report-json 'docs/testing/generated/nanoka-archive-inventory.json' \
             --report-md 'docs/testing/generated/nanoka-archive-inventory.md' \
             --report-csv 'docs/testing/generated/nanoka-agents-reconciled-candidate.csv'
-      - name: Commit generated inventory
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/testing/generated/nanoka-archive-inventory.json docs/testing/generated/nanoka-archive-inventory.md docs/testing/generated/nanoka-agents-reconciled-candidate.csv
-          if git diff --cached --quiet; then
-            echo 'No inventory changes to commit.'
-            exit 0
-          fi
-          git commit -m 'Add Nanoka archive inventory'
-          git fetch origin "$GITHUB_REF_NAME"
-          git rebase FETCH_HEAD
-          git push
+      - name: Upload archive inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanoka-archive-inventory-${{ github.run_id }}
+          path: |
+            docs/testing/generated/nanoka-archive-inventory.json
+            docs/testing/generated/nanoka-archive-inventory.md
+            docs/testing/generated/nanoka-agents-reconciled-candidate.csv
+          if-no-files-found: error
+          retention-days: 14
