@@ -792,7 +792,7 @@ test('Zhao executable scorer reproduces 27000 team-buff threshold and 31500 benc
   assert.ok(Math.abs(score({ hp: 30000, er: 1.92, cr: 50, cd: 100 }).pct - 98.66666666666667) < 1e-8);
   assert.equal(score({ hp: 36000, er: 1.92, cr: 50, cd: 100 }).pct, 100);
   assert.ok(Math.abs(score({ hp: 31500, er: 1.5, cr: 50, cd: 100 }).pct - 95.1875) < 1e-8);
-  assert.equal(score({ hp: 31500, er: 0, cr: 50, cd: 100 }).pct, 78);
+  assert.ok(Math.abs(score({ hp: 31500, er: 0, cr: 50, cd: 100 }).pct - 78) < 1e-9);
   assert.ok(Math.abs(score({ hp: 31500, er: 1.92, cr: 52.5, cd: 105 }).pct - 100.3) < 1e-8);
 });
 
