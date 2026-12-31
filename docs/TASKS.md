@@ -1252,3 +1252,18 @@
 - [ ] 下一位：第18／60位南宮羽（nangongyu）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-16-pelois.md`、`docs/testing/2027-01-01-v71-agent-panel-calculation-17-cissia.md`。
+
+
+### 2027-01-01｜第18／60位南宮羽 scorer 與52詞六槽 witness（Auto 0047）
+
+- [x] 依ORDER_KEYS確認南宮羽第18／60位，實際執行makeSupportDefenseAgent scorer。
+- [x] AM211／AP410／ATK2259／PEN54＝100%；AM173相對0+1 benchmark＝92.43601896%。
+- [x] AM封頂211；AP／ATK／PEN各105%同時達標時公式102.9%。
+- [x] 核對W0失去專武+30%掌控，AM211降至173；UI等效映射與實際面板分開記錄。
+- [x] 建立30AP／11ATK%／5flat ATK／6PEN＋2HP% filler六槽witness。
+- [x] 確認產品validator只支援ATTACK_CONFIGS，對南宮羽回傳missing-data，不是六槽無解。
+- [x] GitHub Actions Run 53017490993：Node22，155／155 PASS／0 FAIL。
+- [ ] 官方專武、核心被動、異放倍率、隊伍循環與遊戲內面板驗證；異常／擊破52詞validator支援。
+- [ ] 下一位：第19／60位愛芮（aria）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-18-nangongyu.md`。
