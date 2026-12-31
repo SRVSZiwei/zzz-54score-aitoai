@@ -6,8 +6,8 @@ on:
       - Nanoka archive inventory
     types:
       - completed
-      branches:
-        - work/v71.15-nanoka-crawl-audit-2026-12-30
+    branches:
+      - work/v71.15-nanoka-crawl-audit-2026-12-30
 permissions:
   contents: write
   actions: read
