@@ -14,7 +14,7 @@ const reasons=source.slice(reasonStart,reasonEnd);
 function norma(cr,cd,atk,er){return (.35*Math.min(1.05,cr/88)+.25*Math.min(1.05,cd/165)+.20*Math.min(1.05,atk/2572)+.20*Math.min(1,er/1.92))*100;}
 function velina(atk,ap,er,pen){const atkIn=Math.max(0,atk)+1000,apIn=Math.max(100,ap),erMult=.72+.28*Math.min(1,Math.max(0,((er||1.2)-1.2)/(2.88-1.2))),defMult=794/(Math.max(1,953-Math.max(0,pen))+794);return atkIn*apIn*erMult*defMult;}
 test('ORDER_KEYS confirms positions 12-15 in the 60-agent roster',()=>{assert.equal(order.length,60);assert.deepEqual(order.slice(11,15),['sigrid','promeia','norma','velina']);});
-test('Sigrid is executable via ATTACK_CONFIGS while Promeia remains preview-only',()=>{assert.ok(!agents.includes('sigrid:'));assert.ok(!agents.includes('promeia:'));assert.ok(!reasons.includes('sigrid:'));assert.ok(!reasons.includes('promeia:'));const a=source.indexOf('const ATTACK_CONFIGS = [');const b=source.indexOf('];',a);const configs=JSON.parse(source.slice(source.indexOf('[',a),b+1));assert.ok(configs.some(x=>x.id==='sigrid'));assert.ok(!configs.some(x=>x.id==='promeia'));assert.match(source,/ATTACK_CONFIGS\.forEach\(c => \{ AGENTS\[c\.id\] = makeAttackAgent\(c\); \}\)/);assert.match(source,/sigrid:\s*\{\s*minM:\s*1/);assert.match(source,/promeia:\s*\{\s*minM:\s*1/);});
+test('Sigrid and Promeia are executable via separate dynamic config arrays',()=>{assert.ok(!agents.includes('sigrid:'));assert.ok(!agents.includes('promeia:'));assert.ok(!reasons.includes('sigrid:'));assert.ok(!reasons.includes('promeia:'));const a=source.indexOf('const ATTACK_CONFIGS = [');const b=source.indexOf('];',a);const attacks=JSON.parse(source.slice(source.indexOf('[',a),b+1));assert.ok(attacks.some(x=>x.id==='sigrid'));assert.ok(!attacks.some(x=>x.id==='promeia'));const n=source.indexOf('const ANOM_CONFIGS = [');const e=source.indexOf('];',n);const anomalies=JSON.parse(source.slice(source.indexOf('[',n),e+1));assert.ok(anomalies.some(x=>x.id==='promeia'));assert.match(source,/ATTACK_CONFIGS\.forEach\(c => \{ AGENTS\[c\.id\] = makeAttackAgent\(c\); \}\)/);assert.match(source,/ANOM_CONFIGS\.forEach\(c => \{ AGENTS\[c\.id\] = makeAnomalyAgent\(c\); \}\)/);assert.match(source,/sigrid:\s*\{\s*minM:\s*1/);assert.match(source,/promeia:\s*\{\s*minM:\s*1/);});
 test('Sigrid and Promeia roll summaries are registered and sum to 54 and 52',()=>{assert.match(source,/sigrid:\s*\{\s*total:\s*54,\s*text:\s*'12暴率 20暴傷 14大攻 5小攻 3穿透值'/);assert.match(source,/promeia:\s*\{\s*total:\s*52,\s*text:\s*'30精通 11大攻 5小攻 6穿透值（2\/4號互斥上限）'/);});
 test('Norma source formula and benchmark reproduce 100 percent',()=>{assert.match(source,/norma: makeSupportDefenseAgent\(/);assert.match(source,/0\.35 \* Math\.min\(1\.05, v\.cr \/ 88\)/);assert.match(source,/0\.25 \* Math\.min\(1\.05, v\.cd \/ 165\)/);assert.match(source,/0\.20 \* Math\.min\(1\.05, v\.atk \/ 2572\)/);assert.match(source,/0\.20 \* Math\.min\(1\.0, v\.er \/ 1\.92\)/);assert.equal(norma(88,165,2572,1.92),100);});
 test('Norma component over-target ceilings and ER cap reproduce',()=>{assert.ok(Math.abs(norma(92.4,165,2572,1.92)-101.75)<1e-10);assert.equal(norma(88,173.25,2572,1.92),101.25);assert.equal(norma(88,165,2700.6,1.92),101);assert.ok(Math.abs(norma(88,165,2572,1)-90.41666666666667)<1e-10);assert.equal(norma(88,165,2572,1.92),norma(88,165,2572,2.5));});
@@ -108,4 +108,86 @@ test('Sigrid is feasible in the actual product six-slot validator', () => {
   const result = validate('sigrid', 'm0');
   assert.equal(result.status, 'feasible');
   assert.equal(result.witness.length, 6);
+});
+
+const promeiaAnomStart = source.indexOf('const ANOM_CONFIGS = [');
+const promeiaAnomEnd = source.indexOf('];', promeiaAnomStart);
+const promeiaAnomConfigs = JSON.parse(source.slice(source.indexOf('[', promeiaAnomStart), promeiaAnomEnd + 1));
+const promeiaConfig = promeiaAnomConfigs.find(x => x.id === 'promeia');
+const promeiaRollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const promeiaRollEnd = source.indexOf('\n    };', promeiaRollStart);
+const promeiaRollBreakdowns = new Function(
+  'return ' + source.slice(source.indexOf('{', promeiaRollStart), promeiaRollEnd + 6)
+)();
+const promeiaWitness = [
+  [6, 1, 1, 1, 0],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [0, 6, 1, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+function makePromeiaScorer() {
+  const makeStart = source.indexOf('function makeAnomalyAgent(cfg) {');
+  const makeEnd = source.indexOf('\n    function makeRuptureAgent(', makeStart);
+  const factory = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL',
+    source.slice(makeStart, makeEnd) + '; return makeAnomalyAgent;'
+  )(' [fixed +1000 ATK assumption]');
+  return factory(promeiaConfig).variants[0].score;
+}
+
+test('Promeia ANOM_CONFIGS creates an executable anomaly scorer with 4 fields', () => {
+  assert.ok(promeiaConfig);
+  const score = makePromeiaScorer();
+  const result = score({ atk: 2530, ap: 578, am: 164, pen: 54 });
+  assert.ok(Math.abs(result.pct - 100) < 1e-10);
+  assert.equal(result.bars.length, 4);
+  assert.match(result.notes.join(' '), /異常精通已達 30 詞理論參考上限 578/);
+});
+
+test('Promeia AM proxy floor and AP/ATK/PEN sensitivity reproduce', () => {
+  const score = makePromeiaScorer();
+  const base = score({ atk: 2530, ap: 578, am: 164, pen: 54 }).pct;
+  assert.ok(Math.abs(base - 100) < 1e-10);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 578, am: 0, pen: 54 }).pct - 95.8) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 578, am: 106.6, pen: 54 }).pct - 95.8) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 578, am: 180, pen: 54 }).pct - 100) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 579, am: 164, pen: 54 }).pct - 100.17301038062286) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 100, am: 164, pen: 54 }).pct - 17.301038062283737) < 1e-8);
+});
+
+test('Promeia 52 scored rolls have a six-slot witness with two fillers', () => {
+  assert.equal(promeiaRollBreakdowns.promeia.total, 52);
+  assert.match(promeiaRollBreakdowns.promeia.text, /30精通 11大攻 5小攻 6穿透值/);
+  const totals = [0, 0, 0, 0, 0];
+  promeiaWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[2], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 AP main excludes AP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [30, 11, 5, 6, 2]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Promeia is still missing-data in the product slot validator, which only accepts ATTACK_CONFIGS', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, promeiaRollBreakdowns, solve);
+  assert.equal(validate('promeia', 'm0').status, 'missing-data');
 });
