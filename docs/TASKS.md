@@ -1075,3 +1075,18 @@
 - [ ] 下一位：第 6／60 位卡芙卡（kafka）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-05-miyabi.md`、`docs/testing/2027-01-01 Auto 0035.md`。
+
+
+### 2027-01-01｜第 6／60 位卡芙卡公式、52 詞 witness 與 F-187 複查（Auto 0036）
+
+- [x] 依 ORDER_KEYS 確認卡芙卡（kafka）第 6／60 位，核對 ATK／AP／ER／PEN 四欄。
+- [x] 獨立重算 benchmark calcP 971,504.25753101／100%。
+- [x] 實算 ATK、AP、ER、PEN 邊界；確認 ATK／AP／PEN 無 benchmark 上限夾制，ER 1.2–2.16 封頂。
+- [x] 依產品 2號ATK flat／4號AP／6號ER 假設建立 52 計分詞＋2 filler 的六槽 witness；六槽各9次、4種不同副詞條。
+- [x] 確認產品 ATTACK_CONFIGS 不含 Kafka，validator 回傳 missing-data。
+- [x] 複查歷史 F-187：目前 source 已獨立檢查 AP<518 與 ER<2.16；新增回歸測試。
+- [x] GitHub Actions Run 53002937713：Node 22，106／106 PASS／0 FAIL。
+- [ ] 官方 1／3／5 號主詞條、音碟、專武、遊戲內面板與循環驗證。
+- [ ] 下一位：第 7／60 位知更鳥（robin）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-06-kafka.md`、`docs/testing/2027-01-01 Auto 0036.md`。
