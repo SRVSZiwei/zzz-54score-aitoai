@@ -1218,3 +1218,18 @@
 - [ ] 下一位：第15／60位維莉娜（velina）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-14-norma.md`、`docs/testing/2026-12-29-v71-norma-panel-calculation.md`。
+
+
+### 2027-01-01｜第 15／60 位維琳娜 scorer 與 52 詞六槽 witness（Auto 0045）
+
+- [x] 依 ORDER_KEYS 確認維琳娜（velina）第15／60位。
+- [x] 從 AGENTS.velina 抽取並執行實際 scorer；benchmark calcP 955,001.4388659184／100%。
+- [x] 重算ER1.20／2.04／2.88／3.50，確認0.72–1.00代理乘數及2.88封頂。
+- [x] 重算AP100地板、AP579超基準、ATK+1、PEN+1及PEN952敵防地板。
+- [x] 建立30AP／11ATK%／5flat ATK／6PEN＋2HP% filler的六槽witness；每槽9次、4種不同副詞條。
+- [x] 確認產品validator對Velina回傳missing-data是schema範圍限制，不是witness無解。
+- [x] GitHub Actions Run 53016424223：Node 22，141／141 PASS／0 FAIL。
+- [ ] 官方專武、核心技、套裝條件、固定AP加成及實戰倍率驗證；遊戲內面板確認2／4／5／6號主詞條。
+- [ ] 下一位：第16／60位佩洛伊絲（pelois）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-15-velina.md`、`docs/testing/2026-12-29-v71-velina-panel-calculation.md`。
