@@ -1027,7 +1027,7 @@
 ### 2027-01-01｜舊版角色 CSV 稽核與第 3／60 位葉瞬光逐項核算（Auto 0033）
 
 - [x] 找回舊檔 `mailbox/00-Shared/未整理/zzz_agents_lv60_fixed.csv`，核對 67 rows／67 unique IDs／0 duplicate IDs；Rank 欄 67/67 空白。
-- [x] 對照 Nanoka 67 頁 live candidate 的 10 個共同面板欄位，找到 32 個差異：18 筆 ATK、6 筆 DEF、6 筆 Energy Regen、2 筆 CRIT DMG。
+- [x] 對照 Nanoka RAR-derived candidate 的 10 個共同面板欄位（候選檔由 archive 67 TXT 解析；live crawl 是獨立驗證來源），找到 32 個差異：18 筆 ATK、6 筆 DEF、6 筆 Energy Regen、2 筆 CRIT DMG。
 - [x] 確認 18 名強攻角色舊 ATK 與 HP 完全相同、6 名防禦角色舊 DEF 與 HP 完全相同；舊 CSV 不可直接作為目前面板基準。
 - [x] 確認 6 名 Rupture 的 Energy Regen 與 Decibel Regen 不可混用；Sunbringer／Claret 舊 CRIT DMG 缺乏 Nanoka 頂層面板確認，保留來源待核實。
 - [x] 依唯一產品 HTML 的 ORDER_KEYS 核對葉瞬光為第 3／60 位；四個 fields／score／bars 逐項對照 4/4，基準 calcP 9,762.487908374012、基準分數 100%。
