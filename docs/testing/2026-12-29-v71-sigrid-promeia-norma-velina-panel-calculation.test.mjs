@@ -1122,3 +1122,72 @@ test('Dialyn is outside the product attack-only roll validator', () => {
   )(attacks,rollBreakdowns,solve);
   assert.equal(validate('dialyn','m0').status,'missing-data');
 });
+
+
+function makeYidhariScorer() {
+  const start = source.indexOf('yidhari: makeRuptureAgent({');
+  const end = source.indexOf('}),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'yidhari: makeRuptureAgent({'.length, end);
+  const noteStart = source.indexOf('function getCritRateStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
+  const factoryStart = source.indexOf('function makeRuptureAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    function makeSupportDefenseAgent(', factoryStart);
+  const factory = new Function('getCritRateStatusNote', source.slice(factoryStart, factoryEnd) + '; return makeRuptureAgent;')(getNote);
+  return new Function('makeRuptureAgent', 'return makeRuptureAgent({' + inner + '});')(factory);
+}
+
+test('Yidhari rupture scorer reproduces Sheer Force benchmark and sensitivities', () => {
+  const agent=makeYidhariScorer();
+  assert.equal(agent.name,'伊德海莉');
+  const score=agent.variants[0].score;
+  const base=score({hp:18350,atk:2060,cr:68.6,cd:214.8});
+  assert.ok(Math.abs(base.pct-100)<1e-10);
+  assert.ok(Math.abs(score({hp:18351,atk:2060,cr:68.6,cd:214.8}).pct-100.00298240381747)<1e-8);
+  assert.ok(Math.abs(score({hp:18350,atk:2061,cr:68.6,cd:214.8}).pct-100.0089472114524)<1e-8);
+  assert.equal(score({hp:18350,atk:2060,cr:68.0,cd:214.8}).pct,100);
+  assert.ok(score({hp:18350,atk:2060,cr:67.9,cd:214.8}).pct<100);
+  assert.ok(Math.abs(score({hp:18350,atk:2060,cr:68.6,cd:215.8}).pct-100.241080038573)<1e-8);
+});
+
+test('Yidhari W0 shifts CR and HP but leaves rupture scorer crInBonus at 32%', () => {
+  assert.match(source,/yidhari: \(w\) => w === 0 \? \{ changes: \{ cr: \+12\.0, hp: -1200 \}/);
+  assert.match(source,/const crInBonus = cfg\.crIn \?\? 32/);
+  const result=makeYidhariScorer().variants[0].score({hp:17150,atk:2060,cr:80.6,cd:214.8});
+  assert.ok(result.notes.some(x=>x.includes('目標 68%') || x.includes('68.0%')));
+});
+
+test('Yidhari 54-roll vector has the same conditional six-slot witness as S-Billy and Banyue', () => {
+  const totals=[0,0,0,0,0];
+  sBillyWitness.forEach((row,index)=>{
+    assert.equal(row.reduce((a,b)=>a+b,0),9);
+    assert.equal(row.filter(x=>x>0).length,4);
+    if(index===0)assert.equal(row[1],0);
+    if(index===3)assert.equal(row[4],0);
+    if(index===5)assert.equal(row[0],0);
+    row.forEach((x,k)=>{totals[k]+=x;});
+  });
+  assert.deepEqual(totals,[5,5,3,20,21]);
+  assert.equal(totals.reduce((a,b)=>a+b,0),54);
+});
+
+test('Yidhari is outside the product attack-only roll validator', () => {
+  const attackStart=source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd=source.indexOf('];',attackStart);
+  const attacks=JSON.parse(source.slice(source.indexOf('[',attackStart),attackEnd+1));
+  const rollStart=source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd=source.indexOf('\n    };',rollStart);
+  const rollBreakdowns=new Function('return '+source.slice(source.indexOf('{',rollStart),rollEnd+6))();
+  const solveStart=source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd=source.indexOf('\n    function validateRollBreakdown',solveStart);
+  const validateStart=source.indexOf('    function validateRollBreakdown(');
+  const validateEnd=source.indexOf('\n    function renderRollLegalityStatus',validateStart);
+  const solve=new Function(source.slice(solveStart,solveEnd)+'; return solveRollSlotWitness;')();
+  const validate=new Function(
+    'ATTACK_CONFIGS','AGENT_ROLL_BREAKDOWNS','solveRollSlotWitness',
+    source.slice(validateStart,validateEnd)+'; return validateRollBreakdown;'
+  )(attacks,rollBreakdowns,solve);
+  assert.equal(rollBreakdowns.yidhari.total,54);
+  assert.equal(validate('yidhari','m0').status,'missing-data');
+});
