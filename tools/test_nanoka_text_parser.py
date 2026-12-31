@@ -2,7 +2,7 @@
 """Regression tests for Nanoka's top-panel text parser."""
 import unittest
 
-from nanoka_text_parser import extract_header_summary, parse_body_panel
+from nanoka_text_parser import extract_header_summary, parse_body_panel, reconcile_dom_body_value
 
 
 class NanokaTextParserTests(unittest.TestCase):
@@ -66,6 +66,69 @@ class NanokaTextParserTests(unittest.TestCase):
         panel = parse_body_panel(text)
         self.assertEqual(panel["Decibel Regen"]["value"], "2")
         self.assertNotIn("Energy Regen", panel)
+
+    def test_dom_only_value_is_ambiguous_without_top_panel_confirmation(self):
+        result = reconcile_dom_body_value(
+            "4",
+            None,
+            {"selector": "example DOM node"},
+        )
+        self.assertEqual(result["value"], "")
+        self.assertEqual(result["status"], "ambiguous")
+        self.assertEqual(
+            result["evidence"]["method"],
+            "dom_without_top_panel_confirmation",
+        )
+
+    def test_dom_and_body_text_agreement_is_accepted(self):
+        result = reconcile_dom_body_value(
+            "33.8%",
+            {
+                "value": "33.8%",
+                "status": "ok",
+                "evidence": {"method": "body_text"},
+            },
+            {"selector": "stat row"},
+        )
+        self.assertEqual(result["value"], "33.8%")
+        self.assertEqual(result["status"], "ok")
+
+    def test_dom_and_body_text_disagreement_is_ambiguous(self):
+        result = reconcile_dom_body_value(
+            "4",
+            {
+                "value": "50%",
+                "status": "ok",
+                "evidence": {"method": "body_text"},
+            },
+            {"selector": "other panel"},
+        )
+        self.assertEqual(result["value"], "")
+        self.assertEqual(result["status"], "ambiguous")
+
+    def test_body_text_fallback_is_used_when_dom_is_blank(self):
+        result = reconcile_dom_body_value(
+            "",
+            {
+                "value": "150%",
+                "status": "ok",
+                "evidence": {"method": "body_text"},
+            },
+        )
+        self.assertEqual(result["value"], "150%")
+        self.assertEqual(result["status"], "ok")
+
+    def test_ambiguous_body_text_never_accepts_dom_value(self):
+        result = reconcile_dom_body_value(
+            "07",
+            {
+                "value": "",
+                "status": "ambiguous",
+                "evidence": {"candidates": ["07", "7"]},
+            },
+        )
+        self.assertEqual(result["value"], "")
+        self.assertEqual(result["status"], "ambiguous")
 
 
 if __name__ == "__main__":
