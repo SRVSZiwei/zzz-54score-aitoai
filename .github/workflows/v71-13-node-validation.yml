@@ -5,6 +5,7 @@ on:
     branches:
       - work/v71.13-shunguang-panel-audit-2026-12-29
       - work/v71.13-severian-phoenix-audit-2026-12-29
+      - work/v71.15-nanoka-crawl-audit-2026-12-30
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/builds/v71.12-candidate-manifest.json'
