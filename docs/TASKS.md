@@ -1117,7 +1117,7 @@
 - [x] 直接呼叫產品 validateRollBreakdown('severian','m0')，回傳 feasible，六槽 witness 6格。
 - [x] 勘誤舊報告將5號寫成PEN Ratio的錯誤：source isPen5=false，5號非穿透率；改標風傷（推定，待實機確認），產品HTML未改。
 - [x] 隔離 JavaScript 執行測試 14／14 PASS。
-- [ ] 最新 Node 22 run 是否包含新增 validator feasible 測試待確認；Run 53003266988 的 111／111 PASS 是前一版測試。
+- [x] GitHub Actions Run 53003470734：Node 22，112／112 PASS／0 FAIL，包含實際產品 validator feasible 測試。
 - [ ] 5號風傷主詞條、官方技能／專武／風抗乘區與遊戲內面板／實戰循環仍待驗證。
 - [ ] 下一位：第 9／60 位菲歐妮（phoenix）。
 
