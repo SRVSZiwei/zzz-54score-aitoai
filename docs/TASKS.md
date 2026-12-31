@@ -991,3 +991,14 @@
 - [x] 第28–30位最終 Node 22 CI Run `52541009821`：90 tests／90 PASS／0 FAIL（Node v22.24.0）；本輪只修改稽核文件／測試，唯一產品 HTML Blob SHA 未變。
 
 - [x] 交接文件前覆核：修正第30位浮波柚葉報告表格中 AP396 誤標 17.85% 的文字算術錯誤；公式／產品 HTML 未變。Node 測試既有邊界為 AP396=100.00%、AP415.8=100.85%。
+
+
+### 2026-12-31｜Nanoka crawler top-panel confirmation guard（Auto 0031）
+
+- [x] 已依 2026-12-30 live crawl validation 發現的兩筆 DOM-only 值（Sunbringer CRIT DMG「4」、Roxy Laceration DMG「07」）確認根因：DOM 擷取器可能命中頂層面板以外的技能／影畫區塊，而舊 reconciliation 在 body text 無對應欄位時保留 DOM 值。
+- [x] 新增 `reconcile_dom_body_value()`：DOM 值只有在頂層 body panel／header 獨立確認時才接受；DOM-only 值、DOM／body 不一致及 body ambiguous 均保留空值並標記 ambiguous；body-only 明確值仍可作為 fallback。
+- [x] 新增 5 項 parser regression tests：DOM-only、DOM/body agreement、disagreement、body fallback、ambiguous body。原有 4 項測試保留。
+- [x] 更新 Nanoka crawler 使用共用 reconciliation helper；不修改產品 HTML、玩家資料、v70 FIX8 或正式計分。
+- [ ] 最新 HEAD 的 Node／Python workflow parser step 已回報 success；完整 live crawl／candidate comparison 尚在執行，最終結果待 workflow 完成。
+- [ ] 最新候選 manifest 仍只有 v71.12；尚無 v71.15 專屬 manifest，產品識別需在後續建立與核對，不可把 v71.12 manifest 當成 v71.15 manifest。
+- [ ] 100 點矩陣逐項狀態檔仍為 2026-12-26 基準：34 PASS、4 部分、62 BLOCKED；本次只修正爬蟲來源抽取，不足以提升角色公式／六槽／遊戲內驗收狀態。
