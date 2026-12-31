@@ -172,7 +172,7 @@ calcP = direct × anomFactor × (0.85 + 0.15 × frostBonus)
 ## 七、Node 22 測試與驗收
 
 - 本輪新增測試：M0／M2 roll breakdown 來源對照、M2 三處資料不一致、三組條件式六槽 witness、M2 動態轉換／有效 CR 封頂差異、AP293 超基準、validator missing-data。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53002674179`：Node 22，102 tests／102 PASS／0 FAIL；新增的 M2 衝突、三組 witness、AP 未封頂與 validator missing-data 測試全數通過。
 - [x] 依 ORDER_KEYS 確認第 5／60 位。
 - [x] M0／M2 benchmark、公式、兩種暴率門檻與 AP 因子重算。
 - [x] 確認 M2 subtitle／roll breakdown／mindscape shift 三處表示不一致。
