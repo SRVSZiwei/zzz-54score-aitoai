@@ -32,7 +32,7 @@ from nanoka_text_parser import (
     NUMERIC,
     extract_header_summary,
     norm,
-    norm_value,
+    reconcile_dom_body_value,
     parse_body_panel,
     parse_number,
 )
@@ -172,9 +172,8 @@ async def main():
                         result[f"_status_{field}"] = diag["status"]
                         result[f"_evidence_{field}"] = diag
 
-                    # Cross-check the DOM extractor against the page's compact
-                    # top-level text panel. Missing DOM values can be recovered;
-                    # disagreements are marked ambiguous rather than silently accepted.
+                    # Accept DOM values only when the compact top-level panel confirms them.
+                    # A DOM-only match may come from a skill/mindscape section elsewhere on the page.
                     body_panel = parse_body_panel(body_text)
                     header_summary = extract_header_summary(body_text)
                     for field_name in FIELDS:
@@ -190,38 +189,14 @@ async def main():
                             }
                         elif field_name in body_panel:
                             fallback = body_panel[field_name]
-                        if not fallback or fallback["status"] != "ok":
-                            if fallback and fallback["status"] == "ambiguous":
-                                result[f"_status_{field_name}"] = "ambiguous"
-                                result[f"_evidence_{field_name}"] = {
-                                    "status": "ambiguous",
-                                    "dom_evidence": result.get(f"_evidence_{field_name}", {}),
-                                    "body_text_evidence": fallback["evidence"],
-                                }
-                            continue
-                        dom_value = result.get(field_name, "")
-                        if not dom_value:
-                            result[field_name] = fallback["value"]
-                            result[f"_status_{field_name}"] = "ok"
-                            result[f"_evidence_{field_name}"] = {
-                                "status": "ok",
-                                **fallback["evidence"],
-                            }
-                        elif norm_value(dom_value) == norm_value(fallback["value"]):
-                            evidence = result.get(f"_evidence_{field_name}", {})
-                            evidence["body_text_crosscheck"] = fallback["evidence"]
-                            result[f"_evidence_{field_name}"] = evidence
-                        else:
-                            result[field_name] = ""
-                            result[f"_status_{field_name}"] = "ambiguous"
-                            result[f"_evidence_{field_name}"] = {
-                                "status": "ambiguous",
-                                "method": "dom_body_text_disagreement",
-                                "dom_value": dom_value,
-                                "body_text_value": fallback["value"],
-                                "dom_evidence": result.get(f"_evidence_{field_name}", {}),
-                                "body_text_evidence": fallback["evidence"],
-                            }
+                        reconciled = reconcile_dom_body_value(
+                            result.get(field_name, ""),
+                            fallback,
+                            result.get(f"_evidence_{field_name}", {}),
+                        )
+                        result[field_name] = reconciled["value"]
+                        result[f"_status_{field_name}"] = reconciled["status"]
+                        result[f"_evidence_{field_name}"] = reconciled["evidence"]
 
                     # Persist per-field extraction evidence; CSV intentionally
                     # contains compact values/status only and is not the audit record.
