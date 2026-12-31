@@ -26,20 +26,20 @@ FIELDS = {
     "Sharpness Regen": ["Sharpness Regen", "锐能自动累积", "銳能自動累積"],
 }
 NUMERIC = set(FIELDS) - {"Rank Evaluation", "Specialty", "Attribute", "Damage Type"}
-NUMBER_RE = re.compile(r"(?<![\\w.])[-+]?\\d[\\d,]*(?:\\.\\d+)?\\s*%?")
+NUMBER_RE = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?\s*%?")
 
 
 def norm(text: str) -> str:
-    return re.sub(r"\\s+", " ", (text or "")).strip()
+    return re.sub(r"\s+", " ", (text or "")).strip()
 
 
 def parse_number(text: str) -> list[str]:
-    values = NUMBER_RE.findall(text.replace("\\u00a0", " "))
+    values = NUMBER_RE.findall(text.replace("\u00a0", " "))
     return [norm(value).replace(",", "").replace(" ", "") for value in values]
 
 
 def norm_value(value: str) -> str:
-    return re.sub(r"\\s+", "", (value or "").replace(",", "")).casefold()
+    return re.sub(r"\s+", "", (value or "").replace(",", "")).casefold()
 
 
 def extract_header_summary(body_text: str) -> dict:
@@ -48,7 +48,7 @@ def extract_header_summary(body_text: str) -> dict:
     parts = [norm(part) for part in prefix.split("•")]
     if len(parts) < 3:
         return {}
-    specialty = re.sub(r"^\\s*\\d+(?:\\.\\d+)?%\\s*", "", parts[0]).strip()
+    specialty = re.sub(r"^\s*\d+(?:\.\d+)?%\s*", "", parts[0]).strip()
     attribute = parts[1]
     damage_raw = parts[2]
     damage_types = ["Slash / Strike", "Slash/Strike", "Slash", "Strike", "Pierce"]
@@ -82,9 +82,9 @@ def parse_body_panel(body_text: str) -> dict:
     parsed = {}
     for field, aliases in FIELDS.items():
         for label in sorted(aliases, key=len, reverse=True):
-            label_expr = r"PEN(?!\\s+Ratio)" if label.lower() == "pen" else re.escape(label)
+            label_expr = r"PEN(?!\s+Ratio)" if label.lower() == "pen" else re.escape(label)
             pattern = re.compile(
-                rf"(?<!\\w){label_expr}(?!\\w)\\s+(.+?)(?=\\s+(?:{next_label_pattern})(?!\\w)\\s+|$)",
+                rf"(?<!\w){label_expr}(?!\w)\s+(.+?)(?=\s+(?:{next_label_pattern})(?!\w)\s+|$)",
                 re.IGNORECASE,
             )
             match = pattern.search(panel)
