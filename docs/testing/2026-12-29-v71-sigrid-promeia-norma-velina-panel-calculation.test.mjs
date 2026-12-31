@@ -339,3 +339,85 @@ test('Velina is not covered by the product six-slot validator despite the condit
   )(attacks, rollBreakdowns, solve);
   assert.equal(validate('velina', 'm0').status, 'missing-data');
 });
+
+
+const peloisAttackStart = source.indexOf('const ATTACK_CONFIGS = [');
+const peloisAttackEnd = source.indexOf('];', peloisAttackStart);
+const peloisAttackConfigs = JSON.parse(source.slice(source.indexOf('[', peloisAttackStart), peloisAttackEnd + 1));
+const peloisConfig = peloisAttackConfigs.find(x => x.id === 'pelois');
+
+function makePeloisScorer() {
+  const noteStart = source.indexOf('function getCritRateStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
+  const makeStart = source.indexOf('function makeAttackAgent(cfg) {');
+  const makeEnd = source.indexOf('\n    const ATTACK_CONFIGS = [', makeStart);
+  const factory = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL', 'getCritRateStatusNote',
+    source.slice(makeStart, makeEnd) + '; return makeAttackAgent;'
+  )(' [fixed +1000 ATK assumption]', getNote);
+  return factory(peloisConfig);
+}
+
+test('Pelois is executable through ATTACK_CONFIGS and reproduces the M0 benchmark', () => {
+  assert.ok(peloisConfig);
+  assert.equal(peloisConfig.isPen5, true);
+  const agent = makePeloisScorer();
+  assert.equal(agent.name, '佩洛伊斯');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['atk', 'cr', 'cd', 'pen']);
+  const result = variant.score({ atk: 2776, cr: 84.2, cd: 213.2, pen: 27 });
+  assert.ok(Math.abs(result.pct - 100) < 1e-10);
+  assert.equal(result.combatAudit.crIn, 15);
+  assert.equal(result.combatAudit.cdIn, 40);
+  assert.ok(result.notes.some(x => x.includes('99.2%') && x.includes('尚未達 100%')));
+  const crBar = result.bars.find(x => x.name.includes('局外暴擊率'));
+  assert.equal(crBar.max, 84.2);
+  assert.ok(crBar.name.includes('目標 85%'));
+});
+
+test('Pelois reaches 100% combat CR at 85.0% out-of-combat CR and scores above benchmark', () => {
+  const score = makePeloisScorer().variants[0].score;
+  const base = score({ atk: 2776, cr: 84.2, cd: 213.2, pen: 27 }).pct;
+  const fullCrit = score({ atk: 2776, cr: 85.0, cd: 213.2, pen: 27 });
+  assert.ok(Math.abs(base - 100) < 1e-10);
+  assert.ok(Math.abs(fullCrit.pct - 100.57680742104208) < 1e-8);
+  assert.ok(fullCrit.notes.some(x => x.includes('正好 100%')));
+});
+
+test('Pelois one-step sensitivities reproduce the source formula', () => {
+  const score = makePeloisScorer().variants[0].score;
+  assert.ok(Math.abs(score({ atk: 2777, cr: 84.2, cd: 213.2, pen: 27 }).pct - 100.02648305084745) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2776, cr: 84.2, cd: 214.2, pen: 27 }).pct - 100.28248072752454) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2776, cr: 84.2, cd: 213.2, pen: 28 }).pct - 100.06710148428483) < 1e-8);
+});
+
+test('Pelois 54-roll vector is feasible in the actual product six-slot validator', () => {
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.pelois.total, 54);
+  assert.match(rollBreakdowns.pelois.text, /17暴率 24暴傷 5大攻 5小攻 3穿透值/);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(peloisAttackConfigs, rollBreakdowns, solve);
+  const result = validate('pelois', 'm0');
+  assert.equal(result.status, 'feasible');
+  assert.deepEqual(result.target, [17, 24, 5, 5, 3]);
+  assert.equal(result.witness.length, 6);
+});
+
+test('Pelois 5th PEN main plus Puffer 2pc is not fully represented by the source defense model', () => {
+  assert.deepEqual(peloisConfig.discs, ['拂曉生花', '河豚電音']);
+  assert.equal(peloisConfig.isPen5, true);
+  assert.match(source, /const defBase = 953 \* \(cfg\.isPen5 \? 0\.76 : 1\.0\)/);
+  // The model encodes the 24% slot-5 PEN Ratio in 0.76 but has no separate
+  // Puffer Electro 2pc +8% PEN Ratio term in makeAttackAgent().
+  assert.match(source, /"discs":\["拂曉生花","河豚電音"\]/);
+});
