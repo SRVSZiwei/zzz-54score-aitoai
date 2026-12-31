@@ -27,3 +27,14 @@
 - 54詞摘要總數：PASS；大攻／小攻分配：BLOCKED（來源衝突）。
 - 六槽合法配置、官方技能實際轉化、音擎／套裝觸發、隊伍覆蓋與遊戲內面板：未驗證。
 - 本報告不修改產品 HTML、正式公式或玩家資料。
+
+
+## 2027-01-01｜第24位roll衝突與六槽witness重核
+
+- 實際執行makeSupportDefenseAgent scorer：CR100／ATK2422／CD135／ER1.92＝100%；三個非CR欄位105%時公式最高102.5%。
+- W0 S rank替代「索魂影瞳」不變；A/F2P「人為刀俎」CR−12、CD+15、ER+0.60，benchmark面板score95.75%。
+- source衝突：AGENTS.sub為9大攻／4小攻；AGENT_ROLL_BREAKDOWNS與AGENT_FIELD_REASONS為10大攻／3小攻。
+- 在2號ATK flat、4號CD、6號ER主詞條假設下，9／4向量有54詞六槽witness；10／3向量窮舉無解。
+- 尚未核定4號主詞條，不改正式roll資料。
+- Node22 Run 53019560281：183／183 PASS／0 FAIL。
+- 詳見`docs/testing/2027-01-01-v71-agent-panel-calculation-24-dialyn.md`。
