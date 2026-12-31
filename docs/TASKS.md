@@ -1002,3 +1002,22 @@
 - [ ] 最新 HEAD 的 Node／Python workflow parser step 已回報 success；完整 live crawl／candidate comparison 尚在執行，最終結果待 workflow 完成。
 - [ ] 最新候選 manifest 仍只有 v71.12；尚無 v71.15 專屬 manifest，產品識別需在後續建立與核對，不可把 v71.12 manifest 當成 v71.15 manifest。
 - [ ] 100 點矩陣逐項狀態檔仍為 2026-12-26 基準：34 PASS、4 部分、62 BLOCKED；本次只修正爬蟲來源抽取，不足以提升角色公式／六槽／遊戲內驗收狀態。
+
+
+### 2027-01-01｜自動化盤點與 Nanoka 驗證流程重整（Auto 0032）
+
+- [x] 查核 ChatGPT 排程：每日 v71 排程啟用、每日 09:00 Asia/Taipei，最近一次 2026-12-31 執行產出 Auto 0031；週末重大 Bug 巡檢啟用、每週六 19:00，最近一次 2026-12-26 未發現新增重大 Bug。
+- [x] 查核 Repository 12 份 GitHub Actions workflow；沒有 cron／schedule trigger，均為 push／workflow_dispatch 事件觸發。v71.13 Node 22 workflow branch filter 不包含 v71.15。
+- [x] 確認舊 Nanoka live crawl Run 52725122775 爬取 67/67 頁，但 comparison partial：Sunbringer CRIT DMG DOM-only「4」、Roxy Laceration DMG DOM-only「07」。
+- [x] 確認 Run 52876635804 parser compile／9 tests 與 67/67 crawl 成功，report comparison partial；最終 commit 因 concurrent rebase conflict 失敗。Run 52876635814 archive inventory 成功。
+- [x] 確認兩個舊 workflow 並行寫入 generated JSON 會 rebase conflict；Playwright／crawler continue-on-error 會掩蓋失敗；workflow_run branch filter 曾縮排錯誤，Run 52999038199、52999058478 無 job。
+- [x] 將 Nanoka full validation 改成單一串行 workflow：archive inventory → parser tests → Playwright live crawl → raw evidence artifact → comparison → status gate → single commit；移除 continue-on-error；artifact 保留 14 天。
+- [x] archive-only workflow 改為手動 artifact-only，不再與 full workflow 同時寫回 branch。
+- [x] 從 archive inventory artifact 獨立檢查原始 RAR：SHA256 b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009；204 files／16,327,048 uncompressed bytes／67 TXT；67 unique IDs；54 S-Rank、13 A-Rank。
+- [x] 候選 CSV 核對：HP／ATK／DEF／Impact／CRIT Rate 67/67；CRIT DMG 65、Laceration 2、Energy Regen 61、Decibel Regen 6、Sharpness Regen 2；沒有 HP=ATK／HP=DEF／ATK=DEF 整欄相同異常。6 Rupture 的 Decibel Regen 與 2 Armorer 的 Laceration／Sharpness／Energy Regen 欄位保持分離。
+- [ ] Run 52999291506：compile／9 parser tests、RAR inventory、archive artifact、Playwright／Chromium 安裝均 success；完整 live crawl 在本紀錄建立時仍 in_progress，raw crawl artifact／逐欄比對／status gate 尚未完成。
+- [ ] v71.15 專屬 audit manifest 尚未建立；不得沿用 v71.12 manifest 冒充 v71.15。
+- [ ] 100 點矩陣仍依逐項檔案為 34 PASS／4 部分／62 BLOCKED／66 尚未完全通過；本輪不提高角色公式、六槽或實機驗收狀態。
+- [x] 本輪未修改唯一產品 HTML／v70 FIX8／玩家資料；未合併 main、未部署 Sites、未發布玩家版。
+
+稽核報告：`docs/testing/2027-01-01 Auto 0032.md`。
