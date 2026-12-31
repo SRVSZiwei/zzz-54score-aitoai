@@ -670,3 +670,92 @@ test('Aria is missing from the product attack-only validator despite its conditi
   )(attacks, rollBreakdowns, solve);
   assert.equal(validate('aria', 'm0').status, 'missing-data');
 });
+
+
+function makeChinatsuScorer() {
+  const start = source.indexOf('chinatsu: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'chinatsu: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+const chinatsuConditionalWitness = [
+  [4, 1, 2, 2, 0],
+  [6, 0, 1, 1, 1],
+  [4, 1, 2, 2, 0],
+  [4, 1, 2, 2, 0],
+  [3, 1, 3, 2, 0],
+  [3, 1, 2, 3, 0]
+];
+
+test('Chinatsu executable scorer reproduces 3500 ATK, 3720 benchmark and ER thresholds', () => {
+  const agent = makeChinatsuScorer();
+  assert.equal(agent.name, '千夏');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['atk', 'er', 'cr', 'cd']);
+  const score = variant.score;
+  assert.ok(Math.abs(score({ atk: 3720, er: 2.6, cr: 50, cd: 100 }).pct - 100) < 1e-10);
+  assert.ok(Math.abs(score({ atk: 3500, er: 2.6, cr: 50, cd: 100 }).pct - 96) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 3940, er: 2.6, cr: 50, cd: 100 }).pct - 100) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 3720, er: 2.5, cr: 50, cd: 100 }).pct - 99.15384615384617) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 3720, er: 0, cr: 50, cd: 100 }).pct - 78) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 3720, er: 2.6, cr: 52.5, cd: 105 }).pct - 100.3) < 1e-8);
+});
+
+test('Chinatsu M1/M2 are descriptive only and W0 ER delta is 0.10', () => {
+  assert.match(source, /chinatsu: \{\s*minM:\s*1,\s*changes:\s*\{\}/);
+  assert.match(source, /chinatsu: \(w\) => w === 0 \? \{ changes: \{ er: -0\.10 \}/);
+});
+
+test('Chinatsu source 54-roll vector is structurally impossible because slot 2 excludes flat ATK', () => {
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.chinatsu.total, 54);
+  assert.match(rollBreakdowns.chinatsu.text, /24大攻 6小攻 12暴率 12暴傷/);
+  // Six fully upgraded discs have 24 distinct-substat positions (4 per disc).
+  // The source lists only four categories summing all 54 rolls, so each category
+  // would have to occupy every disc. Slot 2 has flat ATK as its main stat and
+  // cannot also contain flat ATK as a substat: contradiction.
+  const listedCategories = ['atkPercent', 'flatATK', 'critRate', 'critDMG'];
+  assert.equal(listedCategories.length * 6, 24);
+  const slot2CategoriesAllowed = listedCategories.filter(x => x !== 'flatATK');
+  assert.equal(slot2CategoriesAllowed.length, 3);
+  assert.ok(slot2CategoriesAllowed.length < 4);
+});
+
+test('Chinatsu has a 53-score-roll plus one filler candidate only if other main slots do not exclude scored categories', () => {
+  const totals = [0, 0, 0, 0, 0];
+  chinatsuConditionalWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[1], 0, 'slot 2 ATK flat main excludes flat ATK');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [24, 5, 12, 12, 1]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Chinatsu is missing from the product attack-only roll validator', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(validate('chinatsu', 'm0').status, 'missing-data');
+});
