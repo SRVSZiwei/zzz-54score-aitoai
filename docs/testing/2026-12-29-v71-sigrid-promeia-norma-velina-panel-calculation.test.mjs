@@ -1191,3 +1191,76 @@ test('Yidhari is outside the product attack-only roll validator', () => {
   assert.equal(rollBreakdowns.yidhari.total,54);
   assert.equal(validate('yidhari','m0').status,'missing-data');
 });
+
+
+function makeLuciaScorer() {
+  const start = source.indexOf('lucia: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'lucia: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+test('Lucia support scorer reproduces 24000 team-buff threshold and 28500 score benchmark', () => {
+  const agent=makeLuciaScorer();
+  assert.equal(agent.name,'盧西婭');
+  const score=agent.variants[0].score;
+  assert.ok(Math.abs(score({hp:28500,er:2.16,cr:50,cd:100}).pct-100)<1e-10);
+  assert.ok(Math.abs(score({hp:24000,er:2.16,cr:50,cd:100}).pct-96)<1e-9);
+  assert.ok(Math.abs(score({hp:27000,er:2.16,cr:50,cd:100}).pct-98.66666666666667)<1e-8);
+  assert.equal(score({hp:30000,er:2.16,cr:50,cd:100}).pct,100);
+  assert.ok(Math.abs(score({hp:28500,er:0,cr:50,cd:100}).pct-78)<1e-9);
+  assert.ok(Math.abs(score({hp:28500,er:2.16,cr:52.5,cd:105}).pct-100.3)<1e-8);
+});
+
+test('Lucia W0 loses 2200 HP but remains above the 24000 team-buff threshold', () => {
+  const score=makeLuciaScorer().variants[0].score;
+  assert.ok(Math.abs(score({hp:26300,er:2.16,cr:50,cd:100}).pct-98.04444444444445)<1e-8);
+  assert.match(source,/lucia: \(w\) => w === 0 \? \{ changes: \{ hp: -2200 \}/);
+  assert.match(source,/lucia: \{\s*minM:\s*1,\s*changes:\s*\{\}/);
+});
+
+test('Lucia source 54-roll vector is structurally impossible because slot 1 excludes flat HP', () => {
+  const rollStart=source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd=source.indexOf('\n    };',rollStart);
+  const rollBreakdowns=new Function('return '+source.slice(source.indexOf('{',rollStart),rollEnd+6))();
+  assert.equal(rollBreakdowns.lucia.total,54);
+  assert.match(rollBreakdowns.lucia.text,/22大生 8小生 12暴率 12暴傷/);
+  const categories=['hpPercent','flatHP','critRate','critDMG'];
+  assert.equal(categories.length*6,24);
+  assert.equal(categories.filter(x=>x!=='flatHP').length,3);
+});
+
+test('Lucia has a 53-score-roll plus one filler candidate only if slots 4/5 do not exclude scored categories', () => {
+  const totals=[0,0,0,0,0];
+  zhaoConditionalWitness.forEach((row,index)=>{
+    assert.equal(row.reduce((a,b)=>a+b,0),9);
+    assert.equal(row.filter(x=>x>0).length,4);
+    if(index===0)assert.equal(row[1],0,'slot 1 flat HP main excludes flat HP');
+    row.forEach((x,k)=>{totals[k]+=x;});
+  });
+  assert.deepEqual(totals,[22,7,12,12,1]);
+  assert.equal(totals.reduce((a,b)=>a+b,0),54);
+});
+
+test('Lucia is outside the product attack-only roll validator', () => {
+  const attackStart=source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd=source.indexOf('];',attackStart);
+  const attacks=JSON.parse(source.slice(source.indexOf('[',attackStart),attackEnd+1));
+  const rollStart=source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd=source.indexOf('\n    };',rollStart);
+  const rollBreakdowns=new Function('return '+source.slice(source.indexOf('{',rollStart),rollEnd+6))();
+  const solveStart=source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd=source.indexOf('\n    function validateRollBreakdown',solveStart);
+  const validateStart=source.indexOf('    function validateRollBreakdown(');
+  const validateEnd=source.indexOf('\n    function renderRollLegalityStatus',validateStart);
+  const solve=new Function(source.slice(solveStart,solveEnd)+'; return solveRollSlotWitness;')();
+  const validate=new Function(
+    'ATTACK_CONFIGS','AGENT_ROLL_BREAKDOWNS','solveRollSlotWitness',
+    source.slice(validateStart,validateEnd)+'; return validateRollBreakdown;'
+  )(attacks,rollBreakdowns,solve);
+  assert.equal(validate('lucia','m0').status,'missing-data');
+});
