@@ -1018,7 +1018,7 @@
 - [x] Run 52999291506：compile／9 parser tests、RAR inventory、Playwright／Chromium 安裝、67/67 live crawl、raw artifact 上傳及逐欄比較均完成；67 unique IDs、missing 0、extra 0、mismatch 0、candidate-only 0、live-only 0；Sunbringer CRIT DMG 與 Roxy Laceration DMG 共 2 欄維持空白＋ambiguous，validation status partial，status gate failure 為預期人工檢視阻擋，不是 crawler failure。
 - [x] Raw live artifact ID 18343363799，271 files，SHA256 7048c74ecbe6fb3c388e2388033e9290ee614be555ebc679dc3ee0e879d09449；per-field evidence 已核對兩筆 DOM-only 假值的來源容器。
 - [x] 建立 `docs/builds/v71.15-audit-manifest.json`；明確標示 audit-only、非新產品 release，保留 save_schema_version=null 與 v70 FIX8 唯讀。
-- [ ] 100 點矩陣仍依逐項檔案為 34 PASS／4 部分／62 BLOCKED／66 尚未完全通過；本輪不提高角色公式、六槽或實機驗收狀態。
+- [x] 重新逐項讀取 100 點矩陣並計數：34 PASS／4 部分／62 BLOCKED／66 尚未完全通過；本輪不提高角色公式、六槽或實機驗收狀態。
 - [x] 本輪未修改唯一產品 HTML／v70 FIX8／玩家資料；未合併 main、未部署 Sites、未發布玩家版。
 
 稽核報告：`docs/testing/2027-01-01 Auto 0032.md`。
