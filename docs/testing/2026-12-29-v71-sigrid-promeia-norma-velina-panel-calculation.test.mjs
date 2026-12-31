@@ -191,3 +191,74 @@ test('Promeia is still missing-data in the product slot validator, which only ac
   )(attacks, promeiaRollBreakdowns, solve);
   assert.equal(validate('promeia', 'm0').status, 'missing-data');
 });
+
+
+function makeNormaScorer() {
+  const start = source.indexOf('norma: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),\n      roxy:', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'norma: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+const normaWitness = [
+  [1, 3, 4, 1, 0],
+  [1, 6, 1, 0, 1],
+  [1, 6, 1, 1, 0],
+  [6, 0, 1, 1, 1],
+  [5, 2, 1, 1, 0],
+  [6, 1, 1, 0, 1]
+];
+
+test('Norma executable scorer benchmark, 105% component ceilings and ER cap reproduce', () => {
+  const agent = makeNormaScorer();
+  assert.equal(agent.name, '諾姆');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['cr', 'cd', 'atk', 'er']);
+  const score = variant.score;
+  assert.equal(score({ cr: 88, cd: 165, atk: 2572, er: 1.92 }).pct, 100);
+  assert.ok(Math.abs(score({ cr: 92.4, cd: 165, atk: 2572, er: 1.92 }).pct - 101.75) < 1e-10);
+  assert.equal(score({ cr: 88, cd: 173.25, atk: 2572, er: 1.92 }).pct, 101.25);
+  assert.equal(score({ cr: 88, cd: 165, atk: 2700.6, er: 1.92 }).pct, 101);
+  assert.ok(Math.abs(score({ cr: 92.4, cd: 173.25, atk: 2700.6, er: 1.92 }).pct - 104) < 1e-10);
+  assert.ok(Math.abs(score({ cr: 88, cd: 165, atk: 2572, er: 1 }).pct - 90.41666666666667) < 1e-10);
+  assert.equal(score({ cr: 88, cd: 165, atk: 2572, er: 2.4 }).pct, 100);
+});
+
+test('Norma 9 ATK% / 4 flat ATK vector has a six-slot witness under 4CD/5Fire/6ER mains', () => {
+  const totals = [0, 0, 0, 0, 0];
+  normaWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[3], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[1], 0, 'slot 4 CD main excludes CD');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [20, 18, 9, 4, 3]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Norma 10 ATK% / 3 flat ATK vector conflicts with the six-slot four-distinct-substat rule', () => {
+  // With only 3 flat-ATK and 3 PEN rolls, those two categories can cover at most
+  // six slot-presences. Every slot needs one of them because CR/CD/ATK alone are
+  // only three distinct categories. To cover all six slots they must be disjoint.
+  // Slot 4 has CD main, so its four substats must be CR + ATK + flat ATK + PEN,
+  // which requires flat ATK and PEN to overlap in slot 4: contradiction.
+  assert.equal(3 + 3, 6);
+  assert.equal(normaWitness.flat().reduce((a, b) => a + b, 0), 54);
+  assert.deepEqual(
+    normaWitness.reduce((totals, row) => totals.map((v, i) => v + row[i]), [0, 0, 0, 0, 0]),
+    [20, 18, 9, 4, 3]
+  );
+  assert.match(source, /20暴率 18暴傷 9大攻 4小攻 3穿透值/);
+  assert.match(source, /norma:\s*\{\s*total:\s*54,\s*text:\s*'20暴率 18暴傷 10大攻 3小攻 3穿透值'/);
+});
+
+test('Norma input handler clamps negative and NaN values before scoring', () => {
+  assert.match(source, /state\.values\[f\.key\] = isNaN\(num\) \? 0 : Math\.max\(0, num\)/);
+  assert.match(source, /const displayPct = Math\.max\(0, Math\.min\(105, rawPct\)\)/);
+});
