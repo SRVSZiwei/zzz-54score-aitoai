@@ -1041,3 +1041,20 @@
 - [ ] 下一位：第 4／60 位儀玄（yixuan）。
 
 報告：`docs/testing/2027-01-01-v71-legacy-csv-audit.md`、`docs/testing/2027-01-01-v71-agent-panel-calculation-03-shunguang.md`、`docs/testing/2027-01-01 Auto 0033.md`。
+
+
+### 2027-01-01｜第 4／60 位儀玄 M0／M1 逐項核算（Auto 0034）
+
+- [x] 依 ORDER_KEYS 確認儀玄（yixuan）第 4／60 位，分開核對 M0 與 M1。
+- [x] 對照 HP／ATK／CR／CD 四欄 fields、score 與 bars；重算共同 sheer 3,347.8。
+- [x] M0 calcP 13,725.98／100%；M1 calcP 14,368.7576／100%；完成 HP、ATK、CR、CD 邊界與敏感度。
+- [x] 確認 M0 有效 CR 封頂 68%／欄位極限 69.8%；M1 有效封頂 58%／欄位極限 60.2%；依 F-188 保留理論極限面板，不要求玩家降低暴率。
+- [x] 確認 M1 相對 M0 為 CR -4 詞／CD +4 詞，即 -9.6% CR／+19.2% CD。
+- [x] 依明示主詞條假設建立 M0／M1 兩組 54 詞六槽 witness；每槽 9 次、4 種不同副詞條、主副詞條互斥符合假設。
+- [x] 確認產品 ATTACK_CONFIGS 不含 yixuan，現行六槽 validator 回傳 missing-data；不誤判為 infeasible。
+- [x] 擴充 Yixuan 測試 4 項；完整 test 檔隔離 JavaScript 執行 11／11 PASS（非 Node node:test）。
+- [ ] GitHub Actions Node 22 對本輪新增 Yixuan 測試尚無對應 run；待取得實際 CI，不標 PASS。
+- [ ] 官方主詞條／音碟／技能／專武與 +900 盧西婭增益來源、遊戲內面板及輪轉仍待核實。
+- [ ] 下一位：第 5／60 位星見雅（miyabi）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-04-yixuan.md`、`docs/testing/2027-01-01 Auto 0034.md`。
