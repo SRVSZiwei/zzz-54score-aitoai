@@ -111,7 +111,7 @@ calcP = atkIn × apIn × defMult × amMult
 
 - 既有 Severian／Phoenix 測試已覆蓋 Phoenix 基準、AP floor、AM 65%／100%邊界、ATK／AP／PEN敏感度、AM proxy差異與52詞手工 witness。
 - 本輪新增：核對 Phoenix 的 roll breakdown 來源，並確認產品 validator 對 Phoenix 回傳 missing-data。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53003722982`：Node 22，114 tests／114 PASS／0 FAIL；新增的 Phoenix roll registry 與 validator missing-data 測試全數通過。
 - [x] 依 ORDER_KEYS 確認第 9／60 位。
 - [x] 重算 benchmark calcP 855,866.3414057886。
 - [x] 實算 ATK／AP／AM／PEN 邊界。
