@@ -852,7 +852,7 @@ test('Zhao is missing from the product attack-only roll validator', () => {
 
 function makeSBillyScorer() {
   const start = source.indexOf('s_billy: makeRuptureAgent({');
-  const end = source.indexOf('\n      }),', start);
+  const end = source.indexOf('}),', start);
   assert.ok(start >= 0 && end > start);
   const inner = source.slice(start + 's_billy: makeRuptureAgent({'.length, end);
   const noteStart = source.indexOf('function getCritRateStatusNote(');
