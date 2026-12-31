@@ -112,10 +112,12 @@ test('Severian 54-roll six-slot witness respects main/substat exclusions and per
     { main: 'ATK', rolls: { CR: 3, CD: 3, ATKp: 2, ATK: 0, PEN: 1 } },
     { main: 'DEF', rolls: { CR: 5, CD: 2, ATKp: 1, ATK: 1, PEN: 0 } },
     { main: 'CD', rolls: { CR: 6, CD: 0, ATKp: 1, ATK: 1, PEN: 1 } },
-    { main: 'PEN%', rolls: { CR: 6, CD: 1, ATKp: 1, ATK: 1, PEN: 0 } },
+    { main: 'Wind DMG (assumed; isPen5=false)', rolls: { CR: 6, CD: 1, ATKp: 1, ATK: 1, PEN: 0 } },
     { main: 'ATK%', rolls: { CR: 6, CD: 1, ATKp: 0, ATK: 1, PEN: 1 } }
   ];
   const totals = { CR: 0, CD: 0, ATKp: 0, ATK: 0, PEN: 0 };
+  assert.equal(attack.isPen5, false, 'Severian does not use PEN ratio as slot 5 main stat');
+  assert.ok(rows[4].main.startsWith('Wind DMG'), 'slot 5 Wind DMG is an explicit assumption, not PEN ratio');
   for (const row of rows) {
     const used = Object.entries(row.rolls).filter(([, n]) => n > 0).map(([k]) => k);
     assert.equal(used.length, 4);
