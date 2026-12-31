@@ -14,10 +14,98 @@ const reasons=source.slice(reasonStart,reasonEnd);
 function norma(cr,cd,atk,er){return (.35*Math.min(1.05,cr/88)+.25*Math.min(1.05,cd/165)+.20*Math.min(1.05,atk/2572)+.20*Math.min(1,er/1.92))*100;}
 function velina(atk,ap,er,pen){const atkIn=Math.max(0,atk)+1000,apIn=Math.max(100,ap),erMult=.72+.28*Math.min(1,Math.max(0,((er||1.2)-1.2)/(2.88-1.2))),defMult=794/(Math.max(1,953-Math.max(0,pen))+794);return atkIn*apIn*erMult*defMult;}
 test('ORDER_KEYS confirms positions 12-15 in the 60-agent roster',()=>{assert.equal(order.length,60);assert.deepEqual(order.slice(11,15),['sigrid','promeia','norma','velina']);});
-test('Sigrid and Promeia have roster metadata but no executable AGENTS or field-reason config',()=>{assert.ok(!agents.includes('sigrid:'));assert.ok(!agents.includes('promeia:'));assert.ok(!reasons.includes('sigrid:'));assert.ok(!reasons.includes('promeia:'));assert.match(source,/sigrid:\s*\{\s*minM:\s*1/);assert.match(source,/promeia:\s*\{\s*minM:\s*1/);});
+test('Sigrid is executable via ATTACK_CONFIGS while Promeia remains preview-only',()=>{assert.ok(!agents.includes('sigrid:'));assert.ok(!agents.includes('promeia:'));assert.ok(!reasons.includes('sigrid:'));assert.ok(!reasons.includes('promeia:'));const a=source.indexOf('const ATTACK_CONFIGS = [');const b=source.indexOf('];',a);const configs=JSON.parse(source.slice(source.indexOf('[',a),b+1));assert.ok(configs.some(x=>x.id==='sigrid'));assert.ok(!configs.some(x=>x.id==='promeia'));assert.match(source,/ATTACK_CONFIGS\.forEach\(c => \{ AGENTS\[c\.id\] = makeAttackAgent\(c\); \}\)/);assert.match(source,/sigrid:\s*\{\s*minM:\s*1/);assert.match(source,/promeia:\s*\{\s*minM:\s*1/);});
 test('Sigrid and Promeia roll summaries are registered and sum to 54 and 52',()=>{assert.match(source,/sigrid:\s*\{\s*total:\s*54,\s*text:\s*'12暴率 20暴傷 14大攻 5小攻 3穿透值'/);assert.match(source,/promeia:\s*\{\s*total:\s*52,\s*text:\s*'30精通 11大攻 5小攻 6穿透值（2\/4號互斥上限）'/);});
 test('Norma source formula and benchmark reproduce 100 percent',()=>{assert.match(source,/norma: makeSupportDefenseAgent\(/);assert.match(source,/0\.35 \* Math\.min\(1\.05, v\.cr \/ 88\)/);assert.match(source,/0\.25 \* Math\.min\(1\.05, v\.cd \/ 165\)/);assert.match(source,/0\.20 \* Math\.min\(1\.05, v\.atk \/ 2572\)/);assert.match(source,/0\.20 \* Math\.min\(1\.0, v\.er \/ 1\.92\)/);assert.equal(norma(88,165,2572,1.92),100);});
 test('Norma component over-target ceilings and ER cap reproduce',()=>{assert.ok(Math.abs(norma(92.4,165,2572,1.92)-101.75)<1e-10);assert.equal(norma(88,173.25,2572,1.92),101.25);assert.equal(norma(88,165,2700.6,1.92),101);assert.ok(Math.abs(norma(88,165,2572,1)-90.41666666666667)<1e-10);assert.equal(norma(88,165,2572,1.92),norma(88,165,2572,2.5));});
 test('Norma source roll text conflict is present and recorded, both total 54',()=>{assert.match(source,/sub: '54 詞極限：[\s\S]*?20暴率 18暴傷 9大攻 4小攻 3穿透值'/);assert.match(source,/norma:\s*\{\s*total:\s*54,\s*text:\s*'20暴率 18暴傷 10大攻 3小攻 3穿透值'/);assert.match(source,/norma:\s*\{\s*cr: '高達 88%[\s\S]*?10 大攻\+3 小攻/);});
 test('Velina benchmark calcP and ER/AP/PEN boundaries reproduce',()=>{assert.match(source,/const erMult = 0\.72 \+ 0\.28 \* Math\.min\(1, Math\.max\(0, \(\(s\.er \|\| 1\.2\) - 1\.2\) \/ \(2\.88 - 1\.2\)\)\)/);const base=velina(2523,578,2.88,54);assert.ok(Math.abs(base-955001.4388659184)<1e-8);assert.ok(Math.abs(velina(2523,578,1.2,54)/base*100-72)<1e-10);assert.ok(Math.abs(velina(2523,578,2.04,54)/base*100-86)<1e-10);assert.ok(Math.abs(velina(2523,100,2.88,54)/base*100-17.301038062283737)<1e-9);assert.ok(Math.abs(velina(2523,578,2.88,952)/base*100-212.95597484276732)<1e-9);});
 test('Shared slot validator is restricted to attack configs and 54-roll data',()=>{assert.match(source,/if\(!ATTACK_CONFIGS\.some\(c=>c\.id===agentId\)\)return \{status:'missing-data'/);assert.match(source,/if\(!b\|\|b\.total!==54\)return \{status:'missing-data'/);});
+
+const sigridAttackStart = source.indexOf('const ATTACK_CONFIGS = [');
+const sigridAttackEnd = source.indexOf('];', sigridAttackStart);
+const sigridAttackConfigs = JSON.parse(source.slice(source.indexOf('[', sigridAttackStart), sigridAttackEnd + 1));
+const sigridConfig = sigridAttackConfigs.find(x => x.id === 'sigrid');
+const sigridRollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const sigridRollEnd = source.indexOf('\n    };', sigridRollStart);
+const sigridRollBreakdowns = new Function(
+  'return ' + source.slice(source.indexOf('{', sigridRollStart), sigridRollEnd + 6)
+)();
+const sigridWitness = [
+  [1, 1, 6, 1, 0],
+  [1, 2, 5, 0, 1],
+  [1, 6, 1, 1, 0],
+  [6, 0, 1, 1, 1],
+  [1, 6, 1, 1, 0],
+  [2, 5, 0, 1, 1]
+];
+
+function makeSigridScorer() {
+  const noteStart = source.indexOf('function getCritRateStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
+  const makeStart = source.indexOf('function makeAttackAgent(cfg) {');
+  const makeEnd = source.indexOf('\n    const ATTACK_CONFIGS = [', makeStart);
+  const factory = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL',
+    'getCritRateStatusNote',
+    source.slice(makeStart, makeEnd) + '; return makeAttackAgent;'
+  )(' [fixed +1000 ATK assumption]', getNote);
+  return factory(sigridConfig).variants[0].score;
+}
+
+test('Sigrid 54-roll vector has a conditional six-slot witness', () => {
+  assert.equal(sigridRollBreakdowns.sigrid.total, 54);
+  assert.match(sigridRollBreakdowns.sigrid.text, /12暴率 20暴傷 14大攻 5小攻 3穿透值/);
+  const totals = [0, 0, 0, 0, 0];
+  sigridWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[3], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[1], 0, 'slot 4 CD main excludes CD');
+    if (index === 5) assert.equal(row[2], 0, 'slot 6 ATK% main excludes ATK%');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [12, 20, 14, 5, 3]);
+});
+
+test('Sigrid executable scorer gives 100% at 99.8% combat CR and exposes a bar-target mismatch', () => {
+  assert.ok(sigridConfig);
+  assert.equal(sigridConfig.isPen5, true);
+  const score = makeSigridScorer();
+  const result = score({ atk: 3211, cr: 33.8, cd: 270.8, pen: 27 });
+  assert.ok(Math.abs(result.pct - 100) < 1e-10);
+  assert.ok(result.notes.some(x => x.includes('99.8%') && x.includes('尚未達 100%')));
+  const crBar = result.bars.find(x => x.name.includes('局外暴擊率'));
+  assert.equal(crBar.max, 33.8);
+  assert.ok(crBar.name.includes('目標 34%'));
+  const fullCrit = score({ atk: 3211, cr: 34.0, cd: 270.8, pen: 27 });
+  assert.ok(fullCrit.pct > 100, '34.0% CR reaches 100% combat CR and improves score over the 33.8% benchmark');
+});
+
+test('Sigrid 13 CR / 19 CD alternative is legal but scores below the 12 CR / 20 CD benchmark', () => {
+  const score = makeSigridScorer();
+  const base = score({ atk: 3211, cr: 33.8, cd: 270.8, pen: 27 }).pct;
+  const alt = score({ atk: 3211, cr: 36.2, cd: 266.0, pen: 27 }).pct;
+  assert.ok(Math.abs(base - 100) < 1e-10);
+  assert.ok(Math.abs(alt - 98.98132129824488) < 1e-8);
+  assert.ok(alt < base);
+});
+
+test('Sigrid is feasible in the actual product six-slot validator', () => {
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(sigridAttackConfigs, sigridRollBreakdowns, solve);
+  const result = validate('sigrid', 'm0');
+  assert.equal(result.status, 'feasible');
+  assert.equal(result.witness.length, 6);
+});
