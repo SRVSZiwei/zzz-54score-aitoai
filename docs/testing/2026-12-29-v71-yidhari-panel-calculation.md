@@ -31,3 +31,14 @@
 - +900盧西婭貫穿假設與+32%進戰CR的實際觸發／覆蓋：未驗證，屬模型前提。
 - 六槽配置、官方技能倍率、實機面板及實戰循環：未驗證。
 - 本報告不修改產品 HTML、正式公式或玩家資料。
+
+
+## 2027-01-01｜第25位六槽witness與W0核對
+
+- 實際執行makeRuptureAgent scorer：Sheer3353、CR進戰封頂、CDin3.148，calcP13,908.244，100%。
+- +900貫穿力是0+1盧西婭隊伍假設；不是伊德海莉個人面板。
+- 局外CR有效目標68.0%，benchmark68.6超0.6%，bar max與有效目標不同步。
+- 54詞摘要5HP%／5flat HP／3ATK%／20CR／21CD，在1號flat HP、4號CD、6號HP%假設下有六槽witness。
+- W0只改CR+12／HP−1200，makeRuptureAgent仍固定crInBonus32；需核實替代音擎進戰CR。
+- Node22 Run 53019759472：187／187 PASS／0 FAIL。
+- 詳見`docs/testing/2027-01-01-v71-agent-panel-calculation-25-yidhari.md`。
