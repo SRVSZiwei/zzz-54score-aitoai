@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-30T09:59:21.902637+00:00",
+  "generated_at_utc": "2026-12-31T01:17:11.993300+00:00",
   "status": "partial",
   "live_dir": "nanoka_crawl_output",
   "candidate_csv": "docs/testing/generated/nanoka-agents-reconciled-candidate.csv",
   "manifest": {
     "source": "https://zzz.nanoka.cc",
     "index_url": "https://zzz.nanoka.cc/character",
-    "run_stamp": "20261230T095254Z",
+    "run_stamp": "20261231T011206Z",
     "discovered_ids": [
       1011,
       1021,
