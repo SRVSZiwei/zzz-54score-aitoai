@@ -1153,3 +1153,19 @@
 - [ ] 下一位：第 11／60 位 Claret（claret）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-10-roxy.md`、`docs/testing/2027-01-01 Auto 0040.md`。
+
+
+### 2027-01-01｜第 11／60 位克拉蕾公式、54 詞主詞條可行性與穿透模型核對（Auto 0041）
+
+- [x] 依 ORDER_KEYS 確認克拉蕾（claret）第 11／60 位。
+- [x] 重算 DEF／CR／CD／PEN benchmark calcP 9,887.492732558138／100%。
+- [x] 確認二次銳暴有效封頂局外CR129%，benchmark130.5%多1.5%無額外收益。
+- [x] 確認CD不直接進score，因0.35 CD→CR轉化已包含在CR欄位。
+- [x] 54詞向量在5號PEN%主詞條下有witness；在5號DEF%主詞條下因四槽都需PEN、但只有3詞而無解。
+- [x] 確認5號PEN%主詞條未被score建模（score只計flat PEN），列為待核定缺口。
+- [x] 確認產品validator因Claret不在ATTACK_CONFIGS而回傳missing-data。
+- [x] GitHub Actions Run 53004624537：Node 22，126／126 PASS／0 FAIL。
+- [ ] 負責人核定5號DEF%／PEN%正式選擇與穿透率計分方式；官方主詞條、隊伍減防及遊戲內面板驗證。
+- [ ] 下一位：第 12／60 位伊德海莉（yidhari）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-11-claret.md`、`docs/testing/2027-01-01 Auto 0041.md`。
