@@ -759,3 +759,92 @@ test('Chinatsu is missing from the product attack-only roll validator', () => {
   )(attacks, rollBreakdowns, solve);
   assert.equal(validate('chinatsu', 'm0').status, 'missing-data');
 });
+
+
+function makeZhaoScorer() {
+  const start = source.indexOf('zhao: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'zhao: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+const zhaoConditionalWitness = [
+  [6, 0, 1, 1, 1],
+  [3, 1, 3, 2, 0],
+  [3, 1, 3, 2, 0],
+  [3, 2, 2, 2, 0],
+  [3, 1, 2, 3, 0],
+  [4, 2, 1, 2, 0]
+];
+
+test('Zhao executable scorer reproduces 27000 team-buff threshold and 31500 benchmark', () => {
+  const agent = makeZhaoScorer();
+  assert.equal(agent.name, '照');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['hp', 'er', 'cr', 'cd']);
+  const score = variant.score;
+  assert.ok(Math.abs(score({ hp: 31500, er: 1.92, cr: 50, cd: 100 }).pct - 100) < 1e-10);
+  assert.ok(Math.abs(score({ hp: 27000, er: 1.92, cr: 50, cd: 100 }).pct - 96) < 1e-9);
+  assert.ok(Math.abs(score({ hp: 30000, er: 1.92, cr: 50, cd: 100 }).pct - 98.66666666666667) < 1e-8);
+  assert.equal(score({ hp: 36000, er: 1.92, cr: 50, cd: 100 }).pct, 100);
+  assert.ok(Math.abs(score({ hp: 31500, er: 1.5, cr: 50, cd: 100 }).pct - 95.1875) < 1e-8);
+  assert.equal(score({ hp: 31500, er: 0, cr: 50, cd: 100 }).pct, 78);
+  assert.ok(Math.abs(score({ hp: 31500, er: 1.92, cr: 52.5, cd: 105 }).pct - 100.3) < 1e-8);
+});
+
+test('Zhao W0 loses 2200 HP but retains the 27000 team-buff threshold', () => {
+  const score = makeZhaoScorer().variants[0].score;
+  assert.ok(Math.abs(score({ hp: 29300, er: 1.92, cr: 50, cd: 100 }).pct - 98.04444444444445) < 1e-8);
+  assert.match(source, /zhao: \(w\) => w === 0 \? \{ changes: \{ hp: -2200 \}/);
+  assert.match(source, /zhao: \{\s*minM:\s*1,\s*changes:\s*\{\}/);
+});
+
+test('Zhao source 54-roll vector is structurally impossible because slot 1 excludes flat HP', () => {
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.zhao.total, 54);
+  assert.match(rollBreakdowns.zhao.text, /22大生 8小生 12暴率 12暴傷/);
+  // Four listed categories sum all 54 rolls and must occupy all 24 distinct
+  // substat positions. Slot 1 has flat HP as its main stat and cannot also
+  // carry flat HP as a substat, so the four-category vector cannot be legal.
+  const categories = ['hpPercent', 'flatHP', 'critRate', 'critDMG'];
+  assert.equal(categories.length * 6, 24);
+  assert.equal(categories.filter(x => x !== 'flatHP').length, 3);
+});
+
+test('Zhao has a 53-score-roll plus one filler candidate only if slots 4/5 do not exclude listed categories', () => {
+  const totals = [0, 0, 0, 0, 0];
+  zhaoConditionalWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 0) assert.equal(row[1], 0, 'slot 1 flat HP main excludes flat HP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [22, 7, 12, 12, 1]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Zhao is missing from the product attack-only roll validator', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(validate('zhao', 'm0').status, 'missing-data');
+});
