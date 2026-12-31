@@ -8,3 +8,13 @@
 本次逐項核對生命、攻擊、防禦、暴率、暴傷、穿透值／穿透率、異常精通、異常掌控、回能、衝擊、屬性傷害／抗性、減防／無視防禦、失衡傷害、技能倍率、追加／連攜攻擊、音擎、驅動盤、影畫、層數與持續時間、隊伍增益。只有下列列明的欄位實際進入現行 scorer；未列入者不得宣稱已被分數涵蓋。技能倍率、隊伍循環及條件式效果沒有可供此公式直接運算的完整參數時，列為「實戰價值／未計分」，不是默認為零。
 
 六槽合法性必須有每槽主詞條與副詞條配置 witness；僅有總詞數加總不等於合法配置證明。官方技能數據、遊戲內面板與實機測試另列，不以靜態程式碼取代。
+
+
+## 2027-01-01｜勘誤：Aria有ANOM_CONFIGS executable scorer
+
+- 舊報告只檢查AGENTS字面物件，錯判Aria沒有scorer；實際ANOM_CONFIGS包含Aria，會由makeAnomalyAgent動態建立。
+- M0 benchmark ATK2530／AP608／AM164／PEN54，calcP 1,006,565.0088600118，正規化100%。
+- AM proxy在106.6（164的65%）以下封底95.8%，164封頂；AP100為下限、AP486.4為80%參考線、AP609可超過100%。
+- 建立52計分roll＋2 HP% filler六槽witness；產品validator只支援ATTACK_CONFIGS，對Aria回傳missing-data。
+- Node22 Run 53017726933：160／160 PASS／0 FAIL。
+- 詳見`docs/testing/2027-01-01-v71-agent-panel-calculation-19-aria.md`。
