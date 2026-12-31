@@ -113,7 +113,8 @@ Roxy fields 已包含 ER，`makeSupportDefenseAgent()` 不會再包裝第二層 
 ## 六、Node 22 測試與驗收
 
 - 新增測試：Roxy 54詞來源、4號CR／CD兩組 witness、F-179 76%門檻、ER wrapper不重複、validator missing-data。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53004185240`：Node 22，120 tests／120 PASS／0 FAIL；新增的雙主詞條 witness、F-179 精度邊界、ER 單次計分與 validator 測試全數通過。
+- 中間曾有測試 harness 失敗：source 變數名稱與提示文案斷言不一致；已修正測試本身，未修改產品 HTML。最終 run 為 120／120 PASS。
 - [x] 依 ORDER_KEYS 確認第 10／60 位。
 - [x] 重算 CR／ER／CD／ATK 權重與100% benchmark。
 - [x] 實算 CR76、ER3.12、CD／ATK 1.05 上限及100.3%反例。
