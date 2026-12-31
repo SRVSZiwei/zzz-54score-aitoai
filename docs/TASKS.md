@@ -1053,7 +1053,7 @@
 - [x] 依明示主詞條假設建立 M0／M1 兩組 54 詞六槽 witness；每槽 9 次、4 種不同副詞條、主副詞條互斥符合假設。
 - [x] 確認產品 ATTACK_CONFIGS 不含 yixuan，現行六槽 validator 回傳 missing-data；不誤判為 infeasible。
 - [x] 擴充 Yixuan 測試 4 項；完整 test 檔隔離 JavaScript 執行 11／11 PASS（非 Node node:test）。
-- [ ] GitHub Actions Node 22 對本輪新增 Yixuan 測試尚無對應 run；待取得實際 CI，不標 PASS。
+- [x] GitHub Actions Run 53002088238：Node 22，97／97 PASS／0 FAIL；Yixuan 新增四項測試全數通過。
 - [ ] 官方主詞條／音碟／技能／專武與 +900 盧西婭增益來源、遊戲內面板及輪轉仍待核實。
 - [ ] 下一位：第 5／60 位星見雅（miyabi）。
 
