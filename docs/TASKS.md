@@ -1267,3 +1267,17 @@
 - [ ] 下一位：第19／60位愛芮（aria）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-18-nangongyu.md`。
+
+
+### 2027-01-01｜第19／60位愛芮 ANOM_CONFIGS scorer與52詞witness（Auto 0048）
+
+- [x] 更正Aria舊BLOCKED判斷：ANOM_CONFIGS包含Aria，makeAnomalyAgent動態建立scorer。
+- [x] M0 benchmark ATK2530／AP608／AM164／PEN54，calcP 1,006,565.0088600118／100%。
+- [x] AM65% floor、AM164 cap、AP100 floor、AP486.4 80%參考線、AP609超基準已實算。
+- [x] 建立30AP／11ATK%／5flat ATK／6PEN＋2HP% filler六槽witness。
+- [x] 確認產品validator只支援ATTACK_CONFIGS，對Aria回傳missing-data，非scorer缺失。
+- [x] Node22 Run 53017726933：160／160 PASS／0 FAIL。
+- [ ] 官方專武、核心被動、法厄同4件套、M1/M2與實戰異放倍率驗證；異常52詞validator支援。
+- [ ] 下一位：第20／60位千夏（chinatsu）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-19-aria.md`。
