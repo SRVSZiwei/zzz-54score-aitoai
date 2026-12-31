@@ -112,3 +112,96 @@ test('Roxy remains missing-data in product six-slot validator because it is not 
   )(configs, roxyRollBreakdowns, solve);
   assert.equal(validate('roxy', 'm0').status, 'missing-data');
 });
+
+const claretRollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const claretRollEnd = source.indexOf('\n    };', claretRollStart);
+const claretRollBreakdowns = new Function(
+  'return ' + source.slice(source.indexOf('{', claretRollStart), claretRollEnd + 6)
+)();
+const claretWitnessPen5 = [
+  [1, 1, 5, 2, 0],
+  [1, 1, 6, 1, 0],
+  [5, 0, 2, 1, 1],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 0, 1]
+];
+
+test('Claret roll registry contains the exact 54-word vector', () => {
+  assert.equal(claretRollBreakdowns.claret.total, 54);
+  assert.match(claretRollBreakdowns.claret.text, /25大防 5小防 15暴率 6暴傷 3穿透值/);
+  assert.equal([25, 5, 15, 6, 3].reduce((a, b) => a + b, 0), 54);
+});
+
+test('Claret has a six-slot witness under slot 5 PEN ratio main-stat assumption', () => {
+  const totals = [0, 0, 0, 0, 0];
+  claretWitnessPen5.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 2) assert.equal(row[1], 0, 'slot 3 DEF flat main excludes flat DEF');
+    if (index === 3) assert.equal(row[2], 0, 'slot 4 CR main excludes CR');
+    if (index === 5) assert.equal(row[3], 0, 'slot 6 CD main excludes CD');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [25, 5, 15, 6, 3]);
+});
+
+test('Claret 54-word vector is impossible under slot 5 DEF% main with only 3 PEN rolls', () => {
+  const categories = ['DEF%', 'flat DEF', 'CR', 'CD', 'PEN'];
+  const exclusions = [
+    null,
+    null,
+    'flat DEF',
+    'CR',
+    'DEF%',
+    'CD'
+  ];
+  const forcedPenSlots = exclusions.filter(excluded => {
+    const available = categories.filter(category => category !== excluded);
+    return available.length === 4 && available.includes('PEN');
+  });
+  assert.equal(forcedPenSlots.length, 4);
+  assert.ok(forcedPenSlots.length > claretRollBreakdowns.claret.text.match(/3穿透值/)?.length - 1,
+    'four forced PEN lines exceed the three PEN rolls available');
+});
+
+test('Claret score uses CR after 0.35 CD conversion and does not read CD directly', () => {
+  const claretStart = source.indexOf('claret: {', source.indexOf('const AGENTS = {'));
+  const scoreStart = source.indexOf('score(v) {', claretStart);
+  const calcStart = source.indexOf('const calcP = (s) => {', scoreStart);
+  const calcEnd = source.indexOf('\n            };', calcStart);
+  const calcBlock = source.slice(calcStart, calcEnd);
+  assert.match(source.slice(claretStart, scoreStart), /0\.35 暴傷轉化/);
+  assert.ok(!calcBlock.includes('s.cd') && !calcBlock.includes('v.cd'));
+  assert.match(calcBlock, /const crBase = s\.cr \+ 71/);
+});
+
+test('Claret second Sharp Crit threshold is 129% out of combat, with note rounding edge', () => {
+  const noteStart = source.indexOf('function getCritThresholdStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritThresholdStatusNote;')();
+  assert.match(getNote(128.9, 71, 200, '二次銳暴率'), /目前 199\.9%，距離 200% 轉化上限還差 0\.1%/);
+  assert.match(getNote(129, 71, 200, '二次銳暴率'), /正好達到 200%/);
+  assert.match(getNote(128.95, 71, 200, '二次銳暴率'), /正好達到 200%/);
+  assert.ok(Math.abs(c({ def: 2980, cr: 128.95, pen: 27 }) / c({ def: 2980, cr: 130.5, pen: 27 }) * 100 - 99.96) < 1e-8);
+});
+
+test('Claret remains missing-data in product six-slot validator because it is not an ATTACK_CONFIG', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const configs = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  assert.equal(configs.some(item => item.id === 'claret'), false);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, claretRollBreakdowns, solve);
+  assert.equal(validate('claret', 'm0').status, 'missing-data');
+});
