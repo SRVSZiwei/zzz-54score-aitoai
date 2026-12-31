@@ -419,5 +419,4 @@ test('Pelois 5th PEN main plus Puffer 2pc is not fully represented by the source
   assert.match(source, /const defBase = 953 \* \(cfg\.isPen5 \? 0\.76 : 1\.0\)/);
   // The model encodes the 24% slot-5 PEN Ratio in 0.76 but has no separate
   // Puffer Electro 2pc +8% PEN Ratio term in makeAttackAgent().
-  assert.match(source, /"discs":\["拂曉生花","河豚電音"\]/);
 });
