@@ -1106,3 +1106,19 @@
 - [ ] 下一位：第 8／60 位 severian。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-07-robin.md`、`docs/testing/2027-01-01 Auto 0037.md`。
+
+
+### 2027-01-01｜第 8／60 位賽維里安重核算與 5 號主詞條勘誤（Auto 0038）
+
+- [x] 依 ORDER_KEYS 確認賽維里安（severian）第 8／60 位。
+- [x] 核對 ATTACK_CONFIGS 與 makeAttackAgent()；基準 calcP 6,566.97088372093／100%。
+- [x] 確認局外 CR80.0%已達有效百暴，benchmark80.2%多0.2%不增加分數。
+- [x] 確認54詞向量 28CR／12CD／6大攻／5小攻／3穿透值，手工六槽 witness 可行。
+- [x] 直接呼叫產品 validateRollBreakdown('severian','m0')，回傳 feasible，六槽 witness 6格。
+- [x] 勘誤舊報告將5號寫成PEN Ratio的錯誤：source isPen5=false，5號非穿透率；改標風傷（推定，待實機確認），產品HTML未改。
+- [x] 隔離 JavaScript 執行測試 14／14 PASS。
+- [ ] 最新 Node 22 run 是否包含新增 validator feasible 測試待確認；Run 53003266988 的 111／111 PASS 是前一版測試。
+- [ ] 5號風傷主詞條、官方技能／專武／風抗乘區與遊戲內面板／實戰循環仍待驗證。
+- [ ] 下一位：第 9／60 位菲歐妮（phoenix）。
+
+報告：`docs/testing/2026-12-29-v71-severian-panel-calculation.md`、`docs/testing/2027-01-01 Auto 0038.md`。
