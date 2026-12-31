@@ -124,7 +124,7 @@ CR 與 CD 各自允許 1.05 倍。兩者同時到 1.05，分數為 100.3%。因�
 ## 七、Node 22 測試與驗收
 
 - 新增測試：Robin 52 詞來源、54 roll／2 filler witness、F-182 notes 修正、validator missing-data。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53003176773`：Node 22，111 tests／111 PASS／0 FAIL；新增的 52 詞 witness、F-182 notes、helper 與 validator 測試全數通過。
 - [x] 依 ORDER_KEYS 確認第 7／60 位。
 - [x] 重算 HP／ER／CR／CD 權重與 benchmark。
 - [x] 實算 HP、ER、CR、CD 門檻及 100.3% 反例。
