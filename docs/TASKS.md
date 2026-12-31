@@ -1015,7 +1015,8 @@
 - [x] archive-only workflow 改為手動 artifact-only，不再與 full workflow 同時寫回 branch。
 - [x] 從 archive inventory artifact 獨立檢查原始 RAR：SHA256 b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009；204 files／16,327,048 uncompressed bytes／67 TXT；67 unique IDs；54 S-Rank、13 A-Rank。
 - [x] 候選 CSV 核對：HP／ATK／DEF／Impact／CRIT Rate 67/67；CRIT DMG 65、Laceration 2、Energy Regen 61、Decibel Regen 6、Sharpness Regen 2；沒有 HP=ATK／HP=DEF／ATK=DEF 整欄相同異常。6 Rupture 的 Decibel Regen 與 2 Armorer 的 Laceration／Sharpness／Energy Regen 欄位保持分離。
-- [ ] Run 52999291506：compile／9 parser tests、RAR inventory、archive artifact、Playwright／Chromium 安裝均 success；完整 live crawl 在本紀錄建立時仍 in_progress，raw crawl artifact／逐欄比對／status gate 尚未完成。
+- [x] Run 52999291506：compile／9 parser tests、RAR inventory、Playwright／Chromium 安裝、67/67 live crawl、raw artifact 上傳及逐欄比較均完成；67 unique IDs、missing 0、extra 0、mismatch 0、candidate-only 0、live-only 0；Sunbringer CRIT DMG 與 Roxy Laceration DMG 共 2 欄維持空白＋ambiguous，validation status partial，status gate failure 為預期人工檢視阻擋，不是 crawler failure。
+- [x] Raw live artifact ID 18343363799，271 files，SHA256 7048c74ecbe6fb3c388e2388033e9290ee614be555ebc679dc3ee0e879d09449；per-field evidence 已核對兩筆 DOM-only 假值的來源容器。
 - [x] 建立 `docs/builds/v71.15-audit-manifest.json`；明確標示 audit-only、非新產品 release，保留 save_schema_version=null 與 v70 FIX8 唯讀。
 - [ ] 100 點矩陣仍依逐項檔案為 34 PASS／4 部分／62 BLOCKED／66 尚未完全通過；本輪不提高角色公式、六槽或實機驗收狀態。
 - [x] 本輪未修改唯一產品 HTML／v70 FIX8／玩家資料；未合併 main、未部署 Sites、未發布玩家版。
