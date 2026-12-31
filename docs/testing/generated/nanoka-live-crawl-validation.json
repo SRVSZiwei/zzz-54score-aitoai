@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-31T01:17:11.993300+00:00",
+  "generated_at_utc": "2026-12-31T16:32:10.718700+00:00",
   "status": "partial",
   "live_dir": "nanoka_crawl_output",
   "candidate_csv": "docs/testing/generated/nanoka-agents-reconciled-candidate.csv",
   "manifest": {
     "source": "https://zzz.nanoka.cc",
     "index_url": "https://zzz.nanoka.cc/character",
-    "run_stamp": "20261231T011206Z",
+    "run_stamp": "20261231T162638Z",
     "discovered_ids": [
       1011,
       1021,
@@ -153,27 +153,27 @@
       "matched": 65,
       "mismatch": [],
       "candidate_value_live_blank": [],
-      "candidate_blank_live_value": [
+      "candidate_blank_live_value": [],
+      "ambiguous_live": [
         {
           "ID": "1601",
           "Agent": "Sunbringer",
-          "live": "4"
+          "live": ""
         }
-      ],
-      "ambiguous_live": []
+      ]
     },
     "Laceration DMG": {
       "matched": 2,
       "mismatch": [],
       "candidate_value_live_blank": [],
-      "candidate_blank_live_value": [
+      "candidate_blank_live_value": [],
+      "ambiguous_live": [
         {
           "ID": "1621",
           "Agent": "Roxy",
-          "live": "07"
+          "live": ""
         }
-      ],
-      "ambiguous_live": []
+      ]
     },
     "Anomaly Mastery": {
       "matched": 67,
@@ -227,6 +227,19 @@
   },
   "missing_live_rows": [],
   "extra_live_rows": [],
-  "ambiguous_live": [],
+  "ambiguous_live": [
+    {
+      "ID": "1601",
+      "Agent": "Sunbringer",
+      "field": "CRIT DMG",
+      "live": ""
+    },
+    {
+      "ID": "1621",
+      "Agent": "Roxy",
+      "field": "Laceration DMG",
+      "live": ""
+    }
+  ],
   "errors": []
 }

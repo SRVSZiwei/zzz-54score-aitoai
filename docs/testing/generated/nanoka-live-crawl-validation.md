@@ -8,7 +8,7 @@
 - Failed pages: 0
 - Missing live IDs: 0
 - Extra live IDs: 0
-- Ambiguous fields: 0
+- Ambiguous fields: 2
 
 ## Field comparisons
 
@@ -21,8 +21,8 @@
 - DEF: matched 67, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
 - Impact: matched 67, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
 - CRIT Rate: matched 67, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
-- CRIT DMG: matched 65, mismatches 0, candidate-only 0, live-only 1, ambiguous 0
-- Laceration DMG: matched 2, mismatches 0, candidate-only 0, live-only 1, ambiguous 0
+- CRIT DMG: matched 65, mismatches 0, candidate-only 0, live-only 0, ambiguous 1
+- Laceration DMG: matched 2, mismatches 0, candidate-only 0, live-only 0, ambiguous 1
 - Anomaly Mastery: matched 67, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
 - Anomaly Proficiency: matched 67, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
 - PEN Ratio: matched 61, mismatches 0, candidate-only 0, live-only 0, ambiguous 0
