@@ -1137,3 +1137,19 @@
 - [ ] 下一位：第 10／60 位洛克茜（roxy）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-09-phoenix.md`、`docs/testing/2027-01-01 Auto 0039.md`。
+
+
+### 2027-01-01｜第 10／60 位洛克茜公式、54 詞 witness 與 F-179 複查（Auto 0040）
+
+- [x] 依 ORDER_KEYS 確認洛克茜（roxy）第 10／60 位，核對 CR／ER／CD／ATK。
+- [x] 重算權重38%／34%／16%／12%，benchmark100%；CD／ATK同時1.05倍可達100.3%。
+- [x] 複查 F-179：75.9%未滿、76.0%滿轉；發現75.95% note四捨五入到100.0%但score略低於100。
+- [x] 建立4號CR與4號CD兩組54詞六槽 witness，兩組均合法於明示假設。
+- [x] 確認 Roxy fields已有ER，helper不會再乘第二層ER wrapper；修正測試模型先前錯誤套用wrapper。
+- [x] 記錄 label 的搖擺4選項與 discs 陣列未列搖擺爵士的資料差異。
+- [x] 確認產品 validator 因 Roxy 不在 ATTACK_CONFIGS 而回傳 missing-data。
+- [x] GitHub Actions Run 53004185240：Node 22，120／120 PASS／0 FAIL。
+- [ ] 核實4號主詞條、搖擺4／赤翼4+月光2套裝選擇、官方技能與遊戲內面板。
+- [ ] 下一位：第 11／60 位 Claret（claret）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-10-roxy.md`、`docs/testing/2027-01-01 Auto 0040.md`。
