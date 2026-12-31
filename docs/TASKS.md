@@ -1307,6 +1307,6 @@
 - [x] 建立僅處理1號互斥的53計分roll＋1 filler候選；4／5號主詞條待核定。
 - [x] Node22 Run 53018338894：170／170 PASS／0 FAIL。
 - [ ] 核定4／5號主詞條並修正正式roll breakdown；官方護盾／M1/M2／實戰覆蓋率驗證。
-- [ ] 下一位：第22／60位羅賓（robin）。
+- [ ] 下一位：第22／60位S比利（s_billy）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-21-zhao.md`。
