@@ -420,3 +420,85 @@ test('Pelois 5th PEN main plus Puffer 2pc is not fully represented by the source
   // The model encodes the 24% slot-5 PEN Ratio in 0.76 but has no separate
   // Puffer Electro 2pc +8% PEN Ratio term in makeAttackAgent().
 });
+
+
+const cissiaConfig = peloisAttackConfigs.find(x => x.id === 'cissia');
+function makeCissiaScorer() {
+  const noteStart = source.indexOf('function getCritRateStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
+  const makeStart = source.indexOf('function makeAttackAgent(cfg) {');
+  const makeEnd = source.indexOf('\n    const ATTACK_CONFIGS = [', makeStart);
+  const factory = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL', 'getCritRateStatusNote',
+    source.slice(makeStart, makeEnd) + '; return makeAttackAgent;'
+  )(' [fixed +1000 ATK assumption]', getNote);
+  return factory(cissiaConfig);
+}
+
+test('Cissia is executable through ATTACK_CONFIGS and reproduces M0 ER/DEF-ignore benchmark', () => {
+  assert.ok(cissiaConfig);
+  assert.equal(cissiaConfig.erMode, 'defense-ignore');
+  assert.equal(cissiaConfig.defIgnoreIn, 0.28);
+  const agent = makeCissiaScorer();
+  assert.equal(agent.name, '希希芙');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['atk', 'cr', 'cd', 'er', 'pen']);
+  const result = variant.score({ atk: 3073, cr: 55.4, cd: 258, er: 3.74, pen: 27 });
+  assert.ok(Math.abs(result.pct - 100) < 1e-10);
+  assert.equal(result.combatAudit.crIn, 43);
+  assert.equal(result.combatAudit.defIgnore, 0.53);
+  assert.ok(result.notes.some(x => x.includes('28%') && x.includes('至少 20 能量')));
+  assert.ok(result.notes.some(x => x.includes('3.68')));
+  assert.ok(result.notes.some(x => x.includes('98.4%') && x.includes('尚未達 100%')));
+});
+
+test('Cissia ER defense-ignore progression caps at 3.68; 3.74 is configuration overcap', () => {
+  const score = makeCissiaScorer().variants[0].score;
+  assert.ok(Math.abs(score({ atk: 3073, cr: 55.4, cd: 258, er: 1.4, pen: 27 }).pct - 87.02918379919483) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 3073, cr: 55.4, cd: 258, er: 2.6, pen: 27 }).pct - 93.40575698865209) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 3073, cr: 55.4, cd: 258, er: 3.68, pen: 27 }).pct - 100) < 1e-10);
+  assert.equal(score({ atk: 3073, cr: 55.4, cd: 258, er: 3.74, pen: 27 }).pct, 100);
+  assert.equal(score({ atk: 3073, cr: 55.4, cd: 258, er: 4.0, pen: 27 }).pct, 100);
+});
+
+test('Cissia combat CR target is 57%, while the CR progress bar max remains 55.4%', () => {
+  const score = makeCissiaScorer().variants[0].score;
+  const base = score({ atk: 3073, cr: 55.4, cd: 258, er: 3.74, pen: 27 });
+  const crBar = base.bars.find(x => x.name.includes('局外暴擊率'));
+  assert.equal(crBar.max, 55.4);
+  assert.ok(crBar.name.includes('目標 57%'));
+  assert.ok(Math.abs(score({ atk: 3073, cr: 57, cd: 258, er: 3.74, pen: 27 }).pct - 101.22261035249285) < 1e-8);
+});
+
+test('Cissia W0 fallback removes signature 28% DEF ignore and its 25% in-combat CR bonus', () => {
+  const score = makeCissiaScorer().variants[0].score;
+  const result = score(
+    { atk: 3073, cr: 55.4, cd: 258, er: 3.74, pen: 27 },
+    { crIn: -25, defIgnore: -0.28 }
+  );
+  assert.equal(result.combatAudit.crIn, 18);
+  assert.equal(result.combatAudit.defIgnore, 0.25);
+  assert.match(source, /cissia:\s*\{\s*sRank:\s*\{\s*changes:[\s\S]*?combatChanges:\s*\{\s*crIn:\s*-1\.0,\s*defIgnore:\s*-0\.28/);
+  assert.match(source, /f2pRank:\s*\{\s*changes:[\s\S]*?combatChanges:\s*\{\s*crIn:\s*-25\.0,\s*defIgnore:\s*-0\.28/);
+});
+
+test('Cissia 54-roll vector is feasible in the actual product six-slot validator', () => {
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.cissia.total, 54);
+  assert.match(rollBreakdowns.cissia.text, /21暴率 14暴傷 11大攻 5小攻 3穿透值/);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(peloisAttackConfigs, rollBreakdowns, solve);
+  const result = validate('cissia', 'm0');
+  assert.equal(result.status, 'feasible');
+  assert.deepEqual(result.target, [21, 14, 11, 5, 3]);
+});
