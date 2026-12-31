@@ -113,7 +113,7 @@ calcP = atkIn × apIn × erMult × defMult
 ## 六、Node 22 測試與驗收
 
 - 新增測試：Kafka 52 詞來源、54 roll／2 filler 六槽 witness、validator missing-data、F-187 notes 已分開檢查 AP／ER。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53002937713`：Node 22，106 tests／106 PASS／0 FAIL；新增的 52 詞 witness、F-187 複查及 validator 測試全數通過。
 - [x] 依 ORDER_KEYS 確認第 6／60 位。
 - [x] 重算 benchmark 與 ATK／AP／ER／PEN 邊界。
 - [x] 建立 52 計分詞＋2 filler 的六槽 witness。
