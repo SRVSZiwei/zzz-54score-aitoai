@@ -71,3 +71,64 @@ test('Kafka 52-word claim sums arithmetically but is not a six-slot legality pro
   assert.match(block, /52 詞真實上限/);
   assert.match(block, /2 號小攻與 4 號精通互斥/);
 });
+
+const kafkaRollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const kafkaRollEnd = source.indexOf('\n    };', kafkaRollStart);
+assert.ok(kafkaRollStart >= 0 && kafkaRollEnd > kafkaRollStart);
+const kafkaRollBlock = source.slice(kafkaRollStart, kafkaRollEnd);
+const kafkaWitness = [
+  [6, 1, 1, 1, 0],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [0, 6, 1, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+test('Kafka source records 52 scored rolls: 30 AP, 11 ATK%, 5 flat ATK, 6 PEN', () => {
+  assert.match(kafkaRollBlock, /kafka: \{ total: 52, text: '30精通 11大攻 5小攻 6穿透值/);
+  assert.equal([30, 11, 5, 6].reduce((a, b) => a + b, 0), 52);
+});
+
+test('Kafka 52 scored rolls fit a six-slot witness with two unscored CR filler rolls', () => {
+  const totals = [0, 0, 0, 0, 0];
+  assert.equal(kafkaWitness.length, 6);
+  kafkaWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[2], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 AP main excludes AP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [30, 11, 5, 6, 2]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Kafka notes now check AP and ER independently, closing historical F-187', () => {
+  assert.match(block, /if \(v\.ap < 518\)/);
+  assert.match(block, /if \(\(v\.er \|\| 0\) < 2\.16\)/);
+  assert.match(block, /異常精通已達前瞻參考基準 518/);
+  assert.match(block, /能量自動回復已達前瞻參考基準 2\.16/);
+});
+
+test('Kafka remains missing-data in the product six-slot validator because it is not an ATTACK_CONFIG', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  assert.ok(attackStart >= 0 && attackEnd > attackStart);
+  const configs = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  assert.equal(configs.some(item => item.id === 'kafka'), false);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  assert.ok(solveStart >= 0 && solveEnd > solveStart && validateStart >= 0 && validateEnd > validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, {}, solve);
+  assert.equal(validate('kafka', 'm0').status, 'missing-data');
+});
