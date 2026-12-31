@@ -68,3 +68,71 @@ test('Robin 52-roll distribution sums arithmetically but is not itself a six-slo
   assert.match(block, /14大生 10小生 14暴率 14暴傷/);
   assert.match(block, /1 號小生命與 4 號大生命互斥/);
 });
+
+const robinRollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+const robinRollEnd = source.indexOf('\n    };', robinRollStart);
+assert.ok(robinRollStart >= 0 && robinRollEnd > robinRollStart);
+const robinRollBlock = source.slice(robinRollStart, robinRollEnd);
+const robinWitness = [
+  [1, 0, 1, 6, 1],
+  [1, 1, 3, 4, 0],
+  [1, 1, 6, 1, 0],
+  [0, 5, 2, 1, 1],
+  [5, 2, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+test('Robin source records the exact 52-word distribution and 1/4 main-stat exclusion', () => {
+  assert.match(robinRollBlock, /robin: \{ total: 52, text: '14大生 10小生 14暴率 14暴傷（1\/4號互斥上限）' \}/);
+  assert.equal([14, 10, 14, 14].reduce((a, b) => a + b, 0), 52);
+});
+
+test('Robin 52 scored rolls have a six-slot witness with two unscored fillers', () => {
+  const totals = [0, 0, 0, 0, 0];
+  assert.equal(robinWitness.length, 6);
+  robinWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 0) assert.equal(row[1], 0, 'slot 1 HP flat main excludes flat HP');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 HP% main excludes HP%');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [14, 10, 14, 14, 2]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Robin current notes independently check HP 26000 and ER 1.92, closing F-182', () => {
+  assert.match(block, /if \(v\.hp < 26000\)/);
+  assert.match(block, /if \(\(v\.er \|\| 0\) < 1\.92\)/);
+  assert.match(block, /生命已達 26,000 滿拐門檻/);
+  assert.match(block, /能量自動回復已達 1\.92 循環門檻/);
+  assert.match(block, /v\.hp >= 26000 && \(v\.er \|\| 0\) >= 1\.92/);
+});
+
+test('Robin helper does not add a duplicate ER wrapper when ER is already a configured field', () => {
+  assert.match(source, /const hasEr = \(cfg\.fields \|\| \[\]\)\.some\(f => f\.key === 'er'\)/);
+  assert.match(source, /const wrappedScore = \(hasEr \|\| !hasErDisc\) \? cfg\.score/);
+  assert.match(block, /key: 'er', label: '能量自動回復（6號回能 1\.92）'/);
+});
+
+test('Robin remains missing-data in the product six-slot validator because it is not an ATTACK_CONFIG', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  assert.ok(attackStart >= 0 && attackEnd > attackStart);
+  const configs = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  assert.equal(configs.some(item => item.id === 'robin'), false);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  assert.ok(solveStart >= 0 && solveEnd > solveStart && validateStart >= 0 && validateEnd > validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, {}, solve);
+  assert.equal(validate('robin', 'm0').status, 'missing-data');
+});
