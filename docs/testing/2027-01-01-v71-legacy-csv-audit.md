@@ -5,9 +5,9 @@
 - 工作分支：`work/v71.15-nanoka-crawl-audit-2026-12-30`
 - 舊檔：`mailbox/00-Shared/未整理/zzz_agents_lv60_fixed.csv`
 - 舊檔 Git Blob SHA：`bcf09c44465fd0c3d676402173ae79e5ecb1849b`
-- 比對基準：`docs/testing/generated/nanoka-agents-reconciled-candidate.csv`
+- 比對基準：`docs/testing/generated/nanoka-agents-reconciled-candidate.csv`（由 Nanoka archive RAR 的 67 份 TXT 解析，不是 live crawl 的直接輸出）
 - 候選檔 Git Blob SHA：`66f25ed5ab3b4e1b63c56a48ec5b2b53ac095c34`
-- 候選檔來自 Nanoka 67 頁 live crawl；Run `52999291506`：67/67 頁成功、67 個唯一 ID、無 ID 缺漏／多出、無已確認欄位 mismatch。兩個 DOM-only 欄位維持空白＋ambiguous。
+- 候選檔是 RAR archive 的 67 份 TXT 解析結果。Run `52999291506` 是另一個獨立 live crawl，67/67 頁成功、67 個唯一 ID；與 RAR-derived candidate 比較時，沒有已確認欄位 mismatch，但 Sunbringer CRIT DMG 與 Roxy Laceration DMG 兩筆 live DOM-only 欄位維持空白＋ambiguous。兩種來源不可混稱。
 - 這是第三方公開資料與舊 CSV 的欄位比對，不是官方遊戲資料核准；不得直接將候選 CSV 匯入產品。
 
 ## 一、檔案完整性
@@ -43,7 +43,7 @@
 
 ## 三、32 筆差異明細
 
-| ID | 角色 | 欄位 | 舊 CSV | Nanoka candidate | candidate 狀態 |
+| ID | 角色 | 欄位 | 舊 CSV | RAR-derived candidate | candidate 狀態 |
 |---:|---|---|---:|---:|---|
 | 1021 | Nekomata | ATK | 7560 | 910 | ok |
 | 1041 | Soldier 11 | ATK | 7673 | 888 | ok |
