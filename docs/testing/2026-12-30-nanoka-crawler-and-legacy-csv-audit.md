@@ -170,17 +170,35 @@ Sunbringer 與 Claret 頂層面板均顯示 `Sharpness Regen 1.5`。舊 CSV 沒�
 8. 以原始頁文字補足 DOM 漏抓欄位；若 DOM 與文字面板數值不同，清空該欄並標記 `ambiguous`，不靜默採用其中一方。
 9. 移除 `Attack`／`Defense` 作為 ATK／DEF 別名，因為它們同時是 Specialty 的合法值，會把 HP 誤當 ATK／DEF。
 
+## 最新 live crawl 驗證結果（2027-01-01）
+
+- GitHub Actions Run `52999291506` 已完成 Python compile、9 項 parser regression tests、RAR inventory、Playwright／Chromium 安裝與完整 live crawl。
+- Live crawl：67 discovered／67 successful／0 review／0 failed；67 unique IDs，沒有缺少或多出的角色 ID。
+- Candidate／live compare：0 mismatch、0 candidate-only、0 live-only；各欄位可核對值均一致。
+- 最終 validation status：`partial`，不是 pass；原因是保留 2 個 ambiguous DOM-only 值，validation gate 因此刻意回報 failure。Crawler、comparison、artifact upload 及 generated report commit 均成功。
+- Sunbringer（1601）CRIT DMG：DOM 只找到 `4`，容器文字是 `4 CRIT Rate › DEF% › CRIT DMG`，頂層 body panel 無對應欄位；結果空白＋`ambiguous`。
+- Roxy（1621）Laceration DMG：DOM 只找到 `07`，容器文字屬於 `Wind, Stun Increases CRIT DMG or Laceration DMG dealt by the whole squad` 的其他區塊，頂層 body panel 無對應欄位；結果空白＋`ambiguous`。
+- Claret（1611）CRIT DMG 仍為 missing 空白；兩名 Armorer 的 Laceration DMG 150%、Energy Regen 0、Sharpness Regen 1.5 皆與候選資料一致。
+- Raw live artifact：ID `18343363799`，271 files，ZIP 29,804,475 bytes，SHA256 `7048c74ecbe6fb3c388e2388033e9290ee614be555ebc679dc3ee0e879d09449`。包含角色 HTML、TXT、JSON response、per-field extraction JSON、agents.csv 與 run manifest。
+- Archive inventory artifact：RAR SHA256 `b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009`；204 files、16,327,048 bytes 解壓內容。
+- 新 workflow 的 generated report commit `9e8408e4dcd6e1ca5f564b0cd77d1ae2348c26b7` 已成功 rebase／push，未再發生先前 concurrent write conflict。
+- 兩個 ambiguous 欄位是刻意保留的安全拒收，不得補成 4 或 07；仍維持人工檢視狀態。
+
 ## 尚未完成／驗證限制
 
-- GitHub Actions 已成功執行 `python -m py_compile`，確認爬蟲、共用解析器、RAR 稽核工具與測試檔語法可編譯。
-- GitHub Actions 的 4 項 parser regression tests 已全數通過：Attack Specialty 不誤判 ATK、Defense Specialty 不誤判 DEF、Armorer 的 Laceration／Sharpness／Energy Regen 分離、Decibel Regen 不誤判 Energy Regen。
-- 使用與新爬蟲共用的解析器重解析壓縮檔內 67 份 TXT；HP／ATK／DEF、Impact、CRIT Rate、Anomaly Mastery、Anomaly Proficiency 等可見欄位全部成功解析，沒有 ambiguous；CRIT DMG 65、PEN Ratio 61、Energy Regen 61、Decibel Regen 6、Laceration DMG 2、Sharpness Regen 2，缺少的欄位維持空白。
-- **新爬蟲尚未在實際 Python + Playwright + Chromium 環境執行完整 live crawl**；上述成功是語法編譯與既有 TXT 重解析，不是瀏覽器端到端驗收。
-- 尚未用新爬蟲對全部角色重爬，也尚未比對 67 筆舊 CSV 的逐欄差異。
-- 原始 RAR 已成功解壓與盤點；檔案數量、manifest 與 SHA256 已記錄在本報告及 generated inventory。
-- 尚未用新爬蟲執行 live crawl；也尚未對另一份舊檔 `zzz_agents_lv60_fixed.csv` 全 67 筆逐欄重建。
-- 本紀錄是資料稽核與程式修改紀錄，不代表面板資料已被正式核定或可直接匯入產品。
+- 另一份舊檔 `zzz_agents_lv60_fixed.csv` 的 67 筆仍未逐欄獨立重建；本輪比較對象是 RAR 內同批資料重建的 candidate CSV，不是這份舊 CSV。
+- Nanoka 是第三方資料庫；live crawl 成功不等於官方遊戲公式、官方角色數值或遊戲內面板核定。
+- 沒有把 candidate CSV 匯入面板核算工具或產品 HTML；沒有修改玩家資料、正式公式、v70 FIX8。
+- 沒有執行 Google Sites、手機、Windows、WebView2 或遊戲內實測。
+- 67 頁成功代表頁面抓取完整，不代表每個 optional stat 都有值；空白與 ambiguous 必須保留，不可當 0。
 
+## 後續順序
+
+1. 保留兩個 ambiguous DOM-only 值為空白，不將 4／07 寫入角色面板。
+2. 接續重建與核對另一份舊檔 `zzz_agents_lv60_fixed.csv` 的 67 筆資料，與 RAR candidate 分開比較。
+3. 按欄位語義核對 Rank Evaluation、Attribute、Damage Type、PEN Ratio、Energy Regen、Decibel Regen、Laceration DMG、Sharpness Regen；第三方資料只作面板來源佐證。
+4. 依 ORDER_KEYS 接續下一名未完成角色的正式 scorer／面板／公式／六槽稽核，不因爬蟲任務完成而宣稱 v71 完成。
+5. 只有在來源、欄位語義、數值與負責人核定完成後，才評估是否匯入面板核算工具；不直接覆蓋舊 CSV。
 ## 後續順序
 
 1. 以 67 筆候選 CSV 作為比對基準，檢查新爬蟲逐欄結果與原始 HTML／JSON response 是否一致。
