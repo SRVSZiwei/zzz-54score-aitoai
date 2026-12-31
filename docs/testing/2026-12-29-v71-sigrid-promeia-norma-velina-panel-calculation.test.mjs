@@ -1000,3 +1000,125 @@ test('Banyue is outside the product attack-only roll validator', () => {
   assert.equal(rollBreakdowns.banyue.total, 54);
   assert.equal(validate('banyue', 'm0').status, 'missing-data');
 });
+
+
+function makeDialynScorer() {
+  const start = source.indexOf('dialyn: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'dialyn: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+function findDialynSixSlotWitness(target) {
+  const allowed = [
+    [0,1,2,3,4],
+    [0,1,2,4],      // slot 2 ATK flat main excludes flat ATK
+    [0,1,2,3,4],
+    [0,2,3,4],      // assumed slot 4 CD main excludes CD
+    [0,1,2,3,4],
+    [0,1,2,3,4]     // slot 6 ER main is outside these five categories
+  ];
+  const options = allowed.map(list => {
+    const rows = [];
+    function chooseCats(start, chosen) {
+      if (chosen.length === 4) {
+        for (let a=1;a<=6;a++) for (let b=1;b<=6;b++) for (let c=1;c<=6;c++) {
+          const d=9-a-b-c;
+          if (d<1 || d>6) continue;
+          const row=[0,0,0,0,0];
+          row[chosen[0]]=a; row[chosen[1]]=b; row[chosen[2]]=c; row[chosen[3]]=d;
+          rows.push(row);
+        }
+        return;
+      }
+      for (let i=start;i<list.length;i++) chooseCats(i+1, chosen.concat(list[i]));
+    }
+    chooseCats(0, []);
+    return rows;
+  });
+  const memo = new Set();
+  function search(slot, remaining) {
+    if (slot===6) return remaining.every(x=>x===0) ? [] : null;
+    const key=slot+':'+remaining.join(',');
+    if (memo.has(key)) return null;
+    const future=allowed.slice(slot+1);
+    for (const row of options[slot]) {
+      if (row.some((x,i)=>x>remaining[i])) continue;
+      const next=remaining.map((x,i)=>x-row[i]);
+      if (next.some((x,i)=>x>6*future.filter(a=>a.includes(i)).length)) continue;
+      const tail=search(slot+1,next);
+      if (tail) return [row].concat(tail);
+    }
+    memo.add(key);
+    return null;
+  }
+  return search(0, target.slice());
+}
+
+test('Dialyn scorer reproduces 100 CR conversion and weighted M0 benchmark', () => {
+  const agent=makeDialynScorer();
+  assert.equal(agent.name,'琉音');
+  const score=agent.variants[0].score;
+  assert.equal(score({cr:100,atk:2422,cd:135,er:1.92}).pct,100);
+  assert.ok(Math.abs(score({cr:99,atk:2422,cd:135,er:1.92}).pct-99.5)<1e-9);
+  assert.ok(Math.abs(score({cr:100,atk:2543.1,cd:135,er:1.92}).pct-100.75)<1e-9);
+  assert.ok(Math.abs(score({cr:100,atk:2422,cd:141.75,er:1.92}).pct-100.75)<1e-9);
+  assert.ok(Math.abs(score({cr:100,atk:2422,cd:135,er:2.016}).pct-101)<1e-9);
+  assert.ok(Math.abs(score({cr:100,atk:2543.1,cd:141.75,er:2.016}).pct-102.5)<1e-8);
+});
+
+test('Dialyn W0 S/A/F2P engine shifts reproduce the source table', () => {
+  const score=makeDialynScorer().variants[0].score;
+  assert.equal(score({cr:88,atk:2422,cd:150,er:2.52}).pct,95.75);
+  assert.equal(score({cr:100,atk:2422,cd:150,er:2.52}).pct,101.75);
+  assert.match(source,/dialyn:\s*\{\s*sRank:\s*\{\s*changes:\s*\{\}/);
+  assert.match(source,/aRank:\s*\{\s*changes:\s*\{\s*cr:\s*-12\.0,\s*cd:\s*\+15\.0,\s*er:\s*\+0\.60/);
+  assert.match(source,/f2pRank:\s*\{\s*changes:\s*\{\s*cr:\s*-12\.0,\s*cd:\s*\+15\.0,\s*er:\s*\+0\.60/);
+});
+
+test('Dialyn 9 ATK% / 4 flat ATK vector is feasible with slot 2 flat ATK and slot 4 CD mains', () => {
+  const witness=findDialynSixSlotWitness([22,16,9,4,3]);
+  assert.ok(witness);
+  const totals=[0,0,0,0,0];
+  witness.forEach((row,i)=>{
+    assert.equal(row.reduce((a,b)=>a+b,0),9);
+    assert.equal(row.filter(x=>x>0).length,4);
+    if(i===1) assert.equal(row[3],0);
+    if(i===3) assert.equal(row[1],0);
+    row.forEach((x,k)=>{totals[k]+=x;});
+  });
+  assert.deepEqual(totals,[22,16,9,4,3]);
+});
+
+test('Dialyn 10 ATK% / 3 flat ATK vector has no witness under slot 2 flat ATK and slot 4 CD mains', () => {
+  assert.equal(findDialynSixSlotWitness([22,16,10,3,3]),null);
+  const rollStart=source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd=source.indexOf('\n    };',rollStart);
+  const rollBreakdowns=new Function('return '+source.slice(source.indexOf('{',rollStart),rollEnd+6))();
+  assert.match(rollBreakdowns.dialyn.text,/22暴率 16暴傷 10大攻 3小攻 3穿透值/);
+  assert.match(source,/sub: '54 詞極限：0回能\/衝擊 ＋ 22暴率 16暴傷 9大攻 4小攻 3穿透值'/);
+  assert.match(source,/atk: '10 大攻\+3 小攻提升失衡期間自身技能直傷貢獻。'/);
+});
+
+test('Dialyn is outside the product attack-only roll validator', () => {
+  const attackStart=source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd=source.indexOf('];',attackStart);
+  const attacks=JSON.parse(source.slice(source.indexOf('[',attackStart),attackEnd+1));
+  const rollStart=source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd=source.indexOf('\n    };',rollStart);
+  const rollBreakdowns=new Function('return '+source.slice(source.indexOf('{',rollStart),rollEnd+6))();
+  const solveStart=source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd=source.indexOf('\n    function validateRollBreakdown',solveStart);
+  const validateStart=source.indexOf('    function validateRollBreakdown(');
+  const validateEnd=source.indexOf('\n    function renderRollLegalityStatus',validateStart);
+  const solve=new Function(source.slice(solveStart,solveEnd)+'; return solveRollSlotWitness;')();
+  const validate=new Function(
+    'ATTACK_CONFIGS','AGENT_ROLL_BREAKDOWNS','solveRollSlotWitness',
+    source.slice(validateStart,validateEnd)+'; return validateRollBreakdown;'
+  )(attacks,rollBreakdowns,solve);
+  assert.equal(validate('dialyn','m0').status,'missing-data');
+});
