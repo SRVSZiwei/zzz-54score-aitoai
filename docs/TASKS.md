@@ -1090,3 +1090,19 @@
 - [ ] 下一位：第 7／60 位知更鳥（robin）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-06-kafka.md`、`docs/testing/2027-01-01 Auto 0036.md`。
+
+
+### 2027-01-01｜第 7／60 位知更鳥公式、52 詞 witness 與 F-182 複查（Auto 0037）
+
+- [x] 依 ORDER_KEYS 確認知更鳥（robin）第 7／60 位，核對 HP／ER／CR／CD 四欄。
+- [x] 重算權重 72% HP基礎＋4% HP溢出＋18% ER＋3% CR＋3% CD，benchmark 100%。
+- [x] 實算 HP 26,000／29,860、ER1.92、CR/CD 1.05 上限；確認 CR＋CD 同時超標可達100.3%。
+- [x] 建立 52 計分詞＋2 filler 六槽 witness；六槽各9次、4種不同副詞條，1/4號互斥。
+- [x] 複查 F-182：目前 source 已分別檢查 HP26,000 與 ER1.92，舊提示漏檢已修正。
+- [x] 確認 helper 不會因重複 ER 欄位再次包裝分數。
+- [x] 確認產品 ATTACK_CONFIGS 不含 Robin，validator 回傳 missing-data。
+- [x] GitHub Actions Run 53003176773：Node 22，111／111 PASS／0 FAIL。
+- [ ] HP／ER／CR／CD 負值與 NaN 的 UI 輸入限制、官方主詞條／套裝來源及遊戲內面板仍待驗證。
+- [ ] 下一位：第 8／60 位 severian。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-07-robin.md`、`docs/testing/2027-01-01 Auto 0037.md`。
