@@ -1122,3 +1122,18 @@
 - [ ] 下一位：第 9／60 位菲歐妮（phoenix）。
 
 報告：`docs/testing/2026-12-29-v71-severian-panel-calculation.md`、`docs/testing/2027-01-01 Auto 0038.md`。
+
+
+### 2027-01-01｜第 9／60 位菲歐妮異常公式、52 詞 witness 與 validator 複查（Auto 0039）
+
+- [x] 依 ORDER_KEYS 確認菲歐妮（phoenix）第 9／60 位。
+- [x] 核對 ANOM_CONFIGS：ATK2523／AP518／AM255／PEN54，calcP 855,866.3414057886／100%。
+- [x] 實算 AP floor100、AM 65%–100%夾制、ATK／AP／PEN未設benchmark上限與敵防地板。
+- [x] 對照產品 AM/255 proxy 與暴擊期望模型；明確記錄兩者不是同一乘數。
+- [x] 建立52計分詞＋2 filler六槽 witness；六槽各9次、4種不同副詞條。
+- [x] 確認產品 validator 因 Phoenix 不在 ATTACK_CONFIGS 而回傳 missing-data。
+- [x] GitHub Actions Run 53003722982：Node 22，114／114 PASS／0 FAIL。
+- [ ] 官方核心被動／專武／音碟來源、實機面板及實戰輪轉仍待驗證。
+- [ ] 下一位：第 10／60 位洛克茜（roxy）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-09-phoenix.md`、`docs/testing/2027-01-01 Auto 0039.md`。
