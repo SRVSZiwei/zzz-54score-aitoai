@@ -579,3 +579,94 @@ test('Nangong Yu is missing from product attack-only validator despite the condi
   )(attacks, rollBreakdowns, solve);
   assert.equal(validate('nangongyu', 'm0').status, 'missing-data');
 });
+
+
+const ariaAnomStart = source.indexOf('const ANOM_CONFIGS = [');
+const ariaAnomEnd = source.indexOf('];', ariaAnomStart);
+const ariaAnomConfigs = JSON.parse(source.slice(source.indexOf('[', ariaAnomStart), ariaAnomEnd + 1));
+const ariaConfig = ariaAnomConfigs.find(x => x.id === 'aria');
+
+function makeAriaScorer() {
+  const makeStart = source.indexOf('function makeAnomalyAgent(cfg) {');
+  const makeEnd = source.indexOf('\n    function makeRuptureAgent(', makeStart);
+  const factory = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL',
+    source.slice(makeStart, makeEnd) + '; return makeAnomalyAgent;'
+  )(' [fixed +1000 ATK assumption]');
+  return factory(ariaConfig);
+}
+
+const ariaWitness = [
+  [6, 1, 1, 1, 0],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [0, 6, 1, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+test('Aria is executable through ANOM_CONFIGS and reproduces the 608 AP / 164 AM benchmark', () => {
+  assert.ok(ariaConfig);
+  const agent = makeAriaScorer();
+  assert.equal(agent.name, '愛芮');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['atk', 'ap', 'am', 'pen']);
+  const result = variant.score({ atk: 2530, ap: 608, am: 164, pen: 54 });
+  assert.ok(Math.abs(result.pct - 100) < 1e-10);
+  assert.ok(result.notes.some(x => x.includes('608') && x.includes('30 詞')));
+});
+
+test('Aria AM proxy floor, AP floor and AP graduation line reproduce', () => {
+  const score = makeAriaScorer().variants[0].score;
+  assert.ok(Math.abs(score({ atk: 2530, ap: 608, am: 0, pen: 54 }).pct - 95.8) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 608, am: 106.6, pen: 54 }).pct - 95.8) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 608, am: 147.6, pen: 54 }).pct - 98.8) < 1e-9);
+  assert.equal(score({ atk: 2530, ap: 608, am: 180, pen: 54 }).pct, 100);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 0, am: 164, pen: 54 }).pct - 16.44736842105263) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 100, am: 164, pen: 54 }).pct - 16.44736842105263) < 1e-9);
+  assert.equal(score({ atk: 2530, ap: 486.4, am: 164, pen: 54 }).pct, 80);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 609, am: 164, pen: 54 }).pct - 100.1644736842105) < 1e-8);
+});
+
+test('Aria ATK and PEN one-step sensitivity and W0 net stat shifts reproduce', () => {
+  const score = makeAriaScorer().variants[0].score;
+  assert.ok(Math.abs(score({ atk: 2531, ap: 608, am: 164, pen: 54 }).pct - 100.028328611898) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2530, ap: 608, am: 164, pen: 55 }).pct - 100.05910165484633) < 1e-8);
+  assert.match(source, /aria:\s*\{\s*f2pRank:\s*\{\s*changes:\s*\{\s*atk:\s*\+140,\s*ap:\s*-30\s*\}/);
+  assert.match(source, /aria: \(w\) => w === 0 \? \{ changes: \{ ap: -45 \}/);
+});
+
+test('Aria 52 scored rolls have a six-slot witness plus two HP% filler rolls', () => {
+  const totals = [0, 0, 0, 0, 0];
+  ariaWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[2], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 AP main excludes AP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [30, 11, 5, 6, 2]);
+  assert.equal(totals.slice(0, 4).reduce((a, b) => a + b, 0), 52);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Aria is missing from the product attack-only validator despite its conditional six-slot witness', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.aria.total, 52);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(validate('aria', 'm0').status, 'missing-data');
+});
