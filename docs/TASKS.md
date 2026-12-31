@@ -1166,6 +1166,6 @@
 - [x] 確認產品validator因Claret不在ATTACK_CONFIGS而回傳missing-data。
 - [x] GitHub Actions Run 53004624537：Node 22，126／126 PASS／0 FAIL。
 - [ ] 負責人核定5號DEF%／PEN%正式選擇與穿透率計分方式；官方主詞條、隊伍減防及遊戲內面板驗證。
-- [ ] 下一位：第 12／60 位伊德海莉（yidhari）。
+- [ ] 下一位：第 12／60 位希格莉德（sigrid）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-11-claret.md`、`docs/testing/2027-01-01 Auto 0041.md`。
