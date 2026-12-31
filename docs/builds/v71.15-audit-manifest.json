@@ -1,0 +1,68 @@
+{
+  "manifest_type": "branch_audit_snapshot",
+  "audit_branch": "work/v71.15-nanoka-crawl-audit-2026-12-30",
+  "audit_branch_label": "v71.15",
+  "candidate_status": "audit snapshot only; not stable; not approved for player release",
+  "product_version": {
+    "label": "v71.12",
+    "status": "embedded source marker retained; v71.15 is an audit branch label, not a new product version"
+  },
+  "game_data_version": {
+    "label": "ZZZ 3.4",
+    "status": "embedded product label; Nanoka 3.5.3 is third-party data and does not change this product label"
+  },
+  "scoring_baseline_version": {
+    "label": "54-word extreme baseline = 100.0%",
+    "status": "embedded benchmark label; no separate versioned baseline package; v70 FIX8 remains read-only reference"
+  },
+  "save_schema_version": {
+    "value": null,
+    "status": "not declared in current HTML; WP-15 and owner decisions remain pending; no save schema migration performed"
+  },
+  "canonical_source": {
+    "path": "shared/app/ZZZ54Score_v70_Source.html",
+    "git_blob_sha": "fee87eefb11000047270217a7cbd5a516a70252a",
+    "sha256": "4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197",
+    "bytes": 914263,
+    "source_commit": "34750e158193ef008d85d4e1e58bfbb572976f3b",
+    "comparison_base_branch": "work/v71.13-severian-phoenix-audit-2026-12-29",
+    "comparison_base_blob_sha": "fee87eefb11000047270217a7cbd5a516a70252a",
+    "unchanged_from_comparison_base": true,
+    "verification_status": "GitHub fetch_file confirmed identical Git Blob SHA on v71.15 audit branch and v71.13 base branch. SHA-256 and byte count are carried forward from the existing v71.12 manifest for this exact same Blob; this is source identity verification, not product release acceptance."
+  },
+  "build": {
+    "mode": "source-only HTML snapshot",
+    "tool": "none; no compilation or bundling",
+    "artifact_path": "shared/app/ZZZ54Score_v70_Source.html",
+    "artifact_sha256": "4032fb2e034f77665cf702234fd78b4e815bc996a5da13d7d414fca2c136b197",
+    "result": "No new product HTML was created; the canonical source remains byte-identical to the v71.12 source snapshot."
+  },
+  "audit_scope": {
+    "repository_branch": "work/v71.15-nanoka-crawl-audit-2026-12-30",
+    "nanoka_archive_inventory": "67 TXT role panels; candidate-only third-party data",
+    "live_crawl_validation_run_id": 52999291506,
+    "live_crawl_validation_status": "in_progress at manifest creation; do not treat as passed",
+    "parser_regression_tests": 9,
+    "parser_test_status": "passed in GitHub Actions Run 52999291506 compile/test step",
+    "product_browser_acceptance": "not performed",
+    "google_sites_acceptance": "not performed",
+    "windows_webview2_acceptance": "not performed",
+    "in_game_acceptance": "not performed"
+  },
+  "protected_reference": {
+    "v70_fix8": "read-only; not modified",
+    "player_data": "not modified"
+  },
+  "deployment": {
+    "merged_to_main": false,
+    "google_sites_deployed": false,
+    "offline_html_built": false,
+    "bat_built": false,
+    "exe_built": false,
+    "player_release_approved": false
+  },
+  "rollback": {
+    "canonical_source_blob_sha": "fee87eefb11000047270217a7cbd5a516a70252a",
+    "rollback_policy": "Keep this audit branch separate. Do not replace main or the protected v70 FIX8 reference."
+  }
+}
