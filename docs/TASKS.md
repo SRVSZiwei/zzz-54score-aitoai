@@ -1340,3 +1340,18 @@
 - [ ] 下一位：第24／60位琉音（dialyn）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-23-banyue.md`。
+
+
+### 2027-01-01｜第24／60位琉音 scorer與roll分配衝突（Auto 0053）
+
+- [x] 依ORDER_KEYS確認Dialyn第24／60位，執行makeSupportDefenseAgent scorer。
+- [x] CR100／ATK2422／CD135／ER1.92＝100%；ATK／CD／ER同時105%時102.5%。
+- [x] W0 S rank替代不變；A/F2P變化CR−12、CD+15、ER+0.60。
+- [x] 記錄AGENTS.sub 9大攻／4小攻與breakdown／field reasons 10大攻／3小攻衝突。
+- [x] 2號flat ATK、4號CD、6號ER假設下，9／4向量有合法六槽witness。
+- [x] 同假設下10／3向量窮舉無解；未擅自修改正式資料。
+- [x] Node22 Run 53019560281：183／183 PASS／0 FAIL。
+- [ ] 核定4號主詞條並決定9／4或10／3；M1/M2、210衝擊轉化與實戰輪轉驗證。
+- [ ] 下一位：第25／60位伊德海莉（yidhari）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-24-dialyn.md`。
