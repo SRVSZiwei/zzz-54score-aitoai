@@ -79,7 +79,7 @@ score% = max(0, calcP(input) / calcP(benchmark) × 100)
 
 - M0 向量：21 CR／20 CD／5 HP%／5 flat HP／3 ATK%。
 - M1 向量：17 CR／24 CD／5 HP%／5 flat HP／3 ATK%。
-- M1 相對 M0：CR -4 詞、CD +4 詞；每詞 2.4 個百分點，因此 -9.6% CR／+9.6%? 注意：4 詞 CD 為 +19.2%。
+- M1 相對 M0：CR -4 詞、CD +4 詞；暴率每詞 2.4 個百分點，因此 CR -9.6%；暴傷每詞 4.8 個百分點，因此 CD +19.2%。
 - 舊 `M1_RECALC` 記錄 -9.6% CR、+19.2% CD，與兩組 roll 向量一致。
 
 ## 四、54 詞向量與條件式六槽 witness
