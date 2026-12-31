@@ -1185,3 +1185,18 @@
 - [ ] 下一位：第 13／60 位普羅米婭（promeia）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-12-sigrid.md`、`docs/testing/2027-01-01 Auto 0042.md`。
+
+
+### 2027-01-01｜第 13／60 位普羅米婭 ANOM_CONFIGS scorer 與 52 詞 witness（Auto 0043）
+
+- [x] 依 ORDER_KEYS 確認普羅米婭（promeia）第 13／60 位。
+- [x] 更正舊報告誤判：Promeia 不在 ATTACK_CONFIGS，但在 ANOM_CONFIGS，會由 makeAnomalyAgent 動態建立 executable scorer。
+- [x] 重算 benchmark ATK2530／AP578／AM164／PEN54，calcP 956,898.9722386296／100%。
+- [x] 實算 AM65% floor、AM164 target、AP100 floor、80%大畢業參考線462.4與AP579超基準。
+- [x] 建立52計分詞＋2 filler六槽 witness；六槽各9次、4種不同副詞條。
+- [x] 確認產品validator僅接受ATTACK_CONFIGS，對Promeia回傳missing-data；這是validator缺口，不是scorer缺失。
+- [x] GitHub Actions Run 53005546702：Node 22，134／134 PASS／0 FAIL。
+- [ ] 官方核心被動、專武、音碟、冰傷／碎冰／異放倍率與遊戲內輪轉驗證；異常角色validator覆蓋決策。
+- [ ] 下一位：第 14／60 位諾姆（norma）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-13-promeia.md`、`docs/testing/2027-01-01 Auto 0043.md`。
