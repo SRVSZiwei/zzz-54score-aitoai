@@ -134,7 +134,7 @@ benchmark代入：
 GitHub Actions Run `53016761582`：
 - Node 22。
 - 本輪新增測試預期覆蓋Pelois scorer、99.2%／100% CR、單步敏感度、54詞六槽validator及河豚2件套漏算。
-- CI結果待本輪更新後確認。
+- GitHub Actions Run `53017236718`：Node 22，**151 tests／151 PASS／0 FAIL**。Pelois scorer、CR85%滿百暴、54詞六槽validator與PEN套裝缺漏測試均通過。
 
 狀態：
 - [x] 更正Pelois BLOCKED誤判，確認ATTACK_CONFIGS動態建立scorer。
