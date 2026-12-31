@@ -69,3 +69,51 @@ test('negative inputs are floored and raw score is not capped by this variant fo
   assert.ok(Math.abs(pct({ atk: 0, cr: 0, cd: 0, pen: 0 }) - 7.499566456685256) < 1e-9);
   assert.ok(pct({ ...baseline, pen: 1000 }) > 105);
 });
+
+const solveStart = source.indexOf('    function solveRollSlotWitness(');
+const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+assert.ok(solveStart >= 0 && solveEnd > solveStart, 'production six-slot solver must exist');
+const solveRollSlotWitness = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+
+test('Shunguang roll breakdown is exactly 54 rolls: 13 CR, 23 CD, 10 ATK%, 5 flat ATK, 3 PEN', () => {
+  const start = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const end = source.indexOf('\n    };', start);
+  assert.ok(start >= 0 && end > start);
+  const block = source.slice(start, end);
+  assert.match(block, /shunguang: \{ total: 54, text: '10大攻 5小攻 13暴率 23暴傷 3穿透值' \}/);
+  assert.deepEqual([13, 23, 10, 5, 3].reduce((a, b) => a + b, 0), 54);
+});
+
+test('Shunguang target has a valid witness under the production shared six-slot template', () => {
+  const target = [13, 23, 10, 5, 3];
+  const witness = solveRollSlotWitness(target);
+  assert.ok(witness, 'solver should find a witness for Shunguang');
+  assert.equal(witness.length, 6);
+  const sums = [0, 0, 0, 0, 0];
+  for (const row of witness) {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    row.forEach((value, index) => { sums[index] += value; });
+  }
+  assert.deepEqual(sums, target);
+});
+
+test('Shunguang is still rejected by the product validator because ATTACK_CONFIGS omits the role', () => {
+  const start = source.indexOf('const ATTACK_CONFIGS = [');
+  const end = source.indexOf('];', start);
+  assert.ok(start >= 0 && end > start);
+  const configs = JSON.parse(source.slice(source.indexOf('[', start), end + 1));
+  assert.equal(configs.some(item => item.id === 'shunguang'), false);
+
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  assert.ok(validateStart >= 0 && validateEnd > validateStart);
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(configs, {}, solveRollSlotWitness);
+  assert.equal(validate('shunguang', 'm0').status, 'missing-data');
+});
