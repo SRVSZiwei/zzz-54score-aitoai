@@ -68,3 +68,4 @@ jobs:
 # Latest eight-role arithmetic and source assertions are gated here.
 
 # Revalidated after correcting the v71 28-30 audit test regex.
+# Yixuan M0/M1 conditional six-slot witnesses and validator coverage are included.
