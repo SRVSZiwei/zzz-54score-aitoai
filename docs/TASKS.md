@@ -1022,3 +1022,22 @@
 - [x] 本輪未修改唯一產品 HTML／v70 FIX8／玩家資料；未合併 main、未部署 Sites、未發布玩家版。
 
 稽核報告：`docs/testing/2027-01-01 Auto 0032.md`。
+
+
+### 2027-01-01｜舊版角色 CSV 稽核與第 3／60 位葉瞬光逐項核算（Auto 0033）
+
+- [x] 找回舊檔 `mailbox/00-Shared/未整理/zzz_agents_lv60_fixed.csv`，核對 67 rows／67 unique IDs／0 duplicate IDs；Rank 欄 67/67 空白。
+- [x] 對照 Nanoka 67 頁 live candidate 的 10 個共同面板欄位，找到 32 個差異：18 筆 ATK、6 筆 DEF、6 筆 Energy Regen、2 筆 CRIT DMG。
+- [x] 確認 18 名強攻角色舊 ATK 與 HP 完全相同、6 名防禦角色舊 DEF 與 HP 完全相同；舊 CSV 不可直接作為目前面板基準。
+- [x] 確認 6 名 Rupture 的 Energy Regen 與 Decibel Regen 不可混用；Sunbringer／Claret 舊 CRIT DMG 缺乏 Nanoka 頂層面板確認，保留來源待核實。
+- [x] 依唯一產品 HTML 的 ORDER_KEYS 核對葉瞬光為第 3／60 位；四個 fields／score／bars 逐項對照 4/4，基準 calcP 9,762.487908374012、基準分數 100%。
+- [x] 實算葉瞬光 ATK／CR／CD／PEN 邊界；確認 CR 50.6% 比公式有效封頂 50% 多 0.6 個百分點。
+- [x] 為葉瞬光 54 詞向量 13暴率／23暴傷／10大攻／5小攻／3穿透值建立共用模板六槽 witness；每槽 9 次、4 種不同副詞條、每類每槽 1–6 次。
+- [x] 確認產品六槽 validator 目前因 ATTACK_CONFIGS 未包含 shunguang 而回傳 missing-data；AGENT_ROLL_BREAKDOWNS 雖有其 54 詞資料，UI 覆蓋仍缺漏。
+- [x] 擴充葉瞬光 Node 測試 3 項，並將 v71.15 audit branch 加入既有 Node 22 workflow；Run 53001470776：93/93 PASS。
+- [ ] 官方技能／音擎／音碟來源、遊戲內面板、隊伍增益與實戰輪轉仍待核實；六槽 witness 的實際主詞條／套裝相容性仍待核實。
+- [ ] 決定是否將 shunguang 加入產品六槽 validator；本輪未修改產品 HTML／solver／UI。
+- [ ] 舊 CSV 清理版如需建立，必須另存新檔、保留原始欄位與來源狀態，不得覆寫舊檔。
+- [ ] 下一位：第 4／60 位儀玄（yixuan）。
+
+報告：`docs/testing/2027-01-01-v71-legacy-csv-audit.md`、`docs/testing/2027-01-01-v71-agent-panel-calculation-03-shunguang.md`、`docs/testing/2027-01-01 Auto 0033.md`。
