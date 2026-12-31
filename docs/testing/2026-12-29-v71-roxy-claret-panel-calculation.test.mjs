@@ -162,7 +162,7 @@ test('Claret 54-word vector is impossible under slot 5 DEF% main with only 3 PEN
     return available.length === 4 && available.includes('PEN');
   });
   assert.equal(forcedPenSlots.length, 4);
-  const penCount = Number(claretRollBreakdowns.claret.text.match(/(\\d+)穿透值/)[1]);
+  const penCount = Number(claretRollBreakdowns.claret.text.match(/(\d+)穿透值/)[1]);
   assert.equal(penCount, 3);
   assert.ok(forcedPenSlots.length > penCount, 'four forced PEN lines exceed the three PEN rolls available');
 });
