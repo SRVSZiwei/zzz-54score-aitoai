@@ -12,6 +12,9 @@ on:
       - 'tools/test_nanoka_text_parser.py'
 permissions:
   contents: write
+concurrency:
+  group: nanoka-archive-inventory-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   inspect:
     runs-on: ubuntu-latest
