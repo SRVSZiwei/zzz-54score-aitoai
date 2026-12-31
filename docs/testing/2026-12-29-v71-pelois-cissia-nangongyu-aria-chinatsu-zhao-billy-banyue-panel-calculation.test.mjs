@@ -13,8 +13,13 @@ const rollsBlock = source.slice(rollsStart, rollsEnd);
 const near = (a,b) => assert.ok(Math.abs(a-b) < 1e-9, `${a} != ${b}`);
 
 test('ORDER_KEYS positions 16–23 match the audited batch', () => assert.deepEqual(keys.slice(15,23), ['pelois','cissia','nangongyu','aria','chinatsu','zhao','s_billy','banyue']));
-test('Pelois, Cissia and Aria are not executable AGENTS scorer entries', () => {
-  for (const key of ['pelois','cissia','aria']) assert.equal(new RegExp('\\n\\s{6}'+key+':').test(agentBlock), false, key+' unexpectedly gained scorer entry');
+test('Pelois, Cissia and Aria are not literal AGENTS entries but do have dynamic scorer configs', () => {
+  for (const key of ['pelois','cissia','aria']) assert.equal(new RegExp('\\n\\s{6}'+key+':').test(agentBlock), false, key+' unexpectedly became a literal AGENTS entry');
+  const attackStart=source.indexOf('const ATTACK_CONFIGS = ['); const attackEnd=source.indexOf('];',attackStart); const attacks=JSON.parse(source.slice(source.indexOf('[',attackStart),attackEnd+1));
+  const anomStart=source.indexOf('const ANOM_CONFIGS = ['); const anomEnd=source.indexOf('];',anomStart); const anomalies=JSON.parse(source.slice(source.indexOf('[',anomStart),anomEnd+1));
+  assert.ok(attacks.some(x=>x.id==='pelois')); assert.ok(attacks.some(x=>x.id==='cissia')); assert.ok(anomalies.some(x=>x.id==='aria'));
+  assert.match(source,/ATTACK_CONFIGS\\.forEach\\(c => \\{ AGENTS\\[c\\.id\\] = makeAttackAgent\\(c\\); \\}\\)/);
+  assert.match(source,/ANOM_CONFIGS\\.forEach\\(c => \\{ AGENTS\\[c\\.id\\] = makeAnomalyAgent\\(c\\); \\}\\)/);
 });
 test('Nangong Yu scorer baseline and soft caps', () => {
   const score=(am,ap,atk,pen)=>(.42*Math.min(1,am/211)+.33*Math.min(1.05,ap/410)+.17*Math.min(1.05,atk/2259)+.08*Math.min(1.05,pen/54))*100;
