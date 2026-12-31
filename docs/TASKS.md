@@ -1058,3 +1058,20 @@
 - [ ] 下一位：第 5／60 位星見雅（miyabi）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-04-yixuan.md`、`docs/testing/2027-01-01 Auto 0034.md`。
+
+
+### 2027-01-01｜第 5／60 位星見雅 M0／M2 逐項核算（Auto 0035）
+
+- [x] 依 ORDER_KEYS 確認星見雅（miyabi）第 5／60 位，分開核對 M0、M2+。
+- [x] 重算 M0 calcP 15,408.9／100%，M2 calcP 15,981.504／100%。
+- [x] 核對 M0 寒炎封頂局外 CR68%、直接百暴88%；M2 寒炎封頂53%、直接百暴73%；保留欄位理論極限與有效評分門檻的區別。
+- [x] 確認 AP292 在 score() 中沒有上限，AP293 在其他輸入不變時得分100.0547945%；AP292 是否合法全域極限待核實。
+- [x] 發現並記錄 M2 三處資料不一致：AGENTS subtitle 13/21/12、AGENT_ROLL_BREAKDOWNS 10/21/15、MINDSCAPE_STAT_SHIFTS 動態 -15 CR／+28.8 CD（動態欄位74.8／238.8）；靜態 M2 benchmark 為74.6／214.8。
+- [x] 為 M0、兩種 M2 向量建立條件式六槽 witness；每槽9次、4類副詞條，主詞條假設明確列出。
+- [x] 確認產品 validator 因星見雅不在 ATTACK_CONFIGS 而回傳 missing-data。
+- [x] 新增 M2 衝突／動態轉換／AP293／三組 witness／validator 測試；GitHub Actions Run 53002674179：Node 22，102／102 PASS／0 FAIL。
+- [ ] 負責人核定正式 M2 roll vector 與動態轉換規則；核實 AP292 是否全域上限。
+- [ ] 官方主詞條／音碟／音擎／技能來源及遊戲內面板／輪轉驗證。
+- [ ] 下一位：第 6／60 位卡芙卡（kafka）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-05-miyabi.md`、`docs/testing/2027-01-01 Auto 0035.md`。
