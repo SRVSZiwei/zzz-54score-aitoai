@@ -929,3 +929,74 @@ test('S-Billy is outside the product attack-only roll validator', () => {
   assert.equal(rollBreakdowns.s_billy.total, 54);
   assert.equal(validate('s_billy', 'm0').status, 'missing-data');
 });
+
+
+function makeBanyueScorer() {
+  const start = source.indexOf('banyue: makeRuptureAgent({');
+  const end = source.indexOf('}),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'banyue: makeRuptureAgent({'.length, end);
+  const noteStart = source.indexOf('function getCritRateStatusNote(');
+  const noteEnd = source.indexOf('\n    }', noteStart);
+  const getNote = new Function(source.slice(noteStart, noteEnd + 6) + '; return getCritRateStatusNote;')();
+  const factoryStart = source.indexOf('function makeRuptureAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    function makeSupportDefenseAgent(', factoryStart);
+  const factory = new Function('getCritRateStatusNote', source.slice(factoryStart, factoryEnd) + '; return makeRuptureAgent;')(getNote);
+  return new Function('makeRuptureAgent', 'return makeRuptureAgent({' + inner + '});')(factory);
+}
+
+test('Banyue executable rupture scorer reproduces Sheer Force and baseline', () => {
+  const agent = makeBanyueScorer();
+  assert.equal(agent.name, '般岳');
+  const score = agent.variants[0].score;
+  const base = score({ hp: 18200, atk: 2070, cr: 68.6, cd: 214.8 });
+  assert.ok(Math.abs(base.pct - 100) < 1e-10);
+  assert.ok(Math.abs(score({ hp: 18201, atk: 2070, cr: 68.6, cd: 214.8 }).pct - 100.00299311583359) < 1e-8);
+  assert.ok(Math.abs(score({ hp: 18200, atk: 2071, cr: 68.6, cd: 214.8 }).pct - 100.00897934750074) < 1e-8);
+  assert.equal(score({ hp: 18200, atk: 2070, cr: 68.0, cd: 214.8 }).pct, 100);
+  assert.ok(score({ hp: 18200, atk: 2070, cr: 67.9, cd: 214.8 }).pct < 100);
+  const crBar = base.bars.find(x => x.name.includes('局外暴擊率'));
+  assert.equal(crBar.max, 68.6);
+  assert.ok(crBar.name.includes('目標 68%'));
+});
+
+test('Banyue W0 panel shifts CR and HP but leaves the rupture scorer CR bonus at its default 32%', () => {
+  assert.match(source, /banyue: \(w\) => w === 0 \? \{ changes: \{ cr: \+12\.0, hp: -1200 \}/);
+  assert.match(source, /const crInBonus = cfg\.crIn \?\? 32/);
+  const result = makeBanyueScorer().variants[0].score({ hp: 17000, atk: 2070, cr: 80.6, cd: 214.8 });
+  assert.ok(result.notes.some(x => x.includes('目標 68%') || x.includes('68.0%')));
+});
+
+test('Banyue 54-roll vector has the same conditional six-slot witness as S-Billy', () => {
+  const totals = [0, 0, 0, 0, 0];
+  sBillyWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    if (index === 0) assert.equal(row[1], 0, 'slot 1 flat HP main excludes flat HP');
+    if (index === 3) assert.equal(row[4], 0, 'slot 4 CD main excludes CD');
+    if (index === 5) assert.equal(row[0], 0, 'slot 6 HP% main excludes HP%');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [5, 5, 3, 20, 21]);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Banyue is outside the product attack-only roll validator', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(rollBreakdowns.banyue.total, 54);
+  assert.equal(validate('banyue', 'm0').status, 'missing-data');
+});
