@@ -1,24 +1,27 @@
-name: Nanoka live crawler validation
+name: Nanoka archive + live crawler validation
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Nanoka archive inventory
-    types:
-      - completed
+  push:
     branches:
       - work/v71.15-nanoka-crawl-audit-2026-12-30
+    paths:
+      - 'mailbox/00-Shared/未整理/nanoka_crawl_output.rar'
+      - '.github/workflows/nanoka-live-crawl-validation.yml'
+      - '.github/workflows/nanoka-archive-inventory.yml'
+      - 'tools/inspect_nanoka_archive.py'
+      - 'tools/nanoka_agent_crawler.py'
+      - 'tools/nanoka_text_parser.py'
+      - 'tools/compare_nanoka_live_crawl.py'
+      - 'tools/test_nanoka_text_parser.py'
 permissions:
   contents: write
-  actions: read
 concurrency:
-  group: nanoka-live-validation-${{ github.ref }}
+  group: nanoka-full-validation-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  live-validation:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+  full-validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - name: Checkout latest audit branch
         uses: actions/checkout@v4
@@ -28,10 +31,33 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compile and test parser
+      - name: Compile and test parser/crawler
         run: |
-          python -m py_compile tools/nanoka_agent_crawler.py tools/nanoka_text_parser.py tools/compare_nanoka_live_crawl.py
+          python -m py_compile tools/nanoka_agent_crawler.py tools/nanoka_text_parser.py tools/inspect_nanoka_archive.py tools/compare_nanoka_live_crawl.py tools/test_nanoka_text_parser.py
           python -m unittest discover -s tools -p 'test_nanoka_text_parser.py' -v
+      - name: Install libarchive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools
+      - name: Inventory uploaded archive and regenerate candidate CSV
+        id: archive_inventory
+        run: |
+          python tools/inspect_nanoka_archive.py \
+            --archive 'mailbox/00-Shared/未整理/nanoka_crawl_output.rar' \
+            --report-json 'docs/testing/generated/nanoka-archive-inventory.json' \
+            --report-md 'docs/testing/generated/nanoka-archive-inventory.md' \
+            --report-csv 'docs/testing/generated/nanoka-agents-reconciled-candidate.csv'
+      - name: Upload archive inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanoka-archive-inventory-${{ github.run_id }}
+          path: |
+            docs/testing/generated/nanoka-archive-inventory.json
+            docs/testing/generated/nanoka-archive-inventory.md
+            docs/testing/generated/nanoka-agents-reconciled-candidate.csv
+          if-no-files-found: warn
+          retention-days: 14
       - name: Install Playwright and Chromium
         run: |
           python -m pip install --disable-pip-version-check playwright
@@ -39,7 +65,7 @@ jobs:
       - name: Run full live crawl (all discovered character IDs)
         run: |
           python tools/nanoka_agent_crawler.py --concurrency 3
-      - name: Upload raw crawl evidence
+      - name: Upload raw live crawl evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -47,25 +73,30 @@ jobs:
           path: nanoka_crawl_output/
           if-no-files-found: warn
           retention-days: 14
-      - name: Compare live crawl with archived candidate
-        if: always()
+      - name: Compare live crawl with freshly regenerated candidate
+        id: compare_live
+        if: always() && steps.archive_inventory.outcome == 'success'
         run: |
           python tools/compare_nanoka_live_crawl.py \
             --live-dir 'nanoka_crawl_output' \
             --candidate-csv 'docs/testing/generated/nanoka-agents-reconciled-candidate.csv' \
             --report-json 'docs/testing/generated/nanoka-live-crawl-validation.json' \
             --report-md 'docs/testing/generated/nanoka-live-crawl-validation.md'
-      - name: Commit live validation report
+      - name: Enforce complete validation status
+        if: always() && steps.archive_inventory.outcome == 'success' && steps.compare_live.outcome == 'success'
+        run: |
+          python -c "import json,sys; p='docs/testing/generated/nanoka-live-crawl-validation.json'; d=json.load(open(p,encoding='utf-8')); print('Validation status:',d.get('status')); sys.exit(0 if d.get('status')=='pass' else 1)"
+      - name: Commit generated inventory and validation reports
         if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/testing/generated/nanoka-live-crawl-validation.json docs/testing/generated/nanoka-live-crawl-validation.md
+          git add docs/testing/generated/nanoka-archive-inventory.json docs/testing/generated/nanoka-archive-inventory.md docs/testing/generated/nanoka-agents-reconciled-candidate.csv docs/testing/generated/nanoka-live-crawl-validation.json docs/testing/generated/nanoka-live-crawl-validation.md
           if git diff --cached --quiet; then
-            echo 'No live validation report changes.'
+            echo 'No generated report changes.'
             exit 0
           fi
-          git commit -m 'Add Nanoka live crawl validation report'
+          git commit -m 'Update Nanoka archive and live validation reports'
           git fetch origin work/v71.15-nanoka-crawl-audit-2026-12-30
           git rebase FETCH_HEAD
           git push origin HEAD:work/v71.15-nanoka-crawl-audit-2026-12-30
