@@ -1281,3 +1281,17 @@
 - [ ] 下一位：第20／60位千夏（chinatsu）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-19-aria.md`。
+
+
+### 2027-01-01｜第20／60位千夏 scorer與54詞結構矛盾（Auto 0049）
+
+- [x] 依ORDER_KEYS確認千夏第20／60位，抽取並執行makeSupportDefenseAgent scorer。
+- [x] ATK3720／ER2.60／CR50／CD100＝100%；ATK3500＝96%；3720以上攻擊超額段封頂。
+- [x] ER2.50＝99.153846%，ER2.60封頂；CR/CD同時105%時公式100.30%。
+- [x] 證明原始24大攻＋6小攻＋12暴率＋12暴傷54詞向量因2號flat ATK互斥而不可能。
+- [x] 建立僅考慮2號互斥的53計分roll＋1 filler候選；4／5號主詞條仍待核定。
+- [x] Node22 Run 53018022516：165／165 PASS／0 FAIL。
+- [ ] 核定4／5號主詞條並修正正式roll breakdown；官方帷幕、M1/M2與實戰輪轉驗證。
+- [ ] 下一位：第21／60位趙（zhao）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-20-chinatsu.md`。
