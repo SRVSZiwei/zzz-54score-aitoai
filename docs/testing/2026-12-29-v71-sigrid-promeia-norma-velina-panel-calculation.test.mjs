@@ -502,3 +502,80 @@ test('Cissia 54-roll vector is feasible in the actual product six-slot validator
   assert.equal(result.status, 'feasible');
   assert.deepEqual(result.target, [21, 14, 11, 5, 3]);
 });
+
+
+function makeNangongYuScorer() {
+  const start = source.indexOf('nangongyu: makeSupportDefenseAgent({');
+  const end = source.indexOf('\n      }),', start);
+  assert.ok(start >= 0 && end > start);
+  const inner = source.slice(start + 'nangongyu: makeSupportDefenseAgent({'.length, end);
+  const factoryStart = source.indexOf('    function makeSupportDefenseAgent(cfg) {');
+  const factoryEnd = source.indexOf('\n    const AGENTS =', factoryStart);
+  const factory = new Function(source.slice(factoryStart, factoryEnd) + '; return makeSupportDefenseAgent;')();
+  return new Function('makeSupportDefenseAgent', 'return makeSupportDefenseAgent({' + inner + '});')(factory);
+}
+
+const nangongYuWitness = [
+  [6, 1, 1, 1, 0],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [0, 6, 1, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+test('Nangong Yu executable scorer benchmark and weighted soft caps reproduce', () => {
+  const agent = makeNangongYuScorer();
+  assert.equal(agent.name, '南宮羽');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['am', 'ap', 'atk', 'pen']);
+  const score = variant.score;
+  assert.ok(Math.abs(score({ am: 211, ap: 410, atk: 2259, pen: 54 }).pct - 100) < 1e-10);
+  assert.ok(Math.abs(score({ am: 0, ap: 410, atk: 2259, pen: 54 }).pct - 58) < 1e-9);
+  assert.ok(Math.abs(score({ am: 211, ap: 430.5, atk: 2259, pen: 54 }).pct - 101.65) < 1e-9);
+  assert.ok(Math.abs(score({ am: 211, ap: 410, atk: 2371.95, pen: 54 }).pct - 100.85) < 1e-9);
+  assert.ok(Math.abs(score({ am: 211, ap: 410, atk: 2259, pen: 56.7 }).pct - 100.4) < 1e-9);
+  assert.ok(Math.abs(score({ am: 211, ap: 430.5, atk: 2371.95, pen: 56.7 }).pct - 102.9) < 1e-9);
+  assert.equal(score({ am: 212, ap: 410, atk: 2259, pen: 54 }).pct, 100);
+});
+
+test('Nangong Yu W0 loses the 30% AM weapon stat, reducing reference AM from 211 to 173', () => {
+  const score = makeNangongYuScorer().variants[0].score;
+  assert.ok(Math.abs(score({ am: 173, ap: 410, atk: 2259, pen: 54 }).pct - 92.43601895734596) < 1e-8);
+  assert.match(source, /nangongyu: \(w\) => w === 0 \? \{ changes: \{ am: -38 \}/);
+});
+
+test('Nangong Yu 52 scored rolls have a six-slot witness plus two HP% filler rolls', () => {
+  const totals = [0, 0, 0, 0, 0];
+  nangongYuWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[2], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 AP main excludes AP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [30, 11, 5, 6, 2]);
+  assert.equal(totals.slice(0, 4).reduce((a, b) => a + b, 0), 52);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+});
+
+test('Nangong Yu is missing from product attack-only validator despite the conditional six-slot witness', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  assert.equal(rollBreakdowns.nangongyu.total, 52);
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(validate('nangongyu', 'm0').status, 'missing-data');
+});
