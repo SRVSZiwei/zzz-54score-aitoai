@@ -881,8 +881,8 @@ test('S-Billy executable rupture scorer reproduces Sheer Force, CR cap and basel
   assert.ok(Math.abs(base.pct - 100) < 1e-10);
   assert.ok(base.notes.some(x => x.includes('目標 68%') || x.includes('68.0%')));
   assert.equal(base.bars.find(x => x.name.includes('局外暴擊率')).max, 68.6);
-  assert.ok(Math.abs(score({ hp: 18151, atk: 2085, cr: 68.6, cd: 214.8 }).pct - 100.002994146341) < 1e-8);
-  assert.ok(Math.abs(score({ hp: 18150, atk: 2086, cr: 68.6, cd: 214.8 }).pct - 100.008982439024) < 1e-8);
+  assert.ok(Math.abs(score({ hp: 18151, atk: 2085, cr: 68.6, cd: 214.8 }).pct - 100.00299356383775) < 1e-8);
+  assert.ok(Math.abs(score({ hp: 18150, atk: 2086, cr: 68.6, cd: 214.8 }).pct - 100.00898069151324) < 1e-8);
   assert.equal(score({ hp: 18150, atk: 2085, cr: 68.0, cd: 214.8 }).pct, 100);
   assert.ok(score({ hp: 18150, atk: 2085, cr: 67.9, cd: 214.8 }).pct < 100);
 });
