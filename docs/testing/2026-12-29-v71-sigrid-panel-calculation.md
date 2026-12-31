@@ -43,3 +43,11 @@ ATTACK_CONFIGS.forEach(c => { AGENTS[c.id] = makeAttackAgent(c); });
 - Node22 Run 53005188028：130／130 PASS。
 
 Promeia 仍未列入 ATTACK_CONFIGS，仍須獨立審查；不可把 Sigrid 的修正套用到 Promeia。
+
+
+## 2027-01-01 第二次勘誤：Promeia 也有 executable scorer
+
+- 舊勘誤只指出 Promeia 不在 ATTACK_CONFIGS，因而錯誤推論仍是 preview-only。
+- 目前 source 的 `ANOM_CONFIGS` 包含 Promeia，且 `ANOM_CONFIGS.forEach(c => { AGENTS[c.id] = makeAnomalyAgent(c); })` 動態建立 scorer。
+- Promeia 是 executable anomaly scorer；但 `validateRollBreakdown()` 只接受 ATTACK_CONFIGS，所以六槽 validator 對 Promeia 仍回傳 missing-data。
+- 詳細重算與52詞 witness見 `docs/testing/2027-01-01-v71-agent-panel-calculation-13-promeia.md`。
