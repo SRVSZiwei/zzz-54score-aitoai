@@ -1295,3 +1295,18 @@
 - [ ] 下一位：第21／60位趙（zhao）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-20-chinatsu.md`。
+
+
+### 2027-01-01｜第21／60位照 scorer與54詞結構矛盾（Auto 0050）
+
+- [x] 依ORDER_KEYS確認照第21／60位，抽取並執行makeSupportDefenseAgent scorer。
+- [x] HP31500／ER1.92／CR50／CD100＝100%；HP27000＝96%；HP31500額外4分上限。
+- [x] ER1.92封頂；CR/CD同時105%時公式100.30%。
+- [x] W0 HP−2200，原始面板參考29300；UI等效映射需與實際面板分開記錄。
+- [x] 證明原始22大生＋8小生＋12暴率＋12暴傷54詞向量因1號flat HP互斥而不可能。
+- [x] 建立僅處理1號互斥的53計分roll＋1 filler候選；4／5號主詞條待核定。
+- [x] Node22 Run 53018338894：170／170 PASS／0 FAIL。
+- [ ] 核定4／5號主詞條並修正正式roll breakdown；官方護盾／M1/M2／實戰覆蓋率驗證。
+- [ ] 下一位：第22／60位羅賓（robin）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-21-zhao.md`。
