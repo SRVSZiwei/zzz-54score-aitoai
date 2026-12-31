@@ -1016,7 +1016,7 @@
 - [x] 從 archive inventory artifact 獨立檢查原始 RAR：SHA256 b884136d03b700dff973b990528fa9068bc8dbbd4cd429acb61576ef9a29b009；204 files／16,327,048 uncompressed bytes／67 TXT；67 unique IDs；54 S-Rank、13 A-Rank。
 - [x] 候選 CSV 核對：HP／ATK／DEF／Impact／CRIT Rate 67/67；CRIT DMG 65、Laceration 2、Energy Regen 61、Decibel Regen 6、Sharpness Regen 2；沒有 HP=ATK／HP=DEF／ATK=DEF 整欄相同異常。6 Rupture 的 Decibel Regen 與 2 Armorer 的 Laceration／Sharpness／Energy Regen 欄位保持分離。
 - [ ] Run 52999291506：compile／9 parser tests、RAR inventory、archive artifact、Playwright／Chromium 安裝均 success；完整 live crawl 在本紀錄建立時仍 in_progress，raw crawl artifact／逐欄比對／status gate 尚未完成。
-- [ ] v71.15 專屬 audit manifest 尚未建立；不得沿用 v71.12 manifest 冒充 v71.15。
+- [x] 建立 `docs/builds/v71.15-audit-manifest.json`；明確標示 audit-only、非新產品 release，保留 save_schema_version=null 與 v70 FIX8 唯讀。
 - [ ] 100 點矩陣仍依逐項檔案為 34 PASS／4 部分／62 BLOCKED／66 尚未完全通過；本輪不提高角色公式、六槽或實機驗收狀態。
 - [x] 本輪未修改唯一產品 HTML／v70 FIX8／玩家資料；未合併 main、未部署 Sites、未發布玩家版。
 
