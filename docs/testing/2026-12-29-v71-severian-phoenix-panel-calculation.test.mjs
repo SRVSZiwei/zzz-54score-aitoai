@@ -218,3 +218,38 @@ test('Severian is accepted by the actual product six-slot validator', () => {
   assert.equal(result.status, 'feasible');
   assert.equal(result.witness.length, 6);
 });
+
+test('Phoenix 52-word breakdown matches ANOM_CONFIGS reason and roll registry', () => {
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function(
+    'return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6)
+  )();
+  assert.equal(rollBreakdowns.phoenix.total, 52);
+  assert.match(rollBreakdowns.phoenix.text, /30精通 11大攻 5小攻 6穿透值/);
+  assert.equal(anomaly.amReq, 255);
+  assert.match(anomaly.reason, /6號掌控\+法厄同2\+專武涅槃初翎/);
+});
+
+test('Phoenix remains missing-data in product six-slot validator because it is not an ATTACK_CONFIG', () => {
+  const attackConfigs = extractJsonArray('ATTACK_CONFIGS');
+  assert.equal(attackConfigs.some(x => x.id === 'phoenix'), false);
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function(
+    'return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6)
+  )();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  assert.ok(solveStart >= 0 && solveEnd > solveStart && validateStart >= 0 && validateEnd > validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS',
+    'AGENT_ROLL_BREAKDOWNS',
+    'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attackConfigs, rollBreakdowns, solve);
+  assert.equal(validate('phoenix', 'm0').status, 'missing-data');
+});
