@@ -1370,3 +1370,18 @@
 - [ ] 下一位：第26／60位盧西婭（lucia）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-25-yidhari.md`。
+
+
+### 2027-01-01｜第26／60位盧西婭 scorer與54詞結構矛盾（Auto 0055）
+
+- [x] 依ORDER_KEYS確認Lucia第26／60位，抽取並執行makeSupportDefenseAgent scorer。
+- [x] HP28500／ER2.16／CR50／CD100＝100%；HP24000僅96%，是+900貫穿滿拐門檻。
+- [x] HP28500額外4分封頂；ER2.16封頂；CR/CD同時105%時100.30%。
+- [x] W0 HP−2200，原始參考HP26300仍超過24000 buff門檻。
+- [x] 證明原始22大生＋8小生＋12暴率＋12暴傷54詞向量因1號flat HP互斥而不可能。
+- [x] 建立僅處理1號互斥的53計分roll＋1 filler候選；4／5號主詞條待核定。
+- [x] Node22 Run 53019931347：192／192 PASS／0 FAIL。
+- [ ] 核定4／5號主詞條並修正正式roll breakdown；官方護盾、M1/M2、隊伍buff覆蓋驗證。
+- [ ] 下一位：第27／60位奧菲（orphie）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-26-lucia.md`。
