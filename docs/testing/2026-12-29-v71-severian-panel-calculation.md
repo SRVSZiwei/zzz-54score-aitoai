@@ -146,3 +146,12 @@ Incarcerating Grip：
 - 修正後 witness 將 5 號標為「風傷（推定）」；保留 `PEN` 副詞條，因穿透值與穿透率主詞條是不同屬性。
 - 目前 source 只足以證明「5 號不是穿透率」，風傷主詞條仍需實機面板確認。
 - 此為報告標示勘誤，不改產品 HTML、公式、`isPen5` 或 benchmark。
+
+
+## 8. 2027-01-01 勘誤後 validator 實際驗證
+
+- 從目前產品 source 動態取出 `ATTACK_CONFIGS`、`AGENT_ROLL_BREAKDOWNS`、`solveRollSlotWitness()` 與 `validateRollBreakdown()`，實際呼叫 `validateRollBreakdown('severian','m0')`。
+- 回傳狀態：`feasible`；六槽 witness 長度 6。
+- 因此 Severian 不只是手工 witness 存在；目前產品六槽 validator 也確實能找到可行解。
+- 本輪新增 Node 測試鎖定此行為。
+- 注意：這不會改變 5 號主詞條勘誤；`isPen5=false` 仍表示 5 號不是穿透率，風傷仍屬推定。
