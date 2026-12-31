@@ -1233,3 +1233,22 @@
 - [ ] 下一位：第16／60位佩洛伊絲（pelois）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-15-velina.md`、`docs/testing/2026-12-29-v71-velina-panel-calculation.md`。
+
+
+### 2027-01-01｜第16／60位佩洛伊斯與第17／60位希希芙動態scorer勘誤（Auto 0046）
+
+- [x] 更正Pelois舊BLOCKED判斷：ATTACK_CONFIGS有資料，makeAttackAgent動態建立scorer。
+- [x] 重算Pelois M0 calcP 7,060.186016801675／100%；進戰CR99.2%，局外85%才滿百暴。
+- [x] Pelois 54詞六槽產品validator feasible。
+- [x] 發現Pelois及Sigrid的5號PEN Ratio＋河豚2件套+8%未完整進入makeAttackAgent；現公式只編碼24%主詞條。需後續修正及重算兩角色。
+- [x] 更正Cissia舊BLOCKED判斷：ATTACK_CONFIGS有資料，makeAttackAgent動態建立scorer。
+- [x] 重算Cissia M0，ER3.68達核心25% DEF ignore上限，連同專武28%假設總53%；ER3.74為配置值而非得分上限。
+- [x] Cissia進戰CR98.4%，局外57%才滿百暴；bar max55.4與目標57不同步。
+- [x] Cissia W0 rank shifts有移除專武28% DEF ignore及進戰CR的combatChanges。
+- [x] Cissia 54詞六槽產品validator feasible。
+- [x] GitHub Actions Run 53017236718：Node 22，151／151 PASS／0 FAIL。
+- [ ] 修正PEN Ratio／河豚2套裝模型及重算Pelois、Sigrid；修正CR bar max／戰鬥目標呈現。
+- [ ] 官方專武觸發覆蓋、M1/M2倍率與實戰輪轉驗證。
+- [ ] 下一位：第18／60位南宮羽（nangongyu）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-16-pelois.md`、`docs/testing/2027-01-01-v71-agent-panel-calculation-17-cissia.md`。
