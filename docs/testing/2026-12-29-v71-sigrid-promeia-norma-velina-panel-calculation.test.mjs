@@ -144,7 +144,7 @@ test('Promeia ANOM_CONFIGS creates an executable anomaly scorer with 4 fields', 
   const result = score({ atk: 2530, ap: 578, am: 164, pen: 54 });
   assert.ok(Math.abs(result.pct - 100) < 1e-10);
   assert.equal(result.bars.length, 4);
-  assert.match(result.notes.join(' '), /異常精通已達 30 詞理論參考上限 578/);
+  assert.match(result.notes.join(' '), /異常精通 578 已達 30 詞理論參考上限 578/);
 });
 
 test('Promeia AM proxy floor and AP/ATK/PEN sensitivity reproduce', () => {
