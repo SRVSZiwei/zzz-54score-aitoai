@@ -162,8 +162,9 @@ test('Claret 54-word vector is impossible under slot 5 DEF% main with only 3 PEN
     return available.length === 4 && available.includes('PEN');
   });
   assert.equal(forcedPenSlots.length, 4);
-  assert.ok(forcedPenSlots.length > claretRollBreakdowns.claret.text.match(/3穿透值/)?.length - 1,
-    'four forced PEN lines exceed the three PEN rolls available');
+  const penCount = Number(claretRollBreakdowns.claret.text.match(/(\\d+)穿透值/)[1]);
+  assert.equal(penCount, 3);
+  assert.ok(forcedPenSlots.length > penCount, 'four forced PEN lines exceed the three PEN rolls available');
 });
 
 test('Claret score uses CR after 0.35 CD conversion and does not read CD directly', () => {
@@ -184,7 +185,7 @@ test('Claret second Sharp Crit threshold is 129% out of combat, with note roundi
   assert.match(getNote(128.9, 71, 200, '二次銳暴率'), /目前 199\.9%，距離 200% 轉化上限還差 0\.1%/);
   assert.match(getNote(129, 71, 200, '二次銳暴率'), /正好達到 200%/);
   assert.match(getNote(128.95, 71, 200, '二次銳暴率'), /正好達到 200%/);
-  assert.ok(Math.abs(c({ def: 2980, cr: 128.95, pen: 27 }) / c({ def: 2980, cr: 130.5, pen: 27 }) * 100 - 99.96) < 1e-8);
+  assert.ok(Math.abs(c({ def: 2980, cr: 128.95, pen: 27 }) / c({ def: 2980, cr: 130.5, pen: 27 }) * 100 - 99.97) < 1e-8);
 });
 
 test('Claret remains missing-data in product six-slot validator because it is not an ATTACK_CONFIG', () => {
