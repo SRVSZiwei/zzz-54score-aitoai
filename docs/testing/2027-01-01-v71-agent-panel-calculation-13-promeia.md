@@ -114,7 +114,7 @@ benchmark 代入：
 - Promeia：ANOM_CONFIGS → makeAnomalyAgent → executable。
 - Promeia 仍因 validator 僅支援 ATTACK_CONFIGS 而回傳 missing-data。
 
-Node 22 CI 結果待本輪更新後取得。
+GitHub Actions Run `53005546702`：Node 22，134 tests／134 PASS／0 FAIL；新增的 Promeia scorer、AM／AP邊界、52詞witness與validator missing-data測試全數通過。
 
 ## 七、狀態
 
