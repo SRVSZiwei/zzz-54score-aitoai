@@ -41,7 +41,44 @@
 - 其餘比對欄位沒有差異。
 - 32 筆差異不是 32 名不同角色；同一角色可能只在一欄有差異。
 
-## 三、ATK／DEF 系統性異常名單
+## 三、32 筆差異明細
+
+| ID | 角色 | 欄位 | 舊 CSV | Nanoka candidate | candidate 狀態 |
+|---:|---|---|---:|---:|---|
+| 1021 | Nekomata | ATK | 7560 | 910 | ok |
+| 1041 | Soldier 11 | ATK | 7673 | 888 | ok |
+| 1051 | Yidhari | Energy Regen | 2 | （空白） | not_present_in_top_panel |
+| 1061 | Corin | ATK | 6976 | 807 | ok |
+| 1071 | Caesar | DEF | 9526 | 753 | ok |
+| 1081 | Billy | ATK | 6907 | 787 | ok |
+| 1111 | Anton | ATK | 7219 | 791 | ok |
+| 1121 | Ben | DEF | 8577 | 724 | ok |
+| 1191 | Ellen | ATK | 7673 | 938 | ok |
+| 1201 | Harumasa | ATK | 7405 | 915 | ok |
+| 1241 | Zhu Yuan | ATK | 7482 | 919 | ok |
+| 1271 | Seth | DEF | 8701 | 746 | ok |
+| 1291 | Hugo | ATK | 7940 | 919 | ok |
+| 1301 | Orphie & Magus | ATK | 7788 | 929 | ok |
+| 1321 | Evelyn | ATK | 7788 | 929 | ok |
+| 1341 | Zhao | DEF | 9117 | 701 | ok |
+| 1371 | Yixuan | Energy Regen | 2 | （空白） | not_present_in_top_panel |
+| 1381 | Soldier 0 - Anby | ATK | 7673 | 929 | ok |
+| 1421 | Pan Yinhu | DEF | 8453 | 712 | ok |
+| 1431 | Ye Shunguang | ATK | 7673 | 938 | ok |
+| 1441 | Manato | Energy Regen | 0 | （空白） | not_present_in_top_panel |
+| 1461 | Seed | ATK | 7673 | 929 | ok |
+| 1471 | Banyue | Energy Regen | 2 | （空白） | not_present_in_top_panel |
+| 1521 | Cissia | ATK | 7673 | 938 | ok |
+| 1531 | Starlight - Billy | Energy Regen | 2 | （空白） | not_present_in_top_panel |
+| 1551 | Pyrois | ATK | 7673 | 924 | ok |
+| 1591 | Sigrid | ATK | 7788 | 938 | ok |
+| 1601 | Sunbringer | CRIT DMG | 5 | （空白） | not_present_in_top_panel |
+| 1611 | Claret | CRIT DMG | 16% | （空白） | not_present_in_top_panel |
+| 1631 | Severian | ATK | 7826 | 933 | ok |
+| 1661 | Robin | DEF | 8754 | 706 | ok |
+| 1691 | Hugie | Energy Regen | 2 | （空白） | not_present_in_top_panel |
+
+## 四、ATK／DEF 系統性異常名單
 
 ### ATK 與 HP 相同（18 筆）
 
@@ -55,13 +92,13 @@ Caesar 1071、Ben 1121、Seth 1271、Zhao 1341、Pan Yinhu 1421、Robin 1661。
 
 例：Caesar（ID 1071）舊 CSV 為 HP 9526／DEF 9526；live candidate 為 HP 9526／DEF 753。
 
-## 四、Energy Regen 與 Decibel Regen 分流
+## 五、Energy Regen 與 Decibel Regen 分流
 
 舊 CSV 將以下六位的 Energy Regen 填入 2 或 0：Yidhari 1051、Yixuan 1371、Manato 1441、Banyue 1471、Starlight - Billy 1531、Hugie 1691。
 
 Nanoka live crawl 在這些角色的頂層面板沒有 Energy Regen；相對地，候選資料記錄 Decibel Regen。兩者是不同欄位，不得互相填補。舊 CSV 的數值可能是舊來源、其他面板或錯誤映射，現階段保留原始值但標記不採用。
 
-## 五、資料處理結論
+## 六、資料處理結論
 
 1. 舊 CSV 保留原檔，不覆寫、不刪除。
 2. 18 筆 ATK 與 6 筆 DEF 不採用舊 CSV 值作為目前面板基準。
