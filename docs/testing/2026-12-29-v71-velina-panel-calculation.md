@@ -35,3 +35,19 @@
 直接計分 ATK、AP、ER、PEN。角色資料另稱2.88回能吃滿核心技+35%增傷與+84掌控轉化；程式只用ER乘區作代理，沒有獨立計入風化異常積蓄率、亂流／紊亂觸發次數、風傷、敵方風抗／減抗、隊伍增益覆蓋或輪轉。AP是否已含核心／專武固定加成，需以遊戲內面板定義核對，避免重複加算。
 
 **狀態：公式與算術 PASS；52詞加總 PASS；六槽 witness、技能觸發與遊戲內面板未驗證。** 未修改產品公式。
+
+
+## 2027-01-01｜第15位重核算勘誤
+
+先前報告「尚未建立逐槽主副詞條 witness」已更新：本輪依2號ATK flat、4號AP、5號風傷、6號ER主詞條假設，找到52個計分roll＋2個HP% filler的六槽配置：
+- 1號：6AP／1ATK%／1flat ATK／1PEN
+- 2號：6AP／1ATK%／1PEN／1HP% filler
+- 3號：6AP／1ATK%／1flat ATK／1PEN
+- 4號：6ATK%／1flat ATK／1PEN／1HP% filler
+- 5號：6AP／1ATK%／1flat ATK／1PEN
+- 6號：6AP／1ATK%／1flat ATK／1PEN
+
+六槽各9次、各4種不同副詞條；總計30AP／11ATK%／5flat ATK／6PEN／2HP% filler＝54次roll。產品validator仍因只支援ATTACK_CONFIGS及54詞五類格式而回報missing-data，這不推翻條件式witness。
+
+Node22 Run `53016424223`：141／141 PASS／0 FAIL。
+詳細報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-15-velina.md`。
