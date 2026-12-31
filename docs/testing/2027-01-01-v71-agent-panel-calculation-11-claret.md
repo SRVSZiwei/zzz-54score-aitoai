@@ -113,7 +113,7 @@ PEN% 主詞條與 flat PEN 副詞條是不同屬性，不會排除 flat PEN。�
 ## 六、Node 22 測試與驗收
 
 - 新增測試：54詞來源、5號DEF%無解必要條件、5號PEN%條件式witness、二次銳暴129%門檻、CD不直接計分、validator missing-data。
-- Node 22 CI 結果待本輪新增測試提交後取得。
+- GitHub Actions Run `53004624537`：Node 22，126 tests／126 PASS／0 FAIL；新增的54詞條件式witness、5號DEF%無解證明、CR轉化與validator測試全數通過。
 - [x] 依 ORDER_KEYS 確認第11／60位。
 - [x] 重算DEF／CR／CD／PEN基準。
 - [x] 實算二次銳暴門檻129%及CR超額1.5%。
