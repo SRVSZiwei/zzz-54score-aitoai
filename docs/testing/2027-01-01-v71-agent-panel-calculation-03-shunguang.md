@@ -112,7 +112,13 @@ score% = max(0, calcP(input) / calcP(benchmark) × 100)
 - `validateRollBreakdown()` 先檢查 `ATTACK_CONFIGS.some(c => c.id === agentId)`；Shunguang 因不在清單內，會直接回傳 `missing-data`，不會呼叫已能解出 witness 的 `solveRollSlotWitness()`。
 - **判定：已確認產品六槽驗證覆蓋缺口。** 本輪只記錄，未擅自擴充產品 solver 或改 UI。
 
-## 五、驗收狀態
+## 五、Node 22 CI 結果
+
+- Run `53001470776`：Node 22，93 tests／93 PASS／0 FAIL。
+- 新增的三項 Shunguang 測試均通過：54 詞向量、產品六槽 solver witness、現行 validator missing-data 覆蓋缺口。
+- 此 CI 只證明測試程式與靜態／隔離算術通過，不代表官方來源、遊戲內面板、套裝相容、瀏覽器或 Sites 實機通過。
+
+## 六、驗收狀態
 
 - [x] 依 ORDER_KEYS 確認第 3／60 位。
 - [x] 擷取唯一 M0 variant 的 fields、benchmark、score 與 bars。
@@ -127,7 +133,7 @@ score% = max(0, calcP(input) / calcP(benchmark) × 100)
 
 **本角色狀態：程式數學核算完成；共用模板存在性 witness 已建立；產品六槽 UI 覆蓋缺口與 CR 基準語意差異已登錄；官方來源及遊戲內驗收未完成。**
 
-## 六、全角色順序
+## 七、全角色順序
 
 - 逐項核算完成：3／60（挽晝、蕾米埃爾、葉瞬光）。
 - 下一位：4／60 儀玄（yixuan）。
