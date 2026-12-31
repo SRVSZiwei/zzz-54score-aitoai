@@ -18,6 +18,7 @@ concurrency:
 jobs:
   inspect:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout audit branch
         uses: actions/checkout@v4
