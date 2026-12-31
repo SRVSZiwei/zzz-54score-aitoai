@@ -1325,3 +1325,18 @@
 - [ ] 下一位：第23／60位半月（banyue）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-22-s-billy.md`。
+
+
+### 2027-01-01｜第23／60位般岳 scorer與54詞六槽（Auto 0052）
+
+- [x] 依ORDER_KEYS確認banyue第23／60位，抽取並執行makeRuptureAgent scorer。
+- [x] Sheer3341、calcP13858.468、benchmark100%。
+- [x] 確認+900貫穿力是0+1盧西婭隊伍硬編碼假設。
+- [x] 局外CR有效目標68.0%，benchmark68.6超出0.6%，bar max與目標不同步。
+- [x] 依1號flat HP／4號CD／6號HP%假設建立5HP%／5flat HP／3ATK%／20CR／21CD六槽witness。
+- [x] 確認W0只改CR+12／HP−1200，score仍固定crInBonus32。
+- [x] Node22 Run 53019020159：178／178 PASS／0 FAIL。
+- [ ] 核實W0替代音擎進戰CR、6號HP%主詞條、盧西婭+900與M1/M2貫穿倍率。
+- [ ] 下一位：第24／60位琉音（dialyn）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-23-banyue.md`。
