@@ -1310,3 +1310,18 @@
 - [ ] 下一位：第22／60位S比利（s_billy）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-21-zhao.md`。
+
+
+### 2027-01-01｜第22／60位星徽・比利 scorer與54詞六槽（Auto 0051）
+
+- [x] 依ORDER_KEYS確認s_billy第22／60位，抽取並執行makeRuptureAgent scorer。
+- [x] Sheer3340.5、calcP13856.394、benchmark100%。
+- [x] 核對0+1盧西婭+900 Sheer硬編碼隊伍假設。
+- [x] 局外CR有效目標68.0%，benchmark68.6超出0.6%，bar max與目標不同步。
+- [x] 依1號flat HP／4號CD／6號HP%假設建立5HP%／5flat HP／3ATK%／20CR／21CD六槽witness。
+- [x] 確認W0只改CR+12／HP−1200，score仍固定crInBonus32，替代音擎CR條件待核實。
+- [x] Node22 Run 53018864338：174／174 PASS／0 FAIL。
+- [ ] 核實W0替代音擎進戰CR加成、6號HP%主詞條、盧西婭+900條件與M1/M2貫穿倍率。
+- [ ] 下一位：第23／60位半月（banyue）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-22-s-billy.md`。
