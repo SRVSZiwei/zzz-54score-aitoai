@@ -130,3 +130,12 @@ Node 22 CI 結果待本輪更新後取得。
 - 逐項計算完成：12／60。
 - 下一位：第13／60位普羅米婭（promeia）。
 - 未處理：48名。
+
+
+## 2027-01-01｜跨角色公式缺口：河豚2件套PEN Ratio +8%未納入
+
+- Sigrid的ATTACK_CONFIGS設定`isPen5=true`，且`discs=['拂曉生花','河豚電音']`。
+- makeAttackAgent只把5號PEN Ratio編碼為`953×0.76`（24%），沒有另加河豚電音2件套+8% PEN Ratio。
+- Pelois也有相同配置。外部資料列出5號PEN Ratio主詞條24%、河豚2件套另+8%；若兩者相加，應為32%。
+- 因此先前Sigrid calcP 9,196.431431157129與PEN敏感度，只是目前source公式的輸出，未包含河豚2件套完整效果。需要重算模型及比較結果。
+- 本輪未修改產品HTML；詳細發現見`docs/testing/2027-01-01-v71-agent-panel-calculation-16-pelois.md`。
