@@ -262,3 +262,80 @@ test('Norma input handler clamps negative and NaN values before scoring', () => 
   assert.match(source, /state\.values\[f\.key\] = isNaN\(num\) \? 0 : Math\.max\(0, num\)/);
   assert.match(source, /const displayPct = Math\.max\(0, Math\.min\(105, rawPct\)\)/);
 });
+
+
+function makeVelinaScorer() {
+  const agentStart = source.indexOf('const AGENTS = {');
+  const start = source.indexOf('velina: {', agentStart);
+  const end = source.indexOf('\n      sunbringer: {', start);
+  assert.ok(start >= 0 && end > start);
+  const block = source.slice(start, end).replace(/,\s*$/, '');
+  const agents = new Function(
+    'MODEL_FIXED_ATK_ASSUMPTION_LABEL',
+    'return ({' + block + '});'
+  )(' [fixed +1000 ATK assumption]');
+  return agents.velina;
+}
+
+const velinaWitness = [
+  [6, 1, 1, 1, 0],
+  [6, 1, 0, 1, 1],
+  [6, 1, 1, 1, 0],
+  [0, 6, 1, 1, 1],
+  [6, 1, 1, 1, 0],
+  [6, 1, 1, 1, 0]
+];
+
+test('Velina executable source scorer reproduces benchmark and ER/AP/PEN boundaries', () => {
+  const agent = makeVelinaScorer();
+  assert.equal(agent.name, '維琳娜');
+  const variant = agent.variants[0];
+  assert.deepEqual(variant.fields.map(x => x.key), ['atk', 'ap', 'er', 'pen']);
+  const score = variant.score;
+  const base = score({ atk: 2523, ap: 578, er: 2.88, pen: 54 }).pct;
+  assert.ok(Math.abs(base - 100) < 1e-10);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 578, er: 1.2, pen: 54 }).pct - 72) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 578, er: 2.04, pen: 54 }).pct - 86) < 1e-9);
+  assert.equal(score({ atk: 2523, ap: 578, er: 3.5, pen: 54 }).pct, 100);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 100, er: 2.88, pen: 54 }).pct - 17.301038062283737) < 1e-9);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 579, er: 2.88, pen: 54 }).pct - 100.17301038062286) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2524, ap: 578, er: 2.88, pen: 54 }).pct - 100.0283848992336) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 578, er: 2.88, pen: 55 }).pct - 100.05910165484634) < 1e-8);
+  assert.ok(Math.abs(score({ atk: 2523, ap: 578, er: 2.88, pen: 952 }).pct - 212.95597484276732) < 1e-8);
+  assert.equal(score({ atk: 2523, ap: 578, er: 2.88, pen: 953 }).pct, score({ atk: 2523, ap: 578, er: 2.88, pen: 952 }).pct);
+});
+
+test('Velina 52 scored rolls have a conditional six-slot witness plus two HP% filler rolls', () => {
+  const totals = [0, 0, 0, 0, 0];
+  velinaWitness.forEach((row, index) => {
+    assert.equal(row.reduce((a, b) => a + b, 0), 9);
+    assert.equal(row.filter(value => value > 0).length, 4);
+    assert.ok(row.every(value => value === 0 || (Number.isInteger(value) && value >= 1 && value <= 6)));
+    if (index === 1) assert.equal(row[2], 0, 'slot 2 ATK flat main excludes flat ATK');
+    if (index === 3) assert.equal(row[0], 0, 'slot 4 AP main excludes AP');
+    row.forEach((value, i) => { totals[i] += value; });
+  });
+  assert.deepEqual(totals, [30, 11, 5, 6, 2]);
+  assert.equal(totals.slice(0, 4).reduce((a, b) => a + b, 0), 52);
+  assert.equal(totals.reduce((a, b) => a + b, 0), 54);
+  assert.match(source, /velina:\s*\{\s*total:\s*52,\s*text:\s*'30精通 11大攻 5小攻 6穿透值/);
+});
+
+test('Velina is not covered by the product six-slot validator despite the conditional witness', () => {
+  const attackStart = source.indexOf('const ATTACK_CONFIGS = [');
+  const attackEnd = source.indexOf('];', attackStart);
+  const attacks = JSON.parse(source.slice(source.indexOf('[', attackStart), attackEnd + 1));
+  const rollStart = source.indexOf('const AGENT_ROLL_BREAKDOWNS = {');
+  const rollEnd = source.indexOf('\n    };', rollStart);
+  const rollBreakdowns = new Function('return ' + source.slice(source.indexOf('{', rollStart), rollEnd + 6))();
+  const solveStart = source.indexOf('    function solveRollSlotWitness(');
+  const solveEnd = source.indexOf('\n    function validateRollBreakdown', solveStart);
+  const validateStart = source.indexOf('    function validateRollBreakdown(');
+  const validateEnd = source.indexOf('\n    function renderRollLegalityStatus', validateStart);
+  const solve = new Function(source.slice(solveStart, solveEnd) + '; return solveRollSlotWitness;')();
+  const validate = new Function(
+    'ATTACK_CONFIGS', 'AGENT_ROLL_BREAKDOWNS', 'solveRollSlotWitness',
+    source.slice(validateStart, validateEnd) + '; return validateRollBreakdown;'
+  )(attacks, rollBreakdowns, solve);
+  assert.equal(validate('velina', 'm0').status, 'missing-data');
+});
