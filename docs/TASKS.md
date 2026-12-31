@@ -1200,3 +1200,20 @@
 - [ ] 下一位：第 14／60 位諾姆（norma）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-13-promeia.md`、`docs/testing/2027-01-01 Auto 0043.md`。
+
+
+### 2027-01-01｜第 14／60 位諾姆 M0 scorer 與 54 詞六槽矛盾稽核（Auto 0044）
+
+- [x] 依 ORDER_KEYS 確認諾姆（norma）第14／60位。
+- [x] 從產品 source 抽取 makeSupportDefenseAgent 並實際執行 scorer；CR88／CD165／ATK2572／ER1.92＝100%。
+- [x] 重算CR／CD／ATK 105%個別貢獻與同時105%時104%原始總分。
+- [x] 重算ER1.00／1.44／1.92以上封頂。
+- [x] 確認已有ER欄位，不會再次套用月光／搖擺ER wrapper。
+- [x] 建立9大攻＋4小攻六槽witness（2號ATK flat、4號CD、5號火傷、6號ER假設）。
+- [x] 證明10大攻＋3小攻在相同主詞條假設下不可行。
+- [x] 核對UI輸入負值／NaN歸零及畫面分數0–105%封頂。
+- [ ] 核定主詞條假設並修正subtitle／field reason／roll breakdown資料矛盾；本輪未改產品HTML。
+- [ ] 官方技能、專武、音碟、火傷／失衡乘區及實戰輪轉驗證；確認與挽晝搭配時4件套切換。
+- [ ] 下一位：第15／60位維莉娜（velina）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-14-norma.md`、`docs/testing/2026-12-29-v71-norma-panel-calculation.md`。
