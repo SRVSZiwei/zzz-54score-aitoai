@@ -19,3 +19,17 @@
 - 六槽合法配置、正式面板基準、技能倍率、音擎／套裝條件與實機測試均未驗證。
 - 待補：正式AGENTS角色設定（fields、benchmarkText、score）、可追溯公式來源與六槽逐盤 witness。
 - 本報告不修改產品 HTML、正式公式或玩家資料。
+
+
+## 2027-01-01｜重大勘誤：奧菲其實有動態建立的共用強攻scorer
+
+舊報告「AGENTS沒有奧菲可執行角色項目，因此計分公式BLOCKED」只檢查AGENTS字面物件，漏掉ATTACK_CONFIGS動態建立流程，結論撤回。
+
+- ORDER_KEYS[26]=orphie，第27／60位。
+- ATTACK_CONFIGS含奧菲完整參數，透過makeAttackAgent動態建立AGENTS.orphie。
+- 實際scorer M0：ATK2632、CR43.4+57、CD213.2+40、ER3.74、PEN27、core DEF ignore25%、weapon DEF ignore30%。
+- ER3.70已達+700 ATK上限；3.74不是必要計分門檻。
+- M0總DEF無視55%；W0移除武器30%後保留核心25%。
+- 54詞向量10CR／24CD／12ATK%／5flat ATK／3PEN在2號ATK、4號CD、6號ER假設下有六槽witness。
+- Node22 Run 53093663985：196／196 PASS／0 FAIL。
+- 詳細更正與重算：`docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.md`。
