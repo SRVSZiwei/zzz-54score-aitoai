@@ -1385,3 +1385,18 @@
 - [ ] 下一位：第27／60位奧菲（orphie）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-26-lucia.md`。
+
+
+### 2027-01-01｜第27／60位奧菲 scorer與54詞六槽稽核（Auto 0056）
+
+- [x] 更正舊報告：奧菲在ATTACK_CONFIGS，由makeAttackAgent動態建立scorer。
+- [x] M0 ATK2632／CR43.4+57／CD213.2+40／ER3.74／PEN27，實算calcP10034.439131，score100%。
+- [x] ER3.70已達+700 ATK上限；3.74沒有額外分數。
+- [x] M0核心25%＋專武30%＝55% DEF無視。
+- [x] W0角色層級fallback移除專武30%，保留核心25%；ER2.80／CR63.4條件下score95.844875%，但不代表完整替代音擎配置。
+- [x] 10CR／24CD／12ATK%／5flat ATK／3PEN六槽witness通過。
+- [x] Node22 Run 53093663985：196／196 PASS／0 FAIL。
+- [ ] 核實2／4／6號主詞條、專武Aftershock覆蓋、替代音擎S/A與M1/M2實戰倍率。
+- [ ] 下一位：第28／60位Seed。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.md`。
