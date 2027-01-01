@@ -17,7 +17,7 @@ function extractAttackConfigs(source) {
 
 function loadProductionAttackFactory(source) {
   const start = source.indexOf('function makeAttackAgent(cfg) {');
-  const end = source.indexOf('\\n    function makeAnomalyAgent', start);
+  const end = source.indexOf('\n    function makeAnomalyAgent', start);
   assert.ok(start >= 0 && end > start, 'production makeAttackAgent function is extractable');
   const sandbox = {
     MODEL_FIXED_ATK_ASSUMPTION_LABEL: '',
