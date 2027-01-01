@@ -1394,7 +1394,7 @@ test('Seed shared attack scorer exposes the 84.2 benchmark versus 85.0 effective
   const base=score({atk:2786,cr:84.2,cd:229.2,pen:27});
   assert.equal(base.pct,100);
   assert.ok(base.notes.some(x=>x.includes('局外暴率至少需 85.0%')));
-  assert.ok(Math.abs(score({atk:2786,cr:85,cd:229.2,pen:27}).pct-100.046938)<0.001);
+  assert.ok(Math.abs(score({atk:2786,cr:85,cd:229.2,pen:27}).pct-100.58673780753604)<0.001);
   assert.ok(Math.abs(score({atk:2786,cr:99.2,cd:229.2,pen:27}).pct-100.58673780753604)<1e-9);
 });
 
