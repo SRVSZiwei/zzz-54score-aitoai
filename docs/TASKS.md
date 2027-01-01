@@ -1400,3 +1400,17 @@
 - [ ] 下一位：第28／60位Seed。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.md`。
+
+
+### 2027-01-01｜第28／60位席德 scorer與W0進戰暴率稽核（Auto 0057）
+
+- [x] 更正舊報告：Seed在ATTACK_CONFIGS，由makeAttackAgent動態建立scorer。
+- [x] M0 ATK2786／CR84.2+15／CD229.2+40／PEN27，calcP6414.955292，score100%。
+- [x] 有效局外CR目標85.0%，但benchmark84.2%；85.0得100.586738%，bar max不同步。
+- [x] W0 fallback只改CR+12／CD−22，仍保留原專武config的進戰CR+15，定位為W0結構缺口。
+- [x] 17CR／24CD／5ATK%／5flat ATK／3PEN六槽witness通過。
+- [x] Node22 Run 53093982497：200／200 PASS／0 FAIL。
+- [ ] 核實專武+15來源與W0 combatChanges；核實2／4號主詞條、M1/M2雙強攻循環。
+- [ ] 下一位：第29／60位愛麗絲（Alice）。
+
+報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-28-seed.md`。
