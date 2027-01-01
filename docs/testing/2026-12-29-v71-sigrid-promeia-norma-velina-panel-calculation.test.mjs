@@ -1264,3 +1264,89 @@ test('Lucia is outside the product attack-only roll validator', () => {
   )(attacks,rollBreakdowns,solve);
   assert.equal(validate('lucia','m0').status,'missing-data');
 });
+
+
+function makeOrphieScorer() {
+  const start=source.indexOf('function getCritRateStatusNote(');
+  const end=source.indexOf('function makeAnomalyAgent(cfg)',start);
+  const shared=source.slice(start,source.indexOf('function makeAttackAgent(cfg)',start));
+  const attack=source.slice(source.indexOf('function makeAttackAgent(cfg)',start),end);
+  const factory=new Function(shared+attack+'; return makeAttackAgent;')();
+  const configStart=source.indexOf('const ATTACK_CONFIGS = [');
+  const configEnd=source.indexOf('];',configStart);
+  const configs=JSON.parse(source.slice(source.indexOf('[',configStart),configEnd+1));
+  return factory(configs.find(x=>x.id==='orphie'));
+}
+
+function orphieSixSlotWitness(target) {
+  const allowed=[[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,2,3,4],[0,1,2,3,4],[0,1,2,3,4]];
+  const options=allowed.map(list=>{
+    const rows=[];
+    function choose(start,chosen){
+      if(chosen.length===4){
+        for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let c=1;c<=6;c++){
+          const d=9-a-b-c;if(d<1||d>6)continue;
+          const row=[0,0,0,0,0];
+          row[chosen[0]]=a;row[chosen[1]]=b;row[chosen[2]]=c;row[chosen[3]]=d;rows.push(row);
+        }return;
+      }
+      for(let i=start;i<list.length;i++)choose(i+1,chosen.concat(list[i]));
+    }choose(0,[]);return rows;
+  });
+  const memo=new Set();
+  function go(slot,remaining){
+    if(slot===6)return remaining.every(x=>x===0)?[]:null;
+    const key=slot+':'+remaining.join(',');if(memo.has(key))return null;
+    for(const row of options[slot]){
+      if(row.some((x,i)=>x>remaining[i]))continue;
+      const next=remaining.map((x,i)=>x-row[i]);
+      const tail=go(slot+1,next);if(tail)return [row,...tail];
+    }memo.add(key);return null;
+  }return go(0,target.slice());
+}
+
+test('Orphie shared attack scorer reproduces ER attack buff and defense-ignore model',()=>{
+  const agent=makeOrphieScorer(),cfg={atk:2632,cr:43.4,cd:213.2,pen:27,er:3.74};
+  assert.equal(agent.name,'奧菲絲&「鬼火」');
+  const score=agent.variants[0].score;
+  assert.equal(score(cfg).pct,100);
+  assert.equal(score({...cfg,er:3.70}).pct,100);
+  assert.ok(Math.abs(score({...cfg,er:3.68}).pct-99.90766389658357)<1e-9);
+  assert.ok(Math.abs(score({...cfg,er:3.60}).pct-99.53831948291784)<1e-9);
+  assert.ok(Math.abs(score({...cfg,er:2.80}).pct-95.8448753462604)<1e-9);
+  assert.equal(score(cfg).combatAudit.defIgnore,0.55);
+  assert.equal(score(cfg).combatAudit.crIn,57);
+  assert.equal(score(cfg).combatAudit.cdIn,40);
+});
+
+test('Orphie ER=3.70 already caps +700 team ATK; 3.74 is not a score threshold',()=>{
+  const score=makeOrphieScorer().variants[0].score;
+  const a=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.70});
+  const b=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.74});
+  assert.equal(a.pct,b.pct);
+  assert.ok(a.notes.some(x=>x.includes('最高 +700')));
+  assert.ok(b.notes.some(x=>x.includes('3.74 為配置參考值')));
+});
+
+test('Orphie W0 removes 30% weapon DEF ignore but retains 25% core DEF ignore',()=>{
+  const score=makeOrphieScorer().variants[0].score;
+  const w1=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.74});
+  const w0=score({atk:2632,cr:63.4,cd:213.2,pen:27,er:2.80},{defIgnore:-0.30});
+  assert.equal(w1.combatAudit.defIgnore,0.55);
+  assert.equal(w0.combatAudit.defIgnore,0.25);
+  assert.ok(w0.pct<100);
+});
+
+test('Orphie 54-roll vector has a conditional six-slot witness with slot 2 ATK, slot 4 CD, slot 6 ER',()=>{
+  const witness=orphieSixSlotWitness([10,24,12,5,3]);
+  assert.ok(witness);
+  const totals=[0,0,0,0,0];
+  witness.forEach((row,i)=>{
+    assert.equal(row.reduce((a,b)=>a+b,0),9);
+    assert.equal(row.filter(x=>x>0).length,4);
+    if(i===1)assert.equal(row[3],0);
+    if(i===3)assert.equal(row[1],0);
+    row.forEach((x,k)=>totals[k]+=x);
+  });
+  assert.deepEqual(totals,[10,24,12,5,3]);
+});
