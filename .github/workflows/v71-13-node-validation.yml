@@ -6,6 +6,7 @@ on:
       - work/v71.13-shunguang-panel-audit-2026-12-29
       - work/v71.13-severian-phoenix-audit-2026-12-29
       - work/v71.15-nanoka-crawl-audit-2026-12-30
+      - work/v71.16-orphie-panel-audit-2027-01-01
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'docs/builds/v71.12-candidate-manifest.json'
@@ -21,6 +22,7 @@ on:
       - 'docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-dialyn-yidhari-lucia-orphie-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-seed-alice-yuzuha-panel-calculation.test.mjs'
+      - 'docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.test.mjs'
       - 'docs/testing/2026-12-29 Auto 0028-0030.md'
       - 'docs/testing/2026-12-29 Auto 0024-0027.md'
       - 'docs/testing/2026-12-29 Auto 0012-0015.md'
@@ -62,6 +64,7 @@ jobs:
           docs/testing/2026-12-29-v71-pelois-cissia-nangongyu-aria-chinatsu-zhao-billy-banyue-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-dialyn-yidhari-lucia-orphie-panel-calculation.test.mjs
           docs/testing/2026-12-29-v71-seed-alice-yuzuha-panel-calculation.test.mjs
+          docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.test.mjs
 
 # Eight-role audit regression tests are included in the Node 22 gate.
 
