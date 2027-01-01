@@ -1418,3 +1418,12 @@ test('Seed 54-roll vector has a conditional six-slot witness with slot 2 ATK and
   });
   assert.deepEqual(totals,[17,24,5,5,3]);
 });
+
+
+test('Seed W0 fallback still inherits the +15 combat CR bonus from the signature weapon config',()=>{
+  const score=makeSeedScorer().variants[0].score;
+  const result=score({atk:2786,cr:96.2,cd:207.2,pen:27});
+  assert.equal(result.combatAudit.crIn,15);
+  assert.match(source,/seed: \(w\) => w === 0 \? \{ changes: \{ cr: \+12\.0, cd: -22\.0 \}/);
+  assert.doesNotMatch(source,/seed: \(w\) => w === 0 \? \{[^}]*combatChanges/);
+});
