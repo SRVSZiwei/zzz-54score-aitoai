@@ -1385,3 +1385,20 @@
 - [ ] 下一位：第27／60位奧菲（orphie）。
 
 報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-26-lucia.md`。
+
+
+## 2027-01-01｜Auto 0056 奧菲絲第 27／60 位公式、DEF proxy 與 54 詞 witness
+
+- [x] 依產品 `ORDER_KEYS` 確認奧菲絲（orphie）第 27／60 位；下一位 Seed（第 28／60 位）。
+- [x] 直接讀取唯一產品 HTML 的 `ATTACK_CONFIGS` 與 `makeAttackAgent`，核對 ATK 2632／CR 43.4／CD 213.2／ER 3.74／PEN 27、進戰 CR +57／CD +40、core DEF ignore 25% 與 weapon DEF ignore 30%。
+- [x] 逐步代入產品 DEF proxy：ER_ATK cap 700、CR_eff 100%、CD_eff 2.532、DEF_eff 401.85、有效 ATK 4332、calcP 10,159.046248275286；以同一 benchmark 正規化 100%。
+- [x] 確認產品 ER_ATK 在 3.70 已達 +700 上限，3.74 是配置參考值；CR 43.4 + 57 = 100.4% 已封頂。
+- [x] 建立六槽／54 roll witness：CD24、CR10、ATK%12、ATK flat5、PEN3；各槽4種副詞條、每槽9 roll、主副詞條不重複。主詞條假設 1 HP flat／2 ATK flat／3 ATK%／4 CR／5 Fire DMG／6 ER，仍待官方／遊戲內核實。
+- [x] 新增 `docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.test.mjs`，直接由 canonical HTML 擷取產品 config 與 scorer factory；測試 benchmark、ER cap、CR cap、DEF audit 及 54 roll witness。
+- [x] 更新 `.github/workflows/v71-13-node-validation.yml`，加入 v71.16 branch、測試路徑與 Node 22 test command。
+- [ ] 最新 HEAD 對應 GitHub Actions 尚待確認；本地 Node 22.16.0 使用最小 fixture harness 6／6 PASS，不可冒充 canonical checkout CI。
+- [ ] 官方 2.2 更新公告確認 Orphie 為 Fire／Attack，Aftershock 造成 Fire DMG，Zeroed In 提升 ATK 並令 Aftershock 無視部分 DEF；完整 Fire DMG／Aftershock multiplier／觸發頻率／Zeroed In 精確數值尚未取得權威資料，故完整傷害 scorer BLOCKED。
+- [ ] 100 點矩陣原始逐項檔尚未定位；`docs/V71_ACCEPTANCE_CHECKLIST.md` 是 M0–M10 清單，不可代替 100 點矩陣。本輪不沿用 34／4／62，也不調整 PASS。
+- [ ] 本輪未修改產品 HTML、正式公式、玩家資料、存檔 schema 或 v70 FIX8；未合併 main、未部署 Sites、未發布玩家版。
+- [ ] 下一位依 ORDER_KEYS：第 28／60 位 Seed（seed）。
+- 稽核：`docs/testing/2027-01-01 Auto 0056.md`；角色報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.md`。
