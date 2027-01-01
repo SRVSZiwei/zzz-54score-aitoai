@@ -22,3 +22,16 @@
 HP、ATK、DEF、CR、CD、PEN、PEN%、AP、AM、ER、IMP、電傷、敵方抗性／防禦、失衡增傷、技能倍率、追加攻擊、音擎／驅動盤／影畫及隊伍增益：因無 scorer，全部不能判定為直接計分或僅實戰價值。不得臆造分數。
 
 不修改產品公式；列為 BLOCKED，待正式 scorer 決策補齊。
+
+
+## 2027-01-01｜動態scorer與暴率／W0勘誤
+
+舊測試只檢查AGENTS字面物件，漏掉ATTACK_CONFIGS動態建立流程；Seed實際上透過makeAttackAgent建立共用強攻scorer。
+
+- ORDER_KEYS[27]=seed，第28／60位。
+- M0：ATK2786、CR84.2+15、CD229.2+40、PEN27；calcP6414.955292，benchmark100%。
+- 進戰CR有效目標85.0%，benchmark只有84.2%；84.2仍得100%，85.0已滿百暴並得100.586738%，bar max與有效目標不一致。
+- W0 fallback只改CR+12／CD−22，scorer仍保留原config crIn+15；若+15來自專武，W0會錯誤保留專武進戰暴率。
+- 17CR／24CD／5ATK%／5flat ATK／3PEN在2號ATK、4號CD假設下有六槽witness。
+- Node22 Run 53093982497：200／200 PASS／0 FAIL。
+- 詳細報告：`docs/testing/2027-01-01-v71-agent-panel-calculation-28-seed.md`。
