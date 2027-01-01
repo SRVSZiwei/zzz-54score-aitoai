@@ -1279,7 +1279,7 @@ function makeOrphieScorer() {
 }
 
 function orphieSixSlotWitness(target) {
-  const allowed=[[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,2,3,4],[0,1,2,3,4],[0,1,2,3,4]];
+  const allowed=[[0,1,2,3,4],[0,1,2,4],[0,1,2,3,4],[0,2,3,4],[0,1,2,3,4],[0,1,2,3,4]];
   const options=allowed.map(list=>{
     const rows=[];
     function choose(start,chosen){
@@ -1324,7 +1324,7 @@ test('Orphie ER=3.70 already caps +700 team ATK; 3.74 is not a score threshold',
   const a=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.70});
   const b=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.74});
   assert.equal(a.pct,b.pct);
-  assert.ok(a.notes.some(x=>x.includes('最高 +700')));
+  assert.ok(a.notes.some(x=>x.includes('已達奧菲絲全隊 +700 攻擊增益上限')));
   assert.ok(b.notes.some(x=>x.includes('3.74 為配置參考值')));
 });
 
@@ -1333,7 +1333,7 @@ test('Orphie W0 removes 30% weapon DEF ignore but retains 25% core DEF ignore',(
   const w1=score({atk:2632,cr:43.4,cd:213.2,pen:27,er:3.74});
   const w0=score({atk:2632,cr:63.4,cd:213.2,pen:27,er:2.80},{defIgnore:-0.30});
   assert.equal(w1.combatAudit.defIgnore,0.55);
-  assert.equal(w0.combatAudit.defIgnore,0.25);
+  assert.ok(Math.abs(w0.combatAudit.defIgnore-0.25)<1e-12);
   assert.ok(w0.pct<100);
 });
 
