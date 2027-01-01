@@ -23,6 +23,8 @@ on:
       - 'docs/testing/2026-12-29-v71-dialyn-yidhari-lucia-orphie-panel-calculation.test.mjs'
       - 'docs/testing/2026-12-29-v71-seed-alice-yuzuha-panel-calculation.test.mjs'
       - 'docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.test.mjs'
+      - 'docs/testing/2027-01-01-v71-agent-panel-calculation-27-orphie.md'
+      - 'docs/testing/2027-01-01 Auto 0056.md'
       - 'docs/testing/2026-12-29 Auto 0028-0030.md'
       - 'docs/testing/2026-12-29 Auto 0024-0027.md'
       - 'docs/testing/2026-12-29 Auto 0012-0015.md'
